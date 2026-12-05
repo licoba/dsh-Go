@@ -6,10 +6,11 @@
 
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
+import '../../../feel/feel.dart';
 import '../../../l10n/host_text.dart';
 import '../../../l10n/l10n.dart';
+import '../../common/fluid_bits.dart';
 import '../../common/risk_notice.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
@@ -67,7 +68,7 @@ class _ApprovalCardState extends State<ApprovalCard> {
 
   Future<void> _respond(ApprovalDecision decision) async {
     if (_busy != null) return;
-    HapticFeedback.selectionClick();
+    Feel.tap();
     setState(() => _busy = decision);
     await widget.onRespond(widget.request, decision);
     // 成功时卡片会随 HostRequestCancelled 消失;失败时恢复可点。
@@ -77,7 +78,7 @@ class _ApprovalCardState extends State<ApprovalCard> {
   Future<void> _allowAll() async {
     final allowAll = widget.onAllowAll;
     if (_busy != null || allowAll == null) return;
-    HapticFeedback.selectionClick();
+    Feel.tap();
     // The whole conversation stops asking: said once, then trusted.
     if (!await confirmRisk(context, RiskNotices.allowForChat, onRouteChanged: widget.onRiskRouteChanged) || !mounted) {
       return;
@@ -256,11 +257,17 @@ class _BusySwap extends StatelessWidget {
     return AnimatedSwitcher(
       duration: AppMotion.of(context, AppMotion.quick),
       child: busy
-          ? SizedBox.square(
-              key: const ValueKey('busy'),
-              dimension: 16,
-              child: CircularProgressIndicator(strokeWidth: 2, color: color),
-            )
+          ? AppMotion.fluid(context)
+                ? QuietArc(
+                    key: const ValueKey('busy'),
+                    size: 16,
+                    color: color ?? Theme.of(context).colorScheme.primary,
+                  )
+                : SizedBox.square(
+                    key: const ValueKey('busy'),
+                    dimension: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: color),
+                  )
           : KeyedSubtree(key: const ValueKey('idle'), child: child),
     );
   }

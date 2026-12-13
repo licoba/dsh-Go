@@ -7,7 +7,6 @@ import 'package:dsh_app/companion/social/social_invite_code.dart';
 import 'package:dsh_app/companion/social/social_mail.dart';
 import 'package:dsh_app/companion/social/social_types.dart';
 import 'package:dsh_app/remote/secret_store.dart';
-import 'package:dsh_app/whale_island/whale_island_dna.dart';
 import 'package:dsh_remote/dsh_remote.dart' show NoiseIkSession, NoiseRole;
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
@@ -198,21 +197,8 @@ void main() {
     }
   });
 
-  test('ciphertext budgets include signed islands, full text fields and fallback compatibility', () async {
-    final issuer = await SocialIdentity.load(MemorySecretStore());
-    final codec = SocialCardCodec(islandPublicKey: issuer.signingKey);
-    const dna = WhaleIslandDna.defaultPreview;
-    final stamp = <String, dynamic>{
-      'serialNo': 12345,
-      'githubId': 12345678,
-      'handle': 'a' * 39,
-      'dna': dna.toJson(),
-      'dnaHash': dna.dnaHash,
-      'fishId': guest.fishId,
-      'workerSignature': await issuer.sign(
-        utf8.encode('dsh.island.v2\n12345\n12345678\n${dna.dnaHash}\n${guest.fishId}'),
-      ),
-    };
+  test('ciphertext budgets cover full text fields and fallback compatibility', () async {
+    const codec = SocialCardCodec();
     final fullCard = await codec.sign(
       SocialCard(
         fishId: guest.fishId,
@@ -225,10 +211,8 @@ void main() {
       ),
       guest,
       updatedAtMs: 1796896800000,
-      whaleIsland: stamp,
     );
-    expect(fullCard.card.island, isNotNull);
-    for (final (name, card, wide) in [('normal', guestCard, false), ('full-island', fullCard, true)]) {
+    for (final (name, card, wide) in [('normal', guestCard, false), ('full', fullCard, true)]) {
       const at = 1796896800000;
       final line = wide ? '𠮷' * 120 : '一起坐在窗边听雨。';
       final gift = wide ? '𠮷' * 40 : '桂花茶';

@@ -117,13 +117,12 @@ void main() {
     }
 
     final wire = card.json..remove('signature');
-    wire['whaleIsland'] = {'fishId': 'another-fish', 'handle': 'ignored\uD800'};
+    wire['extra'] = 'ignored\uD800';
     wire['signature'] = await self.sign(utf8.encode(canonicalSocialJson(wire)));
     final api = client((_) async => http.Response.bytes(utf8.encode(jsonEncode(wire)), 200));
     final ordinary = (await api.getCard(self.fishId))!;
     expect(ordinary.card.fishName, card.card.fishName);
-    expect(ordinary.card.island, isNull);
-    expect(ordinary.json['whaleIsland'], wire['whaleIsland']);
+    expect(ordinary.json['extra'], wire['extra']);
   });
 
   test('public mail is raw bytes; pulse sends no keys or body', () async {

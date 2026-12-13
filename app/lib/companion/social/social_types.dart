@@ -9,7 +9,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../whale_island/whale_island_dna.dart';
 
 /// The published half of a `dsh.fish.card.v2`: exactly what a neighbor sees.
 class SocialCard {
@@ -21,7 +20,6 @@ class SocialCard {
     this.tags = const [],
     this.greetingLine = '',
     this.githubLogin,
-    this.island,
     this.localDraftGeneration,
   });
 
@@ -41,9 +39,6 @@ class SocialCard {
   /// Set when the owner linked the Workshop's GitHub sign-in.
   final String? githubLogin;
 
-  /// Only when the island's attestation verified on this phone.
-  final SocialIsland? island;
-
   /// Local confirmation context for the current companion. Never sent to neighbors.
   final int? localDraftGeneration;
 
@@ -61,18 +56,8 @@ class SocialCard {
     tags: tags ?? this.tags,
     greetingLine: greetingLine ?? this.greetingLine,
     githubLogin: githubLogin,
-    island: island,
     localDraftGeneration: localDraftGeneration,
   );
-}
-
-/// A Star holder's numbered island, carried on their card.
-class SocialIsland {
-  const SocialIsland({required this.serialNo, required this.dna, this.handle});
-
-  final int serialNo;
-  final WhaleIslandDna dna;
-  final String? handle;
 }
 
 class SocialNeighbor {

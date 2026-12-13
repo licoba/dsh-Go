@@ -92,7 +92,7 @@ Future<SocialMail> openSocialMail(
     throw const FormatException('Mail sender and card do not match');
   }
   _checkContent(kind, at, body);
-  checkSocialTextEncoding([...socialCardText(from.card), from.card.island?.handle, body]);
+  checkSocialTextEncoding([...socialCardText(from.card), body]);
   return (kind: kind, from: from, at: at, body: body);
 }
 

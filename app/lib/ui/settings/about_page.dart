@@ -42,7 +42,6 @@ class AboutPage extends ConsumerWidget {
     return AppPage.list(
       title: l10n.hubAbout,
       children: [
-        const StargazerPlaqueCard(),
         SettingsSection(
           children: [
             SettingsTile(
@@ -50,6 +49,7 @@ class AboutPage extends ConsumerWidget {
               value: Text(version, style: AppType.tabular(theme.textTheme.bodyMedium!)),
             ),
             const AppUpdateTiles(),
+            const StargazerVerifyTile(),
             SettingsTile(
               key: const ValueKey('settings-star'),
               spot: Spots.star,

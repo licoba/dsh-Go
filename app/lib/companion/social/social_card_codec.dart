@@ -2,13 +2,9 @@ import 'dart:convert';
 
 import 'package:dsh_remote/dsh_remote.dart' show NoiseSessionError, x25519;
 
-import '../../whale_island/whale_island_dna.dart';
 import 'social_identity.dart';
 import 'social_types.dart';
 
-// The share worker's island attestation key (keyId island-v1, served at
-// /api/island/v1/attest-key). Pinned: a fetched key would vouch for itself.
-const socialIslandPublicKey = 'qPOy3pq9ZVR54uiU06PxHsQ_PjSh9BO88HUV6u41jO4';
 const _cardLimit = 8 * 1024;
 // Any scalar: X25519 clamps it to a multiple of the cofactor, so a low-order point yields zero.
 final _probe = List<int>.filled(32, 1);
@@ -43,18 +39,15 @@ class SignedSocialCard {
 }
 
 class SocialCardCodec {
-  const SocialCardCodec({this.islandPublicKey = socialIslandPublicKey});
-  final String islandPublicKey;
+  const SocialCardCodec();
 
   Future<SignedSocialCard> sign(
     SocialCard card,
     SocialIdentity identity, {
     required int updatedAtMs,
-    Map<String, dynamic>? whaleIsland,
   }) async {
     if (card.fishId != identity.fishId) throw const FormatException('Wrong card owner');
     // Construct the wire object from the public fields the owner approved.
-    // In particular, never forward the claim response or an unsigned UI island.
     final unsigned = <String, dynamic>{
       'schema': 'dsh.fish.card.v2',
       'fishId': identity.fishId,
@@ -66,13 +59,6 @@ class SocialCardCodec {
       'tags': List<String>.of(card.tags),
       'greetingLine': card.greetingLine,
       if (card.githubLogin != null) 'githubLogin': card.githubLogin,
-      'whaleIsland': whaleIsland == null
-          ? null
-          : {
-              for (final key in ['serialNo', 'githubId', 'handle', 'dnaHash', 'fishId', 'workerSignature'])
-                key: whaleIsland[key],
-              'dna': WhaleIslandDna.fromJson(whaleIsland['dna'])?.toJson(),
-            },
       'updatedAtMs': updatedAtMs,
     };
     unsigned['signature'] = await identity.sign(utf8.encode(canonicalSocialJson(unsigned)));
@@ -122,7 +108,6 @@ class SocialCardCodec {
     )) {
       throw const FormatException('Invalid card signature');
     }
-    final island = value['whaleIsland'];
     final card = SocialCard(
       fishId: fishId,
       fishName: name,
@@ -131,36 +116,8 @@ class SocialCardCodec {
       greetingLine: greeting,
       tags: interests,
       githubLogin: githubLogin as String?,
-      island: island == null ? null : await _island(island, fishId),
     );
     return SignedSocialCard._(canonical, card, publicKey, signingKey, updatedAt);
-  }
-
-  Future<SocialIsland?> _island(Object? wire, String fishId) async {
-    if (wire is! Map || wire['fishId'] != fishId) return null;
-    final serial = wire['serialNo'];
-    final githubId = wire['githubId'];
-    final handle = wire['handle'];
-    final dna = WhaleIslandDna.fromJson(wire['dna']);
-    final signature = wire['workerSignature'];
-    if (serial is! int ||
-        serial < 1 ||
-        githubId is! int ||
-        githubId < 1 ||
-        handle is! String ||
-        dna == null ||
-        dna.dnaHash != wire['dnaHash'] ||
-        signature is! String) {
-      return null;
-    }
-    final claim = utf8.encode('dsh.island.v2\n$serial\n$githubId\n${dna.dnaHash}\n$fishId');
-    try {
-      if (!await SocialIdentity.verify(claim, signature: signature, signingKey: islandPublicKey)) return null;
-    } on FormatException {
-      // A bad optional stamp does not invalidate the separately signed card.
-      return null;
-    }
-    return SocialIsland(serialNo: serial, dna: dna, handle: handle);
   }
 
   static String _text(Object? value, int maxRunes) {

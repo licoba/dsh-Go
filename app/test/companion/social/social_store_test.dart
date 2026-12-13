@@ -7,7 +7,6 @@ import 'package:dsh_app/companion/social/social_identity.dart';
 import 'package:dsh_app/companion/social/social_store.dart';
 import 'package:dsh_app/companion/social/social_types.dart';
 import 'package:dsh_app/remote/secret_store.dart';
-import 'package:dsh_app/whale_island/whale_island_dna.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -50,17 +49,15 @@ void main() {
     root.deleteSync(recursive: true);
   });
 
-  test('draft, settings, verified island and outstanding visibility survive reopening', () {
+  test('draft, settings and outstanding visibility survive reopening', () {
     const preview = SocialCard(
       fishId: 'me',
       fishName: '鲸鱼',
       ownerAlias: '',
       githubLogin: 'whale',
-      island: SocialIsland(serialNo: 42, dna: WhaleIslandDna.defaultPreview, handle: 'whale'),
     );
     store.saveDraft(preview);
     reopen();
-    expect(store.snapshot(_at).draft!.island!.dna.dnaHash, WhaleIslandDna.defaultPreview.dnaHash);
     store.savePublished(preview, _wire);
     final publish = store.pendingHosting!;
     store.setHidden(true);
@@ -71,7 +68,6 @@ void main() {
     reopen();
     final state = store.snapshot(_at);
     expect(state.draft, isNull);
-    expect(state.card!.island!.serialNo, 42);
     expect(store.ownWire, _wire);
     expect(state.hidden, isTrue);
     expect(state.sharePulse, isFalse);

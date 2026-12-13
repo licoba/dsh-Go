@@ -61,8 +61,8 @@ export async function runSocial(base, { log = console.log } = {}) {
     const id = sha256(Buffer.concat([Buffer.from('dsh.fish.id.v1\n'), Buffer.from(signingKey, 'base64url')])).slice(0, 20);
     const payload = { schema: 'dsh.fish.card.v2', fishId: id, signingKey,
       publicKey: generateKeyPairSync('x25519').publicKey.export({ format: 'jwk' }).x,
-      fishName, ownerAlias: '', publicPersona: '远游', greetingLine: '你好', tags: [], whaleIsland: null, updatedAtMs: Date.now() };
-    // This fixture has only scalar fields, an empty tags array, and a null island.
+      fishName, ownerAlias: '', publicPersona: '远游', greetingLine: '你好', tags: [], updatedAtMs: Date.now() };
+    // This fixture has only scalar fields and an empty tags array.
     const canonical = JSON.stringify(Object.fromEntries(Object.keys(payload).sort().map(key => [key, payload[key]])));
     const card = { ...payload, signature: sign(null, Buffer.from(canonical), privateKey).toString('base64url') };
     const url = (action) => `${base}/api/fish/v1/${id}/${action}`;

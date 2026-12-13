@@ -7,7 +7,6 @@ import 'package:dsh_app/companion/social/social_generation.dart';
 import 'package:dsh_app/companion/social/social_identity.dart';
 import 'package:dsh_app/companion/social/social_types.dart';
 import 'package:dsh_app/remote/secret_store.dart';
-import 'package:dsh_app/whale_island/whale_island_dna.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _base = SocialCard(
@@ -15,7 +14,6 @@ const _base = SocialCard(
   fishName: 'Sprig',
   ownerAlias: '',
   githubLogin: 'little-sprig',
-  island: SocialIsland(serialNo: 42, dna: WhaleIslandDna.defaultPreview, handle: 'little-sprig'),
 );
 
 const _reply = {
@@ -67,7 +65,6 @@ void main() {
     expect(next.fishName, _base.fishName);
     expect(first.githubLogin, _base.githubLogin);
     expect(first.fishId, _base.fishId);
-    expect(first.island, same(_base.island));
   });
 
   for (final (locale, name) in [('zh_CN', '她'), ('en', 'her')]) {

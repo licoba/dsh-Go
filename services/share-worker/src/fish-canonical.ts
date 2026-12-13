@@ -40,20 +40,12 @@ function shortText(value: unknown, max: number): boolean {
   return typeof value === 'string' && [...value].length <= max;
 }
 
-function islandShape(value: unknown): boolean {
-  if (value == null) return true;
-  return object(value) && typeof value.serialNo === 'number' && Number.isSafeInteger(value.serialNo) && value.serialNo > 0
-    && typeof value.githubId === 'number' && Number.isSafeInteger(value.githubId) && value.githubId > 0
-    && typeof value.handle === 'string' && object(value.dna) && typeof value.dnaHash === 'string'
-    && /^[0-9a-f]{64}$/.test(value.dnaHash) && decodeFishBase64(value.workerSignature, 64) !== null;
-}
-
 export async function verifyFishCard(value: unknown, fishId: string): Promise<boolean> {
   if (!object(value) || value.schema !== 'dsh.fish.card.v2' || value.fishId !== fishId
     || !shortText(value.fishName, 24) || !shortText(value.ownerAlias, 24) || !shortText(value.publicPersona, 60)
     || !shortText(value.greetingLine, 30) || !Array.isArray(value.tags) || value.tags.length > 3
     || !value.tags.every(tag => shortText(tag, 12)) || !Number.isSafeInteger(value.updatedAtMs)
-    || !islandShape(value.whaleIsland) || !decodeFishBase64(value.publicKey, 32)) return false;
+    || !decodeFishBase64(value.publicKey, 32)) return false;
 
   const rawKey = decodeFishBase64(value.signingKey, 32);
   const { signature, ...payload } = value;

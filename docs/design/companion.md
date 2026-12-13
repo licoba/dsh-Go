@@ -1,6 +1,6 @@
 # 伙伴小屋（Live2D 陪伴、记忆、适配、通知与悬浮态）
 
-职责：定义伙伴小屋全屏 Live2D 陪伴模式、AI 模型参数适配、日常养成与主动节奏、手机本地持久记忆、Android 通知留意及同窗口悬浮伙伴的核心架构与不变量。邻里社交与串门协议见 [companion-social.md](companion-social.md)；3D 鲸屿微缩盒庭见 [whale-island.md](whale-island.md)；看屏台词入主机会话边界见 [../maintenance/runtime-invariants.md](../maintenance/runtime-invariants.md)。
+职责：定义伙伴小屋全屏 Live2D 陪伴模式、AI 模型参数适配、日常养成与主动节奏、手机本地持久记忆、Android 通知留意及同窗口悬浮伙伴的核心架构与不变量。邻里社交与串门协议见 [companion-social.md](companion-social.md)；看屏台词入主机会话边界见 [../maintenance/runtime-invariants.md](../maintenance/runtime-invariants.md)。
 
 ## 核心入口路径
 

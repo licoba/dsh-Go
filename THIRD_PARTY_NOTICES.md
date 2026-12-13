@@ -330,55 +330,6 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 用途 | 代码字体，随 App 分发，也注入网页版 |
 | 文件 | `app/assets/fonts/JetBrainsMono-*.ttf` |
 
-### Noto Serif SC（SIL OFL 1.1）
-
-| 项 | 内容 |
-|---|---|
-| 项目 | Noto Serif SC，https://github.com/notofonts/noto-cjk （与思源宋体同源） |
-| 版权人 | © 2017-2023 Adobe (http://www.adobe.com/) |
-| 许可 | SIL Open Font License 1.1，全文见 `app/assets/fonts/OFL.txt`（App 内「开源许可」页内嵌同一文本） |
-| 用途 | 鲸屿卡片与 360° 盒庭的房间名、短句和落款（`app/lib/ui/whale_island/`） |
-| 文件 | `app/assets/fonts/WhaleIslandSerif-{Regular,SemiBold}.ttf` |
-
-- 本地改动：`app/tool/make_whale_island_fonts.py` 从可变字体 `NotoSerifSC-VF.ttf`（Version 2.02）实例化出 wght 400 / 600 两个静态字重，只保留卡片文案、房间名与可打印 ASCII 用到的字形；字体内部名称未改。
-
-### Cormorant Garamond（SIL OFL 1.1）
-
-| 项 | 内容 |
-|---|---|
-| 项目 | Cormorant Garamond，https://github.com/CatharsisFonts/Cormorant |
-| 版权人 | Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) |
-| 许可 | SIL Open Font License 1.1，全文见 `app/assets/fonts/OFL.txt`（App 内「开源许可」页内嵌同一文本） |
-| 用途 | 鲸屿卡片上房间的英文名与英文短句（意大利斜体） |
-| 文件 | `app/assets/fonts/WhaleIslandItalic.ttf` |
-
-- 本地改动：同一脚本取 `@fontsource/cormorant-garamond` 的 latin 500 italic（Version 4.001），只保留可打印 ASCII 与少量标点。
-
-### KayKit: Furniture Bits (1.0)（CC0 1.0 Public Domain）
-
-| 项 | 内容 |
-|---|---|
-| 项目 | KayKit: Furniture Bits (1.0)，https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0 （提交 `96d5930a8dbdb363409bbc2d3341718b00e17c9c`） |
-| 作者 | Kay Lousberg（https://www.kaylousberg.com ） |
-| 许可 | CC0 1.0 Universal（Public Domain Dedication，https://creativecommons.org/publicdomain/zero/1.0/ ）；上游 `LICENSE.txt` 原文存于 `app/assets/licenses/kaykit-furniture-bits.txt` |
-| 用途 | 鲸屿 3D 微缩盒庭（`app/assets/whale_island/index.html`）的室内家具 `.gltf` 模型素材 |
-
-- 来源与打包：`tooling/whale-island/pack_kaykit.mjs` 从上游仓库选取精选室内家具 `.gltf` 模型与贴图，离线打入静态单文件 `app/assets/whale_island/index.html`；原始模型仓库不直接提交进本仓库。
-- 本地改动：运行时按鲸屿 DNA 的 `theme` 与 `accentPalette` 对材质色盘与 PBR 贴图进行程序化重染与粗糙度/法线微调，保留上游几何造型。
-- 条款兼容性：CC0 1.0 Public Domain 允许在个人、教育和商业项目中自由使用、修改并随本项目（AGPL-3.0）及 App 资产再分发，不强制署名；本文件与 `app/assets/licenses/kaykit-furniture-bits.txt` 仍保留作者致谢与上游原始许可文件全文。
-
-### Three.js（MIT）
-
-| 项 | 内容 |
-|---|---|
-| 项目 | Three.js，https://threejs.org （https://github.com/mrdoob/three.js ，npm 包 `three`，锁定版本见 `tooling/whale-island/package.json`） |
-| 版权人 | Copyright © 2010-2026 three.js authors |
-| 许可 | MIT（全文见文末「MIT License」） |
-| 用途 | 鲸屿 3D 微缩盒庭（`app/assets/whale_island/index.html`）的 WebGL2 渲染内核与 `three/addons` 组件（`OrbitControls`、`GLTFLoader`、`EffectComposer`、`RenderPass`、`UnrealBloomPass`、`OutputPass`、`RoomEnvironment` 等） |
-
-- 打包方式：`tooling/whale-island/build.mjs` 从 `tooling/whale-island/package.json` 锁定的 `three` npm 包离线打包进单文件 `app/assets/whale_island/index.html`（零外网 CDN 请求）；未修改 Three.js 源码，仅按需 tree-shake 打包。
-- 条款兼容性：MIT 与本项目 AGPL-3.0 兼容；发行前须核对打包产物中的 `three` 锁定版本与本声明一致，并按 `app/lib/ui/common/third_party_licenses.dart` 的约定同步 App 内「开源许可」页登记。
-
 ## 三、随 App 分发的原生库
 
 以下库作为 Gradle 依赖打包进 APK，未复制进源码。

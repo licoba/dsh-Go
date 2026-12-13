@@ -13,7 +13,7 @@ let root: string;
 beforeEach(() => { root = realpathSync(mkdtempSync(join(tmpdir(), 'dshgo-e2e-cli-'))); });
 afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
-it.each(['plain', 'with space', '鲸屿'])('reports missing arguments when run from %s', directory => {
+it.each(['plain', 'with space', '门廊'])('reports missing arguments when run from %s', directory => {
   const folder = join(root, directory);
   mkdirSync(folder);
   const cli = join(folder, 'e2e.mjs');
@@ -26,7 +26,7 @@ it.each(['plain', 'with space', '鲸屿'])('reports missing arguments when run f
 });
 
 it.each(['file', 'eval'])('exports without running the CLI when imported from %s', mode => {
-  const cli = join(root, '鲸屿 e2e.mjs');
+  const cli = join(root, '门廊 e2e.mjs');
   copyFileSync(source, cli);
   const code = `import { run } from ${JSON.stringify(pathToFileURL(cli).href)}; console.log(typeof run);\n`;
   let args: string[];

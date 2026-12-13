@@ -38,14 +38,12 @@ class ModelSocialCardDrafter implements SocialCardDrafter {
         : base.fishName;
     final fishName = socialVisibleField(socialOutput(name));
     final alias = socialVisibleField(socialOutput(base.ownerAlias).trim());
-    final island = base.island;
     // Identity and attestation fields stay local. Only prose crosses the generator
     // boundary; numeric account names are valid handles.
     final input = jsonEncode({
       'fishName': fishName,
       'ownerAlias': alias,
       if (base.githubLogin != null) 'githubLogin': socialInput(base.githubLogin!),
-      if (island != null) 'island': island.dna.summaryTags(english: english),
       'persona': socialClip(socialInput(persona), 1200),
     });
     final system =

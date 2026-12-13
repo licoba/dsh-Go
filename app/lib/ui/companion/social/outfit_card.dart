@@ -89,7 +89,7 @@ class OutfitCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              IslandStamp(island: card.island, tilt: 0.045),
+              const VisitorStamp(tilt: 0.045),
             ],
           ),
           const SizedBox(height: 18),
@@ -332,7 +332,7 @@ class OutfitCardSection extends StatelessWidget {
   final SocialCard? draft;
   final bool drafting;
 
-  /// What is already known of her (name, owner, island) for the shimmer
+  /// What is already known of her (name and owner) for the shimmer
   /// placeholder before the first draft arrives.
   final SocialCard base;
   final VoidCallback onRedraft;

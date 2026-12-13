@@ -1,10 +1,10 @@
 // MarketStats SQLite DO, Ed25519 request verification, anti-abuse guards,
-// 14-day trending scores, Cron snapshot export with Whale Island creator lookup,
+// 14-day trending scores, Cron snapshot export,
 // passive Workshop download fallback, and /p/<pkg> stats display.
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import worker, { MarketStats, WhaleIslandRegistry } from '../src/index';
+import worker, { MarketStats } from '../src/index';
 import {
   MARKET_REACTION_TAGS,
   MARKET_STATS_OBJECT_NAME,
@@ -14,7 +14,6 @@ import {
   publishMarketStats,
 } from '../src/market-stats';
 import { resetStatsMemo } from '../src/stats';
-import { REGISTRY_OBJECT_NAME } from '../src/whale-island';
 import { makeCtx, makeEnv } from './fakes';
 import { PetBucket } from './pet-market-fakes';
 import { SqliteDoStorage } from './sqlite-do-storage';
@@ -81,32 +80,17 @@ function makeStatsNamespace(nowFn: () => number) {
   };
 }
 
-function makeIslandNamespace(nowFn: () => number) {
-  const storage = new SqliteDoStorage();
-  const registry = new WhaleIslandRegistry({ storage } as unknown as DurableObjectState);
-  registry.now = nowFn;
-  const ns = {
-    idFromName: (name: string) => name,
-    get: (_id: string) => ({
-      fetch: (url: string, init?: RequestInit) => registry.fetch(new Request(url, init)),
-    }),
-  };
-  return { ns: ns as unknown as DurableObjectNamespace, registry, storage };
-}
-
 function setup(overrides: Record<string, unknown> = {}) {
   const nowFn = () => Date.now();
   const statsDo = makeStatsNamespace(nowFn);
-  const islandDo = makeIslandNamespace(nowFn);
   const bucket = new PetBucket();
   const f = makeEnv({
     BUCKET: bucket as unknown as R2Bucket,
     MARKET_STATS: statsDo.ns,
-    WHALE_ISLAND_REGISTRY: islandDo.ns,
     USAGE_SECRET: 'test-usage-secret-32-bytes-minimum-value',
     ...overrides,
   });
-  return { ...f, bucket, statsDo, islandDo };
+  return { ...f, bucket, statsDo };
 }
 
 beforeEach(() => {
@@ -379,31 +363,9 @@ describe('MarketStats installs, likes, reactions, me, and IP anti-abuse', () => 
   });
 });
 
-describe('publishMarketStats, WhaleIsland /lookup, passive Workshop download, and /p/<pkg>', () => {
-  it('merges workshop author Whale Island serialNo into stats.json and skips clean R2 writes', async () => {
+describe('publishMarketStats, passive Workshop download, and /p/<pkg>', () => {
+  it('publishes Workshop stats and skips clean R2 writes', async () => {
     const f = setup();
-    // Claim Whale Island #1 for GitHub user 42.
-    const claimRes = await f.islandDo.registry.fetch(
-      new Request('https://whale-island-registry/claim', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ githubId: 42, handle: 'creator42' }),
-      }),
-    );
-    expect(claimRes.status).toBe(200);
-    expect((await claimRes.json() as { serialNo: number }).serialNo).toBe(1);
-
-    // Direct /lookup verification.
-    const lookupRes = await f.islandDo.registry.fetch(
-      new Request('https://whale-island-registry/lookup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ githubIds: [42, 99999] }),
-      }),
-    );
-    expect(lookupRes.status).toBe(200);
-    expect(await lookupRes.json()).toEqual({ islands: { '42': 1 }, totalClaimed: 1 });
-
     // Publish a Workshop pet owned by GitHub user 42.
     vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ id: 42, login: 'creator42' }));
     const bytes = pet();
@@ -475,7 +437,7 @@ describe('publishMarketStats, WhaleIsland /lookup, passive Workshop download, an
     await publishMarketStats(f.env);
     expect(putSpy).toHaveBeenCalledTimes(1);
     const published = JSON.parse(new TextDecoder().decode(f.dl.objects.get(STATS_R2_KEY)!.bytes));
-    expect(published.workshop['pet/sample']).toEqual({ d: 1, l: 0, t: 1, is: 1 });
+    expect(published.workshop['pet/sample']).toEqual({ d: 1, l: 0, t: 1 });
     expect(JSON.stringify(published)).not.toContain('githubId');
 
     // Second publish with nothing changed skips R2 put.
@@ -568,5 +530,4 @@ describe('publishMarketStats, WhaleIsland /lookup, passive Workshop download, an
 it('exports MarketStats class and uses global object name', () => {
   expect(typeof MarketStats).toBe('function');
   expect(MARKET_STATS_OBJECT_NAME).toBe('global');
-  expect(REGISTRY_OBJECT_NAME).toBe('global');
 });

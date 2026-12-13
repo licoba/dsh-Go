@@ -12755,43 +12755,6 @@ class L10nEn extends L10n {
       'Clue: Star DSH Go on GitHub and verify on the About page to forge this gilded medal';
 
   @override
-  String get stargazerInviteEyebrow => 'STARGAZER · KEEPSAKE MEDAL';
-
-  @override
-  String get stargazerInviteTitle => 'Stargazer Pixel Tag';
-
-  @override
-  String get stargazerInviteBody => 'Star on GitHub to inlay the gold star & stamp the back';
-
-  @override
-  String get stargazerInviteAction => 'Inspect';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
-
-  @override
-  String get stargazerPlaqueTitle => 'Tap to inspect in 3D';
-
-  @override
-  String get stargazerTiltHint => 'Drag 360° to inspect · Flip to view back stamp';
-
-  @override
-  String get stargazerSheetTitle => 'Inspect Tag';
-
-  @override
-  String get stargazerInspectFront => 'Front';
-
-  @override
-  String get stargazerInspectBack => 'Back';
-
-  @override
-  String get stargazerInspectZoom => 'Macro';
-
-  @override
-  String get stargazerSheetLead =>
-      'Every GitHub Star is a beacon guiding this little flying fish farther out to sea. Verify with read-only zero-scope GitHub access to engrave your handle forever.';
-
-  @override
   String get stargazerSignInTitle => 'Connect GitHub to verify Star';
 
   @override
@@ -12806,203 +12769,20 @@ class L10nEn extends L10n {
   String get stargazerConnectAndVerify => 'Connect GitHub & verify';
 
   @override
-  String get stargazerOpenRepo => 'Star DSH Go on GitHub';
-
-  @override
   String stargazerChecking(String login) {
     return 'Checking GitHub star status for @$login…';
   }
 
   @override
   String stargazerNotYetStarred(String login) {
-    return 'Connected as @$login, but no star found on the repo yet. Star the repo below, then tap Verify again to forge your medal!';
+    return 'Connected as @$login, but no star found on the repo yet. Star the repo, then tap Verify again to forge your medal!';
   }
-
-  @override
-  String get stargazerVerifyAgain => 'Starred it — verify again';
 
   @override
   String get stargazerNetworkError => 'Couldn\'t reach GitHub right now. Please try again in a moment.';
 
   @override
   String get stargazerUnconfigured => 'GitHub sign-in isn\'t configured in this build.';
-
-  @override
-  String get stargazerForgedTitle => 'Your Gilded Star Medal is forged';
-
-  @override
-  String get stargazerForgedBody =>
-      'Displayed permanently on About and in your Keepsake Box—and someone in the Companion Cabin has a thank-you waiting for you.';
-
-  @override
-  String get stargazerEngravedAccount => 'Engraved for';
-
-  @override
-  String get stargazerEngravedDate => 'Starred on';
-
-  @override
-  String get stargazerSwitchAccount => 'Switch GitHub account';
-
-  @override
-  String get whaleIslandTitle => 'Whale Island · 3D Cabin';
-
-  @override
-  String whaleIslandNumberedTitle(int serialNo) {
-    return 'Whale Island #$serialNo';
-  }
-
-  @override
-  String get whaleIslandCardLitPendingSubtitle => 'The warm lamp is lit · Sync your global island number';
-
-  @override
-  String get whaleIslandOneTapStarCta => 'Star on GitHub & claim your island';
-
-  @override
-  String whaleIslandVerifyNowSignedIn(String login) {
-    return 'Already starred? Verify @$login';
-  }
-
-  @override
-  String get whaleIslandVerifyNowConnect => 'Already starred? Connect GitHub to claim';
-
-  @override
-  String get whaleIslandReturnGuideSignedIn =>
-      'Return here after starring—we\'ll verify and engrave your number automatically';
-
-  @override
-  String get whaleIslandReturnGuideSignIn =>
-      'Once you\'ve starred, connect GitHub in one step to claim your unique number';
-
-  @override
-  String whaleIslandDaysTogether(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days days together',
-      one: '1 day together',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get whaleIslandMoodNight => 'Night';
-
-  @override
-  String get whaleIslandMoodSunset => 'Sunset';
-
-  @override
-  String get whaleIslandMoodMorning => 'Morning';
-
-  @override
-  String get whaleIslandCamOverview => 'Overview';
-
-  @override
-  String get whaleIslandCamWhale => 'Whale';
-
-  @override
-  String get whaleIslandCamPlaque => 'Plaque';
-
-  @override
-  String get whaleIslandSyncNumber => 'Sync island number';
-
-  @override
-  String get whaleIslandSyncingNumber => 'Claiming your global island number…';
-
-  @override
-  String get whaleIslandClaimSyncError =>
-      'Your Star is verified! Couldn\'t reach the island registry right now—tap Sync island number anytime to claim your sequential number.';
-
-  @override
-  String get whaleIslandClaimUnauthorized =>
-      'Your GitHub sign-in expired. Reconnect GitHub to sync your island number.';
-
-  @override
-  String get whaleIslandStageLoading => 'Lighting the 3D cabin lamp…';
-
-  @override
-  String get whaleIslandStageUnavailable => 'Couldn\'t load the 3D Whale Island scene right now. Please try again.';
-
-  @override
-  String get whaleIslandZeroScopeNote => 'Zero write scope · Checks public star status only';
-
-  @override
-  String whaleIslandUnlockCelebration(int serialNo) {
-    return 'Welcome home, keeper of Whale Island #$serialNo';
-  }
-
-  @override
-  String whaleIslandStatsScarcity(int claimed, String nextSerial) {
-    return '$claimed stargazers settled · Next NO. $nextSerial';
-  }
-
-  @override
-  String get whaleIslandSettingsEntryTitle => 'Whale Island · 3D Diorama';
-
-  @override
-  String get whaleIslandSettingsEntryUnlit => 'Star to claim your own number';
-
-  @override
-  String get whaleIslandEntryValueUnlit => 'Star to claim';
-
-  @override
-  String whaleIslandSettingsEntryLit(int serial) {
-    return 'Island #$serial · Enter 360° diorama';
-  }
-
-  @override
-  String get whaleIslandStarPromptCardTitle => 'Star to claim your unique numbered 3D diorama';
-
-  @override
-  String get whaleIslandStarPromptCardSub => '829,440 unique rooms · Embossed serial nameplate';
-
-  @override
-  String get whaleIslandStarPromptPreviewBtn => 'Preview 3D';
-
-  @override
-  String get whaleIslandPosterBtn => 'Card';
-
-  @override
-  String get whaleIslandPosterTitle => 'Whale Island card';
-
-  @override
-  String get whaleIslandPosterSave => 'Save to Photos';
-
-  @override
-  String get whaleIslandPosterShare => 'Share card';
-
-  @override
-  String get whaleIslandPosterSaved => 'Saved to Photos';
-
-  @override
-  String get whaleIslandPosterSaveFailed => 'Couldn\'t save—try system share instead';
-
-  @override
-  String get whaleIslandPosterUnlitHint => 'Star DSH Go to get your number';
-
-  @override
-  String get whaleIslandCardUnnumbered => 'Whale Island · unnumbered';
-
-  @override
-  String get whaleIslandCardPalette => 'Card colours';
-
-  @override
-  String get whaleIslandCardVerseCreamStudio => 'Afternoon light on the canvas.\nNothing is in a hurry.';
-
-  @override
-  String get whaleIslandCardVerseMidnightGalaxy => 'Deep in the night,\nthe stars and the lamp are still awake.';
-
-  @override
-  String get whaleIslandCardVerseForestLetter =>
-      'Halfway through a letter,\nthe trees outside turned a little greener.';
-
-  @override
-  String get whaleIslandCardVerseSunsetAmber => 'As the sun went down,\nthe little house lit up.';
-
-  @override
-  String get whaleIslandCardVerseDeepseaCabin => 'Outside, the deep sea.\nInside, a warm lamp.';
-
-  @override
-  String get whaleIslandCardVerseSakuraLoft => 'The tea half cold,\nthe blossoms still falling.';
 
   @override
   String get iosSaveToFiles => 'Save to Files';
@@ -22850,7 +22630,7 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwSlimMode =>
-      'simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,whale island,community,forum';
+      'simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,community,forum';
 
   @override
   String get selfUpdateTransport => 'Installation route';
@@ -24357,9 +24137,6 @@ class L10nEn extends L10n {
   String get slimPets => 'Pet';
 
   @override
-  String get slimWhaleIsland => 'Whale Island card';
-
-  @override
   String get slimCompanionDetail => 'Someone to talk to who remembers you';
 
   @override
@@ -24367,9 +24144,6 @@ class L10nEn extends L10n {
 
   @override
   String get slimPetsDetail => 'The little pet keeping you company in chats';
-
-  @override
-  String get slimWhaleIslandDetail => 'A one-of-a-kind 3D island, just yours';
 
   @override
   String get slimCommunityDetail => 'The forum and the groups';
@@ -24462,11 +24236,6 @@ class L10nEn extends L10n {
   String get porchStampVisitor => 'VISITOR';
 
   @override
-  String porchStampSerial(String serial) {
-    return 'NO. $serial';
-  }
-
-  @override
   String get porchEditName => 'Her name';
 
   @override
@@ -24543,9 +24312,6 @@ class L10nEn extends L10n {
   String get porchPostcardTranscriptHide => 'Hide the conversation';
 
   @override
-  String get porchPostcardIsland => 'Visit their island';
-
-  @override
   String get porchPostcardKeep => 'Keep in journal';
 
   @override
@@ -24555,7 +24321,7 @@ class L10nEn extends L10n {
   String get porchPostcardReturn => 'Send her back to visit';
 
   @override
-  String get porchPostmarkTown => 'WHALE POST';
+  String get porchPostmarkTown => 'PORCH POST';
 
   @override
   String get porchNeighbors => 'Neighbors';

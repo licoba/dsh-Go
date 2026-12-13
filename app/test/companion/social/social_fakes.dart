@@ -4,7 +4,6 @@
 import 'dart:async';
 
 import 'package:dsh_app/companion/social/social_models.dart';
-import 'package:dsh_app/whale_island/whale_island_dna.dart';
 
 class FakeSocialController extends CompanionSocialController {
   FakeSocialController(this.initial);
@@ -230,7 +229,6 @@ const sampleMyCard = SocialCard(
   publicPersona: '喜欢在雨天听黑胶、偶尔帮主人盯编译进度的慢热小鲸鱼。',
   tags: ['Flutter', '科幻', '手冲咖啡'],
   greetingLine: '外面下雨了吗？进来喝杯热茶吧。',
-  island: SocialIsland(serialNo: 42, dna: WhaleIslandDna.defaultPreview, handle: 'stargazer'),
 );
 
 final sampleNeighbors = [
@@ -243,7 +241,6 @@ final sampleNeighbors = [
       tags: ['读书', '晒太阳'],
       greetingLine: '今天的云很好看，你看到了吗？',
       githubLogin: 'azhe',
-      island: SocialIsland(serialNo: 128, dna: WhaleIslandDna.defaultPreview, handle: 'azhe'),
     ),
     pairedAt: DateTime(2026, 12, 2),
     lastVisitAt: DateTime(2026, 12, 8),
@@ -267,7 +264,6 @@ final sampleNeighbors = [
       publicPersona: 'A sleepy otter who hums while Lena paints.',
       tags: ['watercolor', 'lo-fi'],
       greetingLine: 'Mind the paint, it is still wet!',
-      island: SocialIsland(serialNo: 7, dna: WhaleIslandDna.defaultPreview, handle: 'lena'),
     ),
     pairedAt: DateTime(2026, 11, 28),
   ),

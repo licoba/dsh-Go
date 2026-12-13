@@ -97,7 +97,6 @@ class _Fish {
       'publicPersona': '邻里演练',
       'greetingLine': '你好',
       'tags': ['🐳'],
-      'whaleIsland': null,
       'updatedAtMs': DateTime.now().millisecondsSinceEpoch,
     };
     final signature = await _ed.sign(

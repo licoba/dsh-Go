@@ -214,7 +214,6 @@ int _nonNegativeInt(Object? raw) {
   return 0;
 }
 
-int? _positiveIntOrNull(Object? raw) {
   if (raw is int) return raw > 0 ? raw : null;
   if (raw is num) {
     final value = raw.toInt();
@@ -243,7 +242,6 @@ class ItemEngagementStats {
     this.likes = 0,
     this.recentScore = 0,
     this.reactions = const {},
-    this.authorIslandNo,
   });
 
   static const empty = ItemEngagementStats();
@@ -252,9 +250,6 @@ class ItemEngagementStats {
   final int likes;
   final int recentScore;
   final Map<String, int> reactions;
-
-  /// Whale Island serial number of a workshop author, when claimed.
-  final int? authorIslandNo;
 
   /// True when either downloads or likes are non-zero (used to keep cold-start
   /// cards free of `0` counters).
@@ -270,7 +265,6 @@ class ItemEngagementStats {
     likes: _nonNegativeInt(json['l']),
     recentScore: _nonNegativeInt(json['t']),
     reactions: _parseReactionCounts(json['r']),
-    authorIslandNo: _positiveIntOrNull(json['is']),
   );
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -278,7 +272,6 @@ class ItemEngagementStats {
     'l': likes,
     't': recentScore,
     if (reactions.isNotEmpty) 'r': reactions,
-    if (authorIslandNo != null) 'is': authorIslandNo,
   };
 
   ItemEngagementStats copyWith({
@@ -286,13 +279,11 @@ class ItemEngagementStats {
     int? likes,
     int? recentScore,
     Map<String, int>? reactions,
-    int? Function()? authorIslandNo,
   }) => ItemEngagementStats(
     downloads: downloads ?? this.downloads,
     likes: likes ?? this.likes,
     recentScore: recentScore ?? this.recentScore,
     reactions: reactions == null ? this.reactions : Map<String, int>.unmodifiable(reactions),
-    authorIslandNo: authorIslandNo == null ? this.authorIslandNo : authorIslandNo(),
   );
 
   @override
@@ -302,7 +293,6 @@ class ItemEngagementStats {
           downloads == other.downloads &&
           likes == other.likes &&
           recentScore == other.recentScore &&
-          authorIslandNo == other.authorIslandNo &&
           mapEquals(reactions, other.reactions);
 
   @override
@@ -310,7 +300,6 @@ class ItemEngagementStats {
     downloads,
     likes,
     recentScore,
-    authorIslandNo,
     Object.hashAllUnordered(reactions.entries.map((e) => Object.hash(e.key, e.value))),
   );
 }

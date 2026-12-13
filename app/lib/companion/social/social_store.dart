@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-import '../../whale_island/whale_island_dna.dart';
 import 'social_types.dart';
 import 'social_visit.dart';
 
@@ -1176,7 +1175,6 @@ String _digest(String token) => sha256.convert(utf8.encode(token)).toString();
 Map<String, dynamic> _map(String raw) => jsonDecode(raw) as Map<String, dynamic>;
 DateTime _date(int ms) => DateTime.fromMillisecondsSinceEpoch(ms);
 Map<String, Object?> _cardJson(SocialCard card) {
-  final island = card.island;
   return {
     'fishId': card.fishId,
     'fishName': card.fishName,
@@ -1185,20 +1183,12 @@ Map<String, Object?> _cardJson(SocialCard card) {
     'tags': card.tags,
     'greetingLine': card.greetingLine,
     'githubLogin': card.githubLogin,
-    if (island != null)
-      'island': {
-        'attestationVersion': 2,
-        'serialNo': island.serialNo,
-        'dna': island.dna.toJson(),
-        'handle': island.handle,
-      },
   };
 }
 
 SocialCard? _optionalCard(String? encoded) => encoded == null ? null : _readCard(_map(encoded));
 
 SocialCard _readCard(Map<String, dynamic> value) {
-  final island = value['island'] as Map<String, dynamic>?;
   return SocialCard(
     fishId: value['fishId'] as String,
     fishName: value['fishName'] as String,
@@ -1208,14 +1198,6 @@ SocialCard _readCard(Map<String, dynamic> value) {
     greetingLine: value['greetingLine'] as String,
     githubLogin: value['githubLogin'] as String?,
     localDraftGeneration: value['draftGeneration'] as int?,
-    // Older projections predate verification against the card's fish ID.
-    island: island == null || island['attestationVersion'] != 2
-        ? null
-        : SocialIsland(
-            serialNo: island['serialNo'] as int,
-            handle: island['handle'] as String?,
-            dna: WhaleIslandDna.fromJson(island['dna'])!,
-          ),
   );
 }
 

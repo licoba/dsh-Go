@@ -7,7 +7,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
-import '../../whale_island/whale_island_client.dart';
+import '../../share_hosted/hosted_config.dart' show shareHostOrigin;
 import '../companion_elapsed_clock.dart';
 import 'social_card_codec.dart';
 import 'social_identity.dart';
@@ -75,7 +75,7 @@ class SocialClient {
     try {
       final card = await codec.verify(_json(response));
       if (card.card.fishId != fishId) throw const FormatException('Wrong hosted card');
-      checkSocialTextEncoding([...socialCardText(card.card), card.card.island?.handle]);
+      checkSocialTextEncoding(socialCardText(card.card));
       return card;
     } on FormatException {
       throw const SocialClientException(SocialFailure.neighborGone, 'bad_card');
@@ -234,5 +234,5 @@ class SocialClient {
 final socialClientProvider = Provider<SocialClient>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
-  return SocialClient(origin: ref.watch(whaleIslandOriginProvider), httpClient: client);
+  return SocialClient(origin: Uri.parse(shareHostOrigin), httpClient: client);
 });

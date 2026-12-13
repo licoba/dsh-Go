@@ -13,7 +13,7 @@
 ## 1. Worker 状态层与发布不变量
 
 - **唯一权威对象**：私有 `BUCKET` 下的 `workshop/state-v1.json` 是唯一事实源，所有投稿状态变更、版本公开与撤回必须经 R2 条件 `PUT` 原子提交，防止并发写丢状态；管理员可通过 `POST /api/workshop/v1/admin/submissions/<id>/withdraw` 终止未完成的废弃 draft/pending/rejected 释放预留，通过 `POST /api/workshop/v1/admin/submissions/patch-meta` 批量原子补改受控 `category`（按 `kind` 白名单）、`tags`（≤8 条、每条 ≤32 码点）、`description`（≤512 码点）与 `title`。
-- **单 ZIP、公开预览与互动统计**：每条已发布版本以不可变单 ZIP + 独立预览图写入公开下载桶（`dl.chimneys.ai`），客户端按固定地址与摘要校验下载；上传大小上限 50 MiB。`MarketStats` DO 聚合安装量、免登录点赞、口碑短签及创作者鲸屿编号（关联 `WhaleIslandRegistry /lookup`）。
+- **单 ZIP、公开预览与互动统计**：每条已发布版本以不可变单 ZIP + 独立预览图写入公开下载桶（`dl.chimneys.ai`），客户端按固定地址与摘要校验下载；上传大小上限 50 MiB。`MarketStats` DO 聚合安装量、免登录点赞和口碑短签。
 - **身份与风控**：浏览、点赞、主题临时预览与安装匿名免登录；投稿、查看「我的投稿」（含作品数据与创作者徽章）与举报要求 GitHub Device Flow 登录（向用户显式披露仅读用户名与 ID，不动仓库）。格式校验通过直接上架，举报交审核员人工处理（不因举报自动下架），支持作者自行撤回与管理员审核下架。
 - **App 端视觉画廊与桌搭分享**：「发现」采用双列视觉卡片网格（品类/受控分类/标签筛选 + 4 种排序），主题包支持对话页与全 App 临时预览（不改动当前主题、不留临时文件、关闭自动还原）；「已安装」支持「分享我的桌搭」离线打包分享。历史回填与补图运维脚本位于 `services/share-worker/scripts/workshop-backfill-*.mjs`（默认 `--dry-run`）。
 

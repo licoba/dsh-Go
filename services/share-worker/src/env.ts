@@ -60,10 +60,6 @@ export interface Env {
   OCEAN_PULSE?: DurableObjectNamespace;
   /** Today's random salt for daily device codes (src/stats.ts). */
   STATS_SALT?: DurableObjectNamespace;
-  /** Global Whale Island sequential numbering & DNA uniqueness registry (src/whale-island.ts). */
-  WHALE_ISLAND_REGISTRY?: DurableObjectNamespace;
-  /** Ed25519 PKCS#8 DER private key, unpadded base64url (scripts/island-attest-key.mjs). */
-  ISLAND_ATTEST_KEY?: string;
   /** Secret: keys the hash of the app's install id (src/usage.ts). Without
    *  it /api/usage/v1 is 404. */
   USAGE_SECRET?: string;

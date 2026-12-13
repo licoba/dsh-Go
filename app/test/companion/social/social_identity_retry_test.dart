@@ -9,9 +9,6 @@ import 'package:dsh_app/remote/secret_store.dart';
 import 'package:dsh_app/secrets/secure_storage.dart';
 import 'package:dsh_app/state/credential_recovery.dart';
 import 'package:dsh_app/state/settings_state.dart';
-import 'package:dsh_app/state/stargazer_verify_state.dart';
-import 'package:dsh_app/whale_island/whale_island_client.dart';
-import 'package:dsh_app/whale_island/whale_island_dna.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -81,23 +78,6 @@ final class _IdentityFailure extends ProviderObserver {
     }
   }
 }
-
-// Supply an actual Ref without another FutureProvider caching the claim result.
-final _claimEntryProvider = Provider<Future<WhaleIslandClaimResult> Function()>((ref) {
-  return () => ref.read(whaleIslandClaimProvider)(ref, 'fixture-token');
-});
-
-const _dna = WhaleIslandDna(
-  theme: WhaleIslandTheme.forestLetter,
-  layout: WhaleIslandLayout.windowDesk,
-  windowStyle: WhaleIslandWindowStyle.bayLattice,
-  whalePalette: WhaleIslandWhalePalette.matchaMint,
-  whaleAccessory: WhaleIslandWhaleAccessory.sproutLeaf,
-  accentPalette: WhaleIslandAccentPalette.sageLinen,
-  plantStyle: WhaleIslandPlantStyle.oliveTree,
-  heroProp: WhaleIslandHeroProp.brassTelescope,
-  defaultMood: WhaleIslandMood.morning,
-);
 
 void _expectPreserved(_IdentityStore source, String saved) {
   expect(source.values, {socialIdentityKey: saved});
@@ -258,55 +238,6 @@ void main() {
       container.dispose();
       httpClient.close();
       binding.defaultBinaryMessenger.setMockMethodCallHandler(vault, null);
-    }
-  });
-
-  test('the real claim retries identity loading after a read failure', () async {
-    final source = _IdentityStore();
-    final saved = source.values[socialIdentityKey]!;
-    var posts = 0;
-    final httpClient = MockClient((request) async {
-      expect(request.method, 'POST');
-      expect(request.url.path, '/api/island/claim');
-      expect(jsonDecode(request.body), {'fishId': _fishId});
-      posts++;
-      return http.Response(
-        jsonEncode({
-          'schemaVersion': 1,
-          'fishId': _fishId,
-          'serialNo': 1,
-          'githubId': 1,
-          'handle': 'fixture',
-          'dnaHash': 'fixture',
-          'dna': _dna.toJson(),
-          'claimedAt': '2026-12-09T00:00:00Z',
-          'totalClaimed': 1,
-        }),
-        200,
-      );
-    });
-    final container = ProviderContainer(
-      retry: (_, _) => null,
-      overrides: [
-        socialIdentityStoreProvider.overrideWithValue(source),
-        whaleIslandClientProvider.overrideWithValue(
-          WhaleIslandClient(baseUrl: Uri.parse('https://island.invalid'), client: httpClient),
-        ),
-      ],
-    );
-    try {
-      final claim = container.read(_claimEntryProvider);
-      await expectLater(claim(), throwsA(isA<_ReadUnavailable>()));
-      expect(posts, 0);
-      source.unavailable = false;
-
-      final result = await claim().timeout(const Duration(seconds: 5));
-      expect(result.fishId, _fishId);
-      expect(posts, 1);
-      _expectPreserved(source, saved);
-    } finally {
-      container.dispose();
-      httpClient.close();
     }
   });
 }

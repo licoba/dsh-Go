@@ -1,5 +1,5 @@
 // Cloudflare Worker entry for dshgo-share: hosted conversation links, market,
-// workshop, downloads, telemetry, and companion social/island APIs.
+// workshop, downloads, telemetry, and companion social APIs.
 // Route table is defined directly in route() below; static site assets are
 // served via wrangler.jsonc before hitting this Worker.
 
@@ -17,8 +17,6 @@ export { FishMailQuota } from './fish-mail-quota';
 import { usage } from './usage';
 import { usageV4 } from './usage-v4';
 import { githubStars } from './github';
-import { claimWhaleIsland, whaleIslandAttestKey, whaleIslandStats } from './whale-island';
-export { WhaleIslandRegistry } from './whale-island';
 import { isMarketPath, market, publishMarket } from './market';
 import { isMarketStatsPath, marketStats, publishMarketStats } from './market-stats';
 export { MarketStats } from './market-stats';
@@ -47,9 +45,6 @@ async function route(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     if (path === '/api/usage/v1') return usage(request, env);
     if (path === '/api/usage/v4') return usageV4(request, env);
     if (path === '/api/github/stars') return githubStars(request, env, ctx);
-    if (path === '/api/island/claim') return claimWhaleIsland(request, env);
-    if (path === '/api/island/v1/attest-key') return whaleIslandAttestKey(request, env);
-    if (path === '/api/island/stats') return whaleIslandStats(request, env);
     if (path === '/api/v1/c') {
       return method === 'POST' ? upload(request, env) : json(405, { error: 'method_not_allowed' }, { Allow: 'POST' });
     }

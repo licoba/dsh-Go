@@ -26,7 +26,7 @@ const _sampleStatsJson = '''
     "dsh-approval-gate": { "d": 420, "l": 90, "t": 110, "r": { "stable": 40 } }
   },
   "workshop": {
-    "pet/deepy-whale": { "d": 540, "l": 189, "t": 62, "r": { "cute": 90, "polished": 41 }, "is": 42 }
+    "pet/deepy-whale": { "d": 540, "l": 189, "t": 62, "r": { "cute": 90, "polished": 41 } }
   }
 }
 ''';
@@ -123,7 +123,6 @@ void main() {
       expect(whale?.likes, 189);
       expect(whale?.recentScore, 62);
       expect(whale?.reactions, {'cute': 90, 'polished': 41});
-      expect(whale?.authorIslandNo, 42);
 
       // Within 10-minute freshness window: zero network requests.
       requests.clear();
@@ -136,7 +135,6 @@ void main() {
       clock = clock.add(const Duration(seconds: 2));
       final revalidated = await fetchMarketStats(get: fetcher, now: () => clock);
       expect(requests, ['https://dl.chimneys.ai/market/stats.json "stats-v1"']);
-      expect(revalidated.workshopStats('pet', 'deepy-whale')?.authorIslandNo, 42);
 
       // Primary fails on explicit refresh -> falls back to go.chimneys.ai without stale primary ETag.
       requests.clear();

@@ -121,7 +121,7 @@ class PostcardTile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  IslandStamp(island: postcardOther(p).island, scale: 0.62, tilt: 0.05),
+                  const VisitorStamp(scale: 0.62, tilt: 0.05),
                 ],
               ),
               const SizedBox(height: 10),
@@ -143,19 +143,17 @@ class PostcardTile extends StatelessWidget {
 Future<void> showPostcardSheet(
   BuildContext context, {
   required VisitPostcard postcard,
-  required void Function(SocialCard card) onVisitIsland,
   required void Function(SocialNeighbor neighbor) onVisitBack,
 }) => showAppSheet<void>(
   context,
   isScrollControlled: true,
-  builder: (_) => _PostcardSheet(postcardId: postcard.id, onVisitIsland: onVisitIsland, onVisitBack: onVisitBack),
+  builder: (_) => _PostcardSheet(postcardId: postcard.id, onVisitBack: onVisitBack),
 );
 
 class _PostcardSheet extends ConsumerStatefulWidget {
-  const _PostcardSheet({required this.postcardId, required this.onVisitIsland, required this.onVisitBack});
+  const _PostcardSheet({required this.postcardId, required this.onVisitBack});
 
   final String postcardId;
-  final void Function(SocialCard card) onVisitIsland;
   final void Function(SocialNeighbor neighbor) onVisitBack;
 
   @override
@@ -189,13 +187,6 @@ class _PostcardSheetState extends ConsumerState<_PostcardSheet> {
             onPressed: () => porchAction(context, () => social.keepPostcard(p.id)),
             child: Text(l10n.porchPostcardKeep),
           );
-    final island = other.island == null
-        ? null
-        : OutlinedButton.icon(
-            onPressed: () => widget.onVisitIsland(other),
-            icon: const Icon(AppIcons.whaleIsland, size: 18),
-            label: Text(l10n.porchPostcardIsland, maxLines: 1, overflow: TextOverflow.ellipsis),
-          );
     final returnVisit = p.kind == PostcardKind.received && neighbor != null
         ? FilledButton(onPressed: () => widget.onVisitBack(neighbor), child: Text(l10n.porchPostcardReturn))
         : null;
@@ -226,7 +217,6 @@ class _PostcardSheetState extends ConsumerState<_PostcardSheet> {
                   Row(
                     spacing: 10,
                     children: [
-                      if (island != null) Expanded(child: island),
                       Expanded(child: keep),
                     ],
                   ),
@@ -302,7 +292,7 @@ class _PostcardFaceState extends State<PostcardFace> {
                 height: 104,
                 child: Stack(
                   children: [
-                    Positioned(right: 2, top: 0, child: IslandStamp(island: other.island, tilt: 0.06)),
+                    const Positioned(right: 2, top: 0, child: VisitorStamp(tilt: 0.06)),
                     Positioned(
                       left: 0,
                       top: 50,

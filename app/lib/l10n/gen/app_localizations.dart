@@ -22416,78 +22416,6 @@ abstract class L10n {
   /// **'线索：在关于页点亮并核验一颗 GitHub Star，铸造专属鎏金铭牌'**
   String get stargazerBadgeHint;
 
-  /// No description provided for @stargazerInviteEyebrow.
-  ///
-  /// In zh, this message translates to:
-  /// **'STARGAZER · 纪念星章'**
-  String get stargazerInviteEyebrow;
-
-  /// No description provided for @stargazerInviteTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'星海同行者 · 像素铭牌'**
-  String get stargazerInviteTitle;
-
-  /// No description provided for @stargazerInviteBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'点亮 GitHub Star，嵌入金星并镌刻背面钢印'**
-  String get stargazerInviteBody;
-
-  /// No description provided for @stargazerInviteAction.
-  ///
-  /// In zh, this message translates to:
-  /// **'视检 / 点亮'**
-  String get stargazerInviteAction;
-
-  /// No description provided for @stargazerPlaqueEyebrow.
-  ///
-  /// In zh, this message translates to:
-  /// **'STARGAZER TAG'**
-  String get stargazerPlaqueEyebrow;
-
-  /// No description provided for @stargazerPlaqueTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'轻触进入 3D 视检'**
-  String get stargazerPlaqueTitle;
-
-  /// No description provided for @stargazerTiltHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'拖拽可 360° 旋转视检 · 轻点按钮翻转正反面'**
-  String get stargazerTiltHint;
-
-  /// No description provided for @stargazerSheetTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'铭牌视检'**
-  String get stargazerSheetTitle;
-
-  /// No description provided for @stargazerInspectFront.
-  ///
-  /// In zh, this message translates to:
-  /// **'正面浮雕'**
-  String get stargazerInspectFront;
-
-  /// No description provided for @stargazerInspectBack.
-  ///
-  /// In zh, this message translates to:
-  /// **'背面钢印'**
-  String get stargazerInspectBack;
-
-  /// No description provided for @stargazerInspectZoom.
-  ///
-  /// In zh, this message translates to:
-  /// **'放大微距'**
-  String get stargazerInspectZoom;
-
-  /// No description provided for @stargazerSheetLead.
-  ///
-  /// In zh, this message translates to:
-  /// **'每一颗 Star 都是让这条小飞鱼游向更远海域的灯塔。通过 GitHub 零权限只读核验后，这枚珐琅鎏金星章将永久镌刻你的名字。'**
-  String get stargazerSheetLead;
-
   /// No description provided for @stargazerSignInTitle.
   ///
   /// In zh, this message translates to:
@@ -22512,12 +22440,6 @@ abstract class L10n {
   /// **'连接 GitHub 核验点亮'**
   String get stargazerConnectAndVerify;
 
-  /// No description provided for @stargazerOpenRepo.
-  ///
-  /// In zh, this message translates to:
-  /// **'去 GitHub 仓库点颗 Star'**
-  String get stargazerOpenRepo;
-
   /// No description provided for @stargazerChecking.
   ///
   /// In zh, this message translates to:
@@ -22530,12 +22452,6 @@ abstract class L10n {
   /// **'已连接 @{login}，不过还没在仓库看到你的星星。点下方去仓库点一下 Star，回来点「再验一次」即可立即铸造！'**
   String stargazerNotYetStarred(String login);
 
-  /// No description provided for @stargazerVerifyAgain.
-  ///
-  /// In zh, this message translates to:
-  /// **'点好啦，再验一次'**
-  String get stargazerVerifyAgain;
-
   /// No description provided for @stargazerNetworkError.
   ///
   /// In zh, this message translates to:
@@ -22547,312 +22463,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'当前构建未配置 GitHub 设备流客户端，请在发行版中核验。'**
   String get stargazerUnconfigured;
-
-  /// No description provided for @stargazerForgedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'鎏金星章已为你铸就'**
-  String get stargazerForgedTitle;
-
-  /// No description provided for @stargazerForgedBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。'**
-  String get stargazerForgedBody;
-
-  /// No description provided for @stargazerEngravedAccount.
-  ///
-  /// In zh, this message translates to:
-  /// **'镌刻署名'**
-  String get stargazerEngravedAccount;
-
-  /// No description provided for @stargazerEngravedDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'点星纪年'**
-  String get stargazerEngravedDate;
-
-  /// No description provided for @stargazerSwitchAccount.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换 GitHub 账号'**
-  String get stargazerSwitchAccount;
-
-  /// No description provided for @whaleIslandTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'鲸屿 · 3D 盒庭'**
-  String get whaleIslandTitle;
-
-  /// No description provided for @whaleIslandNumberedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'第 {serialNo} 号鲸屿'**
-  String whaleIslandNumberedTitle(int serialNo);
-
-  /// No description provided for @whaleIslandCardLitPendingSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖灯已亮 · 同步领取你的全球鲸屿编号'**
-  String get whaleIslandCardLitPendingSubtitle;
-
-  /// No description provided for @whaleIslandOneTapStarCta.
-  ///
-  /// In zh, this message translates to:
-  /// **'一键前往点 Star，领取我的专属鲸屿'**
-  String get whaleIslandOneTapStarCta;
-
-  /// No description provided for @whaleIslandVerifyNowSignedIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'已点过 Star？立即核验 @{login}'**
-  String whaleIslandVerifyNowSignedIn(String login);
-
-  /// No description provided for @whaleIslandVerifyNowConnect.
-  ///
-  /// In zh, this message translates to:
-  /// **'已点过 Star？连接 GitHub 立即领取'**
-  String get whaleIslandVerifyNowConnect;
-
-  /// No description provided for @whaleIslandReturnGuideSignedIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'点完 Star 切回应用，将自动为你核验并刻上专属编号'**
-  String get whaleIslandReturnGuideSignedIn;
-
-  /// No description provided for @whaleIslandReturnGuideSignIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'点完 Star 回来后，一步连接 GitHub 即可领取全球唯一编号'**
-  String get whaleIslandReturnGuideSignIn;
-
-  /// No description provided for @whaleIslandDaysTogether.
-  ///
-  /// In zh, this message translates to:
-  /// **'同行 {days} 天'**
-  String whaleIslandDaysTogether(int days);
-
-  /// No description provided for @whaleIslandMoodNight.
-  ///
-  /// In zh, this message translates to:
-  /// **'深夜'**
-  String get whaleIslandMoodNight;
-
-  /// No description provided for @whaleIslandMoodSunset.
-  ///
-  /// In zh, this message translates to:
-  /// **'落日'**
-  String get whaleIslandMoodSunset;
-
-  /// No description provided for @whaleIslandMoodMorning.
-  ///
-  /// In zh, this message translates to:
-  /// **'清晨'**
-  String get whaleIslandMoodMorning;
-
-  /// No description provided for @whaleIslandCamOverview.
-  ///
-  /// In zh, this message translates to:
-  /// **'全览'**
-  String get whaleIslandCamOverview;
-
-  /// No description provided for @whaleIslandCamWhale.
-  ///
-  /// In zh, this message translates to:
-  /// **'小鲸鱼'**
-  String get whaleIslandCamWhale;
-
-  /// No description provided for @whaleIslandCamPlaque.
-  ///
-  /// In zh, this message translates to:
-  /// **'铭牌'**
-  String get whaleIslandCamPlaque;
-
-  /// No description provided for @whaleIslandSyncNumber.
-  ///
-  /// In zh, this message translates to:
-  /// **'同步鲸屿编号'**
-  String get whaleIslandSyncNumber;
-
-  /// No description provided for @whaleIslandSyncingNumber.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在领取全球鲸屿编号…'**
-  String get whaleIslandSyncingNumber;
-
-  /// No description provided for @whaleIslandClaimSyncError.
-  ///
-  /// In zh, this message translates to:
-  /// **'Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。'**
-  String get whaleIslandClaimSyncError;
-
-  /// No description provided for @whaleIslandClaimUnauthorized.
-  ///
-  /// In zh, this message translates to:
-  /// **'GitHub 登录态已失效，请重新连接后同步鲸屿编号。'**
-  String get whaleIslandClaimUnauthorized;
-
-  /// No description provided for @whaleIslandStageLoading.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在点亮 3D 鲸屿暖灯…'**
-  String get whaleIslandStageLoading;
-
-  /// No description provided for @whaleIslandStageUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'3D 鲸屿引擎暂时无法加载，可稍后重试。'**
-  String get whaleIslandStageUnavailable;
-
-  /// No description provided for @whaleIslandZeroScopeNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'零仓库写权限 · 仅核验公开点星状态'**
-  String get whaleIslandZeroScopeNote;
-
-  /// No description provided for @whaleIslandUnlockCelebration.
-  ///
-  /// In zh, this message translates to:
-  /// **'欢迎回家，第 {serialNo} 号鲸屿的主人'**
-  String whaleIslandUnlockCelebration(int serialNo);
-
-  /// No description provided for @whaleIslandStatsScarcity.
-  ///
-  /// In zh, this message translates to:
-  /// **'{claimed} 位观星者已入驻 · 下一顺号 NO. {nextSerial}'**
-  String whaleIslandStatsScarcity(int claimed, String nextSerial);
-
-  /// No description provided for @whaleIslandSettingsEntryTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'鲸屿 · 专属 3D 小屋'**
-  String get whaleIslandSettingsEntryTitle;
-
-  /// No description provided for @whaleIslandSettingsEntryUnlit.
-  ///
-  /// In zh, this message translates to:
-  /// **'点 Star 领取专属编号'**
-  String get whaleIslandSettingsEntryUnlit;
-
-  /// No description provided for @whaleIslandEntryValueUnlit.
-  ///
-  /// In zh, this message translates to:
-  /// **'点 Star 领取'**
-  String get whaleIslandEntryValueUnlit;
-
-  /// No description provided for @whaleIslandSettingsEntryLit.
-  ///
-  /// In zh, this message translates to:
-  /// **'第 {serial} 号鲸屿 · 进入 360° 盒庭'**
-  String whaleIslandSettingsEntryLit(int serial);
-
-  /// No description provided for @whaleIslandStarPromptCardTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'点亮 Star，领走你的全球唯一 3D 小屋'**
-  String get whaleIslandStarPromptCardTitle;
-
-  /// No description provided for @whaleIslandStarPromptCardSub.
-  ///
-  /// In zh, this message translates to:
-  /// **'829,440 种绝版组合 · 专属金属浮雕编号铭牌'**
-  String get whaleIslandStarPromptCardSub;
-
-  /// No description provided for @whaleIslandStarPromptPreviewBtn.
-  ///
-  /// In zh, this message translates to:
-  /// **'先逛 3D 小屋'**
-  String get whaleIslandStarPromptPreviewBtn;
-
-  /// No description provided for @whaleIslandPosterBtn.
-  ///
-  /// In zh, this message translates to:
-  /// **'卡片'**
-  String get whaleIslandPosterBtn;
-
-  /// No description provided for @whaleIslandPosterTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'鲸屿卡片'**
-  String get whaleIslandPosterTitle;
-
-  /// No description provided for @whaleIslandPosterSave.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存到相册'**
-  String get whaleIslandPosterSave;
-
-  /// No description provided for @whaleIslandPosterShare.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享卡片'**
-  String get whaleIslandPosterShare;
-
-  /// No description provided for @whaleIslandPosterSaved.
-  ///
-  /// In zh, this message translates to:
-  /// **'已保存到相册'**
-  String get whaleIslandPosterSaved;
-
-  /// No description provided for @whaleIslandPosterSaveFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存失败，可改用系统分享'**
-  String get whaleIslandPosterSaveFailed;
-
-  /// No description provided for @whaleIslandPosterUnlitHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'点亮 Star，领取你的编号'**
-  String get whaleIslandPosterUnlitHint;
-
-  /// No description provided for @whaleIslandCardUnnumbered.
-  ///
-  /// In zh, this message translates to:
-  /// **'鲸屿 · 待编号'**
-  String get whaleIslandCardUnnumbered;
-
-  /// No description provided for @whaleIslandCardPalette.
-  ///
-  /// In zh, this message translates to:
-  /// **'卡片配色'**
-  String get whaleIslandCardPalette;
-
-  /// No description provided for @whaleIslandCardVerseCreamStudio.
-  ///
-  /// In zh, this message translates to:
-  /// **'午后的光落在画布上，\n什么都不急。'**
-  String get whaleIslandCardVerseCreamStudio;
-
-  /// No description provided for @whaleIslandCardVerseMidnightGalaxy.
-  ///
-  /// In zh, this message translates to:
-  /// **'夜很深的时候，\n星星和灯都还醒着。'**
-  String get whaleIslandCardVerseMidnightGalaxy;
-
-  /// No description provided for @whaleIslandCardVerseForestLetter.
-  ///
-  /// In zh, this message translates to:
-  /// **'信写到一半，\n窗外的树又绿了一些。'**
-  String get whaleIslandCardVerseForestLetter;
-
-  /// No description provided for @whaleIslandCardVerseSunsetAmber.
-  ///
-  /// In zh, this message translates to:
-  /// **'太阳落下去的时候，\n屋子亮了起来。'**
-  String get whaleIslandCardVerseSunsetAmber;
-
-  /// No description provided for @whaleIslandCardVerseDeepseaCabin.
-  ///
-  /// In zh, this message translates to:
-  /// **'舱外是很深的海，\n舱里是很暖的灯。'**
-  String get whaleIslandCardVerseDeepseaCabin;
-
-  /// No description provided for @whaleIslandCardVerseSakuraLoft.
-  ///
-  /// In zh, this message translates to:
-  /// **'茶凉了一半，\n花还在落。'**
-  String get whaleIslandCardVerseSakuraLoft;
 
   /// No description provided for @iosSaveToFiles.
   ///
@@ -39975,7 +39585,7 @@ abstract class L10n {
   /// No description provided for @searchKwSlimMode.
   ///
   /// In zh, this message translates to:
-  /// **'精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛'**
+  /// **'精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,社区,论坛'**
   String get searchKwSlimMode;
 
   /// No description provided for @selfUpdateTransport.
@@ -42414,12 +42024,6 @@ abstract class L10n {
   /// **'桌宠'**
   String get slimPets;
 
-  /// No description provided for @slimWhaleIsland.
-  ///
-  /// In zh, this message translates to:
-  /// **'鲸屿卡片'**
-  String get slimWhaleIsland;
-
   /// No description provided for @slimCompanionDetail.
   ///
   /// In zh, this message translates to:
@@ -42437,12 +42041,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'聊天页里陪你干活的小宠物'**
   String get slimPetsDetail;
-
-  /// No description provided for @slimWhaleIslandDetail.
-  ///
-  /// In zh, this message translates to:
-  /// **'独一无二、只属于你的 3D 小岛'**
-  String get slimWhaleIslandDetail;
 
   /// No description provided for @slimCommunityDetail.
   ///
@@ -42600,12 +42198,6 @@ abstract class L10n {
   /// **'VISITOR'**
   String get porchStampVisitor;
 
-  /// No description provided for @porchStampSerial.
-  ///
-  /// In zh, this message translates to:
-  /// **'NO. {serial}'**
-  String porchStampSerial(String serial);
-
   /// No description provided for @porchEditName.
   ///
   /// In zh, this message translates to:
@@ -42732,12 +42324,6 @@ abstract class L10n {
   /// **'收起对话'**
   String get porchPostcardTranscriptHide;
 
-  /// No description provided for @porchPostcardIsland.
-  ///
-  /// In zh, this message translates to:
-  /// **'逛逛 TA 的鲸屿'**
-  String get porchPostcardIsland;
-
   /// No description provided for @porchPostcardKeep.
   ///
   /// In zh, this message translates to:
@@ -42759,7 +42345,7 @@ abstract class L10n {
   /// No description provided for @porchPostmarkTown.
   ///
   /// In zh, this message translates to:
-  /// **'鲸屿邮局'**
+  /// **'门廊邮局'**
   String get porchPostmarkTown;
 
   /// No description provided for @porchNeighbors.

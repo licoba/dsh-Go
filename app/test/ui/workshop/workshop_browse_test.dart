@@ -473,7 +473,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('detail sheet shows Whale Island mark, like/reactions, and clickable tag closes sheet and filters', (tester) async {
+  testWidgets('detail sheet shows like/reactions and a clickable tag that closes the sheet and filters', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final cat = entry(id: 'cat', zh: '小猫', category: 'animal', tags: ['治愈', '像素'], updatedAt: '2026-12-08T00:00:00.000Z');
     final fox = entry(id: 'fox', zh: '小狐狸', category: 'animal', tags: ['像素']);
@@ -484,7 +484,6 @@ void main() {
           downloads: 230,
           likes: 18,
           reactions: {'cute': 9, 'polished': 4},
-          authorIslandNo: 42,
         ),
       },
     );
@@ -508,8 +507,6 @@ void main() {
     await tester.tap(find.text('小猫'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(WorkshopWhaleIslandMark), findsOneWidget);
-    expect(find.descendant(of: find.byType(WorkshopWhaleIslandMark), matching: find.text('NO. 00042')), findsOneWidget);
     expect(find.byType(EngagementLikeButton), findsOneWidget);
     expect(find.byType(EngagementReactionsSection), findsOneWidget);
     expect(find.text('大家怎么看'), findsOneWidget);

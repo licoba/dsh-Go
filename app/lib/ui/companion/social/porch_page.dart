@@ -143,7 +143,6 @@ class _PorchPageState extends ConsumerState<PorchPage> {
     showPostcardSheet(
       context,
       postcard: postcard,
-      onVisitIsland: (card) => openNeighborIsland(context, card),
       onVisitBack: (neighbor) {
         Navigator.of(context).pop();
         unawaited(showVisitSendSheet(context, neighbor));
@@ -615,10 +614,6 @@ class _NeighborRow extends StatelessWidget {
                           style: settingsTitleStyle(context),
                         ),
                       ),
-                      if (card.island case final island?) ...[
-                        const SizedBox(width: 8),
-                        IslandSerialMark(island.serialNo),
-                      ],
                       if (neighbor.pinned) ...[
                         const SizedBox(width: 6),
                         Icon(AppIcons.pinActive, size: 13, color: colors.textTertiary),

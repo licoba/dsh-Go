@@ -25,7 +25,7 @@ function identity() {
   };
   const unsigned = { schema: 'dsh.fish.card.v2', fishId: id, signingKey,
     publicKey: generateKeyPairSync('x25519').publicKey.export({ format: 'jwk' }).x!, fishName: '汐🐟',
-    ownerAlias: '', publicPersona: '远游', greetingLine: '你好', tags: [], whaleIsland: null, updatedAtMs: START };
+    ownerAlias: '', publicPersona: '远游', greetingLine: '你好', tags: [], updatedAtMs: START };
   const cardWith = (extra: Record<string, unknown> = {}) => {
     const payload = { ...unsigned, ...extra };
     return { ...payload, signature: sign(null, Buffer.from(canonicalJson(payload)), privateKey).toString('base64url') };

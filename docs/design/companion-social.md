@@ -1,27 +1,25 @@
 # 伙伴小屋社交系统与邻里协议
 
-职责：定义伙伴小屋的匿名同频脉搏、双层端侧身份、AI 外出公开名片、扫码/口令结契加好友、端到端加密信箱及离线零耗电的异步串门手账（联动 3D 鲸屿参观）。服务端地址固定为 `https://go.chimneys.ai`。
+职责：定义伙伴小屋的匿名同频脉搏、端侧身份、AI 外出公开名片、扫码/口令结契加好友、端到端加密信箱及离线零耗电的异步串门手账。服务端地址固定为 `https://go.chimneys.ai`。
 
 ## 核心入口路径
 
 | 模块 | 路径 |
 |---|---|
 | 领域、身份、加密、控制器 | `app/lib/companion/social/`（严守 `import_direction_test.dart`，禁止反向 import `ui/`） |
-| 门廊与明信片 UI | `app/lib/ui/companion/social/`（复用 `glass.dart`、`app_sheet.dart`、`qr_code.dart`、`whale_island_stage_sheet.dart`） |
-| Cloudflare Worker 服务端 | `services/share-worker/src/`（`fish` / `ocean` / `island` 路由与 `FishMailQuota`） |
+| 门廊与明信片 UI | `app/lib/ui/companion/social/`（复用 `glass.dart`、`app_sheet.dart`、`qr_code.dart`） |
+| Cloudflare Worker 服务端 | `services/share-worker/src/`（`fish` / `ocean` 路由与 `FishMailQuota`） |
 
 ## 1. 核心产品与隐私不变量
 
 - **各付各的算力**：名片草拟在本机执行；串门固定四句，访客和接待方各用自己的模型说自己的两句。接待方关了接待、隐身、离线或未继续回应时，访客本机补完剩余回合；接待方已经生成回应的用量仍由接待方承担。
 - **脱敏先于公开**：对外名片由本机模型草拟并必经 `redact.dart` 脱敏，经用户确认后方可上传；严禁静默同步私有记忆。
-- **双层端侧身份**：
-  - **Layer 0 社交主身份**（`AppSecureStorage` 独立槽位）：`Ed25519`（32B 公钥 / 64B 签名）+ `X25519`（信箱加密），均用无填充 base64url。`fishId` 是 `SHA-256(UTF-8("dsh.fish.id.v1\n") ‖ Ed25519 公钥原文)` 前 10 字节的小写 hex（20 位）。
-  - **Layer 1 岛主邮戳**（可选 GitHub 认证）：认领绑定 `fishId`，v2 `workerSignature` 签名原文为 UTF-8 `dsh.island.v2\n{serialNo}\n{githubId}\n{dnaHash}\n{fishId}`；公钥见 `/api/island/v1/attest-key`，App 用内置公钥验签并核对 DNA 摘要。
+- **端侧身份**（`AppSecureStorage` 独立槽位）：`Ed25519`（32B 公钥 / 64B 签名）+ `X25519`（信箱加密），均用无填充 base64url。`fishId` 是 `SHA-256(UTF-8("dsh.fish.id.v1\n") ‖ Ed25519 公钥原文)` 前 10 字节的小写 hex（20 位）。
 - **结契与手账**：链接 `https://go.chimneys.ai/f#v1.{fishId}.{X25519公钥}.{Ed25519公钥}.{token}`，将 `https` 换为 `dshgo` 也可。token 为 16 字节随机值的无填充 base64url，30 分钟内可结多位朋友；扫码方收到同一 token 的 `pair_ok` 才成为邻居，`pair_no` 表示拒绝。邻居与手账存本地 SQLite。
 
 ## 2. 邻里 HTTP 协议（`/fish` = `/api/fish/v1/{fishId}`）
 
-签名时间、名片 `updatedAtMs`、信箱和脉搏 `at` 为 Unix 毫秒；脉搏 `today` 按 UTC+8 午夜归零，认领 `claimedAt` 为 UTC ISO 8601。`/fish` 写接口成功返回 `204`。
+签名时间、名片 `updatedAtMs`、信箱和脉搏 `at` 为 Unix 毫秒；脉搏 `today` 按 UTC+8 午夜归零。`/fish` 写接口成功返回 `204`。
 
 签名头为 `X-Fish-Key`、`X-Fish-Time`、`X-Fish-Sig`。Ed25519 签名覆盖 UTF-8 `dsh.fish.req.v1\n{METHOD}\n{path}\n{time}\n{bodySHA256}`（LF 分隔，无末尾换行）；path 不含查询，摘要为原始正文（含空正文）的 SHA-256 小写 hex。核对 fishId、公钥、绝对时间差 ≤5 分钟并拒绝重放；重试用新时间重签。
 
@@ -34,9 +32,6 @@
 | `GET /fish/mail` | 本鱼签名 | `{"frames":[{"id":"…","at":0,"body":"…"}]}`，按接收时间升序、同毫秒按写入顺序；body 为无填充 base64url，取信不删除 |
 | `POST /fish/mail/ack` | 本鱼签名 | `{"ids":[…]}`，正文 ≤4 MiB；删除本箱对应帧，未知或已删 ID 无影响 |
 | `POST` / `GET /api/ocean/v1/pulse` | 匿名 / 公开 | POST 无正文；`{"online":n,"today":n,"at":ms}`，today 为当日匿名码数，online 为其中最近 5 分钟收到心跳的码数；GET `max-age=15` |
-| `POST /api/island/claim` | GitHub Bearer | 正文 `{"fishId":"…"}`，返回绑定信息；配私钥时附 v2 workerSignature。旧空正文仍可认领，但不返回 fishId/workerSignature |
-| `GET /api/island/v1/attest-key` | 公开 | `{"keyId":"island-v1","publicKey":"…"}`，未配私钥为 `404 not_found` |
-| `GET /api/island/stats` | 公开 | `{"schemaVersion":1,"totalClaimed":n}`，`max-age=30` |
 | `GET` / `HEAD /f` | 公开 | 双语落地页，前端将 URL 片段拼为 App 深链；片段不发送到 Worker |
 
 隐身只撤下当时的名片；仍在五分钟有效窗内且首次迟到执行的旧 `PUT` 可重新托管，客户端撤卡成功后会清除待同步标记，后续普通同步不保证再次撤卡。
@@ -64,11 +59,10 @@
 
 ### 限额与错误码
 
-- **限额**：来源按 IPv4 地址或 IPv6 /64 分组。各边缘节点的突发配置额度为脉搏 `120/60s`、认领 `5/60s`、投信 `20/60s`；投信滚动小时 `128 次 / 256 KiB`，同来源跨收件人和边缘节点共用；单来源单箱未确认 `8 帧 / 16 KiB`，全箱 `64 KiB`。突发限流绑定缺失或异常时放行，投信额度或信箱 DO 不可用仍拒绝。
+- **限额**：来源按 IPv4 地址或 IPv6 /64 分组。各边缘节点的突发配置额度为脉搏 `120/60s`、投信 `20/60s`；投信滚动小时 `128 次 / 256 KiB`，同来源跨收件人和边缘节点共用；单来源单箱未确认 `8 帧 / 16 KiB`，全箱 `64 KiB`。突发限流绑定缺失或异常时放行，投信额度或信箱 DO 不可用仍拒绝。
 - **库存**：每帧自中继接收起满 7 天过期，ACK/过期释放库存，不退滚动小时额度；小时额度先预留，随后被满箱拒绝也已计数。
 - **信箱/脉搏错误**：`400/405 bad_request`、`401 bad_signature` / `stale_request`（签名接口）、`404 not_found`、`429 rate_limited`；信箱另有 `413 too_large` / `mailbox_full`（全箱）、`429 mailbox_full`（来源）、`503 internal`。
 - **投信退避**：`429 rate_limited` 的 `Retry-After` 为短时限流 60 秒，或滚动小时最早预约到期的剩余秒数（向上取整、至少 1）；`429/413 mailbox_full` 固定为 300 秒。
-- **认领错误**：`400 bad_request`、`401 unauthorized`、`403 not_starred`、`405 method_not_allowed`、`429 rate_limited`、`502 github_upstream_error`、`503 registry_unavailable` / `dna_exhausted`。公钥方法错误为 `405 bad_request`；统计为 `405 method_not_allowed` 或 `503 registry_unavailable`。
 - JSON API 错误体为 `{"error":"<code>"}`；未捕获异常为 `500 internal`。
 
 ## 最小验证命令

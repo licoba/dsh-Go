@@ -52,13 +52,11 @@
   // Hourly upload counters (src/limits.ts). The id: scripts/cloudflare.sh.
   "kv_namespaces": [{ "binding": "QUOTA", "id": "00000000000000000000000000000000" }],
   // Wrong beta access keys, one object per client (src/beta-guard.ts); the
-  // day's random salt for device codes, one object (src/stats.ts); global
-  // Whale Island serial numbers and DNA deduplication, one object (src/whale-island.ts).
+  // day's random salt for device codes, one object (src/stats.ts).
   "durable_objects": {
     "bindings": [
       { "name": "BETA_GUARD", "class_name": "BetaGuard" },
       { "name": "STATS_SALT", "class_name": "StatsSalt" },
-      { "name": "WHALE_ISLAND_REGISTRY", "class_name": "WhaleIslandRegistry" },
       { "name": "OCEAN_PULSE", "class_name": "OceanPulse" },
       { "name": "BLIND_MAILBOX", "class_name": "BlindMailbox" },
       { "name": "FISH_MAIL_QUOTA", "class_name": "FishMailQuota" },
@@ -71,7 +69,8 @@
     { "tag": "v3", "new_sqlite_classes": ["WhaleIslandRegistry"] },
     { "tag": "v4", "new_sqlite_classes": ["OceanPulse"] },
     { "tag": "v5", "new_sqlite_classes": ["BlindMailbox", "FishMailQuota"] },
-    { "tag": "v6", "new_sqlite_classes": ["MarketStats"] }
+    { "tag": "v6", "new_sqlite_classes": ["MarketStats"] },
+    { "tag": "v7", "deleted_classes": ["WhaleIslandRegistry"] }
   ],
   // Download clicks, update checks, the app's usage reports (src/stats.ts,
   // src/usage.ts). provision.sh deploys them unless --no-analytics (or

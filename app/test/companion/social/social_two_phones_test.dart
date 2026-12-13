@@ -24,12 +24,9 @@ import 'package:dsh_app/companion/social/social_store.dart';
 import 'package:dsh_app/companion/social/social_visit.dart';
 import 'package:dsh_app/companion/social/social_visit_memory.dart';
 import 'package:dsh_app/remote/secret_store.dart';
-import 'package:dsh_app/state/easter_egg_state.dart';
 import 'package:dsh_app/state/slim_mode_state.dart';
 import 'package:dsh_app/state/workshop_account_state.dart';
 import 'package:dsh_app/state/workshop_dependencies.dart';
-import 'package:dsh_app/whale_island/whale_island_client.dart';
-import 'package:dsh_app/whale_island/whale_island_dna.dart';
 import 'package:dsh_client/companion.dart'
     show CompanionMemory, CompanionMemoryScopeStore, CompanionMemoryStore, MemoryRow;
 import 'package:flutter/services.dart' show MethodChannel;
@@ -99,10 +96,9 @@ class _SigningCountCodec extends SocialCardCodec {
     SocialCard card,
     SocialIdentity identity, {
     required int updatedAtMs,
-    Map<String, dynamic>? whaleIsland,
   }) {
     signCalls++;
-    return super.sign(card, identity, updatedAtMs: updatedAtMs, whaleIsland: whaleIsland);
+    return super.sign(card, identity, updatedAtMs: updatedAtMs);
   }
 }
 
@@ -134,9 +130,8 @@ class _HeldSigningCodec extends SocialCardCodec {
     SocialCard card,
     SocialIdentity identity, {
     required int updatedAtMs,
-    Map<String, dynamic>? whaleIsland,
   }) async {
-    final signed = await super.sign(card, identity, updatedAtMs: updatedAtMs, whaleIsland: whaleIsland);
+    final signed = await super.sign(card, identity, updatedAtMs: updatedAtMs);
     if (!entered.isCompleted) {
       entered.complete();
       await release.future;
@@ -163,9 +158,6 @@ class _Worker {
   Future<void> Function(http.Request)? beforeRequest;
   final pulseMethods = <String>[];
   bool offlinePulse = false;
-  WhaleIslandClaimResult? claim;
-  final claimHeaders = <String?>[];
-  final claimedFishIds = <String>[];
   final mailPosts = <String, int>{};
   final _postWaiters = <({String fishId, int count, Completer<void> done})>[];
 
@@ -188,11 +180,6 @@ class _Worker {
     http.Response json(Object? value, [int code = 200]) => http.Response.bytes(utf8.encode(jsonEncode(value)), code);
     final path = req.url.pathSegments;
     final method = req.method;
-    if (req.url.path == '/api/island/claim' && method == 'POST') {
-      claimHeaders.add(req.headers['Authorization']);
-      claimedFishIds.add((jsonDecode(req.body) as Map)['fishId'] as String);
-      return json(claim!.toJson());
-    }
     expect(req.headers['Authorization'], isNull);
     if (req.url.path == '/api/ocean/v1/pulse') {
       expect(req.headers['X-Fish-Key'], isNull);
@@ -802,9 +789,6 @@ class _Phone {
         companionPackNameProvider.overrideWith((ref) async => null),
         socialIdentityStoreProvider.overrideWithValue(identity),
         workshopAccountStoreProvider.overrideWithValue(account),
-        whaleIslandClientProvider.overrideWith(
-          (ref) => WhaleIslandClient(baseUrl: Uri.parse('https://worker.invalid'), client: httpClient),
-        ),
         socialClientProvider.overrideWith((ref) {
           ref.onDispose(httpClient.close);
           return SocialClient(
@@ -6092,21 +6076,8 @@ void main() {
     });
   }
 
-  test('a redacted account login stays local when the owner has a claimed island', () async {
+  test('a redacted account login stays local', () async {
     const login = '12345678';
-    const dna = WhaleIslandDna.defaultPreview;
-    SharedPreferences.setMockInitialValues({
-      easterEggStorageKey: jsonEncode({
-        'stargazer': {
-          'githubId': 23,
-          'login': login,
-          'starredAtMs': 1,
-          'verifiedAtMs': 2,
-          'serialNo': 17,
-          'islandDna': dna.toJson(),
-        },
-      }),
-    });
     await guest.account.write(workshopAccountKey, jsonEncode({'token': 'fixtureOnly', 'id': 23, 'login': login}));
     guest.restart();
     await guest.actions.draftCard();
@@ -6115,95 +6086,18 @@ void main() {
     final hosted = await guest.codec.verify(jsonDecode(utf8.decode(worker.cards[guest.id]!)));
     expect(hosted.card.ownerAlias, '屋主');
     expect(hosted.card.githubLogin, isNull);
-    expect(hosted.card.island, isNull);
-    expect(worker.claimHeaders, isEmpty);
     expect(guest.container.read(workshopAccountProvider).login, login);
-    expect(guest.container.read(easterEggProvider).stargazer!.login, login);
     await expectLater(
       guest.actions.publishCard(guest.state.card!.copyWith(ownerAlias: login)),
       _failsWith(SocialFailure.privateText),
     );
   });
 
-  test('island claim network errors preserve the approved card for an explicit retry', () async {
-    const login = 'river';
-    const dna = WhaleIslandDna.defaultPreview;
-    final previousWire = List<int>.of(worker.cards[guest.id]!);
-    worker.claim = WhaleIslandClaimResult(
-      serialNo: 17,
-      githubId: 23,
-      handle: login,
-      dna: dna,
-      dnaHash: dna.dnaHash,
-      claimedAt: '2026-12-08T12:00:00Z',
-      totalClaimed: 30,
-      fishId: guest.id,
-    );
-    SharedPreferences.setMockInitialValues({
-      easterEggStorageKey: jsonEncode({
-        'stargazer': {
-          'githubId': 23,
-          'login': login,
-          'starredAtMs': 1,
-          'verifiedAtMs': 2,
-          'serialNo': 17,
-          'islandDna': dna.toJson(),
-        },
-      }),
-    });
-    await guest.account.write(workshopAccountKey, jsonEncode({'token': 'fixtureOnly', 'id': 23, 'login': login}));
-    guest.restart();
-    await guest.actions.draftCard();
-    final draft = guest.state.draft!;
-    guest.afterResponse = (request, _) async {
-      if (request.url.path == '/api/island/claim') throw http.ClientException('The claim response was lost');
-    };
-
-    await expectLater(guest.actions.publishCard(draft), _failsWith(SocialFailure.offline));
-    expect(worker.claimHeaders, hasLength(1));
-    expect(worker.cards[guest.id], previousWire);
-    expect(guest.state.card!.githubLogin, isNull);
-    expect(guest.state.draft!.githubLogin, login);
-    expect(guest.state.hostingPending, isFalse);
-
-    guest.afterResponse = null;
-    await guest.actions.publishCard(draft);
-    final hosted = await guest.codec.verify(jsonDecode(utf8.decode(worker.cards[guest.id]!)));
-    expect(hosted.card.githubLogin, login);
-    expect(guest.state.draft, isNull);
-    expect(worker.claimHeaders, hasLength(2));
-  });
-
-  test('cold-start drafts use restored settings and claim only the matching signed-in account', () async {
+  test('cold-start drafts use restored settings and the signed-in account', () async {
     final issuer = await SocialIdentity.load(MemorySecretStore());
-    const dna = WhaleIslandDna.defaultPreview;
-    const login = 'river';
-    const token = 'fixtureOnly';
-    worker.claim = WhaleIslandClaimResult(
-      serialNo: 17,
-      githubId: 23,
-      handle: login,
-      dna: dna,
-      dnaHash: dna.dnaHash,
-      claimedAt: '2026-12-08T12:00:00Z',
-      totalClaimed: 30,
-      fishId: guest.id,
-      workerSignature: await issuer.sign(utf8.encode('dsh.island.v2\n17\n23\n${dna.dnaHash}\n${guest.id}')),
-    );
-    guest.codec = SocialCardCodec(islandPublicKey: issuer.signingKey);
     SharedPreferences.setMockInitialValues({
       'companion_name': '阿澜',
       'companion_persona_v1': jsonEncode({'custom': '雨天听海。私事 river@example.org', 'callMe': ''}),
-      easterEggStorageKey: jsonEncode({
-        'stargazer': {
-          'githubId': 23,
-          'login': login,
-          'starredAtMs': 1,
-          'verifiedAtMs': 2,
-          'serialNo': 17,
-          'islandDna': dna.toJson(),
-        },
-      }),
     });
     await guest.account.write(workshopAccountKey, jsonEncode({'token': token, 'id': 23, 'login': login}));
     guest.restart();
@@ -6215,29 +6109,8 @@ void main() {
     await guest.actions.publishCard(guest.state.draft!);
     final hosted = utf8.decode(worker.cards[guest.id]!);
     final signed = await guest.codec.verify(jsonDecode(hosted));
-    expect(worker.claimHeaders, ['Bearer $token']);
     expect(signed.card.githubLogin, login);
-    expect(signed.card.island?.serialNo, 17);
-    expect(worker.claimedFishIds, [guest.id]);
     expect(hosted, isNot(contains(token)));
-
-    // A registry without a deployed signing key still returns the claim;
-    // the ordinary fish card can be published without an island stamp.
-    final unsignedClaim = worker.claim!.toJson()..remove('workerSignature');
-    worker.claim = WhaleIslandClaimResult.fromJson(unsignedClaim);
-    await guest.actions.publishCard(guest.state.card!);
-    final unstamped = await guest.codec.verify(jsonDecode(utf8.decode(worker.cards[guest.id]!)));
-    expect(unstamped.card.island, isNull);
-    expect(unstamped.card.fishName, signed.card.fishName);
-
-    // The cached island belongs to account 23. Replacing the signed-in
-    // account must not put that island on the replacement account's card.
-    await guest.account.write(workshopAccountKey, jsonEncode({'token': token, 'id': 55, 'login': 'other'}));
-    guest.restart();
-    await guest.actions.draftCard();
-    await guest.actions.publishCard(guest.state.draft!);
-    expect(guest.state.card?.island, isNull);
-    expect(worker.claimHeaders, hasLength(2));
   });
 
   test('hiding a published card completes while a new draft is still running', () async {

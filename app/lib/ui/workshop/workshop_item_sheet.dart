@@ -229,7 +229,6 @@ class _WorkshopItemSheetState extends ConsumerState<WorkshopItemSheet> {
                 avatar: WorkshopEntryAvatar(item.entry, size: 64),
                 title: title,
                 authorLine: l10n.workshopByAuthor(meta.author),
-                authorIslandNo: stats.authorIslandNo,
                 badges: [
                   if (meta.category case final cat?) PluginBadge(workshopCategoryText(l10n, cat)),
                   if (item.updateAvailable) PluginBadge(l10n.commonUpdate, tone: PluginBadgeTone.official),
@@ -340,14 +339,12 @@ class _WorkshopHero extends StatelessWidget {
     required this.avatar,
     required this.title,
     required this.authorLine,
-    this.authorIslandNo,
     this.badges = const [],
   });
 
   final Widget avatar;
   final String title;
   final String authorLine;
-  final int? authorIslandNo;
   final List<Widget> badges;
 
   @override
@@ -370,19 +367,11 @@ class _WorkshopHero extends StatelessWidget {
                 style: theme.textTheme.titleLarge?.copyWith(height: 1.3),
               ),
               const SizedBox(height: 3),
-              Wrap(
-                spacing: 6,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    authorLine,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
-                  ),
-                  if (authorIslandNo case final no?) WorkshopWhaleIslandMark(no),
-                ],
+              Text(
+                authorLine,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
               ),
               if (badges.isNotEmpty) ...[
                 const SizedBox(height: 8),

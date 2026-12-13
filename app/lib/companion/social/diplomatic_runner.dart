@@ -417,7 +417,6 @@ Map<String, Object?> _card(SocialCard card, {bool peer = false}) {
     'publicPersona': publicText(card.publicPersona, 60),
     'tags': [for (final tag in tags) publicText(tag, 12)],
     'greetingLine': publicText(card.greetingLine, 30),
-    if (card.island case final island?) 'island': island.dna.toJson(),
   };
 }
 

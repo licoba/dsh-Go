@@ -1,5 +1,5 @@
 // What every page of the porch shares: the paper a postcard is printed on,
-// the ink its marks are drawn in, the little island stamp, a neighbor's
+// the ink its marks are drawn in, the visitor stamp, a neighbor's
 // round initial, and how a failed action is said.
 
 import 'dart:async';
@@ -34,13 +34,10 @@ Color porchInk(BuildContext context) {
 /// The hairline every porch card is edged with.
 Color porchHairline(BuildContext context) => DshSurfaces.of(context).card.hairline;
 
-String porchSerial(int serialNo) => serialNo.toString().padLeft(5, '0');
+/// The card's visitor stamp.
+class VisitorStamp extends StatelessWidget {
+  const VisitorStamp({super.key, this.scale = 1, this.tilt = 0});
 
-/// The card's stamp: a numbered island for Star holders, VISITOR otherwise.
-class IslandStamp extends StatelessWidget {
-  const IslandStamp({super.key, required this.island, this.scale = 1, this.tilt = 0});
-
-  final SocialIsland? island;
   final double scale;
   final double tilt;
 
@@ -48,8 +45,7 @@ class IslandStamp extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final ink = porchInk(context);
-    final island = this.island;
-    final label = island == null ? l10n.porchStampVisitor : l10n.porchStampSerial(porchSerial(island.serialNo));
+    final label = l10n.porchStampVisitor;
     return PostageStamp(
       ink: ink,
       paper: porchPaper(context),
@@ -59,7 +55,7 @@ class IslandStamp extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            StampEmblem(island: island != null, color: ink, size: 18 * scale),
+            StampEmblem(color: ink, size: 18 * scale),
             SizedBox(height: 5 * scale),
             FittedBox(
               child: Text(
@@ -75,69 +71,24 @@ class IslandStamp extends StatelessWidget {
   }
 }
 
-/// The one-line form of [IslandStamp] for a neighbor's row: ✦ 00042.
-class IslandSerialMark extends StatelessWidget {
-  const IslandSerialMark(this.serialNo, {super.key});
-
-  final int serialNo;
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = porchInk(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border.all(color: ink, width: 0.75),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(5, 2.5, 6, 2.5),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            StampEmblem(island: true, color: ink, size: 9),
-            const SizedBox(width: 4),
-            Text(porchSerial(serialNo), style: AppType.mono(size: 10, color: ink, height: 1)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A four-point star for an island, three swells for a visitor.
 class StampEmblem extends StatelessWidget {
-  const StampEmblem({super.key, required this.island, required this.color, this.size = 16});
+  const StampEmblem({super.key, required this.color, this.size = 16});
 
-  final bool island;
   final Color color;
   final double size;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: _EmblemPainter(island, color));
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: _EmblemPainter(color));
 }
 
 class _EmblemPainter extends CustomPainter {
-  _EmblemPainter(this.island, this.color);
+  _EmblemPainter(this.color);
 
-  final bool island;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width;
-    if (island) {
-      final c = Offset(s / 2, s / 2);
-      final r = s / 2;
-      const waist = 0.22;
-      final star = Path()..moveTo(c.dx, c.dy - r);
-      for (var i = 1; i < 8; i++) {
-        final angle = -math.pi / 2 + i * math.pi / 4;
-        final d = i.isOdd ? r * waist : r;
-        star.lineTo(c.dx + d * math.cos(angle), c.dy + d * math.sin(angle));
-      }
-      canvas.drawPath(star..close(), Paint()..color = color);
-      return;
-    }
     final line = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
@@ -156,7 +107,7 @@ class _EmblemPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_EmblemPainter old) => old.island != island || old.color != color;
+  bool shouldRepaint(_EmblemPainter old) => old.color != color;
 }
 
 /// A neighbor's companion as a soft round initial, coloured by who they are.

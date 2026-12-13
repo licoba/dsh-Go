@@ -12088,42 +12088,6 @@ class L10nZh extends L10n {
   String get stargazerBadgeHint => '线索：在关于页点亮并核验一颗 GitHub Star，铸造专属鎏金铭牌';
 
   @override
-  String get stargazerInviteEyebrow => 'STARGAZER · 纪念星章';
-
-  @override
-  String get stargazerInviteTitle => '星海同行者 · 像素铭牌';
-
-  @override
-  String get stargazerInviteBody => '点亮 GitHub Star，嵌入金星并镌刻背面钢印';
-
-  @override
-  String get stargazerInviteAction => '视检 / 点亮';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
-
-  @override
-  String get stargazerPlaqueTitle => '轻触进入 3D 视检';
-
-  @override
-  String get stargazerTiltHint => '拖拽可 360° 旋转视检 · 轻点按钮翻转正反面';
-
-  @override
-  String get stargazerSheetTitle => '铭牌视检';
-
-  @override
-  String get stargazerInspectFront => '正面浮雕';
-
-  @override
-  String get stargazerInspectBack => '背面钢印';
-
-  @override
-  String get stargazerInspectZoom => '放大微距';
-
-  @override
-  String get stargazerSheetLead => '每一颗 Star 都是让这条小飞鱼游向更远海域的灯塔。通过 GitHub 零权限只读核验后，这枚珐琅鎏金星章将永久镌刻你的名字。';
-
-  @override
   String get stargazerSignInTitle => '连接 GitHub 核验 Star';
 
   @override
@@ -12138,9 +12102,6 @@ class L10nZh extends L10n {
   String get stargazerConnectAndVerify => '连接 GitHub 核验点亮';
 
   @override
-  String get stargazerOpenRepo => '去 GitHub 仓库点颗 Star';
-
-  @override
   String stargazerChecking(String login) {
     return '正在向星海航标核验 @$login 的点星记录…';
   }
@@ -12151,178 +12112,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get stargazerVerifyAgain => '点好啦，再验一次';
-
-  @override
   String get stargazerNetworkError => '暂时没连上 GitHub 接口，请稍后再试一次。';
 
   @override
   String get stargazerUnconfigured => '当前构建未配置 GitHub 设备流客户端，请在发行版中核验。';
-
-  @override
-  String get stargazerForgedTitle => '鎏金星章已为你铸就';
-
-  @override
-  String get stargazerForgedBody => '这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。';
-
-  @override
-  String get stargazerEngravedAccount => '镌刻署名';
-
-  @override
-  String get stargazerEngravedDate => '点星纪年';
-
-  @override
-  String get stargazerSwitchAccount => '切换 GitHub 账号';
-
-  @override
-  String get whaleIslandTitle => '鲸屿 · 3D 盒庭';
-
-  @override
-  String whaleIslandNumberedTitle(int serialNo) {
-    return '第 $serialNo 号鲸屿';
-  }
-
-  @override
-  String get whaleIslandCardLitPendingSubtitle => '暖灯已亮 · 同步领取你的全球鲸屿编号';
-
-  @override
-  String get whaleIslandOneTapStarCta => '一键前往点 Star，领取我的专属鲸屿';
-
-  @override
-  String whaleIslandVerifyNowSignedIn(String login) {
-    return '已点过 Star？立即核验 @$login';
-  }
-
-  @override
-  String get whaleIslandVerifyNowConnect => '已点过 Star？连接 GitHub 立即领取';
-
-  @override
-  String get whaleIslandReturnGuideSignedIn => '点完 Star 切回应用，将自动为你核验并刻上专属编号';
-
-  @override
-  String get whaleIslandReturnGuideSignIn => '点完 Star 回来后，一步连接 GitHub 即可领取全球唯一编号';
-
-  @override
-  String whaleIslandDaysTogether(int days) {
-    return '同行 $days 天';
-  }
-
-  @override
-  String get whaleIslandMoodNight => '深夜';
-
-  @override
-  String get whaleIslandMoodSunset => '落日';
-
-  @override
-  String get whaleIslandMoodMorning => '清晨';
-
-  @override
-  String get whaleIslandCamOverview => '全览';
-
-  @override
-  String get whaleIslandCamWhale => '小鲸鱼';
-
-  @override
-  String get whaleIslandCamPlaque => '铭牌';
-
-  @override
-  String get whaleIslandSyncNumber => '同步鲸屿编号';
-
-  @override
-  String get whaleIslandSyncingNumber => '正在领取全球鲸屿编号…';
-
-  @override
-  String get whaleIslandClaimSyncError => 'Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。';
-
-  @override
-  String get whaleIslandClaimUnauthorized => 'GitHub 登录态已失效，请重新连接后同步鲸屿编号。';
-
-  @override
-  String get whaleIslandStageLoading => '正在点亮 3D 鲸屿暖灯…';
-
-  @override
-  String get whaleIslandStageUnavailable => '3D 鲸屿引擎暂时无法加载，可稍后重试。';
-
-  @override
-  String get whaleIslandZeroScopeNote => '零仓库写权限 · 仅核验公开点星状态';
-
-  @override
-  String whaleIslandUnlockCelebration(int serialNo) {
-    return '欢迎回家，第 $serialNo 号鲸屿的主人';
-  }
-
-  @override
-  String whaleIslandStatsScarcity(int claimed, String nextSerial) {
-    return '$claimed 位观星者已入驻 · 下一顺号 NO. $nextSerial';
-  }
-
-  @override
-  String get whaleIslandSettingsEntryTitle => '鲸屿 · 专属 3D 小屋';
-
-  @override
-  String get whaleIslandSettingsEntryUnlit => '点 Star 领取专属编号';
-
-  @override
-  String get whaleIslandEntryValueUnlit => '点 Star 领取';
-
-  @override
-  String whaleIslandSettingsEntryLit(int serial) {
-    return '第 $serial 号鲸屿 · 进入 360° 盒庭';
-  }
-
-  @override
-  String get whaleIslandStarPromptCardTitle => '点亮 Star，领走你的全球唯一 3D 小屋';
-
-  @override
-  String get whaleIslandStarPromptCardSub => '829,440 种绝版组合 · 专属金属浮雕编号铭牌';
-
-  @override
-  String get whaleIslandStarPromptPreviewBtn => '先逛 3D 小屋';
-
-  @override
-  String get whaleIslandPosterBtn => '卡片';
-
-  @override
-  String get whaleIslandPosterTitle => '鲸屿卡片';
-
-  @override
-  String get whaleIslandPosterSave => '保存到相册';
-
-  @override
-  String get whaleIslandPosterShare => '分享卡片';
-
-  @override
-  String get whaleIslandPosterSaved => '已保存到相册';
-
-  @override
-  String get whaleIslandPosterSaveFailed => '保存失败，可改用系统分享';
-
-  @override
-  String get whaleIslandPosterUnlitHint => '点亮 Star，领取你的编号';
-
-  @override
-  String get whaleIslandCardUnnumbered => '鲸屿 · 待编号';
-
-  @override
-  String get whaleIslandCardPalette => '卡片配色';
-
-  @override
-  String get whaleIslandCardVerseCreamStudio => '午后的光落在画布上，\n什么都不急。';
-
-  @override
-  String get whaleIslandCardVerseMidnightGalaxy => '夜很深的时候，\n星星和灯都还醒着。';
-
-  @override
-  String get whaleIslandCardVerseForestLetter => '信写到一半，\n窗外的树又绿了一些。';
-
-  @override
-  String get whaleIslandCardVerseSunsetAmber => '太阳落下去的时候，\n屋子亮了起来。';
-
-  @override
-  String get whaleIslandCardVerseDeepseaCabin => '舱外是很深的海，\n舱里是很暖的灯。';
-
-  @override
-  String get whaleIslandCardVerseSakuraLoft => '茶凉了一半，\n花还在落。';
 
   @override
   String get iosSaveToFiles => '存到「文件」';
@@ -21725,7 +21518,7 @@ class L10nZh extends L10n {
   String get searchNeedsSlimShown => '已在精简模式里收起';
 
   @override
-  String get searchKwSlimMode => '精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛';
+  String get searchKwSlimMode => '精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,社区,论坛';
 
   @override
   String get selfUpdateTransport => '安装路线';
@@ -23087,9 +22880,6 @@ class L10nZh extends L10n {
   String get slimPets => '桌宠';
 
   @override
-  String get slimWhaleIsland => '鲸屿卡片';
-
-  @override
   String get slimCompanionDetail => '陪你聊天、会记得你的她';
 
   @override
@@ -23097,9 +22887,6 @@ class L10nZh extends L10n {
 
   @override
   String get slimPetsDetail => '聊天页里陪你干活的小宠物';
-
-  @override
-  String get slimWhaleIslandDetail => '独一无二、只属于你的 3D 小岛';
 
   @override
   String get slimCommunityDetail => '论坛和交流群';
@@ -23189,11 +22976,6 @@ class L10nZh extends L10n {
   String get porchStampVisitor => 'VISITOR';
 
   @override
-  String porchStampSerial(String serial) {
-    return 'NO. $serial';
-  }
-
-  @override
   String get porchEditName => '她的名字';
 
   @override
@@ -23269,9 +23051,6 @@ class L10nZh extends L10n {
   String get porchPostcardTranscriptHide => '收起对话';
 
   @override
-  String get porchPostcardIsland => '逛逛 TA 的鲸屿';
-
-  @override
   String get porchPostcardKeep => '收进手账本';
 
   @override
@@ -23281,7 +23060,7 @@ class L10nZh extends L10n {
   String get porchPostcardReturn => '派她回访';
 
   @override
-  String get porchPostmarkTown => '鲸屿邮局';
+  String get porchPostmarkTown => '门廊邮局';
 
   @override
   String get porchNeighbors => '邻居';

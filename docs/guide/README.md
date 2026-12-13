@@ -10,7 +10,7 @@
 - [手机操控](zh/04-phone-control.md)：iPhone / Android 开启、快速操控、悬浮条、确认与始终允许、应用名单、解除限制、手机技能与回放脚本、不打扰模式
 - [网页模式](zh/05-web.md)：从切换模式进入网页界面、网页里的 App 功能、手机布局
 - [宠物与创意工坊](zh/06-pets.md)：选择状态宠物、App 外悬浮与画中画、让 AI 做宠物、创意工坊发现与投稿
-- [伙伴小屋、门廊与鲸屿](zh/19-companion.md)：五页签小屋、全屏玻璃球与外观、看屏与通知留意、门廊结契串门与明信片、鲸屿 3D 盒庭与纸面卡片
+- [伙伴小屋、门廊](zh/19-companion.md)：五页签小屋、全屏玻璃球与外观、看屏与通知留意、门廊结契串门与明信片
 - [分享与回放](zh/07-sharing.md)：一个面板分享链接、图片、文件或文字，回放与接着聊
 - [插件](zh/08-plugins.md)：安装、开关、更新与卸载、连接器与 MCP、原生设置与网页版编辑、原生界面
 - [外观](zh/09-appearance.md)：明暗、配色、图标、启动画面、壁纸、主题包与主题工作室、对话字号
@@ -32,7 +32,7 @@
 - [Phone control](en/04-phone-control.md): iPhone / Android setup, fast phone control, floating bar, confirmation and always allow, app rules, lifting limits, phone skills and replay scripts, non-disruptive mode
 - [Web mode](en/05-web.md): switching via Mode, app features in Web, Web phone layout
 - [Pets and Workshop](en/06-pets.md): choosing a status pet, floating outside the app and PiP, making a pet with AI, Workshop browse and uploads
-- [Companion room, Porch and Whale Island](en/19-companion.md): five-tab room, full-log glass ball and room appearance, screen watching and notices, Porch pairing/visits/postcards, 3D Whale Island and paper cards
+- [Companion room, Porch](en/19-companion.md): five-tab room, full-log glass ball and room appearance, screen watching and notices, Porch pairing/visits/postcards
 - [Sharing and replay](en/07-sharing.md): one panel for a link, an image, a file or text; replay and continue
 - [Plugins](en/08-plugins.md): installing, turning on and off, updating and uninstalling, connectors and MCP, native settings and web editing, native UI
 - [Appearance](en/09-appearance.md): light and dark, colors, icons, launch screen, wallpaper, theme packs and Theme Studio, chat text size

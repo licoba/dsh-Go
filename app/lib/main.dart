@@ -28,16 +28,39 @@ Future<void> _startApp() async {
   // window's own picture (启动画面, lib/launch/launch_state.dart).
   await Future.wait([AppLanguageController.load(), LaunchController.begin(), LocalPaths.load()]);
   // MIT / OFL notices must ship with the APK, not just the sources.
-  // 声音与触感: the stored choices and the sounds, off the first frame's path.
-  unawaited(Feel.load());
+  // 声音与触感: the stored choices and the launch sound first; the remaining 16 WAVs
+  // defer until after the first frame / launch settles.
+  unawaited(Feel.load(deferRest: true));
   registerThirdPartyLicenses();
   registerFontLicenses();
   // dshgo://open/tavern: the page lives in ui/, which links/ does not import.
   registerPageLink(tavernPageLink, () => const TavernHomePage());
-  // Fork: skip decorative DistortionWave and MetalShader precache at cold start.
   // Edge-to-edge with transparent system bars; pages refine the icon brightness
   // through AnnotatedRegion(dshSystemOverlay(...)).
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(dshSystemOverlay(PlatformDispatcher.instance.platformBrightness));
   runApp(const ProviderScope(child: DshApp()));
+  _scheduleDeferredWarmup();
+}
+
+void _scheduleDeferredWarmup() {
+  void runWarmup() {
+    unawaited(Feel.loadRestSounds());
+  }
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final launch = LaunchController.active.value;
+    if (launch == null || launch.phase == LaunchPhase.leaving || launch.phase == LaunchPhase.gone) {
+      runWarmup();
+      return;
+    }
+    void onLaunch() {
+      if (launch.phase == LaunchPhase.leaving || launch.phase == LaunchPhase.gone) {
+        launch.removeListener(onLaunch);
+        runWarmup();
+      }
+    }
+
+    launch.addListener(onLaunch);
+  });
 }

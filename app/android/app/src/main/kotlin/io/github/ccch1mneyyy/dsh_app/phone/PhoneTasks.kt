@@ -193,21 +193,24 @@ class PhoneTasks(
 
     /** Ends an idle task; returns whether one ended. Run periodically so listeners hear it in time. */
     fun expireIdle(): Boolean {
-        synchronized(lock) {
-            if (!idleLocked(clock())) return false
-            endLocked()
-        }
-        fire()
+        val ended = synchronized(lock) { expireIdleLocked(clock()) } ?: return false
+        fire(ended)
         return true
+    }
+
+    private fun expireIdleLocked(now: Long): Snapshot? {
+        if (!idleLocked(now)) return null
+        endLocked()
+        return snapshotLocked(now)
     }
 
     /** A committed lifecycle change. Publishing its captured snapshot is deliberately separate:
      * registry callers must release their admission lock before listeners/UI can run. */
     internal class Change internal constructor(val snapshot: Snapshot)
 
-    internal fun stopForOwner(owner: Owner, reason: String): Change? = synchronized(lock) {
+    internal fun stopForOwner(owner: Owner, reason: String, source: StopSource = StopSource.USER): Change? = synchronized(lock) {
         if (!currentLocked(owner)) return null
-        stopLocked(reason)
+        stopLocked(reason, source = source)
     }
 
     internal fun stopForSnapshot(expected: Snapshot, reason: String): Change? = synchronized(lock) {
@@ -320,6 +323,12 @@ class PhoneTasks(
     /** Opaque ownership: even stop → clearStop with the same id retires earlier questions. */
     class Owner internal constructor(val taskId: Long, internal val lifecycle: Long, internal val active: Boolean)
 
+    /** Close queued admissions before deciding whether this session has an owner to stop. */
+    internal fun closeAdmissions(): Owner? = synchronized(lock) {
+        admissionEpoch++
+        activeOwner()
+    }
+
     fun activeOwner(expectedTaskId: Long? = null): Owner? = synchronized(lock) {
         if (!active || idleLocked(clock()) || clock() < stoppedUntil ||
             (expectedTaskId != null && expectedTaskId != taskId)) return null
@@ -327,9 +336,18 @@ class PhoneTasks(
     }
 
     /** Engine approval can precede the first native phone call; never adopt an active task. */
-    fun beforeTaskOwner(): Owner? = synchronized(lock) {
-        if (active || clock() < stoppedUntil) return null
-        Owner(taskId, lifecycle, false)
+    fun beforeTaskOwner(): Owner? {
+        val ended = synchronized(lock) {
+            val now = clock()
+            if (now < stoppedUntil) return null
+            if (!active) return Owner(taskId, lifecycle, false)
+            // The caller can already see active=false before the periodic idle sweep.
+            expireIdleLocked(now) ?: return null
+        }
+        val owner = Owner(ended.id, ended.lifecycle, false)
+        fire(ended)
+        // A listener can start and finish another task; never rebind to its inactive lifetime.
+        return owner.takeIf(::isCurrent)
     }
 
     internal fun operatorRetry(owner: Owner, existingOnly: Boolean = false): OperatorWriteRetry {

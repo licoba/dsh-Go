@@ -19,13 +19,23 @@ internal class PhoneSkillService(
     fun ui(method: String, args: Map<*, *>, store: PhoneSkillStore): Map<String, Any?> = when (method) {
         "skills.list" -> store.list().toMap(learn())
         "skills.get" -> store.get(args.string("name")).toMap()
+        "skills.previewImport" -> store.previewImport(args.string("markdown")).let {
+            mapOf("name" to it.name, "display" to it.display, "description" to it.description,
+                "whenToUse" to it.whenToUse, "apps" to it.apps, "sections" to it.sections)
+        }
+        "skills.importMarkdown" -> store.importMarkdown(args.string("markdown")).toMap()
         "skills.setLearn" -> {
             val on = args["on"] as? Boolean ?: invalidSkill("on")
             setLearn(on)
             if (!on) runs.forgetOffers()
             mapOf("learn" to on)
         }
-        "skills.accept" -> store.accept(args.string("draftId"), args.sections("edited")).toMap()
+        "skills.accept" -> try {
+            store.accept(args.string("draftId"), args.sections("edited"), args.optionalString("acceptedFingerprint")).toMap()
+        } catch (error: AcceptedSkillWriteException) {
+            mapOf("error" to "io", "detail" to "Phone skill storage is unavailable.",
+                "acceptedFingerprint" to error.fingerprint)
+        }
         "skills.discard" -> { store.discard(args.string("draftId")); emptyMap() }
         "skills.save" -> store.save(args.string("name"), args.optionalString("display"),
             args.optionalString("description"), args.optionalString("whenToUse"), args.sections("sections"),
@@ -37,7 +47,16 @@ internal class PhoneSkillService(
             store.renameScriptParameter(args.string("name"), args.string("parameter"), args.string("newName"), target).toMap()
         }
         "skills.setEnabled" -> store.setEnabled(args.string("name"), args["on"] as? Boolean ?: invalidSkill("on")).toMap()
-        "skills.restore" -> store.restore(args.string("name")).toMap()
+        "skills.restore" -> {
+            val expected = if ("expectedVersion" in args) {
+                when (val at = args["expectedVersion"]) {
+                    is Int -> at.toLong()
+                    is Long -> at
+                    else -> invalidSkill("expectedVersion")
+                }.takeIf { it >= 0 } ?: invalidSkill("expectedVersion")
+            } else null
+            store.restore(args.string("name"), expected).toMap()
+        }
         "skills.delete" -> { store.delete(args.string("name")); emptyMap() }
         else -> invalidSkill("Unknown skill method.")
     }
@@ -180,8 +199,10 @@ internal class PhoneSkillService(
         for (record in completed.plans) {
             val receipts = record.result.steps.associateBy { it.step }
             for ((index, step) in checkNotNull(record.script).steps.withIndex()) {
-                val pkg = receipts[index + 1]?.takeIf { it.pageFeaturesInPackage }?.packageAfter ?: continue
-                val group = PhoneSkillPageKnowledge.project(record.screen.name.lowercase(), step["expect"]) ?: continue
+                val receipt = receipts[index + 1] ?: continue
+                val pkg = receipt.packageAfter ?: continue
+                val group = PhoneSkillPageKnowledge.project(record.screen.name.lowercase(), step["expect"],
+                    receipt.witnessedPageLeaves) ?: continue
                 observed.getOrPut(pkg) { mutableListOf() } += group
             }
             if (!limited) for (control in record.closedControls) {

@@ -9,7 +9,10 @@ internal interface RuntimeWaitClock {
 }
 
 internal data class RuntimeWaitResult<T>(val value: T, val waitMs: Long, val waitedFor: WaitedFor,
-                                       val yieldedForLocalAction: Boolean = false)
+                                       val yieldedForLocalAction: Boolean = false) {
+    fun candidates(condition: ConditionCheck?): List<PlanCandidate> =
+        if (waitedFor == WaitedFor.EXPECT && condition is ConditionCheck.Ambiguous) condition.candidates else emptyList()
+}
 
 /** Reads on events and at a confirmation/deadline, never in a periodic polling loop. */
 internal class RuntimeWaiter(private val clock: RuntimeWaitClock) {
@@ -28,8 +31,8 @@ internal class RuntimeWaiter(private val clock: RuntimeWaitClock) {
         fixedFallback: Boolean = false,
         yieldForLocalAction: ((T) -> Boolean)? = null,
         refreshIncomplete: Boolean = false,
+        start: Long = clock.nowMs(),
     ): RuntimeWaitResult<T> {
-        val start = clock.nowMs()
         val settleDeadline = start + timeoutMs
         var deadline = settleDeadline
         var unfinished = false
@@ -72,7 +75,8 @@ internal class RuntimeWaiter(private val clock: RuntimeWaitClock) {
             if (expect == null && !usable && !unfinished && now >= legacyAt) {
                 if (unfinishedMs == 0L) return timedOut()
                 unfinished = true
-                deadline = now + unfinishedMs
+                // Slow captures can return after the settle limit. Only the unused allowance remains.
+                deadline = minOf(now, settleDeadline) + unfinishedMs
             }
             if (clock.nowMs() >= deadline) return timedOut()
             if (expect == null && usable) {

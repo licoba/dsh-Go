@@ -214,14 +214,6 @@ int _nonNegativeInt(Object? raw) {
   return 0;
 }
 
-  if (raw is int) return raw > 0 ? raw : null;
-  if (raw is num) {
-    final value = raw.toInt();
-    return value > 0 ? value : null;
-  }
-  return null;
-}
-
 Map<String, int> _parseReactionCounts(Object? raw) {
   if (raw is! Map) return const {};
   final parsed = <String, int>{};

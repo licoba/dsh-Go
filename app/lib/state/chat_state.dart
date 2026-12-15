@@ -302,6 +302,7 @@ class ChatState {
     this.loading = true,
     this.loadingOlder = false,
     this.error,
+    this.errorDetail,
     this.syncError,
     this.defaultModelSaveFailed = false,
     this.notice,
@@ -340,6 +341,10 @@ class ChatState {
   final bool loading;
   final bool loadingOlder;
   final String? error;
+
+  /// The raw error behind [error], folded under its banner for a person to
+  /// read or copy into a report; null when the wording says it all.
+  final String? errorDetail;
 
   /// The current history follow failure, separate from action errors.
   final String? syncError;
@@ -415,6 +420,7 @@ class ChatState {
     bool? loading,
     bool? loadingOlder,
     String? error,
+    String? errorDetail,
     bool clearError = false,
     String? syncError,
     bool clearSyncError = false,
@@ -442,6 +448,8 @@ class ChatState {
     loading: loading ?? this.loading,
     loadingOlder: loadingOlder ?? this.loadingOlder,
     error: clearError ? null : (error ?? this.error),
+    // A new error brings its own detail, or none.
+    errorDetail: clearError ? null : (error != null ? errorDetail : this.errorDetail),
     syncError: clearSyncError ? null : (syncError ?? this.syncError),
     defaultModelSaveFailed: defaultModelSaveFailed ?? this.defaultModelSaveFailed,
     notice: clearNotice ? null : (notice ?? this.notice),
@@ -1141,10 +1149,8 @@ class ChatController extends Notifier<ChatState> {
       if (!ref.mounted || !identical(scope, _approvalScope)) return;
       // Put the card back so the person can answer it by hand.
       _autoAnswered = Set.unmodifiable({..._autoAnswered}..remove(request.eventId));
-      state = state.copyWith(
-        autoAnswered: _autoAnswered,
-        error: chatErrorText(e, action: appL10n.stateChatAutoApproveFailed),
-      );
+      final failure = chatError(e, action: appL10n.stateChatAutoApproveFailed);
+      state = state.copyWith(autoAnswered: _autoAnswered, error: failure.text, errorDetail: failure.detail);
     }
   }
 
@@ -1332,6 +1338,7 @@ class ChatController extends Notifier<ChatState> {
       loading: false,
       loadingOlder: state.loadingOlder,
       error: freshSnapshot ? null : state.error,
+      errorDetail: freshSnapshot ? null : state.errorDetail,
       syncError: freshSnapshot ? null : state.syncError,
       defaultModelSaveFailed: _defaultModelSaveFailed,
       notice: freshSnapshot ? null : state.notice,
@@ -1576,7 +1583,8 @@ class ChatController extends Notifier<ChatState> {
         _unsettled = (content: content, requestId: requestId);
       }
       _pending = List.unmodifiable(_pending.where((p) => p.requestId != requestId));
-      state = state.copyWith(pending: _placePending(), error: _sendFailure(e));
+      final failure = _sendFailure(e);
+      state = state.copyWith(pending: _placePending(), error: failure.text, errorDetail: failure.detail);
       return false;
     } finally {
       _delivering.remove(requestId);
@@ -1596,7 +1604,7 @@ class ChatController extends Notifier<ChatState> {
       return true;
     } catch (e) {
       if (ref.mounted && identical(client, _client)) {
-        state = state.copyWith(error: chatErrorText(e, action: appL10n.stateSendFailed));
+        _showError(chatError(e, action: appL10n.stateSendFailed));
       }
       return false;
     } finally {
@@ -1855,11 +1863,11 @@ class ChatController extends Notifier<ChatState> {
       e is DshRemoteException && e.details['reason'] == 'MODEL_DOES_NOT_SUPPORT_IMAGES';
 
   /// The banner for a send that did not go through.
-  static String _sendFailure(Object e) => switch (e) {
-    _UploadFailed(:final cause) => chatErrorText(cause, action: appL10n.stateAttachmentUploadFailed),
+  static ChatError _sendFailure(Object e) => switch (e) {
+    _UploadFailed(:final cause) => chatError(cause, action: appL10n.stateAttachmentUploadFailed),
     // Older Remote Hosts may not support workspace uploads either.
-    _ when _imagesRefused(e) => appL10n.stateChatImageModelRequired,
-    _ => chatErrorText(e, action: appL10n.stateSendFailed),
+    _ when _imagesRefused(e) => (text: appL10n.stateChatImageModelRequired, detail: null),
+    _ => chatError(e, action: appL10n.stateSendFailed),
   };
 
   /// A current send without observed acceptance reaches this diagnostic.
@@ -1867,24 +1875,14 @@ class ChatController extends Notifier<ChatState> {
   void _recordSendFailure(_ChatOperation operation, Object error, {required bool unknown}) {
     final cause = error is _UploadFailed ? error.cause : error;
     final stage = error is _UploadFailed ? 'attachment_upload' : 'prompt';
-    final category = switch (cause) {
-      DshRemoteException(code: 'session/writer-held') => 'session_writer_held',
-      DshRemoteException() => 'remote_other',
-      DshTransportException() => 'transport',
-      DshCarrierLostException() => 'carrier_lost',
-      DshHttpException() => 'http',
-      DshProtocolException() => 'protocol',
-      DshCarrierRefusedException() => 'carrier_refused',
-      DshClosedException() => 'closed',
-      _ => 'unknown',
-    };
     final connection = ref.read(activeConnectionProvider).value;
     final host = connection != null && identical(connection.client, operation.client)
         ? connection.kind.name
         : 'unknown';
     appErrorLog.record(
       AppErrorSource.session,
-      'chat_send_failure stage=$stage host=$host category=$category outcome_unknown=$unknown',
+      'chat_send_failure stage=$stage host=$host category=${chatFailureCategory(cause)} '
+      'outcome_unknown=$unknown${chatFailureCode(cause)}',
       StackTrace.empty,
     );
   }
@@ -2163,7 +2161,7 @@ class ChatController extends Notifier<ChatState> {
       if (!_currentOperation(operation)) return false;
       _finishMoving(operation, prompt.requestId);
       if (e is! DshRemoteException || e.code != 'session/queue-item-not-found') {
-        state = state.copyWith(error: chatErrorText(e, action: appL10n.stateSendFailed));
+        _showError(chatError(e, action: appL10n.stateSendFailed));
       }
       _publish();
       return false;
@@ -2214,7 +2212,7 @@ class ChatController extends Notifier<ChatState> {
     if (failure != null) {
       final gone = {for (final p in lost) p.requestId};
       _pending = List.unmodifiable(_pending.where((p) => !gone.contains(p.requestId)));
-      state = state.copyWith(error: _sendFailure(failure));
+      _showError(_sendFailure(failure));
     }
     _publish();
     return lost;
@@ -2239,15 +2237,15 @@ class ChatController extends Notifier<ChatState> {
       return _currentOperation(operation);
     } on DshRemoteException catch (e) {
       if (!_currentOperation(operation)) return false;
-      state = state.copyWith(
-        error: e.code == 'session/steer-unavailable'
-            ? appL10n.stateChatTurnEnded
-            : chatErrorText(e, action: appL10n.stateChatSteerFailed),
+      _showError(
+        e.code == 'session/steer-unavailable'
+            ? (text: appL10n.stateChatTurnEnded, detail: null)
+            : chatError(e, action: appL10n.stateChatSteerFailed),
       );
       return false;
     } catch (e) {
       if (!_currentOperation(operation)) return false;
-      state = state.copyWith(error: chatErrorText(e, action: appL10n.stateChatSteerFailed));
+      _showError(chatError(e, action: appL10n.stateChatSteerFailed));
       return false;
     }
   }
@@ -2263,15 +2261,15 @@ class ChatController extends Notifier<ChatState> {
       await client.updateQueue(sessionId, id, remove: true);
     } on DshRemoteException catch (e) {
       if (!_currentOperation(operation)) return false;
-      state = state.copyWith(
-        error: e.code == 'session/queue-item-not-found'
-            ? appL10n.stateChatUndoTooLate
-            : chatErrorText(e, action: appL10n.stateChatUndoFailed),
+      _showError(
+        e.code == 'session/queue-item-not-found'
+            ? (text: appL10n.stateChatUndoTooLate, detail: null)
+            : chatError(e, action: appL10n.stateChatUndoFailed),
       );
       return false;
     } catch (e) {
       if (!_currentOperation(operation)) return false;
-      state = state.copyWith(error: chatErrorText(e, action: appL10n.stateChatUndoFailed));
+      _showError(chatError(e, action: appL10n.stateChatUndoFailed));
       return false;
     }
     if (!_currentOperation(operation)) return false;
@@ -2286,7 +2284,7 @@ class ChatController extends Notifier<ChatState> {
       await _client?.respondApproval(request, decision);
     } catch (e) {
       if (!ref.mounted || !identical(scope, _approvalScope)) return;
-      state = state.copyWith(error: chatErrorText(e, action: appL10n.stateChatApprovalFailed));
+      _showError(chatError(e, action: appL10n.stateChatApprovalFailed));
     }
   }
 
@@ -2297,7 +2295,7 @@ class ChatController extends Notifier<ChatState> {
       return true;
     } catch (e) {
       if (!ref.mounted || !identical(scope, _approvalScope)) return false;
-      state = state.copyWith(error: chatErrorText(e, action: appL10n.stateChatAnswerFailed));
+      _showError(chatError(e, action: appL10n.stateChatAnswerFailed));
       return false;
     }
   }
@@ -2317,7 +2315,7 @@ class ChatController extends Notifier<ChatState> {
       return true;
     } catch (e) {
       if (ref.mounted && identical(scope, _approvalScope)) {
-        state = state.copyWith(error: chatErrorText(e, action: appL10n.stateChatAnswerFailed));
+        _showError(chatError(e, action: appL10n.stateChatAnswerFailed));
       }
       return false;
     }
@@ -2369,6 +2367,7 @@ class ChatController extends Notifier<ChatState> {
     } catch (e) {
       if (!current()) return false;
       _model = previous;
+      final failure = chatError(e, action: appL10n.stateChatModelSwitchFailed);
       state = ChatState(
         items: state.items,
         running: state.running,
@@ -2382,7 +2381,8 @@ class ChatController extends Notifier<ChatState> {
         hasMoreHistory: state.hasMoreHistory,
         loading: state.loading,
         loadingOlder: state.loadingOlder,
-        error: chatErrorText(e, action: appL10n.stateChatModelSwitchFailed),
+        error: failure.text,
+        errorDetail: failure.detail,
         syncError: state.syncError,
         defaultModelSaveFailed: _defaultModelSaveFailed,
         connection: state.connection,
@@ -2441,7 +2441,8 @@ class ChatController extends Notifier<ChatState> {
     } catch (e) {
       if (!current()) return;
       _historyRead = null;
-      state = state.copyWith(loadingOlder: false, error: chatErrorText(e, action: appL10n.stateChatHistoryFailed));
+      final failure = chatError(e, action: appL10n.stateChatHistoryFailed);
+      state = state.copyWith(loadingOlder: false, error: failure.text, errorDetail: failure.detail);
     }
   }
 
@@ -2460,6 +2461,9 @@ class ChatController extends Notifier<ChatState> {
   /// Shows [message] in the error banner (failures of message actions that
   /// live outside this controller, e.g. feedback).
   void reportError(String message) => state = state.copyWith(error: message);
+
+  /// The banner for a failed action, with its raw error folded under it.
+  void _showError(ChatError failure) => state = state.copyWith(error: failure.text, errorDetail: failure.detail);
 
   /// Per-reply lookups over the loaded log, valid until it changes.
   (int?, int?)? _lookupKey;
@@ -2530,7 +2534,7 @@ class ChatController extends Notifier<ChatState> {
         cut = forkPointBeforePrompt(page.events, item.seq);
       } catch (e) {
         if (!_currentOperation(operation)) return null;
-        state = state.copyWith(error: chatErrorText(e, action: appL10n.stateChatEarlierHistoryFailed));
+        _showError(chatError(e, action: appL10n.stateChatEarlierHistoryFailed));
         return null;
       }
     }
@@ -2551,7 +2555,7 @@ class ChatController extends Notifier<ChatState> {
       return _currentOperation(owner) ? outcome : null;
     } catch (e) {
       if (!_currentOperation(owner)) return null;
-      state = state.copyWith(error: chatErrorText(e, action: action ?? appL10n.stateChatBranchFailed));
+      _showError(chatError(e, action: action ?? appL10n.stateChatBranchFailed));
     }
     return null;
   }

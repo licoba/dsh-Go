@@ -1408,7 +1408,7 @@ class RealCompanionSocialController extends CompanionSocialController {
     final text = remember
         ? visitMemoryText(
             selfRole: visit.selfRole,
-            english: socialLanguage() == 'en',
+            english: !socialLanguage().toLowerCase().startsWith('zh'),
             localDate: at.toLocal().toIso8601String().split('T').first,
             self: guest ? visit.guest : visit.host,
             peer: guest ? visit.host : visit.guest,

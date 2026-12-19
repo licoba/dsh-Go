@@ -26,7 +26,12 @@ enum ApkFlavor {
 /// No build number: GitHub rewrites `+` in asset names.
 String apkAssetName(AppVersion version, ApkFlavor flavor) => 'dsh-go-${version.name}-${flavor.name}.apk';
 
+/// Asset key in `update.json` for the Windows x64 desktop build.
+const desktopAssetKey = 'windows-x64';
+
 final _apkAssetPattern = RegExp(r'^dsh-go-(?:fork-)?(.+)-(arm64|x64)\.apk$');
+final _desktopSetupPattern = RegExp(r'^dsh-go-windows-x64-(.+)-setup\.exe$');
+final _desktopZipPattern = RegExp(r'^dsh-go-windows-x64-(.+)\.zip$');
 
 /// What a manifest may name a file: it becomes a path in the download
 /// directory, so nothing that climbs out of it.
@@ -103,6 +108,7 @@ class ReleaseInfo {
     required this.version,
     required this.tag,
     required this.apks,
+    this.desktopAsset,
     this.notes = '',
     this.notesByLocale = const {},
     this.title,
@@ -115,6 +121,9 @@ class ReleaseInfo {
   final AppVersion version;
   final String tag;
   final Map<ApkFlavor, ReleaseAsset> apks;
+
+  /// Windows desktop installer (`-setup.exe`, preferred) or portable `.zip`.
+  final ReleaseAsset? desktopAsset;
 
   /// Markdown.
   final String notes;
@@ -147,6 +156,25 @@ class ReleaseInfo {
       version: version,
       tag: tag,
       apks: {...apks, flavor: apk.withSha256(sha256)},
+      desktopAsset: desktopAsset,
+      notes: notes,
+      notesByLocale: notesByLocale,
+      title: title,
+      publishedAt: publishedAt,
+      pageUrl: pageUrl,
+      checksumsUrl: checksumsUrl,
+      patches: patches,
+    );
+  }
+
+  ReleaseInfo withDesktopSha256(String sha256) {
+    final desk = desktopAsset;
+    if (desk == null) return this;
+    return ReleaseInfo(
+      version: version,
+      tag: tag,
+      apks: apks,
+      desktopAsset: desk.withSha256(sha256),
       notes: notes,
       notesByLocale: notesByLocale,
       title: title,
@@ -171,6 +199,8 @@ class ReleaseInfo {
     'assets': {
       for (final MapEntry(key: flavor, value: asset) in apks.entries)
         flavor.name: {'name': asset.name, 'url': asset.url.toString(), 'size': ?asset.size, 'sha256': ?asset.sha256},
+      if (desktopAsset case final desk?)
+        desktopAssetKey: {'name': desk.name, 'url': desk.url.toString(), 'size': ?desk.size, 'sha256': ?desk.sha256},
     },
     if (patches.isNotEmpty)
       'patches': {
@@ -189,17 +219,18 @@ String? normalizeSha256(Object? value) {
   return RegExp(r'^[0-9a-f]{64}$').hasMatch(hex) ? hex : null;
 }
 
-/// Parses either a standard `v1.3.0` tag or a fork `fork-v1.3.0-b12-abcdef0` tag.
+/// Parses a GitHub `releases/latest` body. Throws [FormatException] when it
+/// isn't a usable release (draft, unparsable tag).
+/// Supports the fork's `fork-v1.3.0-b12-abcdef0` release tags as well as
+/// standard upstream version tags.
 AppVersion? _parseReleaseTag(String tag) {
   final direct = AppVersion.tryParse(tag);
   if (direct != null) return direct;
   final m = RegExp(r'^fork-[vV]?(\d+\.\d+(?:\.\d+)?)-b(\d+)(?:-[0-9A-Za-z]+)?$').firstMatch(tag.trim());
   if (m == null) return null;
-  return AppVersion.tryParse(m.group(1))?.withBuild(int.tryParse(m.group(2)!));
+  return AppVersion.tryParse(m.group(1)!)?.withBuild(int.tryParse(m.group(2)!));
 }
 
-/// Parses a GitHub `releases/latest` body. Throws [FormatException] when it
-/// isn't a usable release (draft, unparsable tag).
 ReleaseInfo parseGithubRelease(Object? json) {
   if (json is! Map) throw const FormatException('release is not an object');
   if (json['draft'] == true) throw const FormatException('draft release');
@@ -207,6 +238,8 @@ ReleaseInfo parseGithubRelease(Object? json) {
   final version = tag is String ? _parseReleaseTag(tag) : null;
   if (version == null) throw FormatException('unrecognised tag: $tag');
   final apks = <ApkFlavor, ReleaseAsset>{};
+  ReleaseAsset? desktopSetup;
+  ReleaseAsset? desktopZip;
   Uri? checksums;
   for (final asset in (json['assets'] as List?)?.whereType<Map>() ?? const <Map>[]) {
     final name = asset['name'];
@@ -214,6 +247,24 @@ ReleaseInfo parseGithubRelease(Object? json) {
     if (name is! String || url == null || !url.hasScheme) continue;
     if (name == checksumsName) {
       checksums = url;
+      continue;
+    }
+    if (_desktopSetupPattern.hasMatch(name)) {
+      desktopSetup = ReleaseAsset(
+        name: name,
+        url: url,
+        size: (asset['size'] as num?)?.toInt(),
+        sha256: normalizeSha256(asset['digest']),
+      );
+      continue;
+    }
+    if (_desktopZipPattern.hasMatch(name)) {
+      desktopZip = ReleaseAsset(
+        name: name,
+        url: url,
+        size: (asset['size'] as num?)?.toInt(),
+        sha256: normalizeSha256(asset['digest']),
+      );
       continue;
     }
     final match = _apkAssetPattern.firstMatch(name);
@@ -231,6 +282,7 @@ ReleaseInfo parseGithubRelease(Object? json) {
     version: version,
     tag: tag as String,
     apks: apks,
+    desktopAsset: desktopSetup ?? desktopZip,
     // Release bodies edited on github.com come with CRLF line ends.
     notes: (json['body'] as String? ?? '').replaceAll('\r\n', '\n'),
     title: title is String && title.trim().isNotEmpty ? title.trim() : null,
@@ -252,11 +304,27 @@ ReleaseInfo parseUpdateManifest(Object? json, {Uri? base}) {
   if (version == null) throw FormatException('unrecognised version: ${json['version']}');
   final tag = json['tag'] as String? ?? 'v${version.name}';
   final apks = <ApkFlavor, ReleaseAsset>{};
+  ReleaseAsset? desktopAsset;
   final assets = json['assets'];
   if (assets is Map) {
     for (final MapEntry(:key, :value) in assets.entries) {
+      if (value is! Map) continue;
+      if (key == desktopAssetKey) {
+        final name = value['name'] as String?;
+        if (name == null || !_fileName.hasMatch(name)) continue;
+        final raw = value['url'] as String?;
+        final url = raw == null ? githubReleaseAsset(tag, name) : (base?.resolve(raw) ?? Uri.tryParse(raw));
+        if (url == null || !url.hasScheme) continue;
+        desktopAsset = ReleaseAsset(
+          name: name,
+          url: url,
+          size: (value['size'] as num?)?.toInt(),
+          sha256: normalizeSha256(value['sha256']),
+        );
+        continue;
+      }
       final flavor = ApkFlavor.fromName(key as String?);
-      if (flavor == null || value is! Map) continue;
+      if (flavor == null) continue;
       final name = value['name'] as String? ?? apkAssetName(version, flavor);
       final raw = value['url'] as String?;
       final url = raw == null ? githubReleaseAsset(tag, name) : (base?.resolve(raw) ?? Uri.tryParse(raw));
@@ -274,6 +342,7 @@ ReleaseInfo parseUpdateManifest(Object? json, {Uri? base}) {
     version: version,
     tag: tag,
     apks: apks,
+    desktopAsset: desktopAsset,
     notes: json['notes'] as String? ?? '',
     notesByLocale: {
       if (json['notesByLocale'] case final Map<String, Object?> byLocale)
@@ -302,13 +371,14 @@ Map<String, String> parseSha256Sums(String text) {
   return out;
 }
 
-/// The release notes in [language] (`zh`, `en`): the source's own split
-/// first, else that language's section of notes written as
-/// `### 中文 … ### English …` (the changelog's form); Chinese when there is
-/// nothing in [language]; the notes as they are when they have no sections.
+/// The release notes in [language]: exact `notesByLocale` entry first, then
+/// `zh` for Chinese or `en` for all other locales (from `notesByLocale` or
+/// `### 中文 … ### English …` changelog sections), falling back to Chinese
+/// or the raw notes when no matching section exists.
 String releaseNotesFor(ReleaseInfo release, String language) {
-  final lang = language == 'en' ? 'en' : 'zh';
+  final lang = language.startsWith('zh') ? 'zh' : 'en';
   final split = release.notesByLocale;
+  if (split[language]?.trim() case final text? when text.isNotEmpty) return text;
   if (split[lang]?.trim() case final text? when text.isNotEmpty) return text;
   if (split['zh']?.trim() case final text? when text.isNotEmpty) return text;
   final sections = _notesSections(release.notes);

@@ -7785,6 +7785,15 @@ class L10nRu extends L10n {
   String get chatDeepSeekKeyMissing => 'API-ключ DeepSeek ещё не задан';
 
   @override
+  String get chatStillOnApiKeyChannel => 'Этот чат всё ещё использует канал с API-ключом';
+
+  @override
+  String get chatUseDeepSeekAccount => 'Использовать аккаунт DeepSeek';
+
+  @override
+  String get chatMovedToDeepSeekAccount => 'Нет API-ключа; чат переведён на аккаунт DeepSeek';
+
+  @override
   String get chatOutputLimitReached => 'Достигнут лимит длины ответа';
 
   @override
@@ -19873,6 +19882,251 @@ class L10nRu extends L10n {
   String get modeStartup => 'Открывать при запуске';
 
   @override
+  String get plugslotsSurfaceSettingsItems => 'Пункты настроек';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => 'Кнопки в шапке чата';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => 'Подсказки нового чата';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => 'Пункты быстрой панели';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => 'Ярлыки в боковой панели';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => 'Значки списка чатов';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => 'Карточки обзора';
+
+  @override
+  String get plugslotsSurfaceFilesActions => 'Действия с файлами';
+
+  @override
+  String get plugslotsSurfaceDiffActions => 'Действия с diff';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => 'Действия с артефактами';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => 'Панель терминала';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => 'Слэш-команды';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => 'Источники @-упоминаний';
+
+  @override
+  String get plugslotsSurfaceMessageFences => 'Блоки в сообщениях';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => 'Панели над полем ввода';
+
+  @override
+  String get plugslotsSurfaceThemes => 'Темы оформления';
+
+  @override
+  String get plugslotsSurfaceCanvases => 'Офлайн-холсты';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return 'От «$plugin»';
+  }
+
+  @override
+  String get plugslotsMoreSettings => 'Другие настройки плагинов';
+
+  @override
+  String get plugslotsHeaderMore => 'Другие действия плагинов';
+
+  @override
+  String get plugslotsQuickPanelSection => 'Ярлыки плагинов';
+
+  @override
+  String get plugslotsDrawerShortcuts => 'Ярлыки плагинов';
+
+  @override
+  String get plugslotsTerminalToolbar => 'Команды плагинов';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => 'Выполнить команду в терминале?';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '«$plugin» хочет выполнить в $cwd:\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => 'Выполнить';
+
+  @override
+  String get plugslotsFilesActions => 'Действия плагинов с файлом';
+
+  @override
+  String get plugslotsDiffActions => 'Действия плагинов с diff';
+
+  @override
+  String get plugslotsArtifactsActions => 'Действия плагинов с артефактом';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '«$plugin» запрашивает чтение этого diff';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return 'Развернуть блок «$plugin»';
+  }
+
+  @override
+  String get plugslotsFenceSource => 'Исходный код';
+
+  @override
+  String get plugslotsFenceLoading => 'Загрузка блока плагина…';
+
+  @override
+  String get plugslotsDockPin => 'Закрепить панель';
+
+  @override
+  String get plugslotsHeaderPin => 'Закрепить кнопку в шапке';
+
+  @override
+  String get plugslotsDrawerPin => 'Закрепить ярлык в меню';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return 'Здесь можно закрепить не более $max';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => 'Используются плагины активного хоста';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return 'Не удалось прикрепить файл от «$plugin»';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return 'До $count файлов за раз, не более 8 МиБ каждый';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => 'ОК';
+
+  @override
+  String get plugslotsPromptCancel => 'Отмена';
+
+  @override
+  String get plugslotsBeforeSendSwitch => 'Проверка перед отправкой';
+
+  @override
+  String get plugslotsBeforeSendSubtitle =>
+      'Разрешить проверку или правку черновика перед отправкой (выкл. по умолчанию)';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '«$plugin» остановил отправку: $warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => 'Отправить всё равно';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return 'Предупреждение от «$plugin»';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => 'Применить и отправить';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => 'Отправить исходный';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '«$plugin» изменил черновик; проверьте перед отправкой';
+  }
+
+  @override
+  String get plugslotsClearData => 'Очистить данные плагина';
+
+  @override
+  String get plugslotsClearDataDone => 'Данные плагина очищены';
+
+  @override
+  String get plugslotsThemesSection => 'Темы плагинов';
+
+  @override
+  String get plugslotsThemesEmpty => 'Нет тем от плагинов';
+
+  @override
+  String get plugslotsThemePreview => 'Предпросмотр';
+
+  @override
+  String get plugslotsThemeApply => 'Применить тему';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => 'Темы плагинов приостановлены в безопасном режиме';
+
+  @override
+  String get plugslotsThemeUnavailableFallback => 'Тема плагина недоступна; возвращён стандартный вид';
+
+  @override
+  String get plugslotsCanvasLoading => 'Загрузка холста плагина…';
+
+  @override
+  String get plugslotsCanvasUnavailable => 'Холст плагина не поддерживается на этой платформе';
+
+  @override
+  String get plugslotsCanvasFallbackAction => 'Открыть нативную панель';
+
+  @override
+  String get plugslotsCanvasCrashed => 'Холст плагина перестал отвечать';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return 'Холст «$plugin» временно отключён после повторных сбоев';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => 'Не удалось загрузить ресурсы холста плагина';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return 'Открыть внешнюю ссылку $host?';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => 'Перезагрузить';
+
+  @override
+  String get marketFlagBeforeSend => 'Проверка перед отправкой';
+
+  @override
+  String get marketFlagBeforeSendBody =>
+      'Объявляет перехватчик отправки; может читать или менять черновики только после явного разрешения';
+
+  @override
+  String get marketFlagCanvas => 'Офлайн-холст в песочнице';
+
+  @override
+  String get marketFlagCanvasBody => 'Содержит локальный холст только со встроенными ресурсами без доступа к сети';
+
+  @override
+  String get marketFeatureNativeCanvas => 'Офлайн-холст';
+
+  @override
+  String get marketFeatureNativeTheme => 'Темы';
+
+  @override
+  String get marketFeatureNativeHooks => 'Хуки событий';
+
+  @override
   String get nearbyThisChat => 'Этот чат';
 
   @override
@@ -26965,6 +27219,9 @@ class L10nRu extends L10n {
   String get remoteDirectoryErrUnavailable => 'Этот хост не может просматривать папки здесь';
 
   @override
+  String get remoteDirectorySystemPicker => 'Выбрать в системном окне';
+
+  @override
   String get remoteWorkspaceErrUnsupported => 'Этот хост не поддерживает это действие';
 
   @override
@@ -27942,6 +28199,162 @@ class L10nRu extends L10n {
   @override
   String get askAiQuestionRemote =>
       'Как подключить свой компьютер или сервер и чем это отличается от работы на этом телефоне?';
+
+  @override
+  String get rootTerminalTitle => 'Root-терминал';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Доступ Root отозван';
+
+  @override
+  String get rootTerminalRevokedBody =>
+      'Плагин Root выключен или удалён, либо движок перешёл в безопасный режим, поэтому все процессы Root завершены. Снова включите плагин Root, чтобы открыть терминал.';
+
+  @override
+  String get rootTerminalDenied => 'Root-менеджер отказал в доступе';
+
+  @override
+  String get rootSettingsTitle => 'Доступ Root';
+
+  @override
+  String get rootSettingsProviders => 'Разблокировано плагином';
+
+  @override
+  String get rootSettingsAuthorized => 'Разрешение Root';
+
+  @override
+  String get rootSettingsAuthorizedYes => 'Выдано';
+
+  @override
+  String get rootSettingsAuthorizedNo => 'Не выдано';
+
+  @override
+  String get rootSettingsAuthorizedDone => 'Доступ Root получен';
+
+  @override
+  String get rootSettingsActivePty => 'Запущенные Root-терминалы';
+
+  @override
+  String get rootSettingsPolicy => 'Подтверждение запросов плагинов';
+
+  @override
+  String get rootPolicyAskEveryTime => 'Спрашивать каждый раз';
+
+  @override
+  String get rootPolicyAskForWrites => 'Спрашивать только про запись и команды';
+
+  @override
+  String get rootPolicyTimedSession => 'Не спрашивать 15 минут';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return 'Без подтверждений до $time; блокировка экрана это прекращает';
+  }
+
+  @override
+  String get rootSettingsBridge => 'Разрешить плагинам запросы Root';
+
+  @override
+  String get rootSettingsBridgeHint =>
+      'Когда выключено, плагины не могут отправить ни одного запроса Root. Когда включено, каждый запрос подтверждается так, как выбрано выше.';
+
+  @override
+  String get rootSettingsOpenTerminal => 'Открыть Root-терминал';
+
+  @override
+  String get rootSettingsRevokeAll => 'Завершить все процессы Root';
+
+  @override
+  String get rootSettingsRevoked => 'Все процессы Root завершены';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return 'Не получилось ($code)';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => 'Дать DSH Go доступ Root?';
+
+  @override
+  String get rootAuthorizeRiskBody =>
+      'Дальше разрешение запросит Root-менеджер. После этого включённые плагины Root смогут читать и менять системные файлы и выполнять команды от UID 0 — с подтверждением так, как вы настроили.';
+
+  @override
+  String get rootAuthorizeRiskAction => 'Разрешить Root';
+
+  @override
+  String get rootPolicyRiskTitle => 'Ослабить подтверждение запросов Root?';
+
+  @override
+  String get rootPolicyRiskBody =>
+      'Часть действий Root от плагинов больше не будет спрашивать вас по одному. Ошибка может сломать систему или привести к утечке данных. Вернуться к «Спрашивать каждый раз» можно в любой момент.';
+
+  @override
+  String get rootPolicyRiskAction => 'Ослабить подтверждение';
+
+  @override
+  String get rootTerminalRiskTitle => 'Открыть Root-терминал?';
+
+  @override
+  String get rootTerminalRiskBody =>
+      'Это терминал UID 0 этого телефона вне песочницы. Каждая команда действует прямо на систему и может сделать телефон незагружаемым.';
+
+  @override
+  String get rootTerminalRiskAction => 'Открыть Root-терминал';
+
+  @override
+  String get androidShellRootRiskTitle => 'Разрешить AI Shell выполнять команды от Root?';
+
+  @override
+  String get androidShellRootRiskBody =>
+      'Команды, запущенные ИИ, будут выполняться от UID 0 и смогут менять любые системные файлы. Каждую всё равно нужно подтвердить — прочитайте её перед этим.';
+
+  @override
+  String get androidShellRootRiskAction => 'Использовать Root';
+
+  @override
+  String get selfUpdateRootRiskTitle => 'Тихо установить обновление через Root?';
+
+  @override
+  String get selfUpdateRootRiskBody =>
+      'Это обновление с проверенной подписью будет установлено напрямую от UID 0, без системного окна установки. Root-менеджер может сначала запросить разрешение.';
+
+  @override
+  String get selfUpdateRootRiskAction => 'Установить через Root';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired =>
+      'Плагин Root выключен или удалён. Включите его снова или вернитесь к Shizuku / ADB.';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Разрешение Root отменено';
+
+  @override
+  String get androidShellErrorRootStartFailed => 'Канал Root не запустился; проверьте, выдал ли Root-менеджер доступ';
+
+  @override
+  String get androidShellRootHint =>
+      'Бэкенд Root выполняет команды от UID 0, каждую нужно подтвердить; доступен, только пока включён плагин Root.';
+
+  @override
+  String get androidShellConnectRoot => 'Подключить канал Root';
+
+  @override
+  String get androidShellRootAvailable => 'Плагин Root включён';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot =>
+      'Все способы ограничены подписью и политикой безопасности системы и не гарантируют пропуск проверки. Способ Root предоставляет включённый плагин Root; при ошибке способ сам не меняется.';
+
+  @override
+  String get selfUpdateRootHint =>
+      'Устанавливает от UID 0 только проверенные обновления этого приложения. Root-менеджер может запросить разрешение.';
 
   @override
   String get phoneRuntimeUpgradeBase =>

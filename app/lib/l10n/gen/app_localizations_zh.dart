@@ -7062,6 +7062,15 @@ class L10nZh extends L10n {
   String get chatDeepSeekKeyMissing => '还没有 DeepSeek API Key';
 
   @override
+  String get chatStillOnApiKeyChannel => '这段对话还在走 API Key 渠道';
+
+  @override
+  String get chatUseDeepSeekAccount => '改用 DeepSeek 账号';
+
+  @override
+  String get chatMovedToDeepSeekAccount => '没有 API Key，已改走 DeepSeek 账号';
+
+  @override
   String get chatOutputLimitReached => '已达单次输出上限';
 
   @override
@@ -18128,6 +18137,249 @@ class L10nZh extends L10n {
   String get modeStartup => '启动时进入';
 
   @override
+  String get plugslotsSurfaceSettingsItems => '设置项';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => '对话顶栏按钮';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => '新对话推荐';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => '快捷面板入口';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => '抽屉快捷入口';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => '会话列表徽标';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => '对话总览卡片';
+
+  @override
+  String get plugslotsSurfaceFilesActions => '文件操作';
+
+  @override
+  String get plugslotsSurfaceDiffActions => '代码差异操作';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => '产物操作';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => '终端工具栏';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => '斜杠命令';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => '@ 提及来源';
+
+  @override
+  String get plugslotsSurfaceMessageFences => '消息视图块';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => '输入框停靠条';
+
+  @override
+  String get plugslotsSurfaceThemes => '外观主题';
+
+  @override
+  String get plugslotsSurfaceCanvases => '离线画布';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return '来自「$plugin」';
+  }
+
+  @override
+  String get plugslotsMoreSettings => '更多插件设置';
+
+  @override
+  String get plugslotsHeaderMore => '更多插件操作';
+
+  @override
+  String get plugslotsQuickPanelSection => '插件快捷入口';
+
+  @override
+  String get plugslotsDrawerShortcuts => '插件快捷方式';
+
+  @override
+  String get plugslotsTerminalToolbar => '插件命令';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => '在终端执行命令？';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '「$plugin」想在 $cwd 执行：\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => '执行';
+
+  @override
+  String get plugslotsFilesActions => '插件文件操作';
+
+  @override
+  String get plugslotsDiffActions => '插件差异操作';
+
+  @override
+  String get plugslotsArtifactsActions => '插件产物操作';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '「$plugin」要读取这段差异';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return '展开「$plugin」视图';
+  }
+
+  @override
+  String get plugslotsFenceSource => '查看源码';
+
+  @override
+  String get plugslotsFenceLoading => '正在载入插件视图…';
+
+  @override
+  String get plugslotsDockPin => '置顶停靠条';
+
+  @override
+  String get plugslotsHeaderPin => '置顶顶栏按钮';
+
+  @override
+  String get plugslotsDrawerPin => '置顶抽屉快捷入口';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return '该位置最多置顶 $max 项';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => '使用当前主机桥接提供的插件';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return '没能附加来自「$plugin」的文件';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return '一次最多附加 $count 个文件，单个不超过 8 MiB';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => '确定';
+
+  @override
+  String get plugslotsPromptCancel => '取消';
+
+  @override
+  String get plugslotsBeforeSendSwitch => '发送前检查消息';
+
+  @override
+  String get plugslotsBeforeSendSubtitle => '允许在发送前审阅或提醒草稿，默认关闭';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '「$plugin」拦截了发送：$warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => '忽略并直接发送';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return '「$plugin」的发送前提醒';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => '采用修改并发送';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => '发原文';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '「$plugin」已修改草稿，请确认后再发';
+  }
+
+  @override
+  String get plugslotsClearData => '清除插件数据';
+
+  @override
+  String get plugslotsClearDataDone => '已清除插件数据';
+
+  @override
+  String get plugslotsThemesSection => '插件主题';
+
+  @override
+  String get plugslotsThemesEmpty => '暂无插件提供的主题';
+
+  @override
+  String get plugslotsThemePreview => '预览';
+
+  @override
+  String get plugslotsThemeApply => '应用主题';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => '安全模式下已暂时停用插件主题';
+
+  @override
+  String get plugslotsThemeUnavailableFallback => '插件主题不可用，已恢复默认外观';
+
+  @override
+  String get plugslotsCanvasLoading => '正在载入插件画布…';
+
+  @override
+  String get plugslotsCanvasUnavailable => '此平台暂不支持插件画布';
+
+  @override
+  String get plugslotsCanvasFallbackAction => '改用原生面板';
+
+  @override
+  String get plugslotsCanvasCrashed => '插件画布已停止响应';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return '「$plugin」画布多次异常，已暂时停用';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => '当前无法加载插件画布资源';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return '打开外部链接 $host？';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => '重新载入';
+
+  @override
+  String get marketFlagBeforeSend => '发送前检查消息';
+
+  @override
+  String get marketFlagBeforeSendBody => '声明了发送前拦截钩子，需你手动授权后才能读取或修改待发草稿';
+
+  @override
+  String get marketFlagCanvas => '离线沙箱画布';
+
+  @override
+  String get marketFlagCanvasBody => '包含仅加载本地静态资源、无外网权限的自定义画布视图';
+
+  @override
+  String get marketFeatureNativeCanvas => '离线画布';
+
+  @override
+  String get marketFeatureNativeTheme => '外观主题';
+
+  @override
+  String get marketFeatureNativeHooks => '事件钩子';
+
+  @override
   String get nearbyThisChat => '本对话';
 
   @override
@@ -24618,6 +24870,9 @@ class L10nZh extends L10n {
   String get remoteDirectoryErrUnavailable => '这台主机不能在这里浏览文件夹';
 
   @override
+  String get remoteDirectorySystemPicker => '用系统窗口选择';
+
+  @override
   String get remoteWorkspaceErrUnsupported => '这台主机不支持这个操作';
 
   @override
@@ -25460,6 +25715,151 @@ class L10nZh extends L10n {
 
   @override
   String get askAiQuestionRemote => '怎么连接自己的电脑或服务器？和用本机有什么不同？';
+
+  @override
+  String get rootTerminalTitle => 'Root 终端';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Root 权限已收回';
+
+  @override
+  String get rootTerminalRevokedBody => 'Root 插件已停用或卸载，或引擎进入了安全模式，所有 Root 进程都已结束。重新启用 Root 插件后再打开。';
+
+  @override
+  String get rootTerminalDenied => 'Root 管理器拒绝了授权';
+
+  @override
+  String get rootSettingsTitle => 'Root 权限';
+
+  @override
+  String get rootSettingsProviders => '解锁来源';
+
+  @override
+  String get rootSettingsAuthorized => 'Root 授权';
+
+  @override
+  String get rootSettingsAuthorizedYes => '已授权';
+
+  @override
+  String get rootSettingsAuthorizedNo => '未授权';
+
+  @override
+  String get rootSettingsAuthorizedDone => '已获得 Root 授权';
+
+  @override
+  String get rootSettingsActivePty => '运行中的 Root 终端';
+
+  @override
+  String get rootSettingsPolicy => '插件请求的确认方式';
+
+  @override
+  String get rootPolicyAskEveryTime => '每次都确认';
+
+  @override
+  String get rootPolicyAskForWrites => '只确认写入和命令';
+
+  @override
+  String get rootPolicyTimedSession => '15 分钟内免确认';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return '免确认至 $time，锁屏即结束';
+  }
+
+  @override
+  String get rootSettingsBridge => '允许插件发起 Root 请求';
+
+  @override
+  String get rootSettingsBridgeHint => '关闭后插件发不出任何 Root 请求；打开时每个请求仍按上面的方式确认。';
+
+  @override
+  String get rootSettingsOpenTerminal => '打开 Root 终端';
+
+  @override
+  String get rootSettingsRevokeAll => '断开全部 Root 进程';
+
+  @override
+  String get rootSettingsRevoked => '已断开全部 Root 进程';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return '没有完成（$code）';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => '把 Root 权限交给 DSH Go？';
+
+  @override
+  String get rootAuthorizeRiskBody => 'Root 管理器会接着请求授权。授权后，已启用的 Root 插件能以 UID 0 读写系统文件、执行命令，每次仍按你设的方式确认。';
+
+  @override
+  String get rootAuthorizeRiskAction => '允许 Root';
+
+  @override
+  String get rootPolicyRiskTitle => '放宽 Root 请求的确认？';
+
+  @override
+  String get rootPolicyRiskBody => '插件的部分 Root 操作将不再逐条询问你，误操作可能改坏系统或泄露数据。随时可以改回每次都确认。';
+
+  @override
+  String get rootPolicyRiskAction => '放宽确认';
+
+  @override
+  String get rootTerminalRiskTitle => '打开 Root 终端？';
+
+  @override
+  String get rootTerminalRiskBody => '这是本机的 UID 0 终端，不在沙箱里。输入的每条命令都直接作用于系统，可能让手机无法启动。';
+
+  @override
+  String get rootTerminalRiskAction => '打开 Root 终端';
+
+  @override
+  String get androidShellRootRiskTitle => '让 AI Shell 用 Root 运行命令？';
+
+  @override
+  String get androidShellRootRiskBody => 'AI 发起的命令将以 UID 0 执行，能改动任何系统文件。每条命令仍需你确认，但确认前请看清内容。';
+
+  @override
+  String get androidShellRootRiskAction => '使用 Root';
+
+  @override
+  String get selfUpdateRootRiskTitle => '用 Root 静默安装更新？';
+
+  @override
+  String get selfUpdateRootRiskBody => '将以 UID 0 直接安装这个已校验签名的更新，不再弹出系统安装确认。Root 管理器可能会先请求授权。';
+
+  @override
+  String get selfUpdateRootRiskAction => '用 Root 安装';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired => 'Root 插件已停用或卸载。重新启用它，或切回 Shizuku / ADB。';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Root 授权已取消';
+
+  @override
+  String get androidShellErrorRootStartFailed => 'Root 通道没有启动，看看 Root 管理器是否已授权';
+
+  @override
+  String get androidShellRootHint => 'Root 后端以 UID 0 运行命令，仍需逐条确认；只在 Root 插件启用时可用。';
+
+  @override
+  String get androidShellConnectRoot => '连接 Root 通道';
+
+  @override
+  String get androidShellRootAvailable => 'Root 插件已启用';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot => '所有方式都受签名和系统安全策略限制，不保证跳过扫描。Root 路线由已启用的 Root 插件提供，失败也不会自动换路线。';
+
+  @override
+  String get selfUpdateRootHint => '仅以 UID 0 安装校验通过的本应用更新，Root 管理器可能会请求授权。';
 
   @override
   String get phoneRuntimeUpgradeBase => '新引擎和现有 Linux 环境可能不兼容，更新已暂停，原有环境和工具都完好。\n\n请先完整备份再联系维护者迁移，千万别直接重置或卸载 App。';

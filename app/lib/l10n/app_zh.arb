@@ -4415,6 +4415,9 @@
   },
   "chatProviderKeyMissing": "该渠道还没填 API Key",
   "chatDeepSeekKeyMissing": "还没有 DeepSeek API Key",
+  "chatStillOnApiKeyChannel": "这段对话还在走 API Key 渠道",
+  "chatUseDeepSeekAccount": "改用 DeepSeek 账号",
+  "chatMovedToDeepSeekAccount": "没有 API Key，已改走 DeepSeek 账号",
   "chatOutputLimitReached": "已达单次输出上限",
   "chatTurnBlocked": "本轮已被拦截",
   "chatTurnEngineRestarted": "本轮已中断，或仍在其他引擎进程中运行",
@@ -11079,6 +11082,172 @@
   "modeCompanionShort": "伙伴",
   "modeTavernSubtitle": "导入角色卡，开始一段故事",
   "modeStartup": "启动时进入",
+  "plugslotsSurfaceSettingsItems": "设置项",
+  "plugslotsSurfaceChatHeaderActions": "对话顶栏按钮",
+  "plugslotsSurfaceEmptyStateStarters": "新对话推荐",
+  "plugslotsSurfaceQuickPanelEntries": "快捷面板入口",
+  "plugslotsSurfaceDrawerShortcuts": "抽屉快捷入口",
+  "plugslotsSurfaceDrawerSessionBadge": "会话列表徽标",
+  "plugslotsSurfaceOverviewCards": "对话总览卡片",
+  "plugslotsSurfaceFilesActions": "文件操作",
+  "plugslotsSurfaceDiffActions": "代码差异操作",
+  "plugslotsSurfaceArtifactsActions": "产物操作",
+  "plugslotsSurfaceTerminalToolbar": "终端工具栏",
+  "plugslotsSurfaceComposerCommands": "斜杠命令",
+  "plugslotsSurfaceComposerMentions": "@ 提及来源",
+  "plugslotsSurfaceMessageFences": "消息视图块",
+  "plugslotsSurfaceComposerDocks": "输入框停靠条",
+  "plugslotsSurfaceThemes": "外观主题",
+  "plugslotsSurfaceCanvases": "离线画布",
+  "plugslotsPluginSource": "来自「{plugin}」",
+  "@plugslotsPluginSource": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsMoreSettings": "更多插件设置",
+  "plugslotsHeaderMore": "更多插件操作",
+  "plugslotsQuickPanelSection": "插件快捷入口",
+  "plugslotsDrawerShortcuts": "插件快捷方式",
+  "plugslotsTerminalToolbar": "插件命令",
+  "plugslotsTerminalRunConfirmTitle": "在终端执行命令？",
+  "plugslotsTerminalRunConfirmBody": "「{plugin}」想在 {cwd} 执行：\n{command}",
+  "@plugslotsTerminalRunConfirmBody": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      },
+      "cwd": {
+        "type": "String"
+      },
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsTerminalRunAction": "执行",
+  "plugslotsFilesActions": "插件文件操作",
+  "plugslotsDiffActions": "插件差异操作",
+  "plugslotsArtifactsActions": "插件产物操作",
+  "plugslotsWantsDiff": "「{plugin}」要读取这段差异",
+  "@plugslotsWantsDiff": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsFenceExpand": "展开「{plugin}」视图",
+  "@plugslotsFenceExpand": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsFenceSource": "查看源码",
+  "plugslotsFenceLoading": "正在载入插件视图…",
+  "plugslotsDockPin": "置顶停靠条",
+  "plugslotsHeaderPin": "置顶顶栏按钮",
+  "plugslotsDrawerPin": "置顶抽屉快捷入口",
+  "plugslotsPinLimit": "该位置最多置顶 {max} 项",
+  "@plugslotsPinLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsExternalAgentHint": "使用当前主机桥接提供的插件",
+  "plugslotsAttachFailed": "没能附加来自「{plugin}」的文件",
+  "@plugslotsAttachFailed": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsAttachLimit": "一次最多附加 {count} 个文件，单个不超过 8 MiB",
+  "@plugslotsAttachLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsPromptSubmit": "确定",
+  "plugslotsPromptCancel": "取消",
+  "plugslotsBeforeSendSwitch": "发送前检查消息",
+  "plugslotsBeforeSendSubtitle": "允许在发送前审阅或提醒草稿，默认关闭",
+  "plugslotsBeforeSendBlocked": "「{plugin}」拦截了发送：{warning}",
+  "@plugslotsBeforeSendBlocked": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsBeforeSendSendAnyway": "忽略并直接发送",
+  "plugslotsBeforeSendConfirmTitle": "「{plugin}」的发送前提醒",
+  "@plugslotsBeforeSendConfirmTitle": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsBeforeSendUseModified": "采用修改并发送",
+  "plugslotsBeforeSendSendOriginal": "发原文",
+  "plugslotsBeforeSendModifiedToast": "「{plugin}」已修改草稿，请确认后再发",
+  "@plugslotsBeforeSendModifiedToast": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsClearData": "清除插件数据",
+  "plugslotsClearDataDone": "已清除插件数据",
+  "plugslotsThemesSection": "插件主题",
+  "plugslotsThemesEmpty": "暂无插件提供的主题",
+  "plugslotsThemePreview": "预览",
+  "plugslotsThemeApply": "应用主题",
+  "plugslotsThemeSafeModeFallback": "安全模式下已暂时停用插件主题",
+  "plugslotsThemeUnavailableFallback": "插件主题不可用，已恢复默认外观",
+  "plugslotsCanvasLoading": "正在载入插件画布…",
+  "plugslotsCanvasUnavailable": "此平台暂不支持插件画布",
+  "plugslotsCanvasFallbackAction": "改用原生面板",
+  "plugslotsCanvasCrashed": "插件画布已停止响应",
+  "plugslotsCanvasCircuitOpen": "「{plugin}」画布多次异常，已暂时停用",
+  "@plugslotsCanvasCircuitOpen": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsCanvasOffline": "当前无法加载插件画布资源",
+  "plugslotsCanvasOpenLinkTitle": "打开外部链接 {host}？",
+  "@plugslotsCanvasOpenLinkTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsCanvasRetry": "重新载入",
+  "marketFlagBeforeSend": "发送前检查消息",
+  "marketFlagBeforeSendBody": "声明了发送前拦截钩子，需你手动授权后才能读取或修改待发草稿",
+  "marketFlagCanvas": "离线沙箱画布",
+  "marketFlagCanvasBody": "包含仅加载本地静态资源、无外网权限的自定义画布视图",
+  "marketFeatureNativeCanvas": "离线画布",
+  "marketFeatureNativeTheme": "外观主题",
+  "marketFeatureNativeHooks": "事件钩子",
   "nearbyThisChat": "本对话",
   "nearbyPermissionTitle": "本对话的权限",
   "nearbyNewChatDefault": "新对话默认：{name}",
@@ -15109,6 +15278,7 @@
   "remoteDirectoryErrUnreadable": "打不开这个文件夹",
   "remoteDirectoryErrExists": "已经有同名的文件夹",
   "remoteDirectoryErrUnavailable": "这台主机不能在这里浏览文件夹",
+  "remoteDirectorySystemPicker": "用系统窗口选择",
   "remoteWorkspaceErrUnsupported": "这台主机不支持这个操作",
   "remoteWorkspaceAllChats": "全部对话",
   "remoteWorkspaceSwitcherSemantics": "工作区：{name}。切换工作区",
@@ -15686,6 +15856,67 @@
   "askAiQuestionAllowForChat": "「本对话都允许」会放行哪些操作？怎么关掉？",
   "askAiQuestionPlugins": "插件能做什么？装第三方插件要注意什么？",
   "askAiQuestionRemote": "怎么连接自己的电脑或服务器？和用本机有什么不同？",
+  "rootTerminalTitle": "Root 终端",
+  "rootTerminalRevokedTitle": "Root 权限已收回",
+  "rootTerminalRevokedBody": "Root 插件已停用或卸载，或引擎进入了安全模式，所有 Root 进程都已结束。重新启用 Root 插件后再打开。",
+  "rootTerminalDenied": "Root 管理器拒绝了授权",
+  "rootSettingsTitle": "Root 权限",
+  "rootSettingsProviders": "解锁来源",
+  "rootSettingsAuthorized": "Root 授权",
+  "rootSettingsAuthorizedYes": "已授权",
+  "rootSettingsAuthorizedNo": "未授权",
+  "rootSettingsAuthorizedDone": "已获得 Root 授权",
+  "rootSettingsActivePty": "运行中的 Root 终端",
+  "rootSettingsPolicy": "插件请求的确认方式",
+  "rootPolicyAskEveryTime": "每次都确认",
+  "rootPolicyAskForWrites": "只确认写入和命令",
+  "rootPolicyTimedSession": "15 分钟内免确认",
+  "rootPolicyTimedSessionUntil": "免确认至 {time}，锁屏即结束",
+  "@rootPolicyTimedSessionUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rootSettingsBridge": "允许插件发起 Root 请求",
+  "rootSettingsBridgeHint": "关闭后插件发不出任何 Root 请求；打开时每个请求仍按上面的方式确认。",
+  "rootSettingsOpenTerminal": "打开 Root 终端",
+  "rootSettingsRevokeAll": "断开全部 Root 进程",
+  "rootSettingsRevoked": "已断开全部 Root 进程",
+  "rootSettingsFailed": "没有完成（{code}）",
+  "@rootSettingsFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "rootAuthorizeRiskTitle": "把 Root 权限交给 DSH Go？",
+  "rootAuthorizeRiskBody": "Root 管理器会接着请求授权。授权后，已启用的 Root 插件能以 UID 0 读写系统文件、执行命令，每次仍按你设的方式确认。",
+  "rootAuthorizeRiskAction": "允许 Root",
+  "rootPolicyRiskTitle": "放宽 Root 请求的确认？",
+  "rootPolicyRiskBody": "插件的部分 Root 操作将不再逐条询问你，误操作可能改坏系统或泄露数据。随时可以改回每次都确认。",
+  "rootPolicyRiskAction": "放宽确认",
+  "rootTerminalRiskTitle": "打开 Root 终端？",
+  "rootTerminalRiskBody": "这是本机的 UID 0 终端，不在沙箱里。输入的每条命令都直接作用于系统，可能让手机无法启动。",
+  "rootTerminalRiskAction": "打开 Root 终端",
+  "androidShellRootRiskTitle": "让 AI Shell 用 Root 运行命令？",
+  "androidShellRootRiskBody": "AI 发起的命令将以 UID 0 执行，能改动任何系统文件。每条命令仍需你确认，但确认前请看清内容。",
+  "androidShellRootRiskAction": "使用 Root",
+  "selfUpdateRootRiskTitle": "用 Root 静默安装更新？",
+  "selfUpdateRootRiskBody": "将以 UID 0 直接安装这个已校验签名的更新，不再弹出系统安装确认。Root 管理器可能会先请求授权。",
+  "selfUpdateRootRiskAction": "用 Root 安装",
+  "androidShellRootBackend": "Root",
+  "androidShellErrorRootPluginRequired": "Root 插件已停用或卸载。重新启用它，或切回 Shizuku / ADB。",
+  "androidShellErrorRootCancelled": "Root 授权已取消",
+  "androidShellErrorRootStartFailed": "Root 通道没有启动，看看 Root 管理器是否已授权",
+  "androidShellRootHint": "Root 后端以 UID 0 运行命令，仍需逐条确认；只在 Root 插件启用时可用。",
+  "androidShellConnectRoot": "连接 Root 通道",
+  "androidShellRootAvailable": "Root 插件已启用",
+  "selfUpdateRoot": "Root",
+  "selfUpdateSecurityNoteRoot": "所有方式都受签名和系统安全策略限制，不保证跳过扫描。Root 路线由已启用的 Root 插件提供，失败也不会自动换路线。",
+  "selfUpdateRootHint": "仅以 UID 0 安装校验通过的本应用更新，Root 管理器可能会请求授权。",
   "phoneRuntimeUpgradeBase": "新引擎和现有 Linux 环境可能不兼容，更新已暂停，原有环境和工具都完好。\n\n请先完整备份再联系维护者迁移，千万别直接重置或卸载 App。",
   "phoneRuntimeUpgradeManifest": "运行时更新清单校验失败，更新已暂停，原环境完好。请核对安装包并联系维护者，不要重置环境。",
   "phoneRuntimeUpgradeInterrupted": "运行时升级中途断了，数据和恢复现场都在。请重新安装试试；还不行就导出诊断联系维护者，别重置或删恢复目录。",

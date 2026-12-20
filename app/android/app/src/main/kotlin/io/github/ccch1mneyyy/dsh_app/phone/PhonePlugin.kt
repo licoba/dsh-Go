@@ -1,6 +1,7 @@
 package io.github.ccch1mneyyy.dsh_app.phone
 
 import io.github.ccch1mneyyy.dsh_app.i18n.AppStrings
+import io.github.ccch1mneyyy.dsh_app.root.RootAccessGate
 import io.github.ccch1mneyyy.dsh_app.R
 import io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundPreview
 import android.app.Activity
@@ -457,6 +458,8 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
                     result.success(mapOf("ok" to false, "errorCode" to "invalidArguments"))
                 } else if (enabled && !control.isEnabled()) {
                     result.success(mapOf("ok" to false, "errorCode" to "disabled"))
+                } else if (enabled && backend == "root" && !RootAccessGate.get(appContext).refresh().unlocked) {
+                    result.success(mapOf("ok" to false, "errorCode" to "rootPluginRequired"))
                 } else async(result, shortControl = true) { control.shell.configure(enabled, backend!!) }
             }
             "androidShellRequestPermission" -> async(result) { control.shell.requestShizukuPermission() }

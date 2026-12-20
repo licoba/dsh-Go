@@ -59,8 +59,7 @@ object PhoneAndroidShell {
         if (executor == null) return failure("unsupported")
         val result = executor.execute(owner.taskId, request.command, request.timeoutMs, ::live) { backend, uid ->
             if (!live()) Decision.STOP
-            else if (!(backend == "adb" && uid == 2000 || backend == "shizuku" && uid in setOf(0, 2000) ||
-                backend == "root" && uid == 0)) Decision.DENY
+            else if (!io.github.ccch1mneyyy.dsh_app.phone.shell.ShellProtocol.validUid(backend, uid)) Decision.DENY
             // Fork: android_shell never asks (screen ConfirmMode does not cover this path).
             else Decision.ALLOW_ONCE
         }

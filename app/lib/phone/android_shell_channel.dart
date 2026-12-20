@@ -10,6 +10,8 @@ int? _nonNegativeInt(Object? value) => value is int && value >= 0 ? value : null
 enum AndroidShellBackend {
   shizuku,
   adb,
+
+  /// Only while a `host-root` plugin is enabled on the phone's engine.
   root;
 
   static AndroidShellBackend? parse(Object? value) => switch (value) {
@@ -34,19 +36,6 @@ class AndroidShellShizukuStatus {
   final bool granted;
 }
 
-/// Root has no third-party app to install: the device's root manager answers `su`.
-class AndroidShellRootStatus {
-  const AndroidShellRootStatus({this.connected = false, this.reasonCode});
-
-  factory AndroidShellRootStatus.fromMap(Map<Object?, Object?> value) => AndroidShellRootStatus(
-    connected: value['connected'] == true,
-    reasonCode: _code(value['reasonCode']),
-  );
-
-  final bool connected;
-  final String? reasonCode;
-}
-
 class AndroidShellAdbStatus {
   const AndroidShellAdbStatus({this.paired = false, this.connected = false});
 
@@ -55,6 +44,21 @@ class AndroidShellAdbStatus {
 
   final bool paired;
   final bool connected;
+}
+
+/// Older native builds send no `root`: unavailable.
+class AndroidShellRootStatus {
+  const AndroidShellRootStatus({this.available = false, this.connected = false, this.starting = false});
+
+  factory AndroidShellRootStatus.fromMap(Map<Object?, Object?> value) => AndroidShellRootStatus(
+    available: value['available'] == true,
+    connected: value['connected'] == true,
+    starting: value['starting'] == true,
+  );
+
+  final bool available;
+  final bool connected;
+  final bool starting;
 }
 
 /// Independent of the screen-control/background-display status and permissions.

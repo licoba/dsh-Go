@@ -7407,6 +7407,15 @@ class L10nEn extends L10n {
   String get chatDeepSeekKeyMissing => 'No DeepSeek API key yet';
 
   @override
+  String get chatStillOnApiKeyChannel => 'This chat still runs on an API key channel';
+
+  @override
+  String get chatUseDeepSeekAccount => 'Use DeepSeek account';
+
+  @override
+  String get chatMovedToDeepSeekAccount => 'No API key; moved to your DeepSeek account';
+
+  @override
   String get chatOutputLimitReached => 'Output limit reached';
 
   @override
@@ -18977,6 +18986,251 @@ class L10nEn extends L10n {
   String get modeStartup => 'Open on launch';
 
   @override
+  String get plugslotsSurfaceSettingsItems => 'Settings items';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => 'Chat header buttons';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => 'New-chat starters';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => 'Quick panel entries';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => 'Drawer shortcuts';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => 'Session list badges';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => 'Overview cards';
+
+  @override
+  String get plugslotsSurfaceFilesActions => 'File actions';
+
+  @override
+  String get plugslotsSurfaceDiffActions => 'Diff actions';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => 'Artifact actions';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => 'Terminal toolbar';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => 'Slash commands';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => '@ mention sources';
+
+  @override
+  String get plugslotsSurfaceMessageFences => 'Message view blocks';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => 'Composer docks';
+
+  @override
+  String get plugslotsSurfaceThemes => 'Themes';
+
+  @override
+  String get plugslotsSurfaceCanvases => 'Offline canvases';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return 'From $plugin';
+  }
+
+  @override
+  String get plugslotsMoreSettings => 'More plugin settings';
+
+  @override
+  String get plugslotsHeaderMore => 'More plugin actions';
+
+  @override
+  String get plugslotsQuickPanelSection => 'Plugin shortcuts';
+
+  @override
+  String get plugslotsDrawerShortcuts => 'Plugin shortcuts';
+
+  @override
+  String get plugslotsTerminalToolbar => 'Plugin commands';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => 'Run command in terminal?';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '$plugin wants to run in $cwd:\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => 'Run';
+
+  @override
+  String get plugslotsFilesActions => 'Plugin file actions';
+
+  @override
+  String get plugslotsDiffActions => 'Plugin diff actions';
+
+  @override
+  String get plugslotsArtifactsActions => 'Plugin artifact actions';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '$plugin wants to read this diff';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return 'Expand $plugin view';
+  }
+
+  @override
+  String get plugslotsFenceSource => 'View source';
+
+  @override
+  String get plugslotsFenceLoading => 'Loading plugin view…';
+
+  @override
+  String get plugslotsDockPin => 'Pin dock bar';
+
+  @override
+  String get plugslotsHeaderPin => 'Pin header button';
+
+  @override
+  String get plugslotsDrawerPin => 'Pin drawer shortcut';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return 'At most $max pinned items here';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => 'Using plugins from the active host bridge';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return 'Could not attach file from $plugin';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return 'Up to $count files at once, 8 MiB each';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => 'OK';
+
+  @override
+  String get plugslotsPromptCancel => 'Cancel';
+
+  @override
+  String get plugslotsBeforeSendSwitch => 'Check messages before sending';
+
+  @override
+  String get plugslotsBeforeSendSubtitle => 'Allow reviewing or modifying drafts before sending (off by default)';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '$plugin blocked sending: $warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => 'Ignore and send';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return 'Before-send check from $plugin';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => 'Use changes and send';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => 'Send original';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '$plugin updated your draft; review before sending';
+  }
+
+  @override
+  String get plugslotsClearData => 'Clear plugin data';
+
+  @override
+  String get plugslotsClearDataDone => 'Plugin data cleared';
+
+  @override
+  String get plugslotsThemesSection => 'Plugin themes';
+
+  @override
+  String get plugslotsThemesEmpty => 'No plugin themes installed';
+
+  @override
+  String get plugslotsThemePreview => 'Preview';
+
+  @override
+  String get plugslotsThemeApply => 'Apply theme';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => 'Plugin themes are paused in safe mode';
+
+  @override
+  String get plugslotsThemeUnavailableFallback => 'Plugin theme unavailable; restored default look';
+
+  @override
+  String get plugslotsCanvasLoading => 'Loading plugin canvas…';
+
+  @override
+  String get plugslotsCanvasUnavailable => 'Plugin canvas is not supported on this platform';
+
+  @override
+  String get plugslotsCanvasFallbackAction => 'Open native panel';
+
+  @override
+  String get plugslotsCanvasCrashed => 'Plugin canvas stopped responding';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return '$plugin canvas failed repeatedly and is paused';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => 'Cannot load plugin canvas assets right now';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return 'Open external link $host?';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => 'Reload';
+
+  @override
+  String get marketFlagBeforeSend => 'Checks messages before sending';
+
+  @override
+  String get marketFlagBeforeSendBody =>
+      'Declares a before-send hook that can inspect or modify drafts after you explicitly enable it';
+
+  @override
+  String get marketFlagCanvas => 'Offline sandbox canvas';
+
+  @override
+  String get marketFlagCanvasBody =>
+      'Includes a custom local canvas view with bundled static assets and no network access';
+
+  @override
+  String get marketFeatureNativeCanvas => 'Offline canvas';
+
+  @override
+  String get marketFeatureNativeTheme => 'Themes';
+
+  @override
+  String get marketFeatureNativeHooks => 'Lifecycle hooks';
+
+  @override
   String get nearbyThisChat => 'This chat';
 
   @override
@@ -25753,6 +26007,9 @@ class L10nEn extends L10n {
   String get remoteDirectoryErrUnavailable => 'This host can’t browse folders here';
 
   @override
+  String get remoteDirectorySystemPicker => 'Choose in a system window';
+
+  @override
   String get remoteWorkspaceErrUnsupported => 'This host doesn’t support this action';
 
   @override
@@ -26687,6 +26944,163 @@ class L10nEn extends L10n {
   @override
   String get askAiQuestionRemote =>
       'How do I connect my own computer or server, and how is that different from this phone?';
+
+  @override
+  String get rootTerminalTitle => 'Root terminal';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Root access was revoked';
+
+  @override
+  String get rootTerminalRevokedBody =>
+      'The Root plugin was turned off or removed, or the engine entered safe mode, so every Root process has ended. Turn the Root plugin back on to open it again.';
+
+  @override
+  String get rootTerminalDenied => 'The root manager denied access';
+
+  @override
+  String get rootSettingsTitle => 'Root access';
+
+  @override
+  String get rootSettingsProviders => 'Unlocked by';
+
+  @override
+  String get rootSettingsAuthorized => 'Root grant';
+
+  @override
+  String get rootSettingsAuthorizedYes => 'Granted';
+
+  @override
+  String get rootSettingsAuthorizedNo => 'Not granted';
+
+  @override
+  String get rootSettingsAuthorizedDone => 'Root access granted';
+
+  @override
+  String get rootSettingsActivePty => 'Running Root terminals';
+
+  @override
+  String get rootSettingsPolicy => 'Confirming plugin requests';
+
+  @override
+  String get rootPolicyAskEveryTime => 'Ask every time';
+
+  @override
+  String get rootPolicyAskForWrites => 'Ask only for writes and commands';
+
+  @override
+  String get rootPolicyTimedSession => 'Don\'t ask for 15 minutes';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return 'Not asking until $time; locking the screen ends it';
+  }
+
+  @override
+  String get rootSettingsBridge => 'Let plugins make Root requests';
+
+  @override
+  String get rootSettingsBridgeHint =>
+      'When off, plugins can\'t send any Root request. When on, each request is still confirmed as set above.';
+
+  @override
+  String get rootSettingsOpenTerminal => 'Open Root terminal';
+
+  @override
+  String get rootSettingsRevokeAll => 'End all Root processes';
+
+  @override
+  String get rootSettingsRevoked => 'All Root processes ended';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return 'Didn\'t go through ($code)';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => 'Give DSH Go Root access?';
+
+  @override
+  String get rootAuthorizeRiskBody =>
+      'Your root manager will ask next. Once granted, enabled Root plugins can read and write system files and run commands as UID 0, still confirmed the way you set.';
+
+  @override
+  String get rootAuthorizeRiskAction => 'Allow Root';
+
+  @override
+  String get rootPolicyRiskTitle => 'Loosen confirmation for Root requests?';
+
+  @override
+  String get rootPolicyRiskBody =>
+      'Some Root actions from plugins will no longer ask you one by one. A mistake could break the system or leak data. You can switch back to asking every time whenever you like.';
+
+  @override
+  String get rootPolicyRiskAction => 'Loosen confirmation';
+
+  @override
+  String get rootTerminalRiskTitle => 'Open the Root terminal?';
+
+  @override
+  String get rootTerminalRiskBody =>
+      'This is this phone\'s UID 0 terminal, outside any sandbox. Every command acts on the system directly and could stop the phone from booting.';
+
+  @override
+  String get rootTerminalRiskAction => 'Open Root terminal';
+
+  @override
+  String get androidShellRootRiskTitle => 'Let AI Shell run commands as Root?';
+
+  @override
+  String get androidShellRootRiskBody =>
+      'Commands the AI starts will run as UID 0 and can change any system file. Each one still needs your confirmation; read it before you confirm.';
+
+  @override
+  String get androidShellRootRiskAction => 'Use Root';
+
+  @override
+  String get selfUpdateRootRiskTitle => 'Install the update silently with Root?';
+
+  @override
+  String get selfUpdateRootRiskBody =>
+      'This signature-checked update will be installed directly as UID 0, without the system\'s install prompt. Your root manager may ask first.';
+
+  @override
+  String get selfUpdateRootRiskAction => 'Install with Root';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired =>
+      'The Root plugin was turned off or removed. Turn it back on, or switch back to Shizuku / ADB.';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Root access was cancelled';
+
+  @override
+  String get androidShellErrorRootStartFailed =>
+      'The Root channel didn\'t start; check that the root manager granted access';
+
+  @override
+  String get androidShellRootHint =>
+      'The Root backend runs commands as UID 0, each still confirmed; it\'s available only while a Root plugin is enabled.';
+
+  @override
+  String get androidShellConnectRoot => 'Connect the Root channel';
+
+  @override
+  String get androidShellRootAvailable => 'Root plugin enabled';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot =>
+      'Every route is bound by signing and the system\'s security policy, and none promises to skip scans. The Root route comes from an enabled Root plugin; a failure never switches routes on its own.';
+
+  @override
+  String get selfUpdateRootHint =>
+      'Installs only verified updates of this app, as UID 0. Your root manager may ask for access.';
 
   @override
   String get phoneRuntimeUpgradeBase =>

@@ -7497,6 +7497,15 @@ class L10nEs extends L10n {
   String get chatDeepSeekKeyMissing => 'Aún no hay clave API de DeepSeek';
 
   @override
+  String get chatStillOnApiKeyChannel => 'Este chat sigue usando un canal de clave API';
+
+  @override
+  String get chatUseDeepSeekAccount => 'Usar cuenta de DeepSeek';
+
+  @override
+  String get chatMovedToDeepSeekAccount => 'Sin clave API; se cambió a tu cuenta de DeepSeek';
+
+  @override
   String get chatOutputLimitReached => 'Límite de salida alcanzado';
 
   @override
@@ -19316,6 +19325,253 @@ class L10nEs extends L10n {
   String get modeStartup => 'Abrir al iniciar';
 
   @override
+  String get plugslotsSurfaceSettingsItems => 'Ajustes';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => 'Botones de cabecera';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => 'Sugerencias iniciales';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => 'Accesos del panel rápido';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => 'Atajos del menú lateral';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => 'Insignias en la lista de chats';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => 'Tarjetas de resumen';
+
+  @override
+  String get plugslotsSurfaceFilesActions => 'Acciones de archivos';
+
+  @override
+  String get plugslotsSurfaceDiffActions => 'Acciones de diferencias';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => 'Acciones de artefactos';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => 'Barra de terminal';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => 'Comandos con barra';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => 'Fuentes de menciones @';
+
+  @override
+  String get plugslotsSurfaceMessageFences => 'Bloques de vista en mensajes';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => 'Barras ancladas del editor';
+
+  @override
+  String get plugslotsSurfaceThemes => 'Temas';
+
+  @override
+  String get plugslotsSurfaceCanvases => 'Lienzos sin conexión';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return 'De $plugin';
+  }
+
+  @override
+  String get plugslotsMoreSettings => 'Más ajustes de complementos';
+
+  @override
+  String get plugslotsHeaderMore => 'Más acciones de complementos';
+
+  @override
+  String get plugslotsQuickPanelSection => 'Atajos de complementos';
+
+  @override
+  String get plugslotsDrawerShortcuts => 'Atajos de complementos';
+
+  @override
+  String get plugslotsTerminalToolbar => 'Comandos de complementos';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => '¿Ejecutar comando en la terminal?';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '$plugin quiere ejecutar en $cwd:\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => 'Ejecutar';
+
+  @override
+  String get plugslotsFilesActions => 'Acciones de archivo del complemento';
+
+  @override
+  String get plugslotsDiffActions => 'Acciones de diff del complemento';
+
+  @override
+  String get plugslotsArtifactsActions => 'Acciones de artefacto del complemento';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '$plugin quiere leer estas diferencias';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return 'Expandir vista de $plugin';
+  }
+
+  @override
+  String get plugslotsFenceSource => 'Ver código';
+
+  @override
+  String get plugslotsFenceLoading => 'Cargando vista del complemento…';
+
+  @override
+  String get plugslotsDockPin => 'Fijar barra';
+
+  @override
+  String get plugslotsHeaderPin => 'Fijar botón en cabecera';
+
+  @override
+  String get plugslotsDrawerPin => 'Fijar atajo lateral';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return 'Como máximo $max elementos fijados aquí';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => 'Usando complementos del puente del host activo';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return 'No se pudo adjuntar el archivo de $plugin';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return 'Hasta $count archivos por vez, 8 MiB cada uno';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => 'Aceptar';
+
+  @override
+  String get plugslotsPromptCancel => 'Cancelar';
+
+  @override
+  String get plugslotsBeforeSendSwitch => 'Revisar mensajes antes de enviar';
+
+  @override
+  String get plugslotsBeforeSendSubtitle =>
+      'Permitir revisar o editar borradores antes de enviar (desactivado por defecto)';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '$plugin detuvo el envío: $warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => 'Ignorar y enviar';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return 'Aviso previo al envío de $plugin';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => 'Usar cambios y enviar';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => 'Enviar original';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '$plugin modificó el borrador; revísalo antes de enviar';
+  }
+
+  @override
+  String get plugslotsClearData => 'Borrar datos del complemento';
+
+  @override
+  String get plugslotsClearDataDone => 'Datos del complemento borrados';
+
+  @override
+  String get plugslotsThemesSection => 'Temas de complementos';
+
+  @override
+  String get plugslotsThemesEmpty => 'No hay temas de complementos';
+
+  @override
+  String get plugslotsThemePreview => 'Vista previa';
+
+  @override
+  String get plugslotsThemeApply => 'Aplicar tema';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => 'Los temas de complementos están pausados en modo seguro';
+
+  @override
+  String get plugslotsThemeUnavailableFallback =>
+      'Tema del complemento no disponible; se restauró el aspecto predeterminado';
+
+  @override
+  String get plugslotsCanvasLoading => 'Cargando lienzo del complemento…';
+
+  @override
+  String get plugslotsCanvasUnavailable => 'El lienzo de complementos no es compatible en esta plataforma';
+
+  @override
+  String get plugslotsCanvasFallbackAction => 'Abrir panel nativo';
+
+  @override
+  String get plugslotsCanvasCrashed => 'El lienzo del complemento dejó de responder';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return 'El lienzo de $plugin falló repetidamente y se pausó';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => 'No se pueden cargar los recursos del lienzo ahora';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return '¿Abrir enlace externo $host?';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => 'Recargar';
+
+  @override
+  String get marketFlagBeforeSend => 'Revisa mensajes antes de enviar';
+
+  @override
+  String get marketFlagBeforeSendBody =>
+      'Declara un gancho previo al envío que puede leer o modificar borradores tras tu autorización';
+
+  @override
+  String get marketFlagCanvas => 'Lienzo aislado sin conexión';
+
+  @override
+  String get marketFlagCanvasBody =>
+      'Incluye un lienzo local personalizado solo con recursos incluidos y sin acceso a la red';
+
+  @override
+  String get marketFeatureNativeCanvas => 'Lienzo sin conexión';
+
+  @override
+  String get marketFeatureNativeTheme => 'Temas';
+
+  @override
+  String get marketFeatureNativeHooks => 'Ganchos de eventos';
+
+  @override
   String get nearbyThisChat => 'Este chat';
 
   @override
@@ -26180,6 +26436,9 @@ class L10nEs extends L10n {
   String get remoteDirectoryErrUnavailable => 'Este host no permite explorar carpetas aquí';
 
   @override
+  String get remoteDirectorySystemPicker => 'Elegir en una ventana del sistema';
+
+  @override
   String get remoteWorkspaceErrUnsupported => 'Este host no admite esta acción';
 
   @override
@@ -27143,6 +27402,163 @@ class L10nEs extends L10n {
   @override
   String get askAiQuestionRemote =>
       '¿Cómo conecto mi computadora o servidor y en qué se diferencia de usar este teléfono?';
+
+  @override
+  String get rootTerminalTitle => 'Terminal root';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Se retiró el acceso root';
+
+  @override
+  String get rootTerminalRevokedBody =>
+      'El plugin de root se desactivó o se quitó, o el motor entró en modo seguro, así que todos los procesos root terminaron. Vuelve a activar el plugin de root para abrirlo de nuevo.';
+
+  @override
+  String get rootTerminalDenied => 'El gestor de root denegó el acceso';
+
+  @override
+  String get rootSettingsTitle => 'Acceso root';
+
+  @override
+  String get rootSettingsProviders => 'Desbloqueado por';
+
+  @override
+  String get rootSettingsAuthorized => 'Permiso root';
+
+  @override
+  String get rootSettingsAuthorizedYes => 'Concedido';
+
+  @override
+  String get rootSettingsAuthorizedNo => 'No concedido';
+
+  @override
+  String get rootSettingsAuthorizedDone => 'Acceso root concedido';
+
+  @override
+  String get rootSettingsActivePty => 'Terminales root en ejecución';
+
+  @override
+  String get rootSettingsPolicy => 'Cómo confirmar las solicitudes de plugins';
+
+  @override
+  String get rootPolicyAskEveryTime => 'Preguntar siempre';
+
+  @override
+  String get rootPolicyAskForWrites => 'Preguntar solo por escrituras y comandos';
+
+  @override
+  String get rootPolicyTimedSession => 'No preguntar durante 15 minutos';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return 'Sin preguntar hasta las $time; bloquear la pantalla lo termina';
+  }
+
+  @override
+  String get rootSettingsBridge => 'Permitir solicitudes root de plugins';
+
+  @override
+  String get rootSettingsBridgeHint =>
+      'Desactivado, los plugins no pueden enviar ninguna solicitud root. Activado, cada solicitud se confirma como elegiste arriba.';
+
+  @override
+  String get rootSettingsOpenTerminal => 'Abrir terminal root';
+
+  @override
+  String get rootSettingsRevokeAll => 'Terminar todos los procesos root';
+
+  @override
+  String get rootSettingsRevoked => 'Se terminaron todos los procesos root';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return 'No se completó ($code)';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => '¿Dar acceso root a DSH Go?';
+
+  @override
+  String get rootAuthorizeRiskBody =>
+      'Después lo pedirá tu gestor de root. Con el permiso, los plugins de root activos podrán leer y escribir archivos del sistema y ejecutar comandos como UID 0, confirmándolo como hayas elegido.';
+
+  @override
+  String get rootAuthorizeRiskAction => 'Permitir root';
+
+  @override
+  String get rootPolicyRiskTitle => '¿Relajar la confirmación de solicitudes root?';
+
+  @override
+  String get rootPolicyRiskBody =>
+      'Algunas acciones root de los plugins ya no te preguntarán una por una. Un error podría dañar el sistema o filtrar datos. Puedes volver a «Preguntar siempre» cuando quieras.';
+
+  @override
+  String get rootPolicyRiskAction => 'Relajar confirmación';
+
+  @override
+  String get rootTerminalRiskTitle => '¿Abrir el terminal root?';
+
+  @override
+  String get rootTerminalRiskBody =>
+      'Es el terminal UID 0 de este teléfono, fuera de cualquier sandbox. Cada comando actúa directamente sobre el sistema y podría impedir que el teléfono arranque.';
+
+  @override
+  String get rootTerminalRiskAction => 'Abrir terminal root';
+
+  @override
+  String get androidShellRootRiskTitle => '¿Dejar que AI Shell ejecute comandos como root?';
+
+  @override
+  String get androidShellRootRiskBody =>
+      'Los comandos que inicie la IA se ejecutarán como UID 0 y podrán cambiar cualquier archivo del sistema. Cada uno sigue necesitando tu confirmación; léelo antes de confirmar.';
+
+  @override
+  String get androidShellRootRiskAction => 'Usar root';
+
+  @override
+  String get selfUpdateRootRiskTitle => '¿Instalar la actualización en silencio con root?';
+
+  @override
+  String get selfUpdateRootRiskBody =>
+      'Esta actualización con firma verificada se instalará directamente como UID 0, sin el aviso de instalación del sistema. Tu gestor de root puede pedir permiso antes.';
+
+  @override
+  String get selfUpdateRootRiskAction => 'Instalar con root';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired =>
+      'El plugin de root se desactivó o se quitó. Vuelve a activarlo o cambia a Shizuku / ADB.';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Se canceló el permiso root';
+
+  @override
+  String get androidShellErrorRootStartFailed =>
+      'El canal root no arrancó; comprueba que el gestor de root concedió el acceso';
+
+  @override
+  String get androidShellRootHint =>
+      'El backend root ejecuta comandos como UID 0 y cada uno se confirma; solo está disponible mientras un plugin de root esté activo.';
+
+  @override
+  String get androidShellConnectRoot => 'Conectar el canal root';
+
+  @override
+  String get androidShellRootAvailable => 'Plugin de root activo';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot =>
+      'Todas las vías respetan la firma y la política de seguridad del sistema, y ninguna garantiza saltarse el análisis. La vía root la ofrece un plugin de root activo; un fallo nunca cambia de vía por sí solo.';
+
+  @override
+  String get selfUpdateRootHint =>
+      'Instala como UID 0 solo actualizaciones verificadas de esta app. Tu gestor de root puede pedir permiso.';
 
   @override
   String get phoneRuntimeUpgradeBase =>

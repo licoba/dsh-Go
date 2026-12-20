@@ -31,18 +31,19 @@ void main() {
     expect(status.limits['maxCommandBytes'], 2048);
   });
 
-  test('root backend reports its own channel and uid', () async {
-    ShellNative(
-      status: {
-        ...shellStatus(enabled: true, backend: 'root', ready: true, uid: 0, reasonCode: null),
-        'root': {'connected': true, 'reasonCode': null},
-      },
-    ).install();
-    final status = await channel.status();
-    expect(status.backend, AndroidShellBackend.root);
-    expect(status.uid, 0);
-    expect(status.root.connected, isTrue);
-    expect(status.root.reasonCode, isNull);
+  test('root backend parses; Root is unavailable unless the native side reports it', () {
+    final legacy = AndroidShellStatus.fromMap({...shellStatus(), 'backend': 'root'});
+    expect(legacy.supported, isTrue);
+    expect(legacy.backend, AndroidShellBackend.root);
+    expect(legacy.root.available, isFalse);
+    final unlocked = AndroidShellStatus.fromMap({
+      ...shellStatus(backend: 'root'),
+      'rootUnlocked': true,
+      'root': {'available': true, 'connected': true, 'starting': false},
+    });
+    expect(unlocked.root.available, isTrue);
+    expect(unlocked.root.connected, isTrue);
+    expect(unlocked.root.starting, isFalse);
   });
 
   test('absent, malformed or unknown protocols fail closed without fallback', () {
@@ -51,6 +52,7 @@ void main() {
       {...shellStatus(), 'v': 2},
       {...shellStatus(), 'v': 1.0},
       {...shellStatus(), 'backend': 'sui'},
+      {...shellStatus(), 'backend': 'unknown'},
       {...shellStatus(), 'enabled': 1},
       {...shellStatus(), 'ready': 'yes'},
     ]) {

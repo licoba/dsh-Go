@@ -10727,6 +10727,272 @@ class L10nZh extends L10n {
   String get companionHiveHelpersNobody => '连上有 Agent 的设备，就能在这里选。';
 
   @override
+  String get companionToolHiveLook => '查看蜂巢';
+
+  @override
+  String get companionToolHiveStart => '拉蜂巢群';
+
+  @override
+  String get companionToolHiveSay => '群内发言';
+
+  @override
+  String get companionToolHiveAnswer => '转达决定';
+
+  @override
+  String get companionToolHiveStop => '停止群任务';
+
+  @override
+  String get companionToolHiveInvite => '邀请入群';
+
+  @override
+  String get companionToolHiveKick => '移出成员';
+
+  @override
+  String get companionToolHiveConfig => '调整成员配置';
+
+  @override
+  String get companionToolHiveTask => '管理群任务';
+
+  @override
+  String get companionToolHiveDelete => '删除蜂巢群';
+
+  @override
+  String get companionToolRemember => '记住这件事';
+
+  @override
+  String get companionToolRecall => '翻看记忆';
+
+  @override
+  String get companionToolForget => '忘掉记录';
+
+  @override
+  String get companionToolReminder => '设个提醒';
+
+  @override
+  String get companionToolPhotos => '查看相册';
+
+  @override
+  String get companionToolMapOpen => '打开地图';
+
+  @override
+  String companionToolHiveLookCounts(int devices, int rooms) {
+    return '$devices 台设备 · $rooms 个群';
+  }
+
+  @override
+  String companionToolHiveLookFullCounts(int devices, int agents, int rooms) {
+    return '$devices 台设备 · $agents 个 Agent · $rooms 个群';
+  }
+
+  @override
+  String get companionToolBadgeJoined => '+ 入群';
+
+  @override
+  String get companionToolBadgeRemoved => '- 移出';
+
+  @override
+  String get companionToolBadgeResetSession => '重开会话';
+
+  @override
+  String get companionToolBadgeTaskCreated => '新增任务';
+
+  @override
+  String get companionToolBadgeTaskAssigned => '指派任务';
+
+  @override
+  String get companionToolBadgeWatching => '盯紧中';
+
+  @override
+  String get companionToolBadgeUnwatched => '取消盯紧';
+
+  @override
+  String get companionToolBadgeDefault => '恢复默认';
+
+  @override
+  String get companionToolBadgeStopped => '已停止所有成员';
+
+  @override
+  String get companionToolBadgeDeleted => '已删除群聊';
+
+  @override
+  String get companionToolOpenRoom => '打开群聊';
+
+  @override
+  String companionToolCatHive(int count) {
+    return '蜂巢管理 $count 项';
+  }
+
+  @override
+  String companionToolCatMemory(int count) {
+    return '记忆 $count 项';
+  }
+
+  @override
+  String companionToolCatDevice(int count) {
+    return '本机操作 $count 项';
+  }
+
+  @override
+  String companionToolCatHost(int count) {
+    return '主机操作 $count 项';
+  }
+
+  @override
+  String companionToolFailedCount(int count) {
+    return '$count 项失败';
+  }
+
+  @override
+  String get companionToolNeedsApproval => '等待你的确认';
+
+  @override
+  String get companionToolFieldRoom => '群聊';
+
+  @override
+  String get companionToolFieldMember => '成员';
+
+  @override
+  String get companionToolFieldMembers => '成员';
+
+  @override
+  String get companionToolFieldDevice => '设备';
+
+  @override
+  String get companionToolFieldModel => '模型';
+
+  @override
+  String get companionToolFieldEffort => '思考深度';
+
+  @override
+  String get companionToolFieldCwd => '工作目录';
+
+  @override
+  String get companionToolFieldMode => '权限';
+
+  @override
+  String get companionToolFieldTask => '任务';
+
+  @override
+  String get companionToolFieldMessage => '内容';
+
+  @override
+  String get companionToolFieldReset => '会话';
+
+  @override
+  String get companionToolFieldCandidates => '同名成员';
+
+  @override
+  String get companionHiveModeSplit => '分工';
+
+  @override
+  String get companionHiveModeEach => '各自答';
+
+  @override
+  String get companionHiveStateWorking => '进行中';
+
+  @override
+  String get companionHiveStateDecide => '等你决定';
+
+  @override
+  String get companionHiveStateApprove => '等你允许';
+
+  @override
+  String get companionHiveStatePaused => '已暂停';
+
+  @override
+  String get companionHiveStateDone => '已完成';
+
+  @override
+  String get companionHiveStateIdle => '待命中';
+
+  @override
+  String get companionHiveActionEnter => '进群聊';
+
+  @override
+  String get companionHiveActionStop => '停下';
+
+  @override
+  String get companionHiveActionResume => '继续';
+
+  @override
+  String get companionHiveResumePrompt => '继续刚才的工作吧';
+
+  @override
+  String get companionHiveWatchOn => '盯紧中';
+
+  @override
+  String get companionHiveWatchOff => '盯紧';
+
+  @override
+  String get companionHiveActionReport => '让伙伴汇报';
+
+  @override
+  String companionHiveAskStatusPrompt(String room) {
+    return '帮我看看「$room」现在进展怎么样';
+  }
+
+  @override
+  String companionHiveMoreRooms(int count) {
+    return '+$count 个群';
+  }
+
+  @override
+  String get companionHiveAddMember => '加成员';
+
+  @override
+  String get companionHiveHubTitle => '蜂巢指挥台';
+
+  @override
+  String get companionHiveAutoApprove => '免审批模式';
+
+  @override
+  String get companionHiveAutoApproveOnHint => '已开启：伙伴执行增删成员、改权限和删群不再逐次确认';
+
+  @override
+  String get companionHiveAutoApproveOffHint => '移出成员、删群或开启全部放行前，会先请你确认';
+
+  @override
+  String get companionHiveHubDevices => '在线设备与负载';
+
+  @override
+  String get companionHiveHubNewRoom => '新建蜂巢群';
+
+  @override
+  String get companionHiveHubRooms => '活跃与关注的群';
+
+  @override
+  String get companionHiveHubEmpty => '还没有活跃的蜂巢群';
+
+  @override
+  String get companionHiveHubEmptySub => '拉几个 Agent 进群分工协作，或直接对伙伴说想做成什么。';
+
+  @override
+  String companionHiveHubDeviceLoad(int agents, int busy) {
+    return '$agents 在线 · $busy 在忙';
+  }
+
+  @override
+  String companionHiveHubDeviceIdle(int agents) {
+    return '$agents 在线 · 空闲';
+  }
+
+  @override
+  String get companionHiveHubDeviceOffline => '未连接';
+
+  @override
+  String get companionHiveHubOpenMap => '打开完整蜂巢地图';
+
+  @override
+  String companionHiveBadgeLabel(int rooms) {
+    return '蜂巢，$rooms 个活跃群';
+  }
+
+  @override
+  String companionHiveBadgeAttention(int count) {
+    return '蜂巢，$count 项待处理';
+  }
+
+  @override
   String get computerThisComputer => '这台电脑';
 
   @override
@@ -10771,7 +11037,7 @@ class L10nZh extends L10n {
   String get computerSectionFooter => '装有 DSH Go 桌面版的电脑，扫它的配对二维码即可，不需要账号和 SSH。';
 
   @override
-  String get computerPairEntry => '扫码配对电脑';
+  String get computerPairEntry => '扫一扫连接电脑';
 
   @override
   String get computerPairSubtitle => '扫描电脑上 DSH Go 显示的二维码，或粘贴它的配对链接';
@@ -10807,6 +11073,79 @@ class L10nZh extends L10n {
 
   @override
   String get computerRename => '名称';
+
+  @override
+  String get computerScanConnectSubtitle => '支持桌面版配对码与 DSH Remote 二维码，自动识别';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return '$name 的中继访问令牌无效或未提供，请检查令牌后重新配对。';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return '$name 的中继连接数已满，请稍后重试。';
+  }
+
+  @override
+  String get computerPairRelay => '中继';
+
+  @override
+  String get computerPairRelayTokenTitle => '需要中继访问令牌';
+
+  @override
+  String get computerPairRelayTokenBody => '该自建中继启用了访问令牌校验。请输入中继令牌以继续配对，令牌仅保存在本机安全存储中。';
+
+  @override
+  String get computerPairRelayTokenHint => '输入中继访问令牌';
+
+  @override
+  String get computerPairRelayTokenSubmit => '继续配对';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => '中继访问令牌无效，请检查后重试。';
+
+  @override
+  String get computerPairErrRelayBusy => '中继当前连接数已达上限，请稍后再试。';
+
+  @override
+  String get computerPairErrRelayUnreachable => '连不上这台电脑。请确认它在线，且中继服务可用。';
+
+  @override
+  String get computerRelayUrlLabel => '自建中继地址（可选）';
+
+  @override
+  String get computerRelayUrlHelp => '留空仅走局域网；免登录，不依赖 DSH Remote';
+
+  @override
+  String get computerRelayTokenLabel => '中继访问令牌（可选）';
+
+  @override
+  String get computerScopeLanOnly => '仅局域网';
+
+  @override
+  String get computerScopeCrossNetwork => '支持跨网';
+
+  @override
+  String get computerScopeRelay => '自建中继';
+
+  @override
+  String get computerPairScope => '范围';
+
+  @override
+  String get computerPairLanOnlyHint => '当前二维码仅支持同一局域网直连；如需移动网络跨网访问，请在电脑端「设备」开启「自建中继（免登录）」或登录「DSH Remote」。';
+
+  @override
+  String get computerPairRelayCrossNetHint => '同一局域网优先直连，切到外部网络时自动经自建中继端到端加密连接。';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      '标有「仅局域网」的电脑需与手机同 Wi-Fi；如需外出跨网，请在电脑端「设备」开启自建中继（免登录）或登录 DSH Remote，也可点右侧设置补填中继地址。';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return '已连接「$name」（仅局域网）· 跨网请在电脑端开启自建中继或 DSH Remote';
+  }
 
   @override
   String get desktopChats => '对话';
@@ -11168,13 +11507,13 @@ class L10nZh extends L10n {
   String get desktopAutoStart => '开机自动启动';
 
   @override
-  String get desktopAutoStartHint => '登录 Windows 时自动启动并最小化到系统托盘，保持本机主机随时在线';
+  String get desktopAutoStartHint => '登录系统时自动启动并最小化到系统托盘，保持本机主机随时在线';
 
   @override
   String get desktopReopenWizard => '重新打开安装向导';
 
   @override
-  String get desktopReopenWizardHint => '再次检查本机 Agent、桌面偏好、手机配对与防火墙设置';
+  String get desktopReopenWizardHint => '再次检查本机 Agent、桌面偏好与手机配对';
 
   @override
   String get desktopPrefsTitle => '按你的习惯配置桌面端';
@@ -11213,7 +11552,7 @@ class L10nZh extends L10n {
   String get desktopPhoneStep2 => '点右上角扫码，对准左侧二维码';
 
   @override
-  String get desktopPhoneStep3 => '同一局域网直连，外出自动切换加密中继';
+  String get desktopPhoneStep3 => '同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote';
 
   @override
   String get desktopFirewallAllowed => '已放行局域网入站连接';
@@ -11242,6 +11581,176 @@ class L10nZh extends L10n {
   String desktopUpdateReadyPill(String version) {
     return '新版本 $version 已就绪';
   }
+
+  @override
+  String get desktopCrossNetworkSection => '跨网连接';
+
+  @override
+  String get desktopRelayTitle => '自建中继';
+
+  @override
+  String get desktopRelayNoLoginBadge => '免登录';
+
+  @override
+  String get desktopRelayHint => '无需账号，填自己的中继地址即可跨网加密直连';
+
+  @override
+  String get desktopRelayDeployNote => '支持 Docker 或 Cloudflare Worker 独立部署，不依赖 DSH Remote';
+
+  @override
+  String get desktopRelayStatusOff => '已关闭';
+
+  @override
+  String get desktopRelayStatusStandby => '待机';
+
+  @override
+  String get desktopRelayStatusConnecting => '正在连接…';
+
+  @override
+  String get desktopRelayStatusConnected => '已连接';
+
+  @override
+  String get desktopRelayStatusError => '连接出错';
+
+  @override
+  String get desktopRelayConfigure => '配置';
+
+  @override
+  String get desktopRelayUrlLabel => '中继地址';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl => '请输入有效的 https:// 中继地址（仅本机或局域网允许 http://）';
+
+  @override
+  String get desktopRelayTokenLabel => '访问令牌（可选）';
+
+  @override
+  String get desktopRelayTokenHint => '仅中继启用 RELAY_TOKEN 时填写';
+
+  @override
+  String get desktopRelayTokenKeepHint => '已配置，留空保持不变';
+
+  @override
+  String get desktopRelayTokenConfigured => '已配置令牌';
+
+  @override
+  String get desktopRelayTokenClear => '清除令牌';
+
+  @override
+  String get desktopRelayTokenWillClear => '保存后将清除已配置令牌';
+
+  @override
+  String get desktopRelaySaveFailed => '没能保存中继配置，请稍后再试';
+
+  @override
+  String get desktopJoinRelayTokenBody => '该链接指向的中继需要访问令牌，请输入后继续加入。';
+
+  @override
+  String get desktopJoinRelayAuthFailed => '中继访问令牌无效，没能加入';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => '可选';
+
+  @override
+  String get desktopRemoteAccountHint => '用同一账号跨网连多台电脑，也支持自建服务端';
+
+  @override
+  String get desktopRemoteHostOnline => '主机已上线';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => '配对主机模式';
+
+  @override
+  String get desktopRemoteHostOnlyHint => '当前通过手机扫码配对上线，手机可远程连接此电脑；完整账号登录后可加入其他主机的蜂巢';
+
+  @override
+  String get desktopRemoteServerLabel => '服务器地址';
+
+  @override
+  String get desktopRemoteServerApply => '应用';
+
+  @override
+  String get desktopRemoteInvalidServer => '请输入有效的 https:// 服务器地址（仅本机或局域网允许 http://）';
+
+  @override
+  String get desktopRemoteOAuthWaiting => '请在浏览器中完成授权登录…';
+
+  @override
+  String get desktopRemotePairStart => '手机扫码配对';
+
+  @override
+  String get desktopRemotePairQrHint => '用手机版 DSH Go 扫一扫，输入手机上显示的 8 位验证码完成绑定';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return '已由「$name」扫码';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => '输入 8 位验证码';
+
+  @override
+  String get desktopRemotePairConfirm => '确认绑定';
+
+  @override
+  String get desktopRemotePasswordLogin => '邮箱密码登录';
+
+  @override
+  String get desktopRemote2faHint => '请输入两步验证码';
+
+  @override
+  String get desktopRemote2faSubmit => '验证并登录';
+
+  @override
+  String get desktopRemoteSiblingHosts => '同账号的其他主机';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => '暂无其他主机，点刷新获取最新列表';
+
+  @override
+  String get desktopRemoteJoinHive => '加入蜂巢';
+
+  @override
+  String get desktopRemoteDisconnectHive => '断开';
+
+  @override
+  String get desktopRemoteInHive => '已加入蜂巢';
+
+  @override
+  String get desktopRemoteActionFailed => '操作没能完成，请稍后重试';
+
+  @override
+  String get desktopRemoteCollapse => '收起';
+
+  @override
+  String get desktopSshTitle => 'SSH 主机';
+
+  @override
+  String get desktopSshHint => '直连自有服务器，无需中继，也可免装 DSH';
+
+  @override
+  String get desktopSshLeaveHive => '移出蜂巢';
+
+  @override
+  String get desktopSshHiveEnabled => '已启用蜂巢';
+
+  @override
+  String get desktopSshHiveUnverified => '待验证指纹';
+
+  @override
+  String get desktopPairScopeLanOnly => '当前二维码仅限局域网 · 开启右侧「自建中继」或「DSH Remote」即可跨网';
+
+  @override
+  String get desktopPairScopeRelay => '已附带自建中继 · 支持跨网连接';
+
+  @override
+  String get desktopPairScopeLanWithRemote => '二维码仅局域网 · 已通过 DSH Remote 支持跨网';
 
   @override
   String get desktopWindowTrayHardwareRender => '恢复硬件渲染并重启';
@@ -15173,6 +15682,84 @@ class L10nZh extends L10n {
   @override
   String hivePairSshNodeDone(String name) {
     return '已配对 $name';
+  }
+
+  @override
+  String get roomAddMember => '添加成员';
+
+  @override
+  String get roomAddMemberAction => '添加到群';
+
+  @override
+  String get roomNoMembers => '群里还没有成员';
+
+  @override
+  String get roomNoMembersAbout => '添加一位 Agent 即可继续协作';
+
+  @override
+  String get roomSeatConfigure => '配置成员';
+
+  @override
+  String get roomSeatConfigureAbout => '调整昵称、模型、思考深度、工作目录与权限';
+
+  @override
+  String roomSeatConfigureTitle(String name) {
+    return '配置 $name';
+  }
+
+  @override
+  String get roomMemberBackend => '选择 Agent';
+
+  @override
+  String get roomMemberBackendHint => '可重复添加同一个 Agent，每个实例独立对话与配置';
+
+  @override
+  String get roomMemberNameLabel => '成员昵称';
+
+  @override
+  String get roomMemberNameHint => '留空将自动分配昵称';
+
+  @override
+  String get roomMemberNameInvalidAt => '昵称不能包含 @';
+
+  @override
+  String get roomMemberModelCustomHint => '留空跟随默认，或输入模型 ID';
+
+  @override
+  String get roomMemberModelCustom => '自定义模型 ID';
+
+  @override
+  String get roomMemberCwdFollowRoom => '跟随群目录';
+
+  @override
+  String get roomMemberCwdBrowse => '浏览目录';
+
+  @override
+  String get roomMemberCwdPathHint => '留空跟随群目录，或输入路径';
+
+  @override
+  String get roomMemberCwdResetNote => '更改工作目录会为此成员开启新会话，群内讨论记录与上下文会保留。';
+
+  @override
+  String get roomMemberSave => '保存配置';
+
+  @override
+  String get roomMemberRemoveFromDraft => '从列表中移除';
+
+  @override
+  String get hiveNewRoomMembers => '已选成员与配置';
+
+  @override
+  String hiveNewRoomAddAnother(String name) {
+    return '再加一个 $name';
+  }
+
+  @override
+  String get hiveNewRoomTapToConfigure => '点击配置模型、目录与昵称';
+
+  @override
+  String hiveRoomSeatLimitReached(int count) {
+    return '每个群最多 $count 位成员';
   }
 
   @override
@@ -23540,10 +24127,10 @@ class L10nZh extends L10n {
   String get remoteDshMode => '实例管理';
 
   @override
-  String get remoteManaged => '托管启动';
+  String get remoteManaged => '托管 DSH';
 
   @override
-  String get remoteAttachOnly => '只连接';
+  String get remoteAttachOnly => '已有 DSH';
 
   @override
   String get remoteAgentsOnly => '仅 Agent';
@@ -23553,9 +24140,6 @@ class L10nZh extends L10n {
 
   @override
   String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。';
-
-  @override
-  String get remoteAgentsOnlyHelp => '跳过 DSH，仅连接远端 Agent 主机（Antigravity、Codex、Claude、蜂群等），需要 Node 22+。';
 
   @override
   String get remoteAgentsOnlyConnected => '已连接 SSH（仅 Agent）';
@@ -24344,9 +24928,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DSH Remote 一次只连一台主机，切换会断开上一台';
-
-  @override
   String get remoteConnectComputer => '连接电脑或服务器';
 
   @override
@@ -24392,7 +24973,7 @@ class L10nZh extends L10n {
   String get remoteSshHosts => 'SSH 主机';
 
   @override
-  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 DSH';
+  String get remoteSshRequirements => '只需远端开启 SSH；支持仅 Agent（免装 DSH）或完整 DSH';
 
   @override
   String get remoteAddSshHost => '添加 SSH 主机';
@@ -24457,9 +25038,6 @@ class L10nZh extends L10n {
   String get remoteErrRefreshHosts => '没能刷新主机列表';
 
   @override
-  String get remoteSwitchWarning => '一次只连一台主机，切换会断开上一台';
-
-  @override
   String remoteHostOfflineHint(String name) {
     return '「$name」离线中，请在电脑上启动 DSH 后重试';
   }
@@ -24489,7 +25067,7 @@ class L10nZh extends L10n {
   String get remoteRelaySignInTitle => '登录 DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => '无需配置网络，连接端到端加密';
+  String get remoteRelaySignInHelp => '用 DSH Remote 账号跨网同步多台电脑（可选）';
 
   @override
   String get remoteBrowserSignIn => '在浏览器中登录';
@@ -24503,7 +25081,7 @@ class L10nZh extends L10n {
   String get remoteComingSoon => '即将接入';
 
   @override
-  String get remoteSelfHostedEmailSignIn => '自建服务器 · 邮箱登录';
+  String get remoteSelfHostedEmailSignIn => '自建服务端 · 邮箱登录';
 
   @override
   String get remoteBrowserSignInPending => '在浏览器里完成登录…';
@@ -25388,13 +25966,44 @@ class L10nZh extends L10n {
   String get execHostErrUnavailable => '连不上这台电脑';
 
   @override
+  String get remoteSshConnectionMode => '连接方式';
+
+  @override
+  String get remoteSshModeAgentHostHelp => '免装 DSH，只需远端有 Node 22+，自动托管 Agent 并可加入蜂巢';
+
+  @override
+  String get remoteSshAgentHostFooter => '仅需远端已安装 Node 22+，首次连接时自动部署轻量 Agent 主机。';
+
+  @override
+  String get remoteSshJoinHive => '自动加入蜂巢';
+
+  @override
+  String get remoteSshJoinHiveHelp => '打开后无需切换主机，蜂巢里也能直接调度它的 Agent';
+
+  @override
+  String get remoteRemoveHost => '移除主机';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '移除「$name」？';
+  }
+
+  @override
+  String get remoteRemoveHostBody => '将解除当前设备与该主机的连接授权，不影响账号下的其他设备。需要重连时可重新配对或登录。';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return '已移除「$name」';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported => '当前服务器暂不支持直接移除设备，请前往网页控制台管理';
+
+  @override
+  String get remoteOpenConsoleShort => '网页控制台';
+
+  @override
   String get remotePairEntry => '扫码配对电脑';
-
-  @override
-  String get remotePairEntryHint => '扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepSeek）';
-
-  @override
-  String get remotePairAddComputer => '扫码添加电脑';
 
   @override
   String get remotePairTitle => '扫码配对电脑';

@@ -11738,6 +11738,274 @@ class L10nRu extends L10n {
   String get companionHiveHelpersNobody => 'Подключите устройство с агентами, чтобы выбрать их здесь.';
 
   @override
+  String get companionToolHiveLook => 'Проверить Улей';
+
+  @override
+  String get companionToolHiveStart => 'Создать комнату';
+
+  @override
+  String get companionToolHiveSay => 'Сообщение в комнату';
+
+  @override
+  String get companionToolHiveAnswer => 'Передать решение';
+
+  @override
+  String get companionToolHiveStop => 'Остановить комнату';
+
+  @override
+  String get companionToolHiveInvite => 'Пригласить в комнату';
+
+  @override
+  String get companionToolHiveKick => 'Удалить участника';
+
+  @override
+  String get companionToolHiveConfig => 'Настроить участника';
+
+  @override
+  String get companionToolHiveTask => 'Задача комнаты';
+
+  @override
+  String get companionToolHiveDelete => 'Удалить комнату';
+
+  @override
+  String get companionToolRemember => 'Запомнить';
+
+  @override
+  String get companionToolRecall => 'Вспомнить';
+
+  @override
+  String get companionToolForget => 'Забыть';
+
+  @override
+  String get companionToolReminder => 'Напоминание';
+
+  @override
+  String get companionToolPhotos => 'Фото';
+
+  @override
+  String get companionToolMapOpen => 'Открыть карту';
+
+  @override
+  String companionToolHiveLookCounts(int devices, int rooms) {
+    return '$devices устр. · $rooms комн.';
+  }
+
+  @override
+  String companionToolHiveLookFullCounts(int devices, int agents, int rooms) {
+    return '$devices устр. · $agents аг. · $rooms комн.';
+  }
+
+  @override
+  String get companionToolBadgeJoined => '+ В комнате';
+
+  @override
+  String get companionToolBadgeRemoved => '- Удалён';
+
+  @override
+  String get companionToolBadgeResetSession => 'Новая сессия';
+
+  @override
+  String get companionToolBadgeTaskCreated => 'Новая задача';
+
+  @override
+  String get companionToolBadgeTaskAssigned => 'Назначена';
+
+  @override
+  String get companionToolBadgeWatching => 'Следит';
+
+  @override
+  String get companionToolBadgeUnwatched => 'Не следит';
+
+  @override
+  String get companionToolBadgeDefault => 'По умолчанию';
+
+  @override
+  String get companionToolBadgeStopped => 'Все участники остановлены';
+
+  @override
+  String get companionToolBadgeDeleted => 'Комната удалена';
+
+  @override
+  String get companionToolOpenRoom => 'Открыть комнату';
+
+  @override
+  String companionToolCatHive(int count) {
+    return 'Улей: $count';
+  }
+
+  @override
+  String companionToolCatMemory(int count) {
+    return 'Память: $count';
+  }
+
+  @override
+  String companionToolCatDevice(int count) {
+    return 'Устройство: $count';
+  }
+
+  @override
+  String companionToolCatHost(int count) {
+    return 'Хост: $count';
+  }
+
+  @override
+  String companionToolFailedCount(int count) {
+    return 'Ошибок: $count';
+  }
+
+  @override
+  String get companionToolNeedsApproval => 'Ждёт подтверждения';
+
+  @override
+  String get companionToolFieldRoom => 'Комната';
+
+  @override
+  String get companionToolFieldMember => 'Участник';
+
+  @override
+  String get companionToolFieldMembers => 'Участники';
+
+  @override
+  String get companionToolFieldDevice => 'Устройство';
+
+  @override
+  String get companionToolFieldModel => 'Модель';
+
+  @override
+  String get companionToolFieldEffort => 'Глубина';
+
+  @override
+  String get companionToolFieldCwd => 'Папка';
+
+  @override
+  String get companionToolFieldMode => 'Права';
+
+  @override
+  String get companionToolFieldTask => 'Задача';
+
+  @override
+  String get companionToolFieldMessage => 'Текст';
+
+  @override
+  String get companionToolFieldReset => 'Сессия';
+
+  @override
+  String get companionToolFieldCandidates => 'Совпадения';
+
+  @override
+  String get companionHiveModeSplit => 'Раздельно';
+
+  @override
+  String get companionHiveModeEach => 'Каждый';
+
+  @override
+  String get companionHiveStateWorking => 'В работе';
+
+  @override
+  String get companionHiveStateDecide => 'Решение';
+
+  @override
+  String get companionHiveStateApprove => 'Доступ';
+
+  @override
+  String get companionHiveStatePaused => 'Пауза';
+
+  @override
+  String get companionHiveStateDone => 'Готово';
+
+  @override
+  String get companionHiveStateIdle => 'Ожидает';
+
+  @override
+  String get companionHiveActionEnter => 'Открыть';
+
+  @override
+  String get companionHiveActionStop => 'Стоп';
+
+  @override
+  String get companionHiveActionResume => 'Продолжить';
+
+  @override
+  String get companionHiveResumePrompt => 'Продолжайте работу.';
+
+  @override
+  String get companionHiveWatchOn => 'Следит';
+
+  @override
+  String get companionHiveWatchOff => 'Следить';
+
+  @override
+  String get companionHiveActionReport => 'Спросить статус';
+
+  @override
+  String companionHiveAskStatusPrompt(String room) {
+    return 'Расскажи, как дела в комнате «$room»';
+  }
+
+  @override
+  String companionHiveMoreRooms(int count) {
+    return '+$count ещё';
+  }
+
+  @override
+  String get companionHiveAddMember => 'Добавить';
+
+  @override
+  String get companionHiveHubTitle => 'Центр управления Ульем';
+
+  @override
+  String get companionHiveAutoApprove => 'Без подтверждений';
+
+  @override
+  String get companionHiveAutoApproveOnHint =>
+      'Вкл.: компаньон может управлять участниками, правами и комнатами без запроса.';
+
+  @override
+  String get companionHiveAutoApproveOffHint =>
+      'Перед удалением участника, комнаты или выдачей полного доступа спросит вас.';
+
+  @override
+  String get companionHiveHubDevices => 'Устройства и нагрузка';
+
+  @override
+  String get companionHiveHubNewRoom => 'Новая комната';
+
+  @override
+  String get companionHiveHubRooms => 'Активные и отслеживаемые';
+
+  @override
+  String get companionHiveHubEmpty => 'Активных комнат пока нет';
+
+  @override
+  String get companionHiveHubEmptySub => 'Соберите агентов в комнату или просто скажите компаньону, что нужно сделать.';
+
+  @override
+  String companionHiveHubDeviceLoad(int agents, int busy) {
+    return '$agents в сети · $busy занято';
+  }
+
+  @override
+  String companionHiveHubDeviceIdle(int agents) {
+    return '$agents в сети · свободно';
+  }
+
+  @override
+  String get companionHiveHubDeviceOffline => 'Не в сети';
+
+  @override
+  String get companionHiveHubOpenMap => 'Открыть карту Улья';
+
+  @override
+  String companionHiveBadgeLabel(int rooms) {
+    return 'Улей, активных комнат: $rooms';
+  }
+
+  @override
+  String companionHiveBadgeAttention(int count) {
+    return 'Улей, ждёт внимания: $count';
+  }
+
+  @override
   String get computerThisComputer => 'Этот компьютер';
 
   @override
@@ -11785,7 +12053,7 @@ class L10nRu extends L10n {
       'Для компьютера с DSH Go для ПК просто отсканируйте его QR-код сопряжения — без аккаунта и SSH.';
 
   @override
-  String get computerPairEntry => 'Сопрячь компьютер по QR';
+  String get computerPairEntry => 'Сканировать QR для подключения компьютера';
 
   @override
   String get computerPairSubtitle => 'Отсканируйте QR-код в DSH Go на компьютере или вставьте ссылку сопряжения';
@@ -11824,6 +12092,83 @@ class L10nRu extends L10n {
 
   @override
   String get computerRename => 'Название';
+
+  @override
+  String get computerScanConnectSubtitle => 'Автоматически распознаёт QR-коды DSH Go для ПК и DSH Remote';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return 'Ретранслятор отклонил токен доступа для $name. Проверьте токен и выполните сопряжение заново.';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return 'Ретранслятор для $name перегружен. Повторите попытку позже.';
+  }
+
+  @override
+  String get computerPairRelay => 'Ретранслятор';
+
+  @override
+  String get computerPairRelayTokenTitle => 'Требуется токен доступа ретранслятора';
+
+  @override
+  String get computerPairRelayTokenBody =>
+      'Этот собственный ретранслятор требует токен доступа. Введите его для продолжения сопряжения — токен хранится только в защищённом хранилище этого устройства.';
+
+  @override
+  String get computerPairRelayTokenHint => 'Введите токен доступа ретранслятора';
+
+  @override
+  String get computerPairRelayTokenSubmit => 'Продолжить сопряжение';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => 'Неверный токен доступа ретранслятора. Проверьте и повторите попытку.';
+
+  @override
+  String get computerPairErrRelayBusy => 'Ретранслятор сейчас перегружен. Повторите попытку чуть позже.';
+
+  @override
+  String get computerPairErrRelayUnreachable =>
+      'Не удаётся подключиться к компьютеру. Убедитесь, что он в сети и ретранслятор доступен.';
+
+  @override
+  String get computerRelayUrlLabel => 'URL своего ретранслятора (необязательно)';
+
+  @override
+  String get computerRelayUrlHelp => 'Пусто — только локальная сеть; без входа и независимо от DSH Remote';
+
+  @override
+  String get computerRelayTokenLabel => 'Токен доступа ретранслятора (необязательно)';
+
+  @override
+  String get computerScopeLanOnly => 'Только LAN';
+
+  @override
+  String get computerScopeCrossNetwork => 'Удалённый доступ';
+
+  @override
+  String get computerScopeRelay => 'Свой ретранслятор';
+
+  @override
+  String get computerPairScope => 'Доступ';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'Этот QR-код работает только в одной локальной сети. Для доступа из других сетей включите «Свой ретранслятор» (без входа) или войдите в DSH Remote в разделе «Устройства» на компьютере.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Подключено к «$name» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере';
+  }
 
   @override
   String get desktopChats => 'Чаты';
@@ -12218,13 +12563,13 @@ class L10nRu extends L10n {
   String get desktopAutoStart => 'Запускать при входе';
 
   @override
-  String get desktopAutoStartHint => 'Запускать свёрнутым в системный трей при входе в Windows';
+  String get desktopAutoStartHint => 'Запускать свёрнутым в системный трей при входе в систему';
 
   @override
   String get desktopReopenWizard => 'Открыть мастер настройки снова';
 
   @override
-  String get desktopReopenWizardHint => 'Повторно проверить локальных агентов, параметры, телефон и брандмауэр';
+  String get desktopReopenWizardHint => 'Повторно проверить локальных агентов, параметры и подключение телефона';
 
   @override
   String get desktopPrefsTitle => 'Настройте приложение под себя';
@@ -12263,7 +12608,8 @@ class L10nRu extends L10n {
   String get desktopPhoneStep2 => 'Нажмите «Сканировать» и наведите камеру на QR-код слева';
 
   @override
-  String get desktopPhoneStep3 => 'Прямое соединение в локальной сети и зашифрованный ретранслятор вне дома';
+  String get desktopPhoneStep3 =>
+      'Мгновенное подключение в одной LAN; для доступа извне включите свой ретранслятор или DSH Remote в «Устройствах»';
 
   @override
   String get desktopFirewallAllowed => 'Входящее правило LAN разрешено';
@@ -12292,6 +12638,183 @@ class L10nRu extends L10n {
   String desktopUpdateReadyPill(String version) {
     return 'Версия $version готова';
   }
+
+  @override
+  String get desktopCrossNetworkSection => 'Между сетями';
+
+  @override
+  String get desktopRelayTitle => 'Свой ретранслятор';
+
+  @override
+  String get desktopRelayNoLoginBadge => 'Без входа';
+
+  @override
+  String get desktopRelayHint => 'Без аккаунта — укажите свой URL ретранслятора для шифрованного доступа между сетями';
+
+  @override
+  String get desktopRelayDeployNote =>
+      'Разворачивается отдельно в Docker или Cloudflare Workers, не зависит от DSH Remote';
+
+  @override
+  String get desktopRelayStatusOff => 'Выкл.';
+
+  @override
+  String get desktopRelayStatusStandby => 'Ожидание';
+
+  @override
+  String get desktopRelayStatusConnecting => 'Подключение…';
+
+  @override
+  String get desktopRelayStatusConnected => 'Подключено';
+
+  @override
+  String get desktopRelayStatusError => 'Ошибка';
+
+  @override
+  String get desktopRelayConfigure => 'Настроить';
+
+  @override
+  String get desktopRelayUrlLabel => 'URL ретранслятора';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl =>
+      'Введите корректный https:// URL ретранслятора (http:// разрешён только для локальных адресов)';
+
+  @override
+  String get desktopRelayTokenLabel => 'Токен доступа (необязательно)';
+
+  @override
+  String get desktopRelayTokenHint => 'Только если ретранслятор требует RELAY_TOKEN';
+
+  @override
+  String get desktopRelayTokenKeepHint => 'Настроен — оставьте пустым, чтобы сохранить';
+
+  @override
+  String get desktopRelayTokenConfigured => 'Токен настроен';
+
+  @override
+  String get desktopRelayTokenClear => 'Очистить токен';
+
+  @override
+  String get desktopRelayTokenWillClear => 'Токен будет удалён после сохранения';
+
+  @override
+  String get desktopRelaySaveFailed => 'Не удалось сохранить настройки ретранслятора. Повторите попытку.';
+
+  @override
+  String get desktopJoinRelayTokenBody =>
+      'Ретранслятор из этой ссылки требует токен доступа. Введите его для продолжения.';
+
+  @override
+  String get desktopJoinRelayAuthFailed => 'Не удалось присоединиться — ретранслятор отклонил токен доступа';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => 'Необязательно';
+
+  @override
+  String get desktopRemoteAccountHint =>
+      'Подключайте несколько компьютеров между сетями под одним аккаунтом или на своём сервере';
+
+  @override
+  String get desktopRemoteHostOnline => 'Хост в сети';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => 'Режим привязанного хоста';
+
+  @override
+  String get desktopRemoteHostOnlyHint =>
+      'В сети через QR-сопряжение с телефоном. Войдите в аккаунт, чтобы подключать другие хосты в Улей.';
+
+  @override
+  String get desktopRemoteServerLabel => 'Адрес сервера';
+
+  @override
+  String get desktopRemoteServerApply => 'Применить';
+
+  @override
+  String get desktopRemoteInvalidServer =>
+      'Введите корректный https:// адрес сервера (http:// разрешён только для локальных адресов)';
+
+  @override
+  String get desktopRemoteOAuthWaiting => 'Завершите вход в браузере…';
+
+  @override
+  String get desktopRemotePairStart => 'Привязать по QR с телефона';
+
+  @override
+  String get desktopRemotePairQrHint => 'Отсканируйте в DSH Go на телефоне и введите показанный 8-значный код';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return 'Отсканировано: «$name»';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => 'Введите 8-значный код';
+
+  @override
+  String get desktopRemotePairConfirm => 'Подтвердить привязку';
+
+  @override
+  String get desktopRemotePasswordLogin => 'Почта и пароль';
+
+  @override
+  String get desktopRemote2faHint => 'Введите код двухфакторной аутентификации';
+
+  @override
+  String get desktopRemote2faSubmit => 'Подтвердить и войти';
+
+  @override
+  String get desktopRemoteSiblingHosts => 'Другие хосты этого аккаунта';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => 'Других хостов пока нет — нажмите «Обновить»';
+
+  @override
+  String get desktopRemoteJoinHive => 'В Улей';
+
+  @override
+  String get desktopRemoteDisconnectHive => 'Отключить';
+
+  @override
+  String get desktopRemoteInHive => 'В Улье';
+
+  @override
+  String get desktopRemoteActionFailed => 'Не удалось выполнить действие. Повторите попытку.';
+
+  @override
+  String get desktopRemoteCollapse => 'Скрыть';
+
+  @override
+  String get desktopSshTitle => 'SSH-хосты';
+
+  @override
+  String get desktopSshHint => 'Прямое подключение к своим серверам — без ретранслятора и без установки DSH';
+
+  @override
+  String get desktopSshLeaveHive => 'Из Улья';
+
+  @override
+  String get desktopSshHiveEnabled => 'Улей включён';
+
+  @override
+  String get desktopSshHiveUnverified => 'Отпечаток не подтверждён';
+
+  @override
+  String get desktopPairScopeLanOnly =>
+      'QR только для LAN · Включите справа «Свой ретранслятор» или DSH Remote для доступа извне';
+
+  @override
+  String get desktopPairScopeRelay => 'Со своим ретранслятором · Доступ из других сетей';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'QR для LAN · Удалённый доступ работает через DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Вернуть аппаратный рендеринг и перезапустить';
@@ -16577,6 +17100,85 @@ class L10nRu extends L10n {
   @override
   String hivePairSshNodeDone(String name) {
     return 'Связано: $name';
+  }
+
+  @override
+  String get roomAddMember => 'Добавить участника';
+
+  @override
+  String get roomAddMemberAction => 'Добавить в комнату';
+
+  @override
+  String get roomNoMembers => 'В комнате пока нет участников';
+
+  @override
+  String get roomNoMembersAbout => 'Добавьте агента, чтобы продолжить совместную работу';
+
+  @override
+  String get roomSeatConfigure => 'Настроить участника';
+
+  @override
+  String get roomSeatConfigureAbout => 'Изменить имя, модель, глубину рассуждений, папку и права';
+
+  @override
+  String roomSeatConfigureTitle(String name) {
+    return 'Настройка: $name';
+  }
+
+  @override
+  String get roomMemberBackend => 'Агент';
+
+  @override
+  String get roomMemberBackendHint => 'Можно добавить несколько экземпляров одного агента с разными настройками';
+
+  @override
+  String get roomMemberNameLabel => 'Имя участника';
+
+  @override
+  String get roomMemberNameHint => 'Оставьте пустым для автоимени';
+
+  @override
+  String get roomMemberNameInvalidAt => 'Имя не должно содержать @';
+
+  @override
+  String get roomMemberModelCustomHint => 'Оставьте пустым или введите ID модели';
+
+  @override
+  String get roomMemberModelCustom => 'Свой ID модели';
+
+  @override
+  String get roomMemberCwdFollowRoom => 'Как в комнате';
+
+  @override
+  String get roomMemberCwdBrowse => 'Выбрать папку';
+
+  @override
+  String get roomMemberCwdPathHint => 'Пусто — папка комнаты, или введите путь';
+
+  @override
+  String get roomMemberCwdResetNote =>
+      'Смена рабочей папки откроет для участника новую сессию, сохранив контекст комнаты.';
+
+  @override
+  String get roomMemberSave => 'Сохранить';
+
+  @override
+  String get roomMemberRemoveFromDraft => 'Убрать из списка';
+
+  @override
+  String get hiveNewRoomMembers => 'Участники и настройки';
+
+  @override
+  String hiveNewRoomAddAnother(String name) {
+    return 'Добавить ещё $name';
+  }
+
+  @override
+  String get hiveNewRoomTapToConfigure => 'Нажмите, чтобы настроить модель, папку или имя';
+
+  @override
+  String hiveRoomSeatLimitReached(int count) {
+    return 'До $count участников в комнате';
   }
 
   @override
@@ -25775,10 +26377,10 @@ class L10nRu extends L10n {
   String get remoteDshMode => 'Управление экземпляром';
 
   @override
-  String get remoteManaged => 'Запуск';
+  String get remoteManaged => 'Управляемый DSH';
 
   @override
-  String get remoteAttachOnly => 'Подключение';
+  String get remoteAttachOnly => 'Готовый DSH';
 
   @override
   String get remoteAgentsOnly => 'Агенты';
@@ -25790,10 +26392,6 @@ class L10nRu extends L10n {
   @override
   String get remoteAttachOnlyHelp =>
       'Только перенаправляет трафик на заданный порт 127.0.0.1 на сервере — не запускает, не останавливает и не перезапускает DSH.';
-
-  @override
-  String get remoteAgentsOnlyHelp =>
-      'Пропускает DSH и использует только удалённый хост агентов (Antigravity, Codex, Claude, Hive и др.). Требуется Node 22+.';
 
   @override
   String get remoteAgentsOnlyConnected => 'Подключено по SSH (только Agent)';
@@ -26668,10 +27266,6 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning =>
-      'DSH Remote подключается к одному хосту за раз. Переключение отключит предыдущий.';
-
-  @override
   String get remoteConnectComputer => 'Подключить компьютер или сервер';
 
   @override
@@ -26718,7 +27312,8 @@ class L10nRu extends L10n {
   String get remoteSshHosts => 'SSH-хосты';
 
   @override
-  String get remoteSshRequirements => 'На хосте должен быть включён SSH и установлен DSH';
+  String get remoteSshRequirements =>
+      'Достаточно SSH на хосте — поддерживается режим «Только агенты» (без DSH) или полный DSH';
 
   @override
   String get remoteAddSshHost => 'Добавить SSH-хост';
@@ -26783,10 +27378,6 @@ class L10nRu extends L10n {
   String get remoteErrRefreshHosts => 'Не удалось обновить список хостов';
 
   @override
-  String get remoteSwitchWarning =>
-      'Подключение возможно только к одному хосту за раз. Переключение отключит предыдущий.';
-
-  @override
   String remoteHostOfflineHint(String name) {
     return '«$name» не в сети. Запустите DSH на этом компьютере и попробуйте снова.';
   }
@@ -26817,7 +27408,8 @@ class L10nRu extends L10n {
   String get remoteRelaySignInTitle => 'Вход в DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => 'Без настройки сети. Сквозное шифрование.';
+  String get remoteRelaySignInHelp =>
+      'Синхронизация нескольких компьютеров между сетями через аккаунт DSH Remote (необязательно)';
 
   @override
   String get remoteBrowserSignIn => 'Войти в браузере';
@@ -27850,14 +28442,48 @@ class L10nRu extends L10n {
   String get execHostErrUnavailable => 'Не удаётся связаться с этим компьютером';
 
   @override
+  String get remoteSshConnectionMode => 'Режим подключения';
+
+  @override
+  String get remoteSshModeAgentHostHelp =>
+      'Без установки DSH — нужен только Node 22+ на хосте; автоматически управляет агентами и может войти в Улей';
+
+  @override
+  String get remoteSshAgentHostFooter =>
+      'Достаточно Node 22+ на хосте — лёгкий хост агентов развернётся при первом подключении.';
+
+  @override
+  String get remoteSshJoinHive => 'Автоматически входить в Улей';
+
+  @override
+  String get remoteSshJoinHiveHelp => 'Позволяет вызывать агентов этого хоста прямо в Улье без переключения хоста';
+
+  @override
+  String get remoteRemoveHost => 'Удалить хост';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'Это отзовёт авторизацию между этим устройством и хостом, не затрагивая другие устройства аккаунта. Позже можно снова выполнить сопряжение или вход.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Хост «$name» удалён';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'Этот сервер пока не поддерживает прямое удаление хостов. Управляйте ими в веб-консоли.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Веб-консоль';
+
+  @override
   String get remotePairEntry => 'Сопрячь компьютер по QR';
-
-  @override
-  String get remotePairEntryHint =>
-      'Отсканируйте QR-код в плагине Remote на компьютере. Аккаунт Remote не нужен (сначала войдите в DeepSeek).';
-
-  @override
-  String get remotePairAddComputer => 'Добавить компьютер по QR';
 
   @override
   String get remotePairTitle => 'Сопряжение с компьютером';

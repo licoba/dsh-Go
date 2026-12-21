@@ -11252,6 +11252,275 @@ class L10nEn extends L10n {
   String get companionHiveHelpersNobody => 'Connect a device that has agents to pick from them here.';
 
   @override
+  String get companionToolHiveLook => 'Check Hive';
+
+  @override
+  String get companionToolHiveStart => 'Start Hive room';
+
+  @override
+  String get companionToolHiveSay => 'Message room';
+
+  @override
+  String get companionToolHiveAnswer => 'Deliver decision';
+
+  @override
+  String get companionToolHiveStop => 'Stop room';
+
+  @override
+  String get companionToolHiveInvite => 'Invite to room';
+
+  @override
+  String get companionToolHiveKick => 'Remove member';
+
+  @override
+  String get companionToolHiveConfig => 'Configure member';
+
+  @override
+  String get companionToolHiveTask => 'Manage room task';
+
+  @override
+  String get companionToolHiveDelete => 'Delete room';
+
+  @override
+  String get companionToolRemember => 'Remember';
+
+  @override
+  String get companionToolRecall => 'Recall memory';
+
+  @override
+  String get companionToolForget => 'Forget memory';
+
+  @override
+  String get companionToolReminder => 'Set reminder';
+
+  @override
+  String get companionToolPhotos => 'View photos';
+
+  @override
+  String get companionToolMapOpen => 'Open map';
+
+  @override
+  String companionToolHiveLookCounts(int devices, int rooms) {
+    return '$devices devices · $rooms rooms';
+  }
+
+  @override
+  String companionToolHiveLookFullCounts(int devices, int agents, int rooms) {
+    return '$devices devices · $agents agents · $rooms rooms';
+  }
+
+  @override
+  String get companionToolBadgeJoined => '+ Joined';
+
+  @override
+  String get companionToolBadgeRemoved => '- Removed';
+
+  @override
+  String get companionToolBadgeResetSession => 'Fresh session';
+
+  @override
+  String get companionToolBadgeTaskCreated => 'New task';
+
+  @override
+  String get companionToolBadgeTaskAssigned => 'Assigned';
+
+  @override
+  String get companionToolBadgeWatching => 'Watching';
+
+  @override
+  String get companionToolBadgeUnwatched => 'Unwatched';
+
+  @override
+  String get companionToolBadgeDefault => 'Default';
+
+  @override
+  String get companionToolBadgeStopped => 'All members stopped';
+
+  @override
+  String get companionToolBadgeDeleted => 'Room deleted';
+
+  @override
+  String get companionToolOpenRoom => 'Open room';
+
+  @override
+  String companionToolCatHive(int count) {
+    return '$count Hive';
+  }
+
+  @override
+  String companionToolCatMemory(int count) {
+    return '$count memory';
+  }
+
+  @override
+  String companionToolCatDevice(int count) {
+    return '$count device';
+  }
+
+  @override
+  String companionToolCatHost(int count) {
+    return '$count host';
+  }
+
+  @override
+  String companionToolFailedCount(int count) {
+    return '$count failed';
+  }
+
+  @override
+  String get companionToolNeedsApproval => 'Needs your approval';
+
+  @override
+  String get companionToolFieldRoom => 'Room';
+
+  @override
+  String get companionToolFieldMember => 'Member';
+
+  @override
+  String get companionToolFieldMembers => 'Members';
+
+  @override
+  String get companionToolFieldDevice => 'Device';
+
+  @override
+  String get companionToolFieldModel => 'Model';
+
+  @override
+  String get companionToolFieldEffort => 'Reasoning';
+
+  @override
+  String get companionToolFieldCwd => 'Workspace';
+
+  @override
+  String get companionToolFieldMode => 'Permission';
+
+  @override
+  String get companionToolFieldTask => 'Task';
+
+  @override
+  String get companionToolFieldMessage => 'Message';
+
+  @override
+  String get companionToolFieldReset => 'Session';
+
+  @override
+  String get companionToolFieldCandidates => 'Matches';
+
+  @override
+  String get companionHiveModeSplit => 'Split';
+
+  @override
+  String get companionHiveModeEach => 'Each';
+
+  @override
+  String get companionHiveStateWorking => 'Working';
+
+  @override
+  String get companionHiveStateDecide => 'Decision';
+
+  @override
+  String get companionHiveStateApprove => 'Approval';
+
+  @override
+  String get companionHiveStatePaused => 'Paused';
+
+  @override
+  String get companionHiveStateDone => 'Done';
+
+  @override
+  String get companionHiveStateIdle => 'Idle';
+
+  @override
+  String get companionHiveActionEnter => 'Open';
+
+  @override
+  String get companionHiveActionStop => 'Stop';
+
+  @override
+  String get companionHiveActionResume => 'Resume';
+
+  @override
+  String get companionHiveResumePrompt => 'Please continue where you left off.';
+
+  @override
+  String get companionHiveWatchOn => 'Watching';
+
+  @override
+  String get companionHiveWatchOff => 'Watch';
+
+  @override
+  String get companionHiveActionReport => 'Ask update';
+
+  @override
+  String companionHiveAskStatusPrompt(String room) {
+    return 'Give me an update on “$room”.';
+  }
+
+  @override
+  String companionHiveMoreRooms(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get companionHiveAddMember => 'Add';
+
+  @override
+  String get companionHiveHubTitle => 'Hive Command Center';
+
+  @override
+  String get companionHiveAutoApprove => 'Auto-approve';
+
+  @override
+  String get companionHiveAutoApproveOnHint =>
+      'On: Companion can add/remove members, elevate permissions, and delete rooms directly.';
+
+  @override
+  String get companionHiveAutoApproveOffHint =>
+      'High-impact actions (kick, delete, full-access) ask for your confirmation first.';
+
+  @override
+  String get companionHiveHubDevices => 'Devices & Agent Load';
+
+  @override
+  String get companionHiveHubNewRoom => 'New room';
+
+  @override
+  String get companionHiveHubRooms => 'Active & Watched Rooms';
+
+  @override
+  String get companionHiveHubEmpty => 'No active Hive rooms yet';
+
+  @override
+  String get companionHiveHubEmptySub =>
+      'Start a room for agents to work together, or just tell Companion what you need.';
+
+  @override
+  String companionHiveHubDeviceLoad(int agents, int busy) {
+    return '$agents online · $busy busy';
+  }
+
+  @override
+  String companionHiveHubDeviceIdle(int agents) {
+    return '$agents online · idle';
+  }
+
+  @override
+  String get companionHiveHubDeviceOffline => 'Offline';
+
+  @override
+  String get companionHiveHubOpenMap => 'Open full Hive map';
+
+  @override
+  String companionHiveBadgeLabel(int rooms) {
+    return 'Hive, $rooms active rooms';
+  }
+
+  @override
+  String companionHiveBadgeAttention(int count) {
+    return 'Hive, $count awaiting you';
+  }
+
+  @override
   String get computerThisComputer => 'This computer';
 
   @override
@@ -11299,7 +11568,7 @@ class L10nEn extends L10n {
       'Computers with DSH Go for desktop: scan the pairing code it shows. No account or SSH needed.';
 
   @override
-  String get computerPairEntry => 'Pair a computer by scanning';
+  String get computerPairEntry => 'Scan QR to connect computer';
 
   @override
   String get computerPairSubtitle => 'Scan the code DSH Go shows on the computer, or paste its pairing link';
@@ -11338,6 +11607,83 @@ class L10nEn extends L10n {
 
   @override
   String get computerRename => 'Name';
+
+  @override
+  String get computerScanConnectSubtitle => 'Automatically detects DSH Go desktop & DSH Remote QR codes';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return 'The relay rejected the access token for $name. Check the token and pair again.';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return 'The relay for $name is busy. Try again shortly.';
+  }
+
+  @override
+  String get computerPairRelay => 'Relay';
+
+  @override
+  String get computerPairRelayTokenTitle => 'Relay access token required';
+
+  @override
+  String get computerPairRelayTokenBody =>
+      'This self-hosted relay requires an access token. Enter it to continue pairing; it is stored only in this device\'s secure storage.';
+
+  @override
+  String get computerPairRelayTokenHint => 'Enter relay access token';
+
+  @override
+  String get computerPairRelayTokenSubmit => 'Continue pairing';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => 'Invalid relay access token. Check it and try again.';
+
+  @override
+  String get computerPairErrRelayBusy => 'The relay is currently busy. Please try again shortly.';
+
+  @override
+  String get computerPairErrRelayUnreachable =>
+      'Cannot reach this computer. Make sure it is online and the relay is reachable.';
+
+  @override
+  String get computerRelayUrlLabel => 'Self-hosted relay URL (optional)';
+
+  @override
+  String get computerRelayUrlHelp => 'Leave blank for LAN only — no sign-in, independent of DSH Remote';
+
+  @override
+  String get computerRelayTokenLabel => 'Relay access token (optional)';
+
+  @override
+  String get computerScopeLanOnly => 'LAN only';
+
+  @override
+  String get computerScopeCrossNetwork => 'Cross-network';
+
+  @override
+  String get computerScopeRelay => 'Self-hosted relay';
+
+  @override
+  String get computerPairScope => 'Scope';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'This QR code works on the same LAN only. For cellular or remote access, enable Self-hosted relay (no login) or sign in to DSH Remote under Devices on your computer.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'Connects directly on the same LAN and switches automatically to your encrypted self-hosted relay away from home.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Computers marked LAN only need the same Wi-Fi as this phone. For remote access, enable Self-hosted relay (no login) or DSH Remote under Devices on your computer, or edit the relay URL on the right.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Connected to “$name” (LAN only) · Enable Self-hosted relay or DSH Remote on the computer for remote access';
+  }
 
   @override
   String get desktopChats => 'Chats';
@@ -11722,14 +12068,13 @@ class L10nEn extends L10n {
   String get desktopAutoStart => 'Start on sign-in';
 
   @override
-  String get desktopAutoStartHint => 'Launch minimized to the system tray at Windows sign-in so this host stays ready';
+  String get desktopAutoStartHint => 'Launch minimized to the system tray at sign-in so this host stays ready';
 
   @override
   String get desktopReopenWizard => 'Reopen setup wizard';
 
   @override
-  String get desktopReopenWizardHint =>
-      'Walk through local agents, preferences, phone pairing, and firewall setup again';
+  String get desktopReopenWizardHint => 'Walk through local agents, preferences, and phone pairing again';
 
   @override
   String get desktopPrefsTitle => 'Tailor the desktop to your workflow';
@@ -11769,7 +12114,8 @@ class L10nEn extends L10n {
   String get desktopPhoneStep2 => 'Tap Scan and point the camera at the QR code';
 
   @override
-  String get desktopPhoneStep3 => 'Connects directly on LAN and falls back to encrypted relay away from home';
+  String get desktopPhoneStep3 =>
+      'Instant connection on the same LAN; enable Self-hosted relay or DSH Remote under Devices for remote access';
 
   @override
   String get desktopFirewallAllowed => 'LAN inbound rule is allowed';
@@ -11798,6 +12144,183 @@ class L10nEn extends L10n {
   String desktopUpdateReadyPill(String version) {
     return 'Update $version ready';
   }
+
+  @override
+  String get desktopCrossNetworkSection => 'Cross-network';
+
+  @override
+  String get desktopRelayTitle => 'Self-hosted relay';
+
+  @override
+  String get desktopRelayNoLoginBadge => 'No sign-in';
+
+  @override
+  String get desktopRelayHint => 'No account needed — enter your relay URL for encrypted cross-network access';
+
+  @override
+  String get desktopRelayDeployNote =>
+      'Deploy standalone with Docker or Cloudflare Workers — independent of DSH Remote';
+
+  @override
+  String get desktopRelayStatusOff => 'Off';
+
+  @override
+  String get desktopRelayStatusStandby => 'Standby';
+
+  @override
+  String get desktopRelayStatusConnecting => 'Connecting…';
+
+  @override
+  String get desktopRelayStatusConnected => 'Connected';
+
+  @override
+  String get desktopRelayStatusError => 'Error';
+
+  @override
+  String get desktopRelayConfigure => 'Configure';
+
+  @override
+  String get desktopRelayUrlLabel => 'Relay URL';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl =>
+      'Enter a valid https:// relay URL (http:// is allowed only for local/private hosts)';
+
+  @override
+  String get desktopRelayTokenLabel => 'Access token (optional)';
+
+  @override
+  String get desktopRelayTokenHint => 'Only if the relay requires RELAY_TOKEN';
+
+  @override
+  String get desktopRelayTokenKeepHint => 'Configured — leave blank to keep';
+
+  @override
+  String get desktopRelayTokenConfigured => 'Token configured';
+
+  @override
+  String get desktopRelayTokenClear => 'Clear token';
+
+  @override
+  String get desktopRelayTokenWillClear => 'Token will be cleared on save';
+
+  @override
+  String get desktopRelaySaveFailed => 'Couldn\'t save relay settings. Please try again.';
+
+  @override
+  String get desktopJoinRelayTokenBody =>
+      'The relay in this link requires an access token. Enter it to continue joining.';
+
+  @override
+  String get desktopJoinRelayAuthFailed => 'Couldn\'t join; the relay access token was rejected';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => 'Optional';
+
+  @override
+  String get desktopRemoteAccountHint =>
+      'Connect multiple computers across networks with one account, or use a self-hosted server';
+
+  @override
+  String get desktopRemoteHostOnline => 'Host online';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => 'Paired host mode';
+
+  @override
+  String get desktopRemoteHostOnlyHint =>
+      'Online via phone QR pairing; phones can connect remotely. Sign in with an account to join sibling hosts’ Hive.';
+
+  @override
+  String get desktopRemoteServerLabel => 'Server URL';
+
+  @override
+  String get desktopRemoteServerApply => 'Apply';
+
+  @override
+  String get desktopRemoteInvalidServer =>
+      'Enter a valid https:// server URL (http:// is allowed only for local/private hosts)';
+
+  @override
+  String get desktopRemoteOAuthWaiting => 'Finish signing in in your browser…';
+
+  @override
+  String get desktopRemotePairStart => 'Pair with phone QR';
+
+  @override
+  String get desktopRemotePairQrHint => 'Scan with DSH Go on your phone, then enter the 8-digit code shown there';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return 'Scanned by “$name”';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => 'Enter 8-digit code';
+
+  @override
+  String get desktopRemotePairConfirm => 'Confirm pairing';
+
+  @override
+  String get desktopRemotePasswordLogin => 'Email & password';
+
+  @override
+  String get desktopRemote2faHint => 'Enter your two-factor code';
+
+  @override
+  String get desktopRemote2faSubmit => 'Verify & sign in';
+
+  @override
+  String get desktopRemoteSiblingHosts => 'Other hosts on this account';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => 'No other hosts yet — click refresh to check';
+
+  @override
+  String get desktopRemoteJoinHive => 'Join Hive';
+
+  @override
+  String get desktopRemoteDisconnectHive => 'Disconnect';
+
+  @override
+  String get desktopRemoteInHive => 'In Hive';
+
+  @override
+  String get desktopRemoteActionFailed => 'Action couldn’t be completed. Try again.';
+
+  @override
+  String get desktopRemoteCollapse => 'Hide';
+
+  @override
+  String get desktopSshTitle => 'SSH hosts';
+
+  @override
+  String get desktopSshHint => 'Connect directly to your own servers — no relay or DSH required';
+
+  @override
+  String get desktopSshLeaveHive => 'Leave Hive';
+
+  @override
+  String get desktopSshHiveEnabled => 'Hive enabled';
+
+  @override
+  String get desktopSshHiveUnverified => 'Fingerprint unverified';
+
+  @override
+  String get desktopPairScopeLanOnly =>
+      'LAN-only QR · Enable Self-hosted relay or DSH Remote on the right for remote access';
+
+  @override
+  String get desktopPairScopeRelay => 'Includes self-hosted relay · Cross-network ready';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'LAN QR · Cross-network active via DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Restore hardware rendering & restart';
@@ -15884,6 +16407,85 @@ class L10nEn extends L10n {
   @override
   String hivePairSshNodeDone(String name) {
     return 'Paired $name';
+  }
+
+  @override
+  String get roomAddMember => 'Add member';
+
+  @override
+  String get roomAddMemberAction => 'Add to room';
+
+  @override
+  String get roomNoMembers => 'No active members';
+
+  @override
+  String get roomNoMembersAbout => 'Add an agent to keep working together';
+
+  @override
+  String get roomSeatConfigure => 'Configure member';
+
+  @override
+  String get roomSeatConfigureAbout => 'Adjust name, model, reasoning effort, workspace, and permissions';
+
+  @override
+  String roomSeatConfigureTitle(String name) {
+    return 'Configure $name';
+  }
+
+  @override
+  String get roomMemberBackend => 'Agent';
+
+  @override
+  String get roomMemberBackendHint => 'You can add multiple instances of the same agent with separate configs';
+
+  @override
+  String get roomMemberNameLabel => 'Display name';
+
+  @override
+  String get roomMemberNameHint => 'Leave blank for an auto name';
+
+  @override
+  String get roomMemberNameInvalidAt => 'Name cannot contain @';
+
+  @override
+  String get roomMemberModelCustomHint => 'Leave blank for default, or enter model ID';
+
+  @override
+  String get roomMemberModelCustom => 'Custom model ID';
+
+  @override
+  String get roomMemberCwdFollowRoom => 'Follow room folder';
+
+  @override
+  String get roomMemberCwdBrowse => 'Browse';
+
+  @override
+  String get roomMemberCwdPathHint => 'Leave blank for room folder, or enter a path';
+
+  @override
+  String get roomMemberCwdResetNote =>
+      'Changing workspace starts a fresh session for this member while keeping room context.';
+
+  @override
+  String get roomMemberSave => 'Save changes';
+
+  @override
+  String get roomMemberRemoveFromDraft => 'Remove from list';
+
+  @override
+  String get hiveNewRoomMembers => 'Members & config';
+
+  @override
+  String hiveNewRoomAddAnother(String name) {
+    return 'Add another $name';
+  }
+
+  @override
+  String get hiveNewRoomTapToConfigure => 'Tap to configure model, folder, or name';
+
+  @override
+  String hiveRoomSeatLimitReached(int count) {
+    return 'Up to $count members per room';
   }
 
   @override
@@ -24624,10 +25226,10 @@ class L10nEn extends L10n {
   String get remoteDshMode => 'Instance management';
 
   @override
-  String get remoteManaged => 'Managed';
+  String get remoteManaged => 'Managed DSH';
 
   @override
-  String get remoteAttachOnly => 'Attach only';
+  String get remoteAttachOnly => 'Existing DSH';
 
   @override
   String get remoteAgentsOnly => 'Agents only';
@@ -24639,10 +25241,6 @@ class L10nEn extends L10n {
   @override
   String get remoteAttachOnlyHelp =>
       'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts DSH.';
-
-  @override
-  String get remoteAgentsOnlyHelp =>
-      'Skip DSH and use the remote agent host only (Antigravity, Codex, Claude, Hive, etc.). Requires Node 22+.';
 
   @override
   String get remoteAgentsOnlyConnected => 'Connected over SSH (agents only)';
@@ -25467,10 +26065,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning =>
-      'DSH Remote connects to one host at a time. Switching disconnects the previous host.';
-
-  @override
   String get remoteConnectComputer => 'Connect a computer or server';
 
   @override
@@ -25517,7 +26111,7 @@ class L10nEn extends L10n {
   String get remoteSshHosts => 'SSH hosts';
 
   @override
-  String get remoteSshRequirements => 'Host needs SSH enabled and DSH installed';
+  String get remoteSshRequirements => 'Requires SSH on the host — supports Agent-only (no DSH) or full DSH';
 
   @override
   String get remoteAddSshHost => 'Add SSH host';
@@ -25582,9 +26176,6 @@ class L10nEn extends L10n {
   String get remoteErrRefreshHosts => 'Couldn’t refresh host list';
 
   @override
-  String get remoteSwitchWarning => 'Connects to one host at a time. Switching disconnects the previous host.';
-
-  @override
   String remoteHostOfflineHint(String name) {
     return '“$name” is offline. Start DSH on that computer and try again.';
   }
@@ -25615,7 +26206,7 @@ class L10nEn extends L10n {
   String get remoteRelaySignInTitle => 'Sign in to DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => 'No network setup. End-to-end encrypted connection.';
+  String get remoteRelaySignInHelp => 'Sync multiple computers across networks with a DSH Remote account (optional)';
 
   @override
   String get remoteBrowserSignIn => 'Sign in in browser';
@@ -26599,14 +27190,48 @@ class L10nEn extends L10n {
   String get execHostErrUnavailable => 'Couldn’t reach this computer';
 
   @override
+  String get remoteSshConnectionMode => 'Connection mode';
+
+  @override
+  String get remoteSshModeAgentHostHelp =>
+      'No DSH needed — requires Node 22+ on the host; manages agents automatically and can join Hive';
+
+  @override
+  String get remoteSshAgentHostFooter =>
+      'Only requires Node 22+ on the host — installs the lightweight agent host on first connect.';
+
+  @override
+  String get remoteSshJoinHive => 'Join Hive automatically';
+
+  @override
+  String get remoteSshJoinHiveHelp => 'Schedule this host’s agents in Hive directly without switching hosts';
+
+  @override
+  String get remoteRemoveHost => 'Remove host';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return 'Remove “$name”?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'This revokes authorization between this device and the host without affecting other devices on your account. You can re-pair or sign in again later.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Removed “$name”';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'This server does not support removing hosts directly yet. Manage it in the web console.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Web console';
+
+  @override
   String get remotePairEntry => 'Pair a computer by scanning';
-
-  @override
-  String get remotePairEntryHint =>
-      'Scan the QR code in your computer’s Remote plugin. No Remote account needed (sign in to DeepSeek first).';
-
-  @override
-  String get remotePairAddComputer => 'Add a computer by scanning';
 
   @override
   String get remotePairTitle => 'Pair a computer';

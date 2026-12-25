@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../share_hosted/hosted_config.dart' show shareHostOrigin;
+import 'public_count_cache.dart';
 import '../update/update_config.dart' show updateRepo;
 
 /// Null until a count has come.
@@ -29,11 +30,12 @@ class GithubStars extends Notifier<int?> {
   Future<void> refresh() async {
     final now = DateTime.now();
     final asked = _asked;
-    if (asked != null && now.difference(asked) < const Duration(minutes: 10)) return;
+    if (asked != null && !now.isBefore(asked) && now.difference(asked) < const Duration(minutes: 10)) return;
     _asked = now;
-    final stars =
-        await _count(Uri.parse('$shareHostOrigin/api/github/stars'), 'stars') ??
-        await _count(Uri.https('api.github.com', '/repos/$updateRepo'), 'stargazers_count');
+    final endpoint = Uri.parse('$shareHostOrigin/api/github/stars');
+    final stars = await publicCount(endpoint, const Duration(hours: 6), () async =>
+        await _count(endpoint, 'stars') ??
+        await _count(Uri.https('api.github.com', '/repos/$updateRepo'), 'stargazers_count'));
     if (stars != null && ref.mounted) state = stars;
   }
 

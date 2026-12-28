@@ -461,7 +461,7 @@ class _RootGateState extends ConsumerState<RootGate> {
               : null);
     if (!loaded) {
       StartupTrace.mark(
-        'waiting: settings $settingsLoaded, engine $runtimeLoaded, setup $prefsLoaded, uiMode $uiModeLoaded',
+        'waiting: settings $settingsLoaded, engine $runtimeLoaded, setup $prefsLoaded',
       );
       child = const _Splash();
     } else {

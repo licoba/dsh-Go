@@ -25,7 +25,6 @@
   "performanceDynamicToolbar": "Movimiento de barra emergente",
   "performanceDynamicToolbarHint": "Transiciones con resorte al desplegar y contraer barras de herramientas",
   "performanceFollowMode": "Seguir el modo de rendimiento",
-  "performanceRemoteHint": "Conéctate a un equipo o servidor para reducir la carga local",
   "performanceRefresh": "Frecuencia de actualización",
   "performanceRefreshMax": "Máxima",
   "performanceRefreshSystem": "Sistema",

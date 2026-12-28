@@ -1,9 +1,7 @@
 import 'dart:async';
 
-import 'package:dsh_remote/dsh_remote.dart' show GatewayPairLink;
 import 'package:flutter/material.dart';
 
-import '../ui/remote/pairing_page.dart';
 import 'link_router.dart';
 
 /// Routes `dshgo://pair?…`, the code a computer shows, to the page that confirms and pairs it.

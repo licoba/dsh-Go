@@ -70,7 +70,6 @@
   "speechCallEnded": "통화가 종료되었어요",
   "speechCallEndPermission": "마이크 권한이 없어요",
   "speechCallEndMicrophone": "마이크가 다른 앱에서 사용 중이거나 열 수 없어요",
-  "speechCallEndNoRecognizerSignedIn": "통화 녹음을 인식할 수 없어요. 현재 연결에서는 로그인한 계정으로 DeepSeek 음성을 결제할 수 없어요(DSH 버전이 오래되었거나 DSH Remote 경유 중).\n\nDeepSeek API 키를 입력하거나 '설정 › 음성'에서 음성 모델을 다운로드해 주세요.",
   "speechCallEndNoRecognizer": "통화에는 음성 인식이 필요해요. DeepSeek 계정에 로그인하거나 API 키를 입력하거나 음성 모델을 다운로드해 주세요.",
   "speechCallEndBackground": "백그라운드로 전환되면 통화가 종료돼요",
   "speechCallEndFailed": "녹음 오류가 발생해 통화가 종료되었어요",

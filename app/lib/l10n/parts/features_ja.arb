@@ -1,7 +1,6 @@
 {
   "featuresCordisSubtitle": "動的プラグイン · エンジン再起動時にクリア",
   "featuresCordisUnavailable": "この接続ではCordisを利用できません",
-  "featuresCordisRemoteUnavailable": "DSH Remote経由では利用できません",
   "featuresCordisReadFailed": "プラグインを読み込めませんでした",
   "featuresCordisEmpty": "動的プラグインはまだありません",
   "featuresCordisEmptyHint": "プラグインを作成するとここに表示されます",
@@ -332,7 +331,6 @@
   "featuresExportTitle": "チャットログをエクスポート",
   "featuresExportSubtitle": "フィードバックやバックアップ用にZIP化",
   "featuresExportUnavailable": "この接続ではエクスポートできません",
-  "featuresExportRemoteHint": "DSH Remote経由ではログを取得できません。PC側のDSH Webからエクスポートしてください",
   "featuresExportShareHint": "不具合報告に添付したり自分に送信できます",
   "featuresExportSaveDownloads": "「ダウンロード」に保存",
   "featuresExportDownloadsHint": "ダウンロード/DSH-Go に保存します",

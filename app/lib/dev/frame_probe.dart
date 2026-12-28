@@ -300,7 +300,6 @@ class _Probe {
       (line) =>
           line.contains('package:dsh_app/') ||
           line.contains('package:dsh_client/') ||
-          line.contains('package:dsh_remote/'),
     );
     final selected = (app.isNotEmpty ? app : useful)
         .take(2)

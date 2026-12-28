@@ -13,7 +13,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../l10n/l10n.dart' show appL10n;
-import '../remote/ssh/agent_host_package.dart';
 import '../state/agent_host_state.dart' show agentHostPackageProvider;
 import '../state/app_info.dart';
 import '../state/connection_state.dart'

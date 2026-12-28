@@ -43,7 +43,7 @@ typealias Listener = SkydiveWebRtcSession.Listener
 
 /**
  * Self-contained Skydive WebRTC session:
- * - Isolated PeerConnectionFactory (never shares flutter_webrtc's mFactory)
+ * - Isolated PeerConnectionFactory (never shares the app's factory)
  * - Strict m=audio (Opus silence, zero mic/focus/BT) -> m=video (passthrough H.264) -> m=application (skydive_v1)
  * - Request a fresh keyframe when capture stalls, without replaying older pixels
  */

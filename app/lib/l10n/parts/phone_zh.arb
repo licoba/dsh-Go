@@ -183,11 +183,6 @@
   "phoneDndConnected": "已连接",
   "phoneDndDeveloperOptionsStep": "开启开发者选项：在「关于手机」连点「版本号」7 次。\n\n小米在「我的设备 → 全部参数与信息」点「OS 版本」，vivo 点「软件版本号」。",
   "phoneDndWirelessDebuggingStep": "连上 Wi‑Fi，在开发者选项（多在「系统」或「其他设置」里）开启「无线调试」。",
-  "phoneDndStartPairingStep": "回到这里点「开始配对」，DSH 会发一条通知。",
-  "phoneDndGetPairingCodeStep": "在「无线调试」点「使用配对码配对设备」，记下 6 位配对码。",
-  "phoneDndEnterPairingCodeStep": "下拉通知栏把配对码填进 DSH 通知，配对后点「连接」。",
-  "phoneDndStartPairing": "开始配对",
-  "phoneDndPairingNotificationSent": "通知已发出，去「无线调试」里拿配对码",
   "phoneDndManualEntry": "手动填写",
   "phoneDndConnect": "连接",
   "phoneDndManualEntryHint": "通知里没有输入框时，用「手动填写」",
@@ -222,7 +217,6 @@
   "phoneControlAdvanced": "更多设置",
   "phoneDndMoreChannels": "更多连接方式（Root / Sui）",
   "phoneDndChangeChannel": "更换连接方式",
-  "phoneDndPairingHelp": "配对帮助 / 手动填写",
   "phoneDndConnectHelp": "连接不上？",
   "phoneDndPairNext": "先在开发者选项开启「无线调试」，再点「开始配对」并按通知填配对码。",
   "phoneControlKeepAliveHint": "防止系统关掉无障碍",
@@ -245,7 +239,6 @@
   "phoneControlRestrictedAfterAttempt": "看起来没开成。侧载的 App 要先「允许受限制的设置」",
   "phoneControlRestrictedHint": "侧载安装的 App 要先「允许受限制的设置」",
   "phoneControlNotifications": "通知",
-  "phoneControlNotificationsPairingHint": "确认、停止和配对码都走通知",
   "phoneControlNotificationsHint": "确认和「停止」按钮要用到",
   "phoneControlAllowed": "已允许",
   "phoneControlTry": "试一下",
@@ -260,7 +253,6 @@
   "phoneControlModuleNotReady": "这个版本里，手机操控模块还没有就绪",
   "phoneControlSafeModeUnavailable": "安全模式下不可用",
   "phoneControlSafeModeHint": "安全模式不加载插件，恢复正常模式后可用",
-  "phoneControlRemoteHost": "当前连的是远程主机",
   "phoneControlCapabilities": "开启后能做什么",
   "phoneControlIntents": "定闹钟、建日程、导航、分享",
   "phoneControlNoExtraPermissions": "不用额外权限",
@@ -535,14 +527,6 @@
       },
       "confirmed": {
         "type": "int"
-      }
-    }
-  },
-  "phoneControlRemoteHint": "「{host}」上的 DSH 操作不了这台手机，切回「本机」后可用",
-  "@phoneControlRemoteHint": {
-    "placeholders": {
-      "host": {
-        "type": "String"
       }
     }
   },
@@ -896,7 +880,6 @@
   "phoneAutoDismissSummary": "等待页面时自动点掉「跳过」「以后再说」「我知道了」等弹窗，省去问模型。",
   "phoneLocalOcrUnknown": "暂时无法读取本机文字识别设置，请刷新后再试。",
   "phoneLocalOcrDisclosure": "识别在本机完成，截图与文字不发给 Google；Google SDK 会收集机型、应用版本与耗时等统计。",
-  "phoneLocalOcrDetails": "默认开启。关闭后不会加载或初始化文字识别 SDK，也不再发起新识别（进行中的可能继续收尾）；Remote 扫码配对仅按需独立初始化共用 SDK，不会开启文字识别。\n\n截图和识别文字可能发给你配置的模型。关闭不会卸载 SDK，也不承诺清除或停发此前已积累的 SDK 统计。",
   "phoneBackgroundParallelTitle": "后台任务上限",
   "phoneBackgroundParallelStatus": "设定上限：{configured} · 可用：{effective} · 已占：{held}",
   "phoneBackgroundParallelDescription": "调低上限不影响运行中的任务；新任务仍需等待应用与主屏空闲。",

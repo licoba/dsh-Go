@@ -35,8 +35,6 @@ import '../../state/workspaces_state.dart';
 import '../../ui/chat/agent/agent_mark.dart';
 import '../../ui/common/scroll_edge_fade.dart';
 import '../../ui/common/status_dot.dart';
-import '../../ui/remote/channels/agent_route_chip.dart';
-import '../../ui/remote/channels/channel_bits.dart' show agentHasChannels;
 import '../../ui/shell/drawer/drawer_actions.dart' show openDrawerViewOptions;
 import '../../ui/shell/drawer/drawer_filter_bar.dart';
 import '../../ui/shell/sessions_drawer.dart';

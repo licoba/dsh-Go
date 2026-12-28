@@ -24,9 +24,5 @@
   "backgroundProtectionTaskUnavailable": "현재 빌드에서는 시스템 연속 작업을 지원하지 않아요. 긴 작업은 앱을 열어두거나 원격 호스트를 사용하는 것이 좋아요.",
   "backgroundProtectionUnavailable": "백그라운드 보호를 지금 사용할 수 없어요. 앱으로 돌아와 다시 시도하거나 긴 작업은 원격 호스트를 사용해 주세요.",
   "backgroundProtectionCleanup": "이전 백그라운드 보호를 정리하고 있어요. 잠시만 기다려 주세요.",
-  "backgroundProtectionUpdateFailed": "백그라운드 보호를 업데이트하지 못했어요. 상태를 확인한 뒤 다시 시도해 주세요.",
-  "remoteBackgroundProtectionTitle": "원격 연결 유지 보호",
-  "remoteBackgroundAudioHint": "백그라운드로 전환될 때 무음을 재생해 연결을 유지해요. 배터리가 약간 더 소모될 수 있으며 시스템이 여전히 연결을 일시 중지할 수 있어요.",
-  "remoteBackgroundLocationHint": "대략적인 위치 정보만 사용해 백그라운드에서 유지해요. 백그라운드 권한이 필요하고 배터리가 약간 더 소모될 수 있으며 좌표는 저장하거나 전송하지 않아요.",
-  "remoteBackgroundLocationPermission": "먼저 백그라운드 위치 권한을 허용한 뒤 켜주세요."
+  "backgroundProtectionUpdateFailed": "백그라운드 보호를 업데이트하지 못했어요. 상태를 확인한 뒤 다시 시도해 주세요."
 }

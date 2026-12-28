@@ -1,5 +1,5 @@
 // Encrypted in-band WebRTC P2P upgrade (`open('p2p')` -> `dsh-gw` DataChannel -> Duplex)
-// and `RTCH` 8 KiB chunking codec matching packages/dsh_remote/lib/src/transport/rtc_chunking.dart
+// and `RTCH` 8 KiB chunking codec matching the former Dart remote client/lib/src/transport/rtc_chunking.dart
 // byte for byte.
 import { Duplex } from 'node:stream';
 import { mergeIceServers, normalizeIceServers } from './rtc.js';

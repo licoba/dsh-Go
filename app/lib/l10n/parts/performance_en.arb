@@ -25,7 +25,6 @@
   "performanceDynamicToolbar": "Dynamic toolbar motion",
   "performanceDynamicToolbarHint": "Spring transitions when toolbars expand and settle",
   "performanceFollowMode": "Follow the performance mode",
-  "performanceRemoteHint": "Connect to a computer or server to reduce work on this phone",
   "performanceRefresh": "Refresh rate",
   "performanceRefreshMax": "Max",
   "performanceRefreshSystem": "System",

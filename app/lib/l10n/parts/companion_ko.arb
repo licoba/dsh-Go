@@ -147,7 +147,6 @@
   "companionMemoryEmpty": "아직 기억해 둔 내용이 없어요",
   "companionMemoryEmptyHint": "나눈 이야기를 천천히 기억해 가요.",
   "companionMemoryUnsupported": "이 호스트는 아직 그녀의 기억을 저장할 수 없어요",
-  "companionMemoryUnsupportedHint": "DSH Remote 중계에서는 지원되지 않거나, 이 호스트의 dsh-go 브리지가 오래되었어요.",
   "companionMemoryLoadFailed": "불러오지 못했어요",
   "companionMemoryRetry": "다시 시도",
   "companionMemoryConflict": "방금 다른 곳에서 변경되어 새로고침했어요",

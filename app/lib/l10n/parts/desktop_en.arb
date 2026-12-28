@@ -176,7 +176,6 @@
   "desktopPhoneStepsTitle": "Pair in three steps",
   "desktopPhoneStep1": "Open DSH Go on your phone and go to Devices",
   "desktopPhoneStep2": "Tap Scan and point the camera at the QR code",
-  "desktopPhoneStep3": "Instant connection on the same LAN; enable Self-hosted relay or DSH Remote under Devices for remote access",
   "desktopFirewallAllowed": "LAN inbound rule is allowed",
   "desktopReadyCardAgents": "Local agents",
   "desktopReadyCardAgentsNone": "Install anytime from Agents",
@@ -189,7 +188,6 @@
   "desktopRelayTitle": "Self-hosted relay",
   "desktopRelayNoLoginBadge": "No sign-in",
   "desktopRelayHint": "No account needed — enter your relay URL for encrypted cross-network access",
-  "desktopRelayDeployNote": "Deploy standalone with Docker or Cloudflare Workers — independent of DSH Remote",
   "desktopRelayStatusOff": "Off",
   "desktopRelayStatusStandby": "Standby",
   "desktopRelayStatusConnecting": "Connecting…",
@@ -208,44 +206,10 @@
   "desktopRelaySaveFailed": "Couldn't save relay settings. Please try again.",
   "desktopJoinRelayTokenBody": "The relay in this link requires an access token. Enter it to continue joining.",
   "desktopJoinRelayAuthFailed": "Couldn't join; the relay access token was rejected",
-  "desktopRemoteAccountTitle": "DSH Remote",
-  "desktopRemoteOptionalBadge": "Optional",
-  "desktopRemoteAccountHint": "Connect multiple computers across networks with one account, or use a self-hosted server",
-  "desktopRemoteHostOnline": "Host online",
-  "desktopRemoteHostOnlyBadge": "Paired host mode",
-  "desktopRemoteHostOnlyHint": "Online via phone QR pairing; phones can connect remotely. Sign in with an account to join sibling hosts’ Hive.",
-  "desktopRemoteServerLabel": "Server URL",
-  "desktopRemoteServerApply": "Apply",
-  "desktopRemoteInvalidServer": "Enter a valid https:// server URL (http:// is allowed only for local/private hosts)",
-  "desktopRemoteOAuthWaiting": "Finish signing in in your browser…",
-  "desktopRemotePairStart": "Pair with phone QR",
-  "desktopRemotePairQrHint": "Scan with DSH Go on your phone, then enter the 8-digit code shown there",
-  "desktopRemotePairClaimedBy": "Scanned by “{name}”",
-  "@desktopRemotePairClaimedBy": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "desktopRemotePairCodeHint": "Enter 8-digit code",
-  "desktopRemotePairConfirm": "Confirm pairing",
-  "desktopRemotePasswordLogin": "Email & password",
-  "desktopRemote2faHint": "Enter your two-factor code",
-  "desktopRemote2faSubmit": "Verify & sign in",
-  "desktopRemoteSiblingHosts": "Other hosts on this account",
-  "desktopRemoteNoSiblingHosts": "No other hosts yet — click refresh to check",
-  "desktopRemoteJoinHive": "Join Hive",
-  "desktopRemoteDisconnectHive": "Disconnect",
-  "desktopRemoteInHive": "In Hive",
-  "desktopRemoteActionFailed": "Action couldn’t be completed. Try again.",
-  "desktopRemoteCollapse": "Hide",
   "desktopSshTitle": "SSH hosts",
   "desktopSshHint": "Connect directly to your own servers — no relay or DSH required",
   "desktopSshLeaveHive": "Leave Hive",
   "desktopSshHiveEnabled": "Hive enabled",
   "desktopSshHiveUnverified": "Fingerprint unverified",
-  "desktopPairScopeLanOnly": "LAN-only QR · Enable Self-hosted relay or DSH Remote on the right for remote access",
-  "desktopPairScopeRelay": "Includes self-hosted relay · Cross-network ready",
-  "desktopPairScopeLanWithRemote": "LAN QR · Cross-network active via DSH Remote"
+  "desktopPairScopeRelay": "Includes self-hosted relay · Cross-network ready"
 }

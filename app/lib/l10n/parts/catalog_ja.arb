@@ -68,7 +68,6 @@
   "catalogGeneralSummary": "表示・送信・ログ送信",
   "catalogAccount": "アカウントと残高",
   "catalogAccountSummary": "ログイン・残高・チャージ",
-  "catalogRemoteSummary": "パソコンやサーバーに接続",
   "catalogPhoneControl": "スマホ操作",
   "catalogPhoneControlSummary": "画面を見て操作を代行",
   "catalogEngine": "ローカルエンジン",

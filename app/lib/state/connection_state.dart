@@ -2,19 +2,10 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:dsh_client/dsh_client.dart';
-import 'package:dsh_remote/dsh_remote.dart' show GatewayException, GatewaySession, RemoteDshClient;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../desktop/dsh_presence.dart' show dshPresenceProvider;
 import '../l10n/l10n.dart';
-import '../remote/computer/computer_link.dart';
-import '../remote/computer/computer_road.dart';
-import '../remote/computer/unified_computer_link.dart';
-import '../remote/link_status.dart';
-import '../remote/network_watch.dart';
-import '../remote/relay/relay_backend.dart';
-import '../remote/ssh/ssh_link.dart';
-import '../remote/ssh/ssh_transport.dart';
 import '../runtime/runtime_bridge.dart';
 import '../runtime/container_paths.dart';
 import 'workspaces_state.dart';
@@ -22,7 +13,6 @@ import '../runtime/runtime_state.dart';
 import '../usage/usage_stats.dart';
 import 'agent_backend_state.dart' show agentBackendChoiceProvider;
 import 'agent_host_state.dart';
-import 'computers_state.dart';
 import 'hosts_state.dart';
 import 'permission_default_repair.dart';
 import 'provider_backend.dart';

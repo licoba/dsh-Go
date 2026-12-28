@@ -9,8 +9,6 @@
   "systemActionsUnavailable": "On, can't connect right now, retrying",
   "systemActionsUnsupported": "Not available in this version",
   "systemActionsToggleFailed": "Couldn't save. Try again",
-  "systemActionsRemoteTitle": "You're connected to a remote host",
-  "systemActionsRemoteHint": "System actions only work in the local engine's chats",
   "systemActionsOnScreenTitle": "Only works with DSH Go on screen",
   "systemActionsOnScreenBody": "The system blocks background apps from running these. After opening another app, the AI pauses until you return to DSH Go.",
   "systemActionsCanTitle": "What it can do",

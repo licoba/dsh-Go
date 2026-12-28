@@ -10,7 +10,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../remote/agent_engine_bar.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../plugins/native/native_model.dart' show NativeAction;
@@ -49,9 +48,6 @@ import '../onboarding/local_install.dart';
 import '../modes/mode_switch.dart';
 import '../plugins/native/native_drawer_seams.dart' show NativeDrawerShortcuts;
 import '../plugins/native/native_taps.dart' show nativeControlKey, nativeWorkOfProvider, runNativeAction;
-import '../remote/host_status.dart';
-import '../remote/host_switcher.dart' show showHostSheet;
-import '../remote/network_details_sheet.dart' show showRemoteNetworkDetails;
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_banner.dart';
 import '../share/share_entry.dart';

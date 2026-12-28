@@ -8,8 +8,6 @@
   "systemActionsUnavailable": "Включено, пока нет соединения — повторная попытка",
   "systemActionsUnsupported": "Недоступно в этой версии",
   "systemActionsToggleFailed": "Не удалось сохранить. Повторите попытку",
-  "systemActionsRemoteTitle": "Вы подключены к удалённому хосту",
-  "systemActionsRemoteHint": "Системные действия работают только в чатах локального движка",
   "systemActionsOnScreenTitle": "Работает только когда DSH Go на экране",
   "systemActionsOnScreenBody": "Система запрещает фоновым приложениям выполнять такие действия. Открыв другое приложение, ИИ подождёт вашего возврата в DSH Go.",
   "systemActionsCanTitle": "Что умеет",

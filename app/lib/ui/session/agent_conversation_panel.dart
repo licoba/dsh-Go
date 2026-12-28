@@ -74,10 +74,6 @@ import '../plugins/canvas/canvas_view.dart' show NativeCanvasEntryCard, NativeCa
 import '../plugins/native/native_context_actions.dart' show NativeOverviewCards;
 import '../plugins/native/native_panel.dart' show NativePanelView;
 import '../plugins/native/native_taps.dart';
-import '../remote/agent_live_card.dart' show endAgentSessionsWithNotice;
-import '../remote/agent_settings_page.dart';
-import '../remote/channels/agent_channel_sheet.dart';
-import '../remote/channels/channel_bits.dart' show agentHasChannels, agentRouteLabel;
 import '../shell/adaptive/adaptive_layout.dart';
 import '../shell/adaptive/adaptive_scaffold.dart';
 import '../shell/adaptive/detail_sheet.dart';

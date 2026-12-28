@@ -15,7 +15,6 @@ import '../../state/settings_state.dart';
 import '../../state/update_state.dart';
 import '../../ui/common/fluid_bits.dart' show DrawnCheck;
 import '../../ui/common/status_dot.dart' show StatusTone;
-import '../../ui/remote/agent_settings_page.dart' show agentBackendStatus;
 import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';
 import '../dsh_presence.dart';

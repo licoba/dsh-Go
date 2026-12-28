@@ -1,7 +1,6 @@
 {
   "featuresCordisSubtitle": "동적 플러그인 · 엔진 재시작 시 초기화됨",
   "featuresCordisUnavailable": "이 연결에서는 Cordis를 볼 수 없어요",
-  "featuresCordisRemoteUnavailable": "DSH Remote 릴레이 연결에서는 사용할 수 없어요",
   "featuresCordisReadFailed": "플러그인을 불러오지 못했어요",
   "featuresCordisEmpty": "아직 동적 플러그인이 없어요",
   "featuresCordisEmptyHint": "플러그인이 생성되면 여기에 표시돼요",
@@ -332,7 +331,6 @@
   "featuresExportTitle": "채팅 로그 내보내기",
   "featuresExportSubtitle": "피드백이나 백업용 ZIP 파일로 묶어요",
   "featuresExportUnavailable": "이 연결에서는 내보낼 수 없어요",
-  "featuresExportRemoteHint": "DSH Remote 릴레이 연결에서는 로그를 가져올 수 없어요. 컴퓨터의 DSH Web에서 내보내 주세요.",
   "featuresExportShareHint": "문제 제보에 첨부하거나 나에게 보낼 수 있어요",
   "featuresExportSaveDownloads": "'다운로드'에 저장",
   "featuresExportDownloadsHint": "다운로드/DSH-Go 폴더에 저장해요",

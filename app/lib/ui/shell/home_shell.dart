@@ -41,8 +41,6 @@ import '../plugins/plugins_screen.dart';
 import '../pets/pet_settings_page.dart';
 import '../phone/phone_stop_watcher.dart';
 import '../phone/system_actions_host.dart';
-import '../remote/host_switcher.dart' show showHostSheet;
-import '../remote/remote_screen.dart';
 import '../safe_mode/safe_mode_notice_listener.dart';
 import '../session/agent_conversation_panel.dart' show AgentDetailPanel;
 import '../session/session_detail_page.dart';

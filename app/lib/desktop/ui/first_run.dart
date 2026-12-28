@@ -18,10 +18,7 @@ import '../../ui/chat/agent/agent_mark.dart';
 import '../../ui/common/fluid_bits.dart' show DrawnCheck;
 import '../../ui/common/status_dot.dart' show StatusTone;
 import '../../ui/providers/provider_widgets.dart' show ProviderDot;
-import '../../ui/remote/agent_scan_widgets.dart' show truncateCliPath;
-import '../../ui/remote/agent_settings_page.dart'
     show AgentSettingsPage, agentBackendCanInstall, agentBackendStatus, installAgentWithNotice;
-import '../../ui/remote/agent_sign_in_page.dart' show AgentRowSpinner;
 import '../../ui/shell/brand_mark.dart';
 import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';

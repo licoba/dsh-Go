@@ -28,7 +28,6 @@
       }
     }
   },
-  "localEnvRemoteDetail": "连接电脑或服务器上的 DSH",
   "localEnvUnavailable": "这台设备暂时不能在本机运行 DSH",
   "localEnvUnsupported": "暂不支持",
   "localEnvRecommended": "推荐",
@@ -50,7 +49,6 @@
       }
     }
   },
-  "localEnvUseRemote": "改用远程主机",
   "localEnvNotInstalled": "本机未安装运行环境",
   "localEnvUninstall": "卸载运行环境",
   "localEnvUninstallHint": "释放存储空间",
@@ -65,7 +63,13 @@
   "engineReopenFailed": "引擎要重新打开 App 才能再启动，请手动重开一次。",
   "engineCapShell": "命令行",
   "engineCapShellBuiltin": "内置 {count} 个命令",
-  "@engineCapShellBuiltin": {"placeholders": {"count": {"type": "int"}}},
+  "@engineCapShellBuiltin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "engineCapShellSystem": "系统",
   "engineCapNodeScripts": "Node 脚本",
   "engineCapMarket": "安装市场插件",

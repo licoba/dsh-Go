@@ -25,7 +25,6 @@
   "performanceDynamicToolbar": "팝업 툴바 모션",
   "performanceDynamicToolbarHint": "툴바가 펼쳐지고 접힐 때 스프링 전환을 사용해요",
   "performanceFollowMode": "성능 모드에 따라 효과 자동 조절",
-  "performanceRemoteHint": "컴퓨터나 서버에 연결하면 이 기기의 부담을 줄일 수 있어요",
   "performanceRefresh": "화면 주사율",
   "performanceRefreshMax": "최대",
   "performanceRefreshSystem": "시스템",

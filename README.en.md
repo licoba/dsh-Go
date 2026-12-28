@@ -329,7 +329,6 @@ Output: `app/build/app/outputs/flutter-apk/app-arm64-release.apk` (uses debug si
 | Path | Contents |
 | --- | --- |
 | `app/` | Flutter UI, plus Android (Kotlin), iOS (Swift/WidgetKit), and HarmonyOS (ArkTS) hosts |
-| `packages/` | Pure-Dart packages: `dsh_client`, `dsh_remote`, `dsh_tavern`, `dartssh2` (patched) |
 | `runtime/` | Multi-platform runtime assembly, engine patches, app bridge, and media plugin (`runtime/media/`) |
 | `sdk/plugin-kit/`, `examples/plugins/` | Native plugin authoring kit (used in-repo) and examples |
 | `market/` | Plugin market catalog and static compatibility scanner |

@@ -21,7 +21,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../desktop/dsh_presence.dart';
 import '../desktop/platform.dart';
 import '../l10n/l10n.dart';
-import '../remote/computer/computer_link.dart';
 import '../runtime/local_footprint.dart';
 import '../runtime/runtime_bridge.dart';
 import '../runtime/runtime_state.dart';

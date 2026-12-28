@@ -26,6 +26,5 @@
   "askAiQuestionFullAccess": "「フルアクセス」をオンにするとどうなりますか？どんなリスクがありますか？",
   "askAiQuestionPhoneFiles": "「スマホのファイルにアクセス」をオンにすると、AIはどのファイルを読み書きできますか？どうやってオフにしますか？",
   "askAiQuestionAllowForChat": "「このチャットではすべて許可」ではどの操作が許可されますか？どうやってオフにしますか？",
-  "askAiQuestionPlugins": "プラグインで何ができますか？サードパーティ製プラグインを入れる際の注意点は？",
-  "askAiQuestionRemote": "自分のPCやサーバーにはどうやって接続しますか？スマホ単体で使う場合とどう違いますか？"
+  "askAiQuestionPlugins": "プラグインで何ができますか？サードパーティ製プラグインを入れる際の注意点は？"
 }

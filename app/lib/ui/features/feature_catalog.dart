@@ -35,7 +35,6 @@ import '../plugins/plugins_screen.dart';
 import '../plugins/seats/plugin_seat_page.dart';
 import '../plugins/seats/seat_links.dart';
 import '../providers/providers_page.dart';
-import '../remote/remote_screen.dart';
 import '../session/session_artifacts.dart';
 import '../session/session_detail_page.dart';
 import '../share_code/profile_share_sheet.dart';

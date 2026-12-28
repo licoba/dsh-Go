@@ -20,7 +20,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import '../remote/secret_store.dart' show SecretStore;
+import '../secrets/secret_store.dart' show SecretStore;
 import '../secrets/secure_storage.dart';
 import '../state/account_state.dart' show accountBrowserProvider;
 import '../state/android_features.dart';

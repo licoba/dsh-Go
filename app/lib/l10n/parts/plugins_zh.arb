@@ -194,17 +194,6 @@
     }
   },
   "pluginsFeatured": "推荐",
-  "pluginsInstalledRemoteRestart": "已安装「{name}」，重启{host}上的 DSH 后生效",
-  "@pluginsInstalledRemoteRestart": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "host": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsInstalledNamed": "已安装「{name}」",
   "@pluginsInstalledNamed": {
     "placeholders": {
@@ -579,7 +568,6 @@
   "pluginsAllowNotifications": "允许通知",
   "pluginsNotificationsAndBanners": "系统通知与顶部横幅",
   "pluginsAlerts": "提醒",
-  "pluginsRemoteAlertsRequirement": "接收远程主机提醒，需保持 App 运行且在线",
   "pluginsTurnComplete": "一轮完成",
   "pluginsReplyPreview": "附带回复的开头",
   "pluginsErrorOrStopped": "出错或被停下",
@@ -647,14 +635,6 @@
   },
   "pluginsCouldNotInstall": "没能安装",
   "pluginsEngineRestartToApply": "重启引擎后生效",
-  "pluginsRemoteRestartToApply": "重启{host}上的 DSH 后生效",
-  "@pluginsRemoteRestartToApply": {
-    "placeholders": {
-      "host": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsImportedCount": "已导入 {count} 项",
   "@pluginsImportedCount": {
     "placeholders": {
@@ -754,49 +734,12 @@
       }
     }
   },
-  "pluginsUninstalledRestartRemote": "已卸载「{title}」，重启{host}上的 DSH 后完全移除",
-  "@pluginsUninstalledRestartRemote": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "host": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsEnableFailed": "没能启用",
   "pluginsDisableFailed": "没能停用",
   "pluginsEnabledRestartLocal": "已启用，重启引擎后生效",
-  "pluginsEnabledRestartRemote": "已启用，重启{host}上的 DSH 后生效",
-  "@pluginsEnabledRestartRemote": {
-    "placeholders": {
-      "host": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsDisabledRestartLocal": "已停用，重启引擎后生效",
-  "pluginsDisabledRestartRemote": "已停用，重启{host}上的 DSH 后生效",
-  "@pluginsDisabledRestartRemote": {
-    "placeholders": {
-      "host": {
-        "type": "String"
-      }
-    }
-  },
-  "pluginsRelayCommandInstruction": "经 DSH Remote 中转时仅支持开关插件，请在{host}终端运行：",
-  "@pluginsRelayCommandInstruction": {
-    "placeholders": {
-      "host": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsPermissionLocalThirdParty": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DSH 官方未审核。",
   "pluginsPermissionLocalTrusted": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。",
-  "pluginsPermissionRemoteThirdParty": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DSH 官方未审核。",
-  "pluginsPermissionRemoteTrusted": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。",
   "pluginsSelectedQrCount": "已选 {count} 项 · 可生成二维码",
   "@pluginsSelectedQrCount": {
     "placeholders": {
@@ -855,7 +798,6 @@
   "pluginsLoadRunningCount": "{running} / {total} 个组件运行中",
   "pluginsLoadUnreported": "状态未报告",
   "pluginsLoadNoRuntimeDetail": "主机未返回运行时错误详情，请查看引擎日志。",
-  "pluginsLoadRemoteLogs": "请在这台主机上查看引擎日志。",
   "@pluginsLoadRunningCount": {
     "placeholders": {
       "running": {

@@ -31,7 +31,6 @@ import '../../../state/session_search.dart' show folderLabel;
 import '../../../state/settings_state.dart';
 import '../../../state/workspaces_state.dart' show selectedWorkspaceProvider, workspaceTitle;
 import '../../plugins/native/native_empty_starters.dart';
-import '../../remote/agent_engine_bar.dart' show showAgentEngineSheet;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../../workspace/workspace_switcher.dart' show showWorkspaceSheet;

@@ -68,7 +68,6 @@
   "catalogGeneralSummary": "화면, 전송 및 로그 업로드",
   "catalogAccount": "계정 및 잔액",
   "catalogAccountSummary": "로그인, 잔액 및 충전",
-  "catalogRemoteSummary": "컴퓨터 또는 서버 연결",
   "catalogPhoneControl": "휴대폰 제어",
   "catalogPhoneControlSummary": "화면을 보고 대신 조작",
   "catalogEngine": "로컬 엔진",

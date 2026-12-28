@@ -66,7 +66,6 @@ PR 上的 Flutter 测试按目录打包运行（`app/tool/bundle_tests.py`）：
 
 ```bash
 (cd packages/dsh_client && dart pub get && dart analyze && dart test)
-(cd packages/dsh_remote && dart pub get && dart analyze && dart test)
 (cd packages/dsh_tavern && dart pub get && dart analyze && dart test)
 ```
 

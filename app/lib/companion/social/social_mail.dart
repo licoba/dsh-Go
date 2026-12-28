@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:dsh_remote/dsh_remote.dart' show NoiseIkSession, NoiseRole, NoiseSessionError;
+import 'crypto/noise_ik.dart' show NoiseIkSession, NoiseRole, NoiseSessionError;
 
 import 'social_card_codec.dart';
 import 'social_identity.dart';

@@ -1,7 +1,6 @@
 {
   "featuresCordisSubtitle": "Динамические плагины · Очищаются при перезапуске движка",
   "featuresCordisUnavailable": "Cordis недоступен в этом подключении",
-  "featuresCordisRemoteUnavailable": "Недоступно через DSH Remote",
   "featuresCordisReadFailed": "Не удалось загрузить плагины",
   "featuresCordisEmpty": "Динамических плагинов пока нет",
   "featuresCordisEmptyHint": "Плагины появятся здесь после создания",
@@ -332,7 +331,6 @@
   "featuresExportTitle": "Экспорт журналов чата",
   "featuresExportSubtitle": "ZIP-архив для обратной связи или резервной копии",
   "featuresExportUnavailable": "Экспорт недоступен в этом подключении",
-  "featuresExportRemoteHint": "Через DSH Remote журналы недоступны. Экспортируйте их через DSH Web на компьютере.",
   "featuresExportShareHint": "Прикрепите к отзыву или отправьте себе",
   "featuresExportSaveDownloads": "Сохранить в «Загрузки»",
   "featuresExportDownloadsHint": "Сохранить в Downloads/DSH-Go",

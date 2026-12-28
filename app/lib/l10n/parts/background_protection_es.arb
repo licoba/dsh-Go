@@ -24,9 +24,5 @@
   "backgroundProtectionTaskUnavailable": "Esta compilación no admite tareas continuas del sistema. Para tareas largas, deja la app abierta o usa un host remoto.",
   "backgroundProtectionUnavailable": "Protección no disponible; vuelve a la app e inténtalo de nuevo, o usa un host remoto para tareas largas.",
   "backgroundProtectionCleanup": "Finalizando la sesión anterior de protección en segundo plano…",
-  "backgroundProtectionUpdateFailed": "No se pudo actualizar la protección en segundo plano. Revisa el estado e inténtalo de nuevo.",
-  "remoteBackgroundProtectionTitle": "Protección de conexión remota",
-  "remoteBackgroundAudioHint": "Reproduce audio en silencio en segundo plano (puede consumir más batería). El sistema aún puede pausar la conexión.",
-  "remoteBackgroundLocationHint": "Usa solo ubicación aproximada en segundo plano (nunca se guarda ni se envía). Puede consumir más batería.",
-  "remoteBackgroundLocationPermission": "Concede primero el permiso de ubicación en segundo plano."
+  "backgroundProtectionUpdateFailed": "No se pudo actualizar la protección en segundo plano. Revisa el estado e inténtalo de nuevo."
 }

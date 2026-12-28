@@ -25,7 +25,6 @@
   "performanceDynamicToolbar": "弹出工具栏动效",
   "performanceDynamicToolbarHint": "工具栏展开与回落使用弹簧过渡",
   "performanceFollowMode": "效果跟随性能模式",
-  "performanceRemoteHint": "推荐连接电脑或服务器，减少本机负担",
   "performanceRefresh": "刷新率",
   "performanceRefreshMax": "最高",
   "performanceRefreshSystem": "系统",

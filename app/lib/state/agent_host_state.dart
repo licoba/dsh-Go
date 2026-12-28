@@ -10,9 +10,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../remote/ssh/agent_host_link.dart';
-import '../remote/ssh/agent_host_package.dart';
-import '../remote/ssh/ssh_link.dart';
 import 'agent_backend_state.dart';
 import 'app_info.dart';
 import 'connection_state.dart';

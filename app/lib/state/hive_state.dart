@@ -6,7 +6,6 @@
 import 'dart:async';
 
 import 'package:dsh_client/dsh_client.dart';
-import 'package:dsh_remote/dsh_remote.dart' show GatewayPairLink, RemoteDshClient;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,7 +17,6 @@ import 'agent_backend_state.dart' show agentBackendsRefreshProvider;
 import 'agent_host_state.dart' show agentHostProvider;
 import 'agent_settings_state.dart';
 import 'computer_introductions.dart' show ComputerIntroducer, computerIntroducerProvider;
-import 'computers_state.dart';
 import 'connection_state.dart';
 import 'hosts_state.dart';
 import 'settings_state.dart';

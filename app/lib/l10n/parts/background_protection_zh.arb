@@ -25,9 +25,5 @@
   "backgroundProtectionTaskUnavailable": "当前版本不支持系统连续任务。长任务建议留前台或用远程主机。",
   "backgroundProtectionUnavailable": "保活暂不可用，回 App 再试；长任务建议留前台或用远程主机。",
   "backgroundProtectionCleanup": "上次后台保护正在收尾，稍等片刻。",
-  "backgroundProtectionUpdateFailed": "后台保护更新失败，请查看状态后重试。",
-  "remoteBackgroundProtectionTitle": "远程连接保活",
-  "remoteBackgroundAudioHint": "切后台时播静音保活，略增耗电；系统仍可能暂停连接。",
-  "remoteBackgroundLocationHint": "仅用粗略定位保活，需后台授权，略增耗电；不存也不发坐标。",
-  "remoteBackgroundLocationPermission": "请先给后台位置权限再开启。"
+  "backgroundProtectionUpdateFailed": "后台保护更新失败，请查看状态后重试。"
 }

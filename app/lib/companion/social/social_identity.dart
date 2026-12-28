@@ -5,10 +5,10 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:cryptography/cryptography.dart' show Ed25519, KeyPairType, Signature, SimpleKeyPair, SimplePublicKey;
-import 'package:dsh_remote/dsh_remote.dart' show X25519KeyPair;
+import 'crypto/noise_ik.dart' show X25519KeyPair;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../remote/secret_store.dart';
+import '../../secrets/secret_store.dart';
 import '../../secrets/secure_storage.dart';
 
 const socialIdentityKey = 'companion.social.identity.v1';

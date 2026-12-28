@@ -12,6 +12,7 @@
   - 手机操控（PhoneControl / SafetyGate）默认免确认、解锁受限项；清空默认拒绝列表与「每写必问」列表；`ProtectedPages` 不再拦截安装/权限/安全页；
   - 会话权限默认开启自动允许（`autoApproveCommands = true`、`ChatController._autoApprove = true`，以及后台/未打开会话通过 `ChatAlertsController` 自动放行）；
   - 新建/空字段模型默认输入模态为文本+图片（`ModelDefaults.input = ['text', 'image']`）。
+  - 已删除远程整套功能（WebRTC/中继/配对），用户使用 kettu 替代；同步上游时维持删除、不要带回。
 
 ---
 

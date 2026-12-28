@@ -11,7 +11,6 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../remote/agent_engine_bar.dart' show showAgentEngineSheet;
 import '../../l10n/l10n.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/agent_backend_state.dart' show agentBackendsConnectionProvider;

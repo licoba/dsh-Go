@@ -11,7 +11,6 @@ import '../../../state/connection_state.dart' show hostNameProvider;
 import '../../../state/hosts_state.dart' show activeHostProvider;
 import '../../chat/chat_header.dart';
 import '../../common/status_dot.dart';
-import '../../remote/host_status.dart';
 import '../../theme/app_icons.dart';
 import '../page_frame.dart' show GlassIconButton;
 import 'adaptive_layout.dart';

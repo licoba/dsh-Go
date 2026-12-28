@@ -16,7 +16,6 @@ import '../../common/app_sheet.dart';
 import '../../common/brief_notice.dart';
 import '../../common/sheet_title_bar.dart';
 import '../../common/status_dot.dart';
-import '../../remote/pairing_page.dart' show pairingScannerProvider;
 import '../../settings/settings_widgets.dart';
 import '../../share/qr_code.dart';
 import '../../theme/app_icons.dart';

@@ -70,7 +70,6 @@
   "speechCallEnded": "通話を終了しました",
   "speechCallEndPermission": "マイク権限がありません",
   "speechCallEndMicrophone": "マイクが使用中か開けません",
-  "speechCallEndNoRecognizerSignedIn": "通話音声を認識できません：現在の接続ではログイン中のアカウントでDeepSeek音声を利用できません（DSHが古い、またはDSH Remote経由です）。\n\n設定でDeepSeek APIキーを入力するか、「設定 › 音声」で音声モデルをダウンロードしてください。",
   "speechCallEndNoRecognizer": "通話には音声認識が必要です。DeepSeekにログインするか、APIキーを入力するか、音声モデルをダウンロードしてください。",
   "speechCallEndBackground": "バックグラウンドに移行すると通話が終了します",
   "speechCallEndFailed": "録音エラーにより通話が終了しました",

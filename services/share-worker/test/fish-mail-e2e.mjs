@@ -1,4 +1,4 @@
-// In packages/dsh_remote, set PUB_HOSTED_URL to pubspec.lock's hosted URL
+// In the former Dart remote client, set PUB_HOSTED_URL to pubspec.lock's hosted URL
 // (currently https://pub.flutter-io.cn); a different mirror fails locked setup.
 // Then run dart pub get --enforce-lockfile.
 // From services/share-worker, run:
@@ -16,7 +16,7 @@ import test from 'node:test';
 
 const script = fileURLToPath(new URL('../scripts/fish-mail-e2e.dart', import.meta.url));
 const packages = process.env.TEST_DART_PACKAGE_CONFIG
-  ?? fileURLToPath(new URL('../../../packages/dsh_remote/.dart_tool/package_config.json', import.meta.url));
+  ?? fileURLToPath(new URL('../../../the former Dart remote client/.dart_tool/package_config.json', import.meta.url));
 
 async function fixture(t, failure) {
   const cards = new Map(), mail = new Map(), requests = [];

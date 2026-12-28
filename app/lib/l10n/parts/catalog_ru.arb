@@ -68,7 +68,6 @@
   "catalogGeneralSummary": "Вид, отправка и загрузка журналов",
   "catalogAccount": "Аккаунт и баланс",
   "catalogAccountSummary": "Вход, баланс и пополнение",
-  "catalogRemoteSummary": "Подключение к компьютеру или серверу",
   "catalogPhoneControl": "Управление телефоном",
   "catalogPhoneControlSummary": "Видит экран и нажимает за вас",
   "catalogEngine": "Локальный движок",

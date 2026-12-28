@@ -137,7 +137,7 @@ alias；密文已清但 HUKS 删除失败则返回 `secrets_recovery_failed`，�
 | `settingsProvider` / `SettingsController`（`state/settings_state.dart`） | `state.apiKey`、`customProviderIds`；新生命周期通过 `_load()` 从空库读回。既有 `_load` 私有，没有公开的恢复重载方法；不能把旧 state 再调用 `setApiKey` 保存。 |
 | `hostedLinksProvider` / `HostedLinksController`（`share_hosted/hosted_links_state.dart`） | `links` 含分享解密 key 和删除 token；取消原实例 timers，并收束已有 `_load`、`_save`、`_commit`，新实例从空库加载。只改 loaded 标志或重建 store 不够；旧删除回调不能再把旧列表保存回来。 |
 | `forumAuthProvider` / `ForumAuthController`（`forum/forum_auth.dart`） | `state.credentials` 以及私有 `_keys` RSA 对；当前 `build()` 未清 `_keys`，不能假定一次 invalidate 就清空。需要明确清字段或保证新控制器实例，同时使旧 `_restore`/授权回调失效。不要用会远端revoke的 `signOut` 冒充纯本地清理。 |
-| `relayBackendProvider` / `relayAccountProvider`（`state/hosts_state.dart`、`packages/dsh_remote/.../remote_account.dart`） | 后端有 `_identity`、`_credentials`、`_pins` 与 `_credentialWrites`；关闭连接并重新创建实例，收束旧异步凭据写入。现有 `close()` 仅关闭连接/API，不证明上述写队列已停止或所有缓存已擦除。 |
+| `relayBackendProvider` / `relayAccountProvider`（`state/hosts_state.dart`、`the removed remote package/.../remote_account.dart`） | 后端有 `_identity`、`_credentials`、`_pins` 与 `_credentialWrites`；关闭连接并重新创建实例，收束旧异步凭据写入。现有 `close()` 仅关闭连接/API，不证明上述写队列已停止或所有缓存已擦除。 |
 | `hostLinkProvider(host)`、`remoteConnectionProvider(host)`（`state/connection_state.dart`） | 已建SSH/relay连接及正在认证的连接持有旧凭据；须关闭/失效，再从SecureSecretStore读取。SSH配置仍由 `HostsController` 的SharedPreferences加载，不能删除主机地址、用户名与配置。 |
 | `readListCredentialEpochProvider.notifier.advance()`（`state/read_list_epoch.dart`） | 现有凭据变化失效入口；恢复完成需推进此代际以失效相关读取身份，但这一步不会清空上面那些独立缓存。 |
 

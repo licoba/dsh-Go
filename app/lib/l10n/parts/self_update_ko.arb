@@ -12,7 +12,6 @@
   "selfUpdatePermissionRequired": "먼저 Shizuku를 설치하고 실행한 뒤 권한을 허용해 주세요",
   "selfUpdateUnsupportedIdentity": "shell(UID 2000)만 지원하며 root나 다른 권한은 지원하지 않아요",
   "selfUpdateAdbHint": "이 기기의 무선 디버깅 페어링을 재사용하며 설치를 누를 때만 연결해요. 휴대폰 제어나 AI Shell을 켤 필요는 없어요. 페어링 코드와 포트는 저장하거나 로그에 남기지 않아요.",
-  "selfUpdatePairing": "Android Shell 페어링 안내 열기",
   "selfUpdateAdbPaired": "로컬 ADB 페어링됨",
   "selfUpdateAdbNotPaired": "로컬 ADB 페어링되지 않음",
   "selfUpdatePendingTitle": "설치 결과 확인 중",

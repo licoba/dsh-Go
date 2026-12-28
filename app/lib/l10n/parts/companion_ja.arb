@@ -147,7 +147,6 @@
   "companionMemoryEmpty": "まだ何も覚えていません",
   "companionMemoryEmptyHint": "話したことを、少しずつ覚えていきます。",
   "companionMemoryUnsupported": "このホストはまだ彼女のメモリ保存に対応していません",
-  "companionMemoryUnsupportedHint": "DSH Remoteリレーでは未対応か、このホストのdsh-goブリッジが古すぎます。",
   "companionMemoryLoadFailed": "読み込めませんでした",
   "companionMemoryRetry": "再試行",
   "companionMemoryConflict": "先ほど別の場所で変更されたため、最新の状態に更新しました",

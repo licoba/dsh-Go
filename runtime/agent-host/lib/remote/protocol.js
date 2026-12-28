@@ -1,5 +1,5 @@
 // ds-harness-remote v1 wire framing: Noise prologue, ControlFrame, Relay data frames,
-// RemoteMessage, and DSHF 17-byte fragment codec matching packages/dsh_remote byte for byte.
+// RemoteMessage, and DSHF 17-byte fragment codec matching the former Dart remote client byte for byte.
 import { createHash, randomBytes } from 'node:crypto';
 
 export const PROTOCOL_VERSION = 1;
@@ -137,7 +137,7 @@ export function pairingFingerprint(publicKeyBase64Url) {
 
 /**
  * UTF-8 `DSH-REMOTE\0v=1\0connection=<id>\0host=<id>\0client=<id>`:
- * exact match to packages/dsh_remote/lib/src/crypto/noise_ik.dart.
+ * exact match to the former Dart remote client/lib/src/crypto/noise_ik.dart.
  */
 export function createNoisePrologue(connectionId, hostDeviceId, clientDeviceId) {
   for (const [name, value] of [

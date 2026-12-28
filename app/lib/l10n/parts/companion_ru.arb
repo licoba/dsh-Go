@@ -147,7 +147,6 @@
   "companionMemoryEmpty": "Пока ничего не записано",
   "companionMemoryEmptyHint": "Она запоминает понемногу, пока вы общаетесь.",
   "companionMemoryUnsupported": "Этот хост пока не умеет хранить её память",
-  "companionMemoryUnsupportedHint": "Недоступно через реле DSH Remote или мост dsh-go на хосте устарел.",
   "companionMemoryLoadFailed": "Не удалось загрузить",
   "companionMemoryRetry": "Повторить",
   "companionMemoryConflict": "Только что изменилось в другом месте — список обновлён",

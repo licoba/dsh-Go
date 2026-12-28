@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:dsh_remote/dsh_remote.dart' show NoiseSessionError, x25519;
+import 'crypto/noise_ik.dart' show NoiseSessionError, x25519;
 
 import 'social_identity.dart';
 import 'social_types.dart';

@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../plugins/seams/seat_state.dart' show seatRouteGuardReportProvider;
-import '../../../remote/ssh/ssh_link.dart';
 import '../../../runtime/runtime_state.dart';
 import '../../../state/connection_state.dart';
 import '../../../state/hosts_state.dart';

@@ -12,7 +12,6 @@
   "selfUpdatePermissionRequired": "Install, start, and authorize Shizuku first",
   "selfUpdateUnsupportedIdentity": "Supports shell UID 2000 only; root and other identities aren’t supported",
   "selfUpdateAdbHint": "Uses this phone’s wireless-debugging pairing and connects only on Install—no need to enable Phone control or AI Shell. Pairing codes and ports are never saved or logged.",
-  "selfUpdatePairing": "Open Android Shell pairing guidance",
   "selfUpdateAdbPaired": "Local ADB paired",
   "selfUpdateAdbNotPaired": "Local ADB not paired",
   "selfUpdatePendingTitle": "Verifying installation outcome",

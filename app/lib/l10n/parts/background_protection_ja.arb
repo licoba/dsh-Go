@@ -24,9 +24,5 @@
   "backgroundProtectionTaskUnavailable": "このバージョンはシステム連続タスクに対応していません。長時間タスクはアプリを前面に保つか、リモートホストをご利用ください。",
   "backgroundProtectionUnavailable": "保護を利用できません。アプリに戻って再試行するか、長時間タスクはリモートホストをご利用ください。",
   "backgroundProtectionCleanup": "前回のバックグラウンド保護を終了処理中です。しばらくお待ちください。",
-  "backgroundProtectionUpdateFailed": "バックグラウンド保護を更新できませんでした。状態を確認して再試行してください。",
-  "remoteBackgroundProtectionTitle": "リモート接続の維持",
-  "remoteBackgroundAudioHint": "バックグラウンド移行時に無音再生で接続を維持します（バッテリー消費増）。システムにより接続が一時停止される場合があります。",
-  "remoteBackgroundLocationHint": "おおよそのバックグラウンド位置情報のみで維持します（座標の保存・送信なし）。バッテリー消費がやや増えます。",
-  "remoteBackgroundLocationPermission": "先にバックグラウンド位置情報の権限を許可してください。"
+  "backgroundProtectionUpdateFailed": "バックグラウンド保護を更新できませんでした。状態を確認して再試行してください。"
 }

@@ -12,7 +12,6 @@
   "selfUpdatePermissionRequired": "Сначала установите, запустите и авторизуйте Shizuku",
   "selfUpdateUnsupportedIdentity": "Поддерживается только shell (UID 2000); Root и другие права не поддерживаются",
   "selfUpdateAdbHint": "Использует сопряжение беспроводной отладки этого телефона и подключается только при нажатии «Установить» — включать «Управление телефоном» или AI Shell не нужно. Коды сопряжения и порты не сохраняются и не пишутся в логи.",
-  "selfUpdatePairing": "Открыть руководство по сопряжению Android Shell",
   "selfUpdateAdbPaired": "Локальный ADB сопряжён",
   "selfUpdateAdbNotPaired": "Локальный ADB не сопряжён",
   "selfUpdatePendingTitle": "Проверка результата установки",

@@ -211,7 +211,6 @@
   "stateGoalChatNotReady": "对话未就绪，稍后再试",
   "stateGoalTurnsExhausted": "轮次已用完",
   "stateGoalStateChanged": "目标状态已变化",
-  "stateSshHost": "SSH 主机",
   "stateHostBrowserFailed": "打不开浏览器，请复制登录链接后手动打开。",
   "stateSignInFailed": "没能登录",
   "stateMarketTooLarge": "插件目录太大，已停止下载",
@@ -259,7 +258,6 @@
   "statePluginInvalidAddress": "安装地址无效",
   "statePluginCatalogInvalidAddress": "插件目录的安装地址不正确",
   "statePluginOperationIncomplete": "操作没有完成",
-  "statePluginRemoteForbidden": "这台主机不允许远程安装",
   "statePluginRelayToggleOnly": "经中转连接只能开关插件",
   "statePluginManagementUnsupported": "主机不支持插件管理",
   "statePluginEngineUnsupported": "当前引擎不支持插件管理",
@@ -592,14 +590,6 @@
   "@stateGoalActionOffline": {
     "placeholders": {
       "action": {
-        "type": "String"
-      }
-    }
-  },
-  "stateHostRemoteLabel": "{name} · 远程",
-  "@stateHostRemoteLabel": {
-    "placeholders": {
-      "name": {
         "type": "String"
       }
     }

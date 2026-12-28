@@ -8,8 +8,6 @@
   "systemActionsUnavailable": "Activado, sin conexión por ahora, reintentando",
   "systemActionsUnsupported": "No disponible en esta versión",
   "systemActionsToggleFailed": "No se pudo guardar. Inténtalo de nuevo",
-  "systemActionsRemoteTitle": "Conectado a un host remoto",
-  "systemActionsRemoteHint": "Las acciones del sistema solo funcionan en chats del motor local",
   "systemActionsOnScreenTitle": "Solo funciona con DSH Go en pantalla",
   "systemActionsOnScreenBody": "El sistema impide ejecutar estas acciones en segundo plano. Tras abrir otra app, la IA esperará hasta que vuelvas a DSH Go.",
   "systemActionsCanTitle": "Qué puede hacer",

@@ -1,7 +1,6 @@
 {
   "featuresCordisSubtitle": "Plugins dinámicos · Se borran al reiniciar el motor",
   "featuresCordisUnavailable": "Cordis no está disponible en esta conexión",
-  "featuresCordisRemoteUnavailable": "No disponible a través de DSH Remote",
   "featuresCordisReadFailed": "No se pudieron cargar los plugins",
   "featuresCordisEmpty": "Aún no hay plugins dinámicos",
   "featuresCordisEmptyHint": "Los plugins aparecerán aquí cuando se creen",
@@ -332,7 +331,6 @@
   "featuresExportTitle": "Exportar registros del chat",
   "featuresExportSubtitle": "Un ZIP para comentarios o copia de seguridad",
   "featuresExportUnavailable": "No se puede exportar por esta conexión",
-  "featuresExportRemoteHint": "Los registros no están disponibles por DSH Remote. Expórtalos desde DSH Web en tu equipo.",
   "featuresExportShareHint": "Adjúntalo en tus comentarios o envíatelo",
   "featuresExportSaveDownloads": "Guardar en Descargas",
   "featuresExportDownloadsHint": "Guardar en Descargas/DSH-Go",

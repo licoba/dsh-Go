@@ -846,7 +846,6 @@
   "activityTipReadAloud": "回复下方点朗读，边听边忙活",
   "activityTipShareReplay": "分享的对话链接可回放并续聊",
   "activityTipArchiveRestore": "已归档对话能在搜索里找回",
-  "activityTipRemoteHosts": "能连电脑 DSH Remote 或 SSH",
   "activityTipAllFeatures": "对话列表底部圆键直达全部功能",
   "activityTipPetDrag": "宠物能左右拖动，长按可换宠",
   "activityTipCompanionPat": "去伙伴小屋摸头互动，不花 token",

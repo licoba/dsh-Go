@@ -13,7 +13,6 @@ import '../common/status_chip.dart';
 import '../engine/diagnostics_export_card.dart';
 import '../engine/engine_status.dart';
 import '../engine/file_sharing_actions.dart';
-import '../remote/remote_screen.dart';
 import '../settings/background_guide_page.dart';
 import '../theme/theme.dart';
 import 'recovery_actions.dart';

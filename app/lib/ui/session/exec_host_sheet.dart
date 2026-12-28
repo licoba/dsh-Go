@@ -11,7 +11,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
-import '../../remote/ssh/ssh_host_config.dart' show SshHostConfig;
 import '../../state/connection_state.dart' show activeConnectionProvider;
 import '../../state/exec_host_state.dart';
 import '../../state/session_search.dart' show folderLabel;
@@ -21,7 +20,6 @@ import '../common/edge_fade.dart';
 import '../common/fade_in.dart';
 import '../common/list_page_row.dart';
 import '../common/sheet_title_bar.dart';
-import '../remote/ssh_host_form.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 

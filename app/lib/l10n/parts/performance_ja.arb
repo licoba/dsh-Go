@@ -25,7 +25,6 @@
   "performanceDynamicToolbar": "動的ツールバーモーション",
   "performanceDynamicToolbarHint": "ツールバーの展開と収納にスプリングアニメーションを使います",
   "performanceFollowMode": "エフェクトをパフォーマンスモードに連動",
-  "performanceRemoteHint": "PCやサーバーに接続すると、このスマホの負荷を減らせます",
   "performanceRefresh": "リフレッシュレート",
   "performanceRefreshMax": "最大",
   "performanceRefreshSystem": "システム",

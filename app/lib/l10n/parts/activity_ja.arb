@@ -430,7 +430,6 @@
   "activityTipReadAloud": "返信下の読み上げボタンで聴きながら作業できます",
   "activityTipShareReplay": "共有チャットリンクからリプレイや続きの会話ができます",
   "activityTipArchiveRestore": "アーカイブ済みチャットは検索から見つけられます",
-  "activityTipRemoteHosts": "PCのDSH RemoteやSSHホストに接続できます",
   "activityTipAllFeatures": "チャット一覧下の丸ボタンから全機能へすぐアクセス",
   "activityTipPetDrag": "ペットは左右にドラッグ、長押しで交代できます",
   "activityTipCompanionPat": "コンパニオンルームで頭をなでて交流（トークン消費なし）",

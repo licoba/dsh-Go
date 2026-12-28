@@ -5,7 +5,7 @@
 //
 // The key is 32 random bytes, carried as base64url (no padding) after `#k=`
 // in the link. Pure Dart (package:cryptography's Dart implementation, as
-// packages/dsh_remote uses), so it runs the same in tests and isolates; the
+// the removed remote package uses), so it runs the same in tests and isolates; the
 // web viewer decrypts the same bytes with WebCrypto (site/share/viewer.js).
 
 import 'dart:convert';

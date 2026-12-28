@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../remote/remote_background.dart';
 import '../../runtime/background_net.dart';
 import '../../runtime/background_protection.dart';
 import '../../runtime/runtime_state.dart';

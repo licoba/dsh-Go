@@ -25,9 +25,5 @@
   "backgroundProtectionTaskUnavailable": "This build can’t request continuous tasks. Keep the app open or use a remote host.",
   "backgroundProtectionUnavailable": "Protection unavailable—return to the app and retry, or use a remote host for long tasks.",
   "backgroundProtectionCleanup": "Wrapping up the previous protection session…",
-  "backgroundProtectionUpdateFailed": "Couldn’t update background protection. Check status and retry.",
-  "remoteBackgroundProtectionTitle": "Remote connection protection",
-  "remoteBackgroundAudioHint": "Plays silent audio in the background (may use more battery). The system may still pause the connection.",
-  "remoteBackgroundLocationHint": "Uses coarse background location only (never saved or sent). May use more battery.",
-  "remoteBackgroundLocationPermission": "Grant background location access first."
+  "backgroundProtectionUpdateFailed": "Couldn’t update background protection. Check status and retry."
 }

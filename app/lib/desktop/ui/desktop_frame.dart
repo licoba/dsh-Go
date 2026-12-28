@@ -29,8 +29,6 @@ import '../../ui/chat/chat_chrome.dart' show ChatViewport;
 import '../../ui/features/all_features_page.dart';
 import '../../ui/hive/hive_front.dart';
 import '../../ui/hive/hive_page.dart';
-import '../../ui/remote/agent_sign_in_page.dart';
-import '../../ui/remote/agents_page.dart';
 import '../../ui/settings/settings_screen.dart';
 import '../../ui/shell/adaptive/adaptive_layout.dart';
 import '../../ui/shell/adaptive/adaptive_scaffold.dart';

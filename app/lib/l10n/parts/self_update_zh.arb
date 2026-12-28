@@ -12,7 +12,6 @@
   "selfUpdatePermissionRequired": "请先安装、启动并授权 Shizuku",
   "selfUpdateUnsupportedIdentity": "仅支持 shell (UID 2000)，不支持 root 或其他身份",
   "selfUpdateAdbHint": "复用本机无线调试配对，点安装才连接，无需开手机操控或 AI Shell。配对码和端口不保存、不记日志。",
-  "selfUpdatePairing": "打开 Android Shell 配对引导",
   "selfUpdateAdbPaired": "本机 ADB 已配对",
   "selfUpdateAdbNotPaired": "本机 ADB 尚未配对",
   "selfUpdatePendingTitle": "正在核实安装结果",

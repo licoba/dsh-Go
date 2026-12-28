@@ -99,7 +99,6 @@ enum SettingsPageId {
   privacy,
   sharedLinks,
   engine,
-  remote,
   engineParams,
   subagent,
   agentLoop,
@@ -625,14 +624,6 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => l.searchKwEngine,
     freq: Freq.medium,
     links: const ['engine'],
-  ),
-  SettingsPageMeta(
-    SettingsPageId.remote,
-    title: (l) => l.commonRemoteHost,
-    group: _hosts,
-    keywords: (l) => l.searchKwRemote,
-    freq: Freq.medium,
-    links: const ['remote'],
   ),
   SettingsPageMeta(
     SettingsPageId.engineParams,
@@ -1240,41 +1231,6 @@ abstract final class Spots {
     ohosKeywords: (l) => l.harmonyKwEngineUninstall,
   );
 
-  // 远程主机.
-  static final pairComputer = SettingSpot(
-    'pair-computer',
-    page: SettingsPageId.remote,
-    title: (l) => l.computerPairEntry,
-    keywords: (l) => l.searchKwPairComputer,
-  );
-  static final addSshHost = SettingSpot(
-    'add-ssh-host',
-    page: SettingsPageId.remote,
-    title: (l) => l.remoteAddSshHost,
-    keywords: (l) => l.searchKwAddSshHost,
-  );
-  static final remoteAutoConnect = SettingSpot(
-    'remote-auto-connect',
-    page: SettingsPageId.remote,
-    title: (l) => l.remoteAutoConnectOnStartup,
-    keywords: (l) => l.searchKwRemoteAutoConnect,
-  );
-
-  static final remoteSessionBackup = SettingSpot(
-    'remote-session-backup',
-    page: SettingsPageId.remote,
-    title: (l) => l.backupTitle,
-    keywords: (l) => l.backupSearchKeywords,
-  );
-
-  static final remoteCompactHistory = SettingSpot(
-    'remote-compact-history',
-    page: SettingsPageId.remote,
-    title: (l) => l.remoteCompactHistory,
-    keywords: (l) => l.searchKwRemoteCompactHistory,
-  );
-
-  // 引擎参数 and its pages (drawn from the engine's schema).
   static final subagentDepth = SettingSpot(
     'subagent-depth',
     page: SettingsPageId.subagent,
@@ -1407,11 +1363,6 @@ final _rows = <SettingSpot>[
   Spots.openDocumentsUi,
   Spots.engineReset,
   Spots.engineUninstall,
-  Spots.pairComputer,
-  Spots.addSshHost,
-  Spots.remoteAutoConnect,
-  Spots.remoteCompactHistory,
-  Spots.remoteSessionBackup,
   Spots.subagentDepth,
   Spots.parallelCalls,
   Spots.commandTimeout,

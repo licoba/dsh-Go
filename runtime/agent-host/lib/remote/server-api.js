@@ -1,5 +1,5 @@
 // Zero-dependency REST + dsh-pairing-v1 client for ds-harness-remote servers (/api/v1/*).
-// Uses Node 22 built-in fetch and node:crypto, matching packages/dsh_remote/lib/src/server/server_api.dart
+// Uses Node 22 built-in fetch and node:crypto, matching the former Dart remote client/lib/src/server/server_api.dart
 // and pairing/device_pairing.dart byte for byte.
 import { createHash, createHmac, hkdfSync } from 'node:crypto';
 import { isIPv4, isIPv6 } from 'node:net';

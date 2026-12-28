@@ -3,8 +3,6 @@
 // one physical machine never appears twice across Mobile UI or Hive.
 
 import '../l10n/l10n.dart';
-import '../remote/relay/relay_backend.dart';
-import 'computers_state.dart';
 
 /// Whether [computer] and [relayHost] carry the exact same non-empty 32-byte
 /// base64url public key.

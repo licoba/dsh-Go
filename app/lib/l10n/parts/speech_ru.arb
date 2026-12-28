@@ -70,7 +70,6 @@
   "speechCallEnded": "Звонок завершён",
   "speechCallEndPermission": "Нет разрешения на микрофон",
   "speechCallEndMicrophone": "Микрофон занят или недоступен",
-  "speechCallEndNoRecognizerSignedIn": "Не удалось распознать речь в звонке: при этом подключении аккаунт не может оплачивать голос DeepSeek (устаревший DSH или соединение через DSH Remote).\n\nДобавьте API-ключ DeepSeek в настройках или скачайте голосовую модель в «Настройки › Голос».",
   "speechCallEndNoRecognizer": "Для звонка нужно распознавание речи: войдите в аккаунт DeepSeek, добавьте API-ключ или скачайте голосовую модель.",
   "speechCallEndBackground": "Звонок завершается при сворачивании приложения",
   "speechCallEndFailed": "Ошибка записи — звонок завершён",

@@ -8,8 +8,6 @@
   "systemActionsUnavailable": "オン（一時的に接続不可・再試行中）",
   "systemActionsUnsupported": "このバージョンでは利用できません",
   "systemActionsToggleFailed": "保存できませんでした。もう一度お試しください",
-  "systemActionsRemoteTitle": "現在リモートホストに接続中",
-  "systemActionsRemoteHint": "システム操作はローカルエンジンのチャットでのみ動作します",
   "systemActionsOnScreenTitle": "DSH Go が画面に表示されている間のみ動作",
   "systemActionsOnScreenBody": "システムによりバックグラウンドでの実行は制限されています。AI が別アプリを開いた後は、DSH Go に戻ると続行します。",
   "systemActionsCanTitle": "できること",

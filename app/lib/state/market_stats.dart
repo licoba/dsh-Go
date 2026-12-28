@@ -11,7 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../remote/secret_store.dart';
+import '../secrets/secret_store.dart';
 import '../secrets/secure_storage.dart';
 import '../usage/usage_stats.dart';
 

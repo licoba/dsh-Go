@@ -7,7 +7,7 @@ import 'package:dsh_app/companion/social/social_invite_code.dart';
 import 'package:dsh_app/companion/social/social_mail.dart';
 import 'package:dsh_app/companion/social/social_types.dart';
 import 'package:dsh_app/remote/secret_store.dart';
-import 'package:dsh_remote/dsh_remote.dart' show NoiseIkSession, NoiseRole;
+import 'package:dsh_app/companion/social/crypto/noise_ik.dart' show NoiseIkSession, NoiseRole;
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
 

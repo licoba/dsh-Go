@@ -1,5 +1,5 @@
 // Noise_IK_25519_ChaChaPoly_SHA256 on node:crypto. Same suite as
-// packages/dsh_remote/lib/src/crypto/noise_ik.dart and checked against its golden vectors;
+// the former Dart remote client/lib/src/crypto/noise_ik.dart and checked against its golden vectors;
 // the one difference is that a responder may learn the initiator's key from the first
 // message instead of knowing it, so the gateway can tell a paired device from a stranger.
 import {

@@ -10,7 +10,6 @@ import '../../desktop/platform.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart';
-import '../../state/computers_state.dart';
 import '../../state/hive_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/settings_state.dart';

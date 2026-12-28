@@ -70,7 +70,6 @@
   "speechCallEnded": "Llamada finalizada",
   "speechCallEndPermission": "Sin permiso de micrófono",
   "speechCallEndMicrophone": "El micrófono está ocupado o no se puede abrir",
-  "speechCallEndNoRecognizerSignedIn": "No se puede reconocer el audio de la llamada: tu cuenta no puede pagar la voz de DeepSeek en esta conexión (DSH antiguo o mediante DSH Remote).\n\nAñade una clave API de DeepSeek en Ajustes o descarga el modelo de voz en Ajustes › Voz.",
   "speechCallEndNoRecognizer": "Las llamadas requieren reconocimiento de voz: inicia sesión en DeepSeek, añade una clave API o descarga el modelo de voz.",
   "speechCallEndBackground": "La llamada finaliza al pasar a segundo plano",
   "speechCallEndFailed": "Error de grabación; la llamada ha finalizado",

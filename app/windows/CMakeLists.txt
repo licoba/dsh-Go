@@ -34,7 +34,6 @@ add_definitions(-DUNICODE -D_UNICODE)
 
 # Sources are UTF-8. Without this a machine whose code page is not UTF-8 (936 here) reads the
 # plugins' non-ASCII comments as C4819, which their /WX turns into errors.
-# /FS: flutter_webrtc compiles many files in parallel into one PDB.
 add_compile_options(/utf-8 /FS)
 
 # Compilation settings that should be applied to most targets.

@@ -52,9 +52,6 @@ import '../plugins/plugins_screen.dart';
 import '../plugins/seats/plugin_settings_tiles.dart';
 import '../plugins/seats/seat_probe.dart';
 import '../providers/providers_page.dart';
-import '../remote/agents_page.dart';
-import '../remote/host_status.dart';
-import '../remote/remote_screen.dart';
 import '../shell/brand_mark.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -105,7 +102,7 @@ class SettingsScreen extends ConsumerWidget {
     'abilities' => SettingsIndex.entry(SettingsPageId.webSearch).id,
     'appearance' => SettingsIndex.entry(SettingsPageId.appearance).id,
     'general' => SettingsIndex.entry(SettingsPageId.interface).id,
-    'hosts' => SettingsIndex.entry(SettingsPageId.remote).id,
+    'hosts' => SettingsIndex.entry(SettingsPageId.engine).id,
     'help' => SettingsIndex.entry(SettingsPageId.diagnostics).id,
     'plugins' => SettingsIndex.entry(SettingsPageId.plugins).id,
     _ => null,
@@ -187,18 +184,6 @@ class SettingsScreen extends ConsumerWidget {
               tint: SettingsHues.ai,
               spot: SettingsIndex.entry(SettingsPageId.models),
               onTap: () => _push(context, const ProvidersPage()),
-            ),
-            // Which agent chats run on, and everything about the others.
-            SettingsTile(
-              icon: AppIcons.engine,
-              tint: SettingsHues.ai,
-              spot: Spots.agents,
-              value: text(switch (ref.watch(activeAgentBackendProvider)) {
-                null => l10n.agentBackendDsh,
-                final id =>
-                  ref.watch(agentBackendsProvider).value?.backends.where((b) => b.id == id).firstOrNull?.label,
-              }),
-              onTap: () => _push(context, const AgentsPage()),
             ),
             SettingsTile(
               icon: AppIcons.permissions,
@@ -384,13 +369,6 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => _push(context, const EngineScreen()),
               ),
             SettingsTile(
-              icon: AppIcons.remoteHosts,
-              tint: SettingsHues.hosts,
-              spot: SettingsIndex.entry(SettingsPageId.remote),
-              value: ssh == 0 ? null : Text(l10n.hubValueHosts(ssh)),
-              onTap: () => _push(context, const RemoteScreen()),
-            ),
-            SettingsTile(
               icon: AppIcons.configure,
               tint: SettingsHues.hosts,
               spot: SettingsIndex.entry(SettingsPageId.engineParams),
@@ -517,8 +495,6 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
     final runtime = ref.watch(localRuntimeProvider);
     final engine = EngineStatusView.of(runtime);
     final colors = DshColors.of(context);
-    final active = ref.watch(activeHostProvider);
-    final remoteOnly = runtime.status.runtimeMissing && !active.isLocal;
 
     // The account's wallets when signed in; otherwise the key's balance.
     final money = account.signedIn && wallets != null ? balanceFromAccount(wallets) : balance.balance;
@@ -534,8 +510,6 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
     final String subtitle;
     var warn = false;
     var mono = false;
-    // Set when the card shows the remote host: its link state.
-    String? hostLink;
     switch (account.phase) {
       case AccountPhase.signedIn:
         leading = AccountAvatar(profile: account.profile, size: OverviewCard.avatarSize);
@@ -545,13 +519,6 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
         leading = const OverviewGlyph(AppIcons.apiKey);
         title = l10n.hubSettingsAccount;
         subtitle = l10n.hubSettingsSigningIn;
-      case _ when remoteOnly:
-        final link = HostStatusView.ofLink(ref.watch(hostLinkStatusProvider(active)).value ?? HostLinkStatus.idle);
-        leading = OverviewGlyph(hostKindIcon(active.kind), tint: hostKindTint(active.kind));
-        title = ref.watch(hostNameProvider(active)) ?? l10n.commonRemoteHost;
-        subtitle = [l10n.commonRemoteHost, link.label].join(' · ');
-        warn = link.tone == StatusTone.error || link.tone == StatusTone.warn;
-        hostLink = link.label;
       case _ when settings.hasApiKey:
         leading = const OverviewGlyph(AppIcons.apiKey);
         title = l10n.hubSettingsApiKey;
@@ -587,10 +554,8 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
               ? TextStyle(color: colors.warning)
               : null,
         ),
-        semanticLabel: hostLink != null
-            ? l10n.hubSettingsHostSemantics(title, hostLink)
-            : l10n.hubSettingsAccountSemantics(title, subtitle),
-        onTap: () => _push(hostLink != null ? const RemoteScreen() : const AccountPage()),
+        semanticLabel: l10n.hubSettingsAccountSemantics(title, subtitle),
+        onTap: () => _push(const AccountPage()),
         footer: isDesktop
             ? null
             : OverviewFooter(

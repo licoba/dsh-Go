@@ -25,7 +25,6 @@
   "performanceDynamicToolbar": "Анимация панели инструментов",
   "performanceDynamicToolbarHint": "Пружинные переходы при раскрытии и сворачивании панелей",
   "performanceFollowMode": "Следовать режиму производительности",
-  "performanceRemoteHint": "Подключитесь к компьютеру или серверу, чтобы снизить нагрузку на телефон",
   "performanceRefresh": "Частота обновления",
   "performanceRefreshMax": "Макс.",
   "performanceRefreshSystem": "Системная",

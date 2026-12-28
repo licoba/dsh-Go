@@ -8,8 +8,6 @@
   "systemActionsUnavailable": "켜짐, 일시적으로 연결할 수 없어 재시도 중",
   "systemActionsUnsupported": "이 버전에서는 사용할 수 없어요",
   "systemActionsToggleFailed": "저장하지 못했어요. 다시 시도해 주세요",
-  "systemActionsRemoteTitle": "현재 원격 호스트에 연결되어 있어요",
-  "systemActionsRemoteHint": "시스템 작업은 로컬 엔진 채팅에서만 작동해요",
   "systemActionsOnScreenTitle": "DSH Go가 화면에 있을 때만 작동해요",
   "systemActionsOnScreenBody": "시스템이 백그라운드에서 이러한 작업을 실행하지 못하도록 제한해요. AI가 다른 앱을 연 뒤에는 DSH Go로 돌아올 때까지 대기해요.",
   "systemActionsCanTitle": "할 수 있는 일",

@@ -13,7 +13,6 @@
 /// frames for one link and report when that link is gone.
 ///
 /// [DshHttpCarrier] is the default (`POST /api/<endpoint>` +
-/// `/api/remote.mux` over a [DshConnection]); `package:dsh_remote` adds an
 /// end-to-end encrypted tunnel carrier.
 library;
 

@@ -8,22 +8,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../desktop/platform.dart';
 import '../l10n/l10n.dart';
-import '../remote/link_status.dart';
-import '../remote/relay/dsh_remote_backend.dart';
 import 'android_features.dart';
 import 'app_info.dart';
-import '../remote/relay/relay_backend.dart';
-import '../remote/relay/webrtc_peer.dart';
-import '../remote/secret_store.dart';
-import '../remote/ssh/ssh_host_config.dart';
-import '../remote/ssh/ssh_transport.dart';
+import '../secrets/secret_store.dart';
 import 'sessions_state.dart';
 import 'read_list_epoch.dart';
 
-export '../remote/link_status.dart' show HostLinkStatus, HostLinkPhase, HostLinkStep, HostLinkError, HostLinkErrorKind;
-export '../remote/ssh/ssh_transport.dart' show PresentedHostKey;
-export '../remote/relay/relay_backend.dart' show RelayHost, RelayTrust, RelayUser;
-export '../remote/ssh/ssh_host_config.dart';
 
 /// The kinds of host the app can talk to: this phone's engine, an SSH or relay (DSH Remote) computer, or
 /// a computer with an agent host of its own, this one or one paired through its gateway.
@@ -545,7 +535,7 @@ const defaultRelayServer = 'https://dsh.r2049.cn';
 
 final relayServerProvider = NotifierProvider<RelayServerController, String?>(RelayServerController.new);
 
-/// The relay client (`packages/dsh_remote`) for the chosen server. Tests
+/// The relay client (the removed remote package) for the chosen server. Tests
 /// override with a fake; [UnavailableRelayBackend] turns the native relay off.
 final relayBackendProvider = Provider<RelayBackend>((ref) {
   final history = ref.read(remoteCompactHistoryProvider.notifier);
@@ -553,7 +543,6 @@ final relayBackendProvider = Provider<RelayBackend>((ref) {
     secrets: ref.watch(secretStoreProvider),
     serverUrl: ref.watch(relayServerProvider),
     clientVersion: AppInfo.version.split('+').first,
-    // flutter_webrtc has no HarmonyOS implementation: straight to the relay,
     // not two handshakes that fail on the way there.
     peerConnector: ref.watch(webRtcAvailableProvider) ? flutterPeerConnector : null,
     loadCompactHistory: () async {

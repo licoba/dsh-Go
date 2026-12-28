@@ -10,7 +10,7 @@ import java.nio.ByteBuffer
 import java.util.concurrent.locks.LockSupport
 
 /**
- * Safely initializes libwebrtc without clobbering flutter_webrtc's global LogSink, and creates
+ * Safely initializes libwebrtc without clobbering the app's global LogSink, and creates
  * either:
  * - a silent 48kHz AudioDeviceModule (default / POC 1 probe: never opens AudioRecord, zero
  *   RECORD_AUDIO permission, never touches Bluetooth SCO or audio focus), or
@@ -24,7 +24,7 @@ object SilentAudioDeviceFactory {
     private const val MAX_DRIFT_NS = 100_000_000L
 
     @Synchronized
-    @Suppress("DEPRECATION") // ContextUtils.getApplicationContext() is the only way to detect prior flutter_webrtc init.
+    @Suppress("DEPRECATION") // ContextUtils.getApplicationContext() is the only way to detect prior WebRTC initialization.
     fun ensureWebRtcInitialized(appContext: Context) {
         if (ContextUtils.getApplicationContext() != null) return
         val options = PeerConnectionFactory.InitializationOptions

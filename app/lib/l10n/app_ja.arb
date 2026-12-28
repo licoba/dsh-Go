@@ -8059,6 +8059,7 @@
   "rootPolicyAskEveryTime": "毎回確認する",
   "rootPolicyAskForWrites": "書き込みとコマンドだけ確認する",
   "rootPolicyTimedSession": "15 分間は確認しない",
+  "rootPolicyAlwaysAllow": "常に確認しない",
   "rootPolicyTimedSessionUntil": "{time} まで確認しません（画面ロックで終了）",
   "rootSettingsBridge": "プラグインの Root 要求を許可",
   "rootSettingsBridgeHint": "オフにするとプラグインは Root 要求を一切送れません。オンでも各要求は上の方法で確認されます。",

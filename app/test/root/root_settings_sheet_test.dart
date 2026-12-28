@@ -62,6 +62,7 @@ void main() {
     expect(find.text(appL10n.rootSettingsAuthorizedNo), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
     expect(find.text(appL10n.rootPolicyAskEveryTime), findsOneWidget);
+    expect(find.text(appL10n.rootPolicyAlwaysAllow), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

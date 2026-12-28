@@ -26711,6 +26711,9 @@ class L10nJa extends L10n {
   String get rootPolicyTimedSession => '15 分間は確認しない';
 
   @override
+  String get rootPolicyAlwaysAllow => '常に確認しない';
+
+  @override
   String rootPolicyTimedSessionUntil(String time) {
     return '$time まで確認しません（画面ロックで終了）';
   }

@@ -43,6 +43,11 @@ void main() {
     expect(status.audit.single.outcome, 'allowed');
   });
 
+  test('parses alwaysAllow policy', () async {
+    answer((call) async => gateMap(policy: 'alwaysAllow'));
+    expect((await channel.status())!.policy, RootApprovalPolicy.alwaysAllow);
+  });
+
   test('a locked or unknown gate stays locked; a missing native side answers null', () async {
     answer((call) async => {'unlocked': 'yes', 'policy': 'bogus', 'reasonCode': 'safe mode!'});
     final odd = (await channel.refreshGate())!;

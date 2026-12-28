@@ -144,6 +144,11 @@ class RootHostBridgeTest {
                 w.println(Json.write(mapOf("dshRoot" to 1, "token" to ep.token, "client" to "codex")))
                 assertEquals(true, (Json.parse(r.readLine()!!) as Map<*, *>)["ok"])
 
+                backend.bridgeEnabled = false
+                val disabled = rpc(w, r, mapOf("id" to 0, "method" to "root.exec", "params" to mapOf("command" to "id")))
+                assertEquals("bridgeDisabled", (disabled["error"] as Map<*, *>)["code"])
+                backend.bridgeEnabled = true
+
                 // Policy mutation over bridge is strictly forbidden.
                 val badMethod = rpc(w, r, mapOf("id" to 1, "method" to "root.setPolicy", "params" to mapOf("policy" to "timedSession")))
                 assertEquals("invalid", (badMethod["error"] as Map<*, *>)["code"])
@@ -172,6 +177,16 @@ class RootHostBridgeTest {
 
                 val writeOk = rpc(w, r, mapOf("id" to 5, "method" to "root.fs.write", "params" to mapOf("path" to "/data/local/tmp/a", "data" to "x")))
                 assertNotNull(writeOk["result"])
+                assertEquals(2, backend.confirmCalls.get())
+
+                // alwaysAllow skips confirmation for reads, writes and commands alike.
+                backend.policy = RootApprovalPolicy.ALWAYS_ALLOW
+                val alwaysRead = rpc(w, r, mapOf("id" to 51, "method" to "root.fs.read", "params" to mapOf("path" to "/proc/version")))
+                val alwaysWrite = rpc(w, r, mapOf("id" to 52, "method" to "root.fs.write", "params" to mapOf("path" to "/data/local/tmp/a", "data" to "x")))
+                val alwaysExec = rpc(w, r, mapOf("id" to 53, "method" to "root.exec", "params" to mapOf("command" to "id")))
+                assertNotNull(alwaysRead["result"])
+                assertNotNull(alwaysWrite["result"])
+                assertNotNull(alwaysExec["result"])
                 assertEquals(2, backend.confirmCalls.get())
 
                 // timedSession skips prompt while valid, but lock screen still hard-rejects.

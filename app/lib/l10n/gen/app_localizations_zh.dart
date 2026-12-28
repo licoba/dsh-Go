@@ -26531,6 +26531,9 @@ class L10nZh extends L10n {
   String get rootPolicyTimedSession => '15 分钟内免确认';
 
   @override
+  String get rootPolicyAlwaysAllow => '始终免确认';
+
+  @override
   String rootPolicyTimedSessionUntil(String time) {
     return '免确认至 $time，锁屏即结束';
   }

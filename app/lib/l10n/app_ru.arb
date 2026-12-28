@@ -8059,6 +8059,7 @@
   "rootPolicyAskEveryTime": "Спрашивать каждый раз",
   "rootPolicyAskForWrites": "Спрашивать только про запись и команды",
   "rootPolicyTimedSession": "Не спрашивать 15 минут",
+  "rootPolicyAlwaysAllow": "Всегда разрешать",
   "rootPolicyTimedSessionUntil": "Без подтверждений до {time}; блокировка экрана это прекращает",
   "rootSettingsBridge": "Разрешить плагинам запросы Root",
   "rootSettingsBridgeHint": "Когда выключено, плагины не могут отправить ни одного запроса Root. Когда включено, каждый запрос подтверждается так, как выбрано выше.",

@@ -14,6 +14,7 @@
   "rootPolicyAskEveryTime": "毎回確認する",
   "rootPolicyAskForWrites": "書き込みとコマンドだけ確認する",
   "rootPolicyTimedSession": "15 分間は確認しない",
+  "rootPolicyAlwaysAllow": "常に確認しない",
   "rootPolicyTimedSessionUntil": "{time} まで確認しません（画面ロックで終了）",
   "@rootPolicyTimedSessionUntil": {
     "placeholders": {

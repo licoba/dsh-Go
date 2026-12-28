@@ -26757,6 +26757,9 @@ class L10nKo extends L10n {
   String get rootPolicyTimedSession => '15분 동안 확인 안 함';
 
   @override
+  String get rootPolicyAlwaysAllow => '항상 허용';
+
+  @override
   String rootPolicyTimedSessionUntil(String time) {
     return '$time까지 확인하지 않음(화면을 잠그면 끝남)';
   }

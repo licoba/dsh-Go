@@ -48479,6 +48479,12 @@ abstract class L10n {
   /// **'15 分钟内免确认'**
   String get rootPolicyTimedSession;
 
+  /// No description provided for @rootPolicyAlwaysAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Always allow'**
+  String get rootPolicyAlwaysAllow;
+
   /// No description provided for @rootPolicyTimedSessionUntil.
   ///
   /// In zh, this message translates to:

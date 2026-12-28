@@ -29042,6 +29042,9 @@ class L10nRu extends L10n {
   String get rootPolicyTimedSession => 'Не спрашивать 15 минут';
 
   @override
+  String get rootPolicyAlwaysAllow => 'Всегда разрешать';
+
+  @override
   String rootPolicyTimedSessionUntil(String time) {
     return 'Без подтверждений до $time; блокировка экрана это прекращает';
   }

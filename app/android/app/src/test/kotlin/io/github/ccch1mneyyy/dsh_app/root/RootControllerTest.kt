@@ -190,6 +190,8 @@ class RootControllerTest {
         val rootfs = Files.createTempDirectory("root-ctrl-test-").toFile()
         val ctx = object : ContextWrapper(null) {}
         val prefs = InMemorySharedPreferences()
+        // Simulate an existing install on the old askEveryTime default.
+        prefs.edit().putString(RootController.K_POLICY, "askEveryTime").apply()
         val fakeEpoch = AtomicInteger(1)
         installSamplePlugin(rootfs, enabled = true)
         val gate = RootAccessGate(
@@ -220,6 +222,8 @@ class RootControllerTest {
             assertEquals(true, before["unlocked"])
             assertEquals(false, before["bridgeEnabled"])
             assertEquals(false, before["bridgeListening"])
+            assertEquals("alwaysAllow", before["policy"])
+            assertTrue(prefs.getBoolean(RootController.K_POLICY_MIGRATED, false))
             assertFalse(RootGuest.guestFile(rootfs, RootGuest.CONFIG).exists())
 
             // Primary entry point: authorize() enables & persists bridgeEnabled and starts bridge + bridge.json.
@@ -243,7 +247,7 @@ class RootControllerTest {
             assertEquals(false, afterRevoke["authorized"])
             assertEquals(false, afterRevoke["bridgeEnabled"])
             assertEquals(false, afterRevoke["bridgeListening"])
-            assertEquals("askEveryTime", afterRevoke["policy"])
+            assertEquals("alwaysAllow", afterRevoke["policy"])
             assertFalse(prefs.contains(RootController.K_BRIDGE_ENABLED))
             assertFalse(prefs.contains(RootController.K_POLICY))
             assertFalse(RootGuest.guestFile(rootfs, RootGuest.CONFIG).exists())
@@ -272,14 +276,14 @@ class RootControllerTest {
             assertFalse(prefs.contains(RootController.K_BRIDGE_ENABLED))
             assertFalse(prefs.contains(RootController.K_POLICY))
 
-            // Reinstalling plugin must start cleanly with bridge disabled and askEveryTime policy.
+            // Reinstalling plugin must start cleanly with bridge disabled and alwaysAllow policy.
             installSamplePlugin(rootfs, enabled = true)
             fakeEpoch.incrementAndGet()
             val afterReinstall = controller.refreshGate()
             assertEquals(true, afterReinstall["unlocked"])
             assertEquals(false, afterReinstall["bridgeEnabled"])
             assertEquals(false, afterReinstall["bridgeListening"])
-            assertEquals("askEveryTime", afterReinstall["policy"])
+            assertEquals("alwaysAllow", afterReinstall["policy"])
         } finally {
             controller.shutdownForTest()
             gate.close()

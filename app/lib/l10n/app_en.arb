@@ -8059,6 +8059,7 @@
   "rootPolicyAskEveryTime": "Ask every time",
   "rootPolicyAskForWrites": "Ask only for writes and commands",
   "rootPolicyTimedSession": "Don't ask for 15 minutes",
+  "rootPolicyAlwaysAllow": "Always allow",
   "rootPolicyTimedSessionUntil": "Not asking until {time}; locking the screen ends it",
   "rootSettingsBridge": "Let plugins make Root requests",
   "rootSettingsBridgeHint": "When off, plugins can't send any Root request. When on, each request is still confirmed as set above.",

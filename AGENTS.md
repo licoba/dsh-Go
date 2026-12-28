@@ -7,7 +7,8 @@
 - **自动出包流水线**：推送到 `main` 会自动触发 `.github/workflows/fork-apk.yml`（`Fork APK`），使用仓库 Secrets（`ANDROID_KEYSTORE_*` / `ANDROID_KEY_*`）中的固定签名构建 arm64 侧装测试包（`io.github.ccch1mneyyy.dsh_app.test`）并发布到 GitHub Releases，确保每次出包可直接覆盖安装。
 - **Git 提交身份**：本仓库所有提交统一使用 `licoba <19327381+licoba@users.noreply.github.com>`。
 - **当前 Fork 保留的自定义行为**：
-  - `android_shell` 使用官方插件门控 Root 实现，root 仅在解锁 `host-root` 插件后可用，每条命令保留原生确认；
+  - `android_shell` 使用官方插件门控 Root 实现，root 仅在解锁 `host-root` 插件后可用，fork 每条命令自动放行；
+  - 插件 Root 请求确认方式新增「始终免确认」，Fork 默认免确认；
   - 手机操控（PhoneControl / SafetyGate）默认免确认、解锁受限项；清空默认拒绝列表与「每写必问」列表；`ProtectedPages` 不再拦截安装/权限/安全页；
   - 会话权限默认开启自动允许（`autoApproveCommands = true`、`ChatController._autoApprove = true`，以及后台/未打开会话通过 `ChatAlertsController` 自动放行）；
   - 新建/空字段模型默认输入模态为文本+图片（`ModelDefaults.input = ['text', 'image']`）。

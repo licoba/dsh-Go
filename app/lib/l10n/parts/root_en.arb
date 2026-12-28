@@ -14,6 +14,7 @@
   "rootPolicyAskEveryTime": "Ask every time",
   "rootPolicyAskForWrites": "Ask only for writes and commands",
   "rootPolicyTimedSession": "Don't ask for 15 minutes",
+  "rootPolicyAlwaysAllow": "Always allow",
   "rootPolicyTimedSessionUntil": "Not asking until {time}; locking the screen ends it",
   "@rootPolicyTimedSessionUntil": {
     "placeholders": {

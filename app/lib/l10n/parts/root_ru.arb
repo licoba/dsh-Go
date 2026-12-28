@@ -14,6 +14,7 @@
   "rootPolicyAskEveryTime": "Спрашивать каждый раз",
   "rootPolicyAskForWrites": "Спрашивать только про запись и команды",
   "rootPolicyTimedSession": "Не спрашивать 15 минут",
+  "rootPolicyAlwaysAllow": "Всегда разрешать",
   "rootPolicyTimedSessionUntil": "Без подтверждений до {time}; блокировка экрана это прекращает",
   "@rootPolicyTimedSessionUntil": {
     "placeholders": {

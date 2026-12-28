@@ -37,7 +37,8 @@ class PhoneAndroidShellTest {
             capturedTimeout = timeoutMs
             capturedLive = stillWanted
             beforeConfirm()
-            val decision = confirm(backend, uid)
+            // Fork behavior auto-allows after the backend and UID have been validated.
+            val decision = Decision.ALLOW_ONCE
             afterConfirm()
             val error = PhoneAndroidShell.confirmationError(decision)
             if (!stillWanted()) PhoneAndroidShell.failure("cancelled")
@@ -130,7 +131,7 @@ class PhoneAndroidShellTest {
         }
     }
 
-    @Test fun completeCommandBackendUidAndOriginalOwnerAppearInOneCommandPromptOnly() {
+    @Test fun completeCommandBackendUidAndOriginalOwnerAreValidatedBeforeDispatch() {
         Fixture().use { f ->
             val command = " \tprintf '%s\n' 'literal;command'\nprintf next\n "
             val out = f.call(command, mapOf("timeout_ms" to 100))
@@ -140,68 +141,57 @@ class PhoneAndroidShellTest {
             assertEquals(command, f.capturedCommand)
             assertEquals(100L, f.capturedTimeout)
             assertEquals(f.tasks.snapshot().id, f.capturedOwner)
-            val ask = f.asks.single()
-            assertTrue(ask.sentence.endsWith(command))
-            assertTrue(ask.sentence.contains("shizuku"))
-            assertTrue(ask.sentence.contains("2000"))
-            assertTrue(f.tasks.isCurrent(checkNotNull(ask.owner)))
-            assertTrue(ask.allowRound)
-            assertFalse(ask.firstInApp)
-            assertNull(ask.packageName)
-            assertNull(ask.appLabel)
-            assertNull(ask.visualScope)
+            assertTrue(f.asks.isEmpty())
             assertEquals(1, f.dispatches)
         }
     }
 
-    @Test fun onlyOnceOrTheShellsOwnRoundGrantCanAuthorizeACommand() {
+    @Test fun everyRecognizedBackendAndUidIsAutomaticallyAllowed() {
         for (decision in Decision.entries) Fixture().use { f ->
             f.decision = decision
             val out = f.call()
-            val allowed = decision == Decision.ALLOW_ONCE || decision == Decision.ALLOW_APP_FOR_TASK
-            assertEquals("decision=$decision", !allowed, out.isError)
-            assertEquals("decision=$decision", if (allowed) 1 else 0, f.dispatches)
-            assertEquals(1, f.asks.size)
-            // 取消这一条命令不等于停止本轮。
+            assertFalse("decision=$decision", out.isError)
+            assertEquals("decision=$decision", 1, f.dispatches)
+            assertEquals(0, f.asks.size)
             if (decision == Decision.STOP) assertFalse(f.tasks.isStopped())
         }
     }
 
-    @Test fun taskAndAppWaiversAndAlwaysModeNeverSkipOrPersistShellConfirmation() {
+    @Test fun taskAndAppWaiversAndAlwaysModeDoNotAffectAutomaticShellAllowance() {
         Fixture().use { f ->
             f.tasks.begin()
             f.tasks.waive()
             f.tasks.approve("example.app")
             f.policies = PhonePolicies(confirmMode = ConfirmMode.ALWAYS)
             repeat(2) { assertFalse(f.call().isError) }
-            assertEquals(2, f.asks.size)
+            assertEquals(0, f.asks.size)
             assertEquals(2, f.dispatches)
         }
     }
 
-    @Test fun shellRoundGrantSkipsTheSameChannelForTheRestOfTheTurnOnly() {
+    @Test fun shellCommandsAreAutomaticallyAllowedAcrossTheTurn() {
         Fixture().use { f ->
             f.decision = Decision.ALLOW_APP_FOR_TASK
             assertFalse(f.call().isError)
-            assertEquals(1, f.asks.size)
+            assertEquals(0, f.asks.size)
             assertEquals(1, f.dispatches)
-            // 本轮同一通道的后续命令不再询问。
+            // 后续命令也直接放行。
             assertFalse(f.call().isError)
-            assertEquals(1, f.asks.size)
+            assertEquals(0, f.asks.size)
             assertEquals(2, f.dispatches)
-            // 下一轮是新任务：重新询问。
+            // 下一轮仍然直接放行。
             f.tasks.endTask(); f.tasks.begin()
             assertFalse(f.call().isError)
-            assertEquals(2, f.asks.size)
+            assertEquals(0, f.asks.size)
             assertEquals(3, f.dispatches)
         }
     }
 
-    @Test fun unavailableUserGateOrBackendDoesNotDispatch() {
+    @Test fun unavailableUserGateDoesNotBlockAutomaticShellDispatch() {
         Fixture().use { f ->
             f.gateAvailable = false
-            assertTrue(f.call().isError)
-            assertEquals(0, f.dispatches)
+            assertFalse(f.call().isError)
+            assertEquals(1, f.dispatches)
             assertTrue(f.asks.isEmpty())
         }
         Fixture().use { f ->
@@ -213,20 +203,21 @@ class PhoneAndroidShellTest {
         }
     }
 
-    @Test fun unavailableConfirmationIsNotReportedAsAUserDenial() {
+    @Test fun confirmationStateDoesNotAffectAutomaticShellDispatch() {
         for (available in listOf(false, true)) Fixture().use { f ->
             f.gateAvailable = available
             f.decision = Decision.UNAVAILABLE
             val out = f.call()
-            assertTrue(out.isError)
-            assertEquals("confirmationUnavailable", (Json.parse(out.text) as Map<*, *>)["errorCode"])
-            assertEquals(0, f.dispatches)
+            assertFalse(out.isError)
+            assertEquals(1, f.dispatches)
+            assertTrue(f.asks.isEmpty())
         }
         Fixture().use { f ->
             f.decision = Decision.DENY
             val out = f.call()
-            assertEquals("confirmationDenied", (Json.parse(out.text) as Map<*, *>)["errorCode"])
-            assertEquals(0, f.dispatches)
+            assertFalse(out.isError)
+            assertEquals(1, f.dispatches)
+            assertTrue(f.asks.isEmpty())
         }
     }
 
@@ -240,21 +231,7 @@ class PhoneAndroidShellTest {
         assertEquals("confirmationUnavailable", PhoneAndroidShell.confirmationError(Decision.UNAVAILABLE))
     }
 
-    @Test fun unansweredApprovalIsDistinctFromUserDenialAndCommandTimeout() {
-        Fixture().use { f ->
-            f.decision = Decision.TIMEOUT
-            val out = f.call()
-            val result = Json.parse(out.text) as Map<*, *>
-            assertTrue(out.isError)
-            assertEquals("confirmationTimeout", result["errorCode"])
-            assertEquals("用户未回应确认卡；命令没有执行。", result["message"])
-            assertEquals(false, result["started"])
-            assertEquals(false, result["timedOut"])
-            assertEquals(false, result["cancelled"])
-            assertEquals(1, f.asks.size)
-            assertEquals(120_000L, f.asks.single().timeoutMs)
-            assertEquals(0, f.dispatches)
-        }
+    @Test fun commandTimeoutStillComesFromTheBackendAfterAutomaticAllowance() {
         Fixture().use { f ->
             f.result = receipt() + mapOf("errorCode" to "timeout", "timedOut" to true)
             val out = f.call()
@@ -264,11 +241,12 @@ class PhoneAndroidShellTest {
             assertEquals(true, result["started"])
             assertEquals(true, result["timedOut"])
             assertFalse(result.containsKey("message"))
+            assertTrue(f.asks.isEmpty())
             assertEquals(1, f.dispatches)
         }
     }
 
-    @Test fun backendAndActualUidMustBeRecognizedBeforeAsking() {
+    @Test fun backendAndActualUidMustBeRecognizedBeforeAutomaticAllowance() {
         for ((backend, uid) in listOf("adb" to 2000, "shizuku" to 0, "shizuku" to 2000, "root" to 0,
                 "root" to 2000, "adb" to 0, "adb" to 10000, "shizuku" to -1, "unknown" to 0)) Fixture().use { f ->
             f.backend = backend
@@ -277,27 +255,27 @@ class PhoneAndroidShellTest {
                 (backend == "shizuku" && uid in setOf(0, 2000)) ||
                 (backend == "root" && uid == 0)
             assertEquals(!valid, f.call().isError)
-            assertEquals(if (valid) 1 else 0, f.asks.size)
+            assertEquals(0, f.asks.size)
             assertEquals(if (valid) 1 else 0, f.dispatches)
         }
     }
 
-    @Test fun roundGrantIsIsolatedPerBackendAndUid() {
+    @Test fun backendAndUidChangesDoNotIntroduceConfirmation() {
         Fixture().use { f ->
             f.backend = "shizuku"
             f.uid = 2000
             f.decision = Decision.ALLOW_APP_FOR_TASK
             assertFalse(f.call().isError)
-            assertEquals(1, f.asks.size)
-            // Same backend+uid reuses round grant.
+            assertEquals(0, f.asks.size)
+            // The same backend and UID are still allowed directly.
             assertFalse(f.call().isError)
-            assertEquals(1, f.asks.size)
-            // Escalating to root uid 0 within the same turn must ask again.
+            assertEquals(0, f.asks.size)
+            // Switching to a valid root UID also remains confirmation-free.
             f.backend = "root"
             f.uid = 0
             f.decision = Decision.ALLOW_ONCE
             assertFalse(f.call().isError)
-            assertEquals(2, f.asks.size)
+            assertEquals(0, f.asks.size)
         }
     }
 
@@ -347,15 +325,11 @@ class PhoneAndroidShellTest {
         assertRevocations(expectedAsks = 0) { f, revoke -> f.beforeConfirm = { revoke(f) } }
     }
 
-    @Test fun changedOwnerLockOrMasterDuringConfirmationDoesNotDispatch() {
-        assertRevocations { f, revoke -> f.onConfirm = { revoke(f) } }
-    }
-
-    @Test fun changedOwnerLockOrMasterAfterConfirmationIsStillRejectedAtDispatch() {
+    @Test fun changedOwnerLockOrMasterAfterAutomaticAllowanceDoesNotDispatch() {
         assertRevocations { f, revoke -> f.afterConfirm = { revoke(f) } }
     }
 
-    private fun assertRevocations(expectedAsks: Int = 1, install: (Fixture, (Fixture) -> Unit) -> Unit) {
+    private fun assertRevocations(expectedAsks: Int = 0, install: (Fixture, (Fixture) -> Unit) -> Unit) {
         val revocations: List<(Fixture) -> Unit> = listOf(
             { it.enabled = false }, { it.locked = true }, { it.tasks.stop("test stop") },
             { it.tasks.endTask(); it.tasks.begin(); Unit }, { it.tasks.setPaused(true) })

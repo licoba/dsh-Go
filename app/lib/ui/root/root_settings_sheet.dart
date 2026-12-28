@@ -139,6 +139,7 @@ class _RootSettingsSheetState extends ConsumerState<RootSettingsSheet> {
     String policyTitle(RootApprovalPolicy policy) => switch (policy) {
       RootApprovalPolicy.askEveryTime => l10n.rootPolicyAskEveryTime,
       RootApprovalPolicy.askForWrites => l10n.rootPolicyAskForWrites,
+      RootApprovalPolicy.alwaysAllow => l10n.rootPolicyAlwaysAllow,
       RootApprovalPolicy.timedSession => l10n.rootPolicyTimedSession,
     };
     return [

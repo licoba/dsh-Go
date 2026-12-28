@@ -78,12 +78,9 @@ class RootController internal constructor(
     @Volatile private var engineRunning = false
     @Volatile private var authorized = false
     @Volatile private var bridgeEnabled = prefs.getBoolean(K_BRIDGE_ENABLED, false)
-    // Timed session never survives process restart; only askEveryTime / askForWrites persist.
-    @Volatile private var policy: RootApprovalPolicy =
-        when (prefs.getString(K_POLICY, null)) {
-            RootApprovalPolicy.ASK_FOR_WRITES.wire -> RootApprovalPolicy.ASK_FOR_WRITES
-            else -> RootApprovalPolicy.ASK_EVERY_TIME
-        }
+    // Timed sessions never survive process restart. Migrate the old default once, then
+    // preserve explicit choices across launches.
+    @Volatile private var policy: RootApprovalPolicy = loadInitialPolicy()
     @Volatile private var sessionExpiresAt: Long? = null
     private var timedSessionGen = 0L
     private var sessionExpiryFuture: ScheduledFuture<*>? = null
@@ -302,7 +299,7 @@ class RootController internal constructor(
                 clearTimedSessionLocked()
                 policy = next
                 when (next) {
-                    RootApprovalPolicy.ASK_EVERY_TIME, RootApprovalPolicy.ASK_FOR_WRITES -> {
+                    RootApprovalPolicy.ASK_EVERY_TIME, RootApprovalPolicy.ASK_FOR_WRITES, RootApprovalPolicy.ALWAYS_ALLOW -> {
                         prefs.edit().putString(K_POLICY, next.wire).apply()
                     }
                     RootApprovalPolicy.TIMED_SESSION -> {
@@ -383,7 +380,7 @@ class RootController internal constructor(
         synchronized(stateLock) {
             clearTimedSessionLocked()
             bridgeEnabled = false
-            policy = RootApprovalPolicy.ASK_EVERY_TIME
+            policy = RootApprovalPolicy.ALWAYS_ALLOW
             authorized = false
             prefs.edit().remove(K_BRIDGE_ENABLED).remove(K_POLICY).apply()
         }
@@ -473,6 +470,27 @@ class RootController internal constructor(
             }
         }
         return current
+    }
+
+    private fun loadInitialPolicy(): RootApprovalPolicy {
+        val stored = RootApprovalPolicy.parse(prefs.getString(K_POLICY, null))
+        if (prefs.getBoolean(K_POLICY_MIGRATED, false)) {
+            return when (stored) {
+                RootApprovalPolicy.ASK_FOR_WRITES -> RootApprovalPolicy.ASK_FOR_WRITES
+                RootApprovalPolicy.ASK_EVERY_TIME -> RootApprovalPolicy.ASK_EVERY_TIME
+                RootApprovalPolicy.ALWAYS_ALLOW -> RootApprovalPolicy.ALWAYS_ALLOW
+                else -> RootApprovalPolicy.ALWAYS_ALLOW
+            }
+        }
+        val migrated = when (stored) {
+            RootApprovalPolicy.ASK_FOR_WRITES -> RootApprovalPolicy.ASK_FOR_WRITES
+            else -> RootApprovalPolicy.ALWAYS_ALLOW
+        }
+        prefs.edit()
+            .putBoolean(K_POLICY_MIGRATED, true)
+            .putString(K_POLICY, migrated.wire)
+            .apply()
+        return migrated
     }
 
     private fun expireTimedSession(reason: String, expectedGen: Long) {
@@ -631,6 +649,7 @@ class RootController internal constructor(
         internal const val PREFS = "dsh_root_v1"
         internal const val K_BRIDGE_ENABLED = "bridgeEnabled"
         internal const val K_POLICY = "policy"
+        internal const val K_POLICY_MIGRATED = "policyMigratedToAlwaysAllow"
         private const val K_TCP_FALLBACK = "tcpFallback"
         private const val CHANNEL_SESSION = "dsh-root-session"
         private const val NOTIFY_SESSION_ID = 4202

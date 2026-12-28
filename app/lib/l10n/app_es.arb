@@ -8059,6 +8059,7 @@
   "rootPolicyAskEveryTime": "Preguntar siempre",
   "rootPolicyAskForWrites": "Preguntar solo por escrituras y comandos",
   "rootPolicyTimedSession": "No preguntar durante 15 minutos",
+  "rootPolicyAlwaysAllow": "Permitir siempre",
   "rootPolicyTimedSessionUntil": "Sin preguntar hasta las {time}; bloquear la pantalla lo termina",
   "rootSettingsBridge": "Permitir solicitudes root de plugins",
   "rootSettingsBridgeHint": "Desactivado, los plugins no pueden enviar ninguna solicitud root. Activado, cada solicitud se confirma como elegiste arriba.",

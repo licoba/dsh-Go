@@ -8059,6 +8059,7 @@
   "rootPolicyAskEveryTime": "매번 확인",
   "rootPolicyAskForWrites": "쓰기와 명령만 확인",
   "rootPolicyTimedSession": "15분 동안 확인 안 함",
+  "rootPolicyAlwaysAllow": "항상 허용",
   "rootPolicyTimedSessionUntil": "{time}까지 확인하지 않음(화면을 잠그면 끝남)",
   "rootSettingsBridge": "플러그인의 Root 요청 허용",
   "rootSettingsBridgeHint": "끄면 플러그인이 Root 요청을 전혀 보낼 수 없습니다. 켜도 각 요청은 위에서 정한 방식으로 확인합니다.",

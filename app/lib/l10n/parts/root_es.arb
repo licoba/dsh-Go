@@ -14,6 +14,7 @@
   "rootPolicyAskEveryTime": "Preguntar siempre",
   "rootPolicyAskForWrites": "Preguntar solo por escrituras y comandos",
   "rootPolicyTimedSession": "No preguntar durante 15 minutos",
+  "rootPolicyAlwaysAllow": "Permitir siempre",
   "rootPolicyTimedSessionUntil": "Sin preguntar hasta las {time}; bloquear la pantalla lo termina",
   "@rootPolicyTimedSessionUntil": {
     "placeholders": {

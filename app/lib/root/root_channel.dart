@@ -17,7 +17,8 @@ enum RootApprovalPolicy {
   askForWrites,
 
   /// Never survives a process restart; ends early when the screen locks.
-  timedSession;
+  timedSession,
+  alwaysAllow;
 
   static RootApprovalPolicy parse(Object? value) =>
       values.where((policy) => policy.name == value).firstOrNull ?? askEveryTime;
@@ -52,7 +53,7 @@ class RootGateStatus {
     this.authorized = false,
     this.bridgeEnabled = false,
     this.bridgeListening = false,
-    this.policy = RootApprovalPolicy.askEveryTime,
+    this.policy = RootApprovalPolicy.alwaysAllow,
     this.sessionExpiresAt,
     this.activePtyCount = 0,
     this.ptyHelperAvailable = false,

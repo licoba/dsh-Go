@@ -32,6 +32,7 @@ enum class RootApprovalPolicy(val wire: String) {
     ASK_EVERY_TIME("askEveryTime"),
     ASK_FOR_WRITES("askForWrites"),
     TIMED_SESSION("timedSession"),
+    ALWAYS_ALLOW("alwaysAllow"),
     ;
 
     companion object {
@@ -448,6 +449,7 @@ internal class RootHostBridge(
         val needsPrompt = when (policy) {
             RootApprovalPolicy.ASK_EVERY_TIME -> true
             RootApprovalPolicy.ASK_FOR_WRITES -> !isReadOnly
+            RootApprovalPolicy.ALWAYS_ALLOW -> false
             RootApprovalPolicy.TIMED_SESSION -> {
                 val exp = backend.sessionExpiresAt()
                 exp == null || System.currentTimeMillis() >= exp

@@ -28237,6 +28237,9 @@ class L10nEs extends L10n {
   String get rootPolicyTimedSession => 'No preguntar durante 15 minutos';
 
   @override
+  String get rootPolicyAlwaysAllow => 'Permitir siempre';
+
+  @override
   String rootPolicyTimedSessionUntil(String time) {
     return 'Sin preguntar hasta las $time; bloquear la pantalla lo termina';
   }

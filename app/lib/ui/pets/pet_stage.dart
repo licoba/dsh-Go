@@ -31,7 +31,6 @@ import '../../pets/pet_state.dart';
 import '../../state/chat_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/sessions_state.dart';
-import '../../state/ui_mode_state.dart';
 import '../chat/run_info.dart';
 import '../chat/widgets/approval_card.dart';
 import '../chat/widgets/question_card.dart';
@@ -386,8 +385,8 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
   bool _tickerEnabled = true;
   bool _publishedInactive = false;
 
-  bool _layerAllowed(PetPack? pack, PetPrefs prefs, bool web) =>
-      pack != null && prefs.loaded && prefs.enabled && !prefs.hiddenAt(_now) && !web;
+  bool _layerAllowed(PetPack? pack, PetPrefs prefs) =>
+      pack != null && prefs.loaded && prefs.enabled && !prefs.hiddenAt(_now);
 
   void _stopAmbient() {
     _idleTimer?.cancel();
@@ -424,7 +423,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
       return;
     }
     if (!mounted || !_active) return;
-    final allowed = _layerAllowed(_pack, ref.read(petPrefsProvider), ref.read(uiModeProvider).web);
+    final allowed = _layerAllowed(_pack, ref.read(petPrefsProvider));
     if (allowed) {
       if (_lastState == PetStateName.idle) _armIdle();
       _schedulePoll();
@@ -513,7 +512,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
 
   void _schedulePoll() {
     if (!mounted || !_active) return;
-    final allowed = _layerAllowed(_pack, ref.read(petPrefsProvider), ref.read(uiModeProvider).web);
+    final allowed = _layerAllowed(_pack, ref.read(petPrefsProvider));
     final needsClear = !allowed && _bodyFullyHidden && !_publishedInactive;
     if (!allowed && _bodyFullyHidden && _publishedInactive) return;
     if (!needsClear && (!_appVisible || !_tickerEnabled)) return;
@@ -534,8 +533,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     if (!mounted || !_active) return;
     final pack = _pack;
     final prefs = ref.read(petPrefsProvider);
-    final web = ref.read(uiModeProvider).web;
-    final allowed = _layerAllowed(pack, prefs, web);
+    final allowed = _layerAllowed(pack, prefs);
     if (!allowed && _bodyFullyHidden) {
       _clearPublishedLayerState();
       if (_spot != null) setState(() => _spot = null);
@@ -698,7 +696,6 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
         prefs.loaded &&
         prefs.enabled &&
         !prefs.hiddenAt(_now) &&
-        !ref.read(uiModeProvider).web &&
         _spot != null &&
         !_covered &&
         _appVisible &&
@@ -757,7 +754,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     if (_reduced ||
         !_appVisible ||
         !_tickerEnabled ||
-        !_layerAllowed(pack, ref.read(petPrefsProvider), ref.read(uiModeProvider).web)) {
+        !_layerAllowed(pack, ref.read(petPrefsProvider))) {
       return;
     }
     _idleTimer = Timer(pack!.idleEvery.draw(PetLayer.random.nextDouble()), _idleTick);
@@ -769,7 +766,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     if (_reduced ||
         !_appVisible ||
         !_tickerEnabled ||
-        !_layerAllowed(_pack, ref.read(petPrefsProvider), ref.read(uiModeProvider).web)) {
+        !_layerAllowed(_pack, ref.read(petPrefsProvider))) {
       return;
     }
     _roamTimer = Timer(PetMetrics.roamEvery.draw(PetLayer.random.nextDouble()), _roam);
@@ -997,8 +994,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
   Widget build(BuildContext context) {
     final pack = ref.watch(currentPetPackProvider);
     final prefs = ref.watch(petPrefsProvider);
-    final web = ref.watch(uiModeProvider.select((m) => m.web));
-    final allowed = _layerAllowed(pack, prefs, web);
+    final allowed = _layerAllowed(pack, prefs);
     final keepMounted = allowed || (pack != null && !_bodyFullyHidden);
     _armUnhide(prefs);
 

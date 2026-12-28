@@ -299,7 +299,9 @@ class SettingsScreen extends ConsumerWidget {
               icon: AppIcons.swap,
               tint: SettingsHues.general,
               spot: SettingsIndex.entry(SettingsPageId.interface),
-              value: Text(slim.on ? l10n.slimInterfaceValue(uiMode.label) : uiMode.label),
+              value: Text(
+                slim.on ? l10n.slimInterfaceValue(l10n.hubSettingsInterface) : l10n.hubSettingsInterface,
+              ),
               onTap: () => _push(context, const InterfacePage()),
             ),
             const LanguageSettingsTile(tint: SettingsHues.general),

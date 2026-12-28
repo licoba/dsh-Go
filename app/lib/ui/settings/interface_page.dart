@@ -17,6 +17,7 @@ import '../../state/slim_mode_state.dart';
 import '../../state/table_tint_state.dart';
 import '../engine_settings/namespace_copy.dart';
 import '../engine_settings/schema_form.dart';
+import '../modes/mode_switch.dart' show appModeShortLabel;
 import '../shell/page_frame.dart';
 import '../shell/quick_panel.dart';
 import '../theme/app_icons.dart';

@@ -25,7 +25,6 @@ import '../../state/attachments.dart' show sessionImageProvider;
 import '../../state/compose_inbox.dart';
 import '../../state/goal_dock_state.dart' show DockGoal;
 import '../../state/settings_state.dart';
-import '../../state/ui_mode_state.dart';
 import '../../state/web_target.dart';
 import '../chat/dock/dock_pill.dart' show DockSlot;
 import '../chat/dock/goal_bar.dart';

@@ -23,7 +23,6 @@ import '../l10n/l10n.dart';
 import '../ui_config/ui_skill.dart' show guideSkillName;
 import 'attachments.dart';
 import 'compose_inbox.dart';
-import 'ui_mode_state.dart';
 
 /// What a 「问 AI」 entry asks. Each has one question and the guide page that
 /// answers it; entries exist only where the guide covers the topic.
@@ -151,4 +150,4 @@ Future<ComposeRequest> askAiQuestionRequest(
 }
 
 /// Whether 「问 AI」 can use the chat composer.
-final askAiAvailableProvider = Provider<bool>((ref) => !ref.watch(uiModeProvider.select((s) => s.web)));
+final askAiAvailableProvider = Provider<bool>((_) => true);

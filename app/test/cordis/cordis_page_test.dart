@@ -9,7 +9,6 @@ import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/ui/cordis/cordis_page.dart';
 import 'package:dsh_app/ui/cordis/cordis_plugin_sheet.dart';
-import 'package:dsh_app/ui/web/web_target.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -142,11 +141,9 @@ void main() {
   });
 
   group('sheet', () {
-    testWidgets('facts, and 在网页版打开 lands on the panel in its conversation', (tester) async {
-      final opened = <DshWebTarget>[];
+    testWidgets('facts about the plugin and its conversation', (tester) async {
       await _pump(tester, [
         ...cordisOverrides(),
-        cordisWebOpenerProvider.overrideWithValue((context, ref, target) => opened.add(target)),
       ]);
       await _openSheet(tester, '桌面时钟');
       final sheet = find.byType(CordisPluginSheet);
@@ -157,9 +154,6 @@ void main() {
       expect(inSheet('2 个'), findsOneWidget);
       expect(inSheet('后台和界面'), findsOneWidget);
 
-      await tester.tap(inSheet('在网页版打开'));
-      await tester.pump();
-      expect(opened, [const DshWebTarget(sessionId: 's1', panel: DshWebPanel.cordis)]);
     });
 
     testWidgets('a stopped plugin cannot be stopped again', (tester) async {

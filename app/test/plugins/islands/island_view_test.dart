@@ -32,7 +32,7 @@ late FakeWebViewPlatform _web;
 late FakeIslandPlatform _platform;
 late IslandHost _host;
 
-Widget _fallback(BuildContext context) => const Text('在网页版打开');
+Widget _fallback(BuildContext context) => const Text('Island fallback');
 
 Widget _app(Widget child, {Brightness brightness = Brightness.light}) => ProviderScope(
   overrides: [islandHostProvider.overrideWith((ref) => _host), islandHostUrlProvider.overrideWith((ref, host) => _url)],
@@ -126,7 +126,7 @@ void main() {
     await _settle(tester);
     _page.post('{"t":"empty","slot":"settings.section","code":"slot-missing"}');
     await _settle(tester);
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.text('Island fallback'), findsOneWidget);
     expect(_host.live, isEmpty);
     final budget = _host.snapshot(allowHost: (_) => true);
     expect(budget.canOpen(_models), isFalse, reason: 'the planner plans a web link next');
@@ -139,13 +139,13 @@ void main() {
     await _page.finish();
     await tester.pump(IslandTiming.ready);
     await _settle(tester);
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.text('Island fallback'), findsOneWidget);
 
     await tester.pumpWidget(_app(IslandView(key: const ValueKey(2), spec: _schedules, fallback: _fallback)));
     await _settle(tester);
     _page.fail();
     await _settle(tester);
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.text('Island fallback'), findsOneWidget);
   });
 
   _testIsland(
@@ -158,11 +158,11 @@ void main() {
       await _settle(tester);
       expect(_page.scripts[2], contains('"then":{"view":{"id":"memory","names":["记忆"]}}'));
       await tester.pump(IslandTiming.viewReady - const Duration(milliseconds: 200));
-      expect(find.text('在网页版打开'), findsNothing);
+      expect(find.text('Island fallback'), findsNothing);
       expect(find.byType(IslandSkeleton), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 300));
       await _settle(tester);
-      expect(find.text('在网页版打开'), findsOneWidget);
+      expect(find.text('Island fallback'), findsOneWidget);
 
       // island.js found Chat in the slot but not the view: it says so.
       final other = _spec('conversation.view', cell: 'board', session: 's1');
@@ -174,7 +174,7 @@ void main() {
       await _settle(tester);
       _page.post('{"t":"empty","slot":"conversation.view","code":"empty","detail":"navigation"}');
       await _settle(tester);
-      expect(find.text('在网页版打开'), findsOneWidget);
+      expect(find.text('Island fallback'), findsOneWidget);
       expect(_host.live, isEmpty);
     },
   );
@@ -183,7 +183,7 @@ void main() {
     final view = _spec('conversation.view', cell: 'memory', session: 's1');
     await tester.pumpWidget(_app(IslandView(spec: view, fallback: _fallback)));
     await _settle(tester);
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.text('Island fallback'), findsOneWidget);
     expect(_web.controllers, isEmpty);
   });
 
@@ -210,11 +210,11 @@ void main() {
     expect(init, contains('"stretch":"common"'));
     expect(init, contains('"mask":true'));
     await tester.pump(IslandTiming.sheetReady - const Duration(milliseconds: 200));
-    expect(find.text('在网页版打开'), findsNothing);
+    expect(find.text('Island fallback'), findsNothing);
     expect(find.byType(IslandSkeleton), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 300));
     await _settle(tester);
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.text('Island fallback'), findsOneWidget);
   });
 
   _testIsland('a timeout is tried again 30 s later; a missing slot is not', (tester) async {
@@ -250,7 +250,7 @@ void main() {
       ),
     );
     await _settle(tester);
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.text('Island fallback'), findsOneWidget);
     expect(_web.controllers, isEmpty);
   });
 
@@ -344,7 +344,7 @@ void main() {
     await _settle(tester);
     expect(_host.max, 1);
     expect(_web.controllers, hasLength(1));
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.text('Island fallback'), findsOneWidget);
   });
 
   _testIsland('budget: an island under another page gives way to the one on top', (tester) async {

@@ -163,7 +163,7 @@
   "shellEarlier": "それ以前",
   "shellSeatNative": "ネイティブ",
   "shellSeatIsland": "埋め込みWeb",
-  "shellSeatWeb": "DSH Webで開く",
+  "shellSeatWeb": "ブラウザーのみ",
   "shellPlugins": "プラグイン",
   "shellHeaderActions": "ヘッダーボタン",
   "shellAllHidden": "すべて非表示",

@@ -10,7 +10,6 @@ import '../../remote/relay/relay_backend.dart';
 import '../../runtime/local_footprint.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/account_api.dart' show AccountProfile;
-import '../../state/app_info.dart';
 import '../../state/connection_state.dart';
 import '../../state/device_hub_state.dart';
 import '../../state/computers_state.dart';
@@ -25,7 +24,6 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/web_view_page.dart';
 import 'devices_page.dart';
 import 'host_key_dialog.dart';
 import 'host_status.dart';
@@ -44,8 +42,7 @@ import 'session_backup_page.dart';
 /// way to sign in; the host in use; the account's hosts; SSH hosts
 /// (self-contained: dsh-app starts `dsh web` over SSH and tunnels to it);
 /// then the connection settings and the rest. Picking a host makes it the
-/// active one; the chat and the session list follow. A host's DSH Web opens
-/// from 网页版, as on every host (dsh_web_launcher.dart).
+/// active one; the chat and the session list follow.
 class RemoteScreen extends ConsumerStatefulWidget {
   const RemoteScreen({super.key});
 
@@ -65,22 +62,6 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
       unawaited(ref.read(hostsProvider.notifier).ready);
       unawaited(ref.read(relayAccountProvider.notifier).refresh());
     });
-  }
-
-  void _openConsole() {
-    final l10n = context.l10n;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => WebViewPage(
-          url: Uri.parse(AppInfo.remoteConsole),
-          title: l10n.remoteConsole,
-          subtitle: 'dsh.r2049.cn',
-          allowOpenExternal: true,
-          // Android suspends the page in the background and its connection drops.
-          reloadAfterBackground: const Duration(seconds: 60),
-        ),
-      ),
-    );
   }
 
   Future<void> _use(HostRef host) async {
@@ -168,9 +149,6 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
           SnackBar(
             persist: false,
             content: Text(error.message),
-            action: error.kind == HostLinkErrorKind.unavailable
-                ? SnackBarAction(label: l10n.remoteOpenConsoleShort, onPressed: _openConsole)
-                : null,
           ),
         );
     } on Object {
@@ -302,13 +280,6 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
                 subtitle: l10n.devicesEntryHint,
                 onTap: () => push(const DevicesPage()),
               ),
-            SettingsTile(
-              icon: AppIcons.webConsole,
-              tinted: false,
-              title: l10n.remoteWebConsole,
-              subtitle: l10n.remoteWebConsoleProvider,
-              onTap: _openConsole,
-            ),
           ],
         ),
       ],

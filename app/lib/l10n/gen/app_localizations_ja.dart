@@ -1685,9 +1685,6 @@ class L10nJa extends L10n {
   String get activityTipArchiveRestore => 'アーカイブ済みチャットは検索から見つけられます';
 
   @override
-  String get activityTipWebMode => 'いつでもフル機能のDSH Webモードに切り替えられます';
-
-  @override
   String get activityTipRemoteHosts => 'PCのDSH RemoteやSSHホストに接続できます';
 
   @override
@@ -5784,10 +5781,10 @@ class L10nJa extends L10n {
   String get botsMobileUnsupportedTitle => 'DS Bot はまだモバイル未対応です';
 
   @override
-  String get botsMobileApiRequired => '今のところ DSH Web でご利用ください';
+  String get botsMobileApiRequired => 'ホストの DS Bot を更新してから再試行してください。';
 
   @override
-  String get botsMobileApiMissing => 'モバイル未対応のため、今のところ DSH Web でご利用ください';
+  String get botsMobileApiMissing => 'このホストに DS Bot をインストールしてください。';
 
   @override
   String get botsCreationConnectionChanged => '接続が変わりました。現在のホストで作成するにはフォームを開き直してください。';
@@ -6076,9 +6073,6 @@ class L10nJa extends L10n {
 
   @override
   String get catalogDiagnosticsSummary => '診断パックをエクスポート';
-
-  @override
-  String get catalogWebSummary => 'DSH公式インターフェース';
 
   @override
   String get catalogPluginPanel => 'プラグインパネル';
@@ -13268,9 +13262,6 @@ class L10nJa extends L10n {
   String get engineModelNeedLevel => '少なくとも1つのレベルを選択してください';
 
   @override
-  String get engineFieldEditOnWeb => 'Web版でこの項目を編集';
-
-  @override
   String get engineSettingsHostChanged => 'ホストが切り替わりました。設定を開き直してから編集してください。';
 
   @override
@@ -16140,12 +16131,6 @@ class L10nJa extends L10n {
   String get hubSettingsCollapseStepsHint => '思考とツール呼び出しを1行にまとめます';
 
   @override
-  String get hubSettingsWebPhoneLayout => 'Web 版スマホレイアウト';
-
-  @override
-  String get hubSettingsWebPhoneLayoutHint => 'スマホ画面に合わせて Web 版を再配置します';
-
-  @override
   String get hubSettingsEngineExtensions => 'エンジンと拡張機能';
 
   @override
@@ -16418,15 +16403,6 @@ class L10nJa extends L10n {
 
   @override
   String get hubInterfaceHome => 'ホーム';
-
-  @override
-  String get hubInterfaceWebHint => 'DSH 公式 Web 版';
-
-  @override
-  String get hubInterfaceOpenWeb => 'Web 版を開く';
-
-  @override
-  String get hubInterfacePhoneLayout => 'スマホレイアウト';
 
   @override
   String get hubTableTint => 'テーブルの背景色';
@@ -22201,12 +22177,6 @@ class L10nJa extends L10n {
   String get pluginConfigNoMatch => '一致する設定がありません';
 
   @override
-  String get pluginConfigOpenWeb => 'Web 版で設定';
-
-  @override
-  String get pluginConfigOpenWebHint => 'プラグイン独自の設定ページ';
-
-  @override
   String get pluginConfigResetAll => 'すべてデフォルトに戻す';
 
   @override
@@ -25317,12 +25287,6 @@ class L10nJa extends L10n {
   String get remoteSshDirect => 'サードパーティサーバーを経由しない';
 
   @override
-  String get remoteWebConsole => 'Web リモートコンソール';
-
-  @override
-  String get remoteWebConsoleProvider => 'dsh.r2049.cn · サードパーティページ';
-
-  @override
   String remoteActiveHost(String name) {
     return '「$name」を使用中';
   }
@@ -26337,9 +26301,6 @@ class L10nJa extends L10n {
   String get remoteErrRemoveHostUnsupported => 'このサーバーはホストの直接削除にまだ対応していません。Web コンソールで管理してください。';
 
   @override
-  String get remoteOpenConsoleShort => 'Web コンソール';
-
-  @override
   String get remotePairEntry => 'QR コードでパソコンをペアリング';
 
   @override
@@ -26524,48 +26485,6 @@ class L10nJa extends L10n {
 
   @override
   String get stateRemoteUploadTooLarge => 'ファイルがリモートアップロードプロトコルのサイズ上限を超えています';
-
-  @override
-  String get remoteWebTitle => 'DSH Web';
-
-  @override
-  String get remoteWebOpening => 'DSH Web を開いています…';
-
-  @override
-  String get remoteWebFailed => 'DSH Web を開けませんでした';
-
-  @override
-  String get remoteWebRefresh => 'ホームを更新';
-
-  @override
-  String get remoteWebBusy => 'アクセスが集中しています。しばらくしてからお試しください';
-
-  @override
-  String get remoteWebPairingRequired => '接続認可の期限が切れました。ホストへ再接続または再ペアリングしてください。';
-
-  @override
-  String get remoteWebHostNotReady => 'ホストの Web 版が準備できていません。DSH Web を起動し、Remote プラグインを 0.6.6 以降に更新してください。';
-
-  @override
-  String get remoteWebReconnect => '接続が切れています。ホストに再接続してから開き直してください。';
-
-  @override
-  String get remoteWebUnsafeUrl => 'Web アドレスを検証できなかったため表示を中止しました。ホスト設定を確認してください。';
-
-  @override
-  String get remoteWebExchangeRejected => 'アクセス検証に失敗しました。もう一度お試しください。';
-
-  @override
-  String get remoteWebSessionExpired => 'Web 接続の期限が切れました。もう一度お試しください。';
-
-  @override
-  String get remoteWebPlatformUnavailable => '現在のプラットフォームはこの Web 入口にまだ対応していません。ネイティブのリモート画面をご利用ください。';
-
-  @override
-  String get remoteWebTryAgain => '一時的にページを開けません。ホスト接続を確認してから再試行してください。';
-
-  @override
-  String get remoteWebUnavailable => '一時的に開けません。しばらくしてからお試しください';
 
   @override
   String get riskDontShowAgain => '今後表示しない';
@@ -26968,9 +26887,6 @@ class L10nJa extends L10n {
   String get searchKwAgentPresets => 'プリセット,モード,エージェントモード';
 
   @override
-  String get searchKwUiMode => 'ネイティブ,Web,Webモード,インターフェース,画面切替';
-
-  @override
   String get searchKwLanguage => '日本語,英語,中国語,言語,language,locale';
 
   @override
@@ -26992,13 +26908,7 @@ class L10nJa extends L10n {
   String get searchKwFoldTurns => '折りたたむ,手順,ステップ';
 
   @override
-  String get searchKwWebPhoneLayout => 'Web版スマホレイアウト,レイアウト';
-
-  @override
   String get searchKwShareConfig => '共有,設定エクスポート,共有コード,設定';
-
-  @override
-  String get searchKwOpenWeb => 'Web版,Web,ブラウザ,DSH Web';
 
   @override
   String get searchKwSafeMode => 'セーフモード,通常モードに戻る,トラブルシューティング,プラグインクラッシュ';
@@ -27204,7 +27114,7 @@ class L10nJa extends L10n {
   String get searchKwPersonalization => 'パーソナライズ,好み,スタイル,設定';
 
   @override
-  String get searchKwInterface => 'ネイティブ,Web,Webモード,Web版,一般設定';
+  String get searchKwInterface => 'インターフェース,表示,一般';
 
   @override
   String get searchKwPrivacy => 'プライバシー,データ,ログ,共有,統計';
@@ -27214,15 +27124,6 @@ class L10nJa extends L10n {
 
   @override
   String get searchKwPhoneConfirmEntry => '確認方法,スマホ操作,確認不要';
-
-  @override
-  String get searchKwWebCodingView => 'コードビュー,作業ビュー,Web版';
-
-  @override
-  String get searchKwWebCollapse => '作業手順,折りたたむ,Web版';
-
-  @override
-  String get searchKwWebBusySend => '送信,キュー,割り込み,AI稼働中';
 
   @override
   String get searchKwPluginsMarket => 'プラグインマーケット,プラグイン導入,マーケット';
@@ -28098,7 +27999,7 @@ class L10nJa extends L10n {
   String get shellSeatIsland => '埋め込みWeb';
 
   @override
-  String get shellSeatWeb => 'DSH Webで開く';
+  String get shellSeatWeb => 'ブラウザーのみ';
 
   @override
   String get shellPlugins => 'プラグイン';
@@ -38248,132 +38149,13 @@ class L10nJa extends L10n {
   String get searchKwWallpaper => '背景,背景画像,チャット背景,カスタム背景,背景変更,ぼかし,壁紙画像,アニメーション,ライブ壁紙,GIF,動画壁紙,MP4,壁紙音声';
 
   @override
-  String get webTitle => 'DSH Web';
-
-  @override
-  String get webSshAppOnly => 'SSHトンネル経由のURLはアプリ内でのみ開けます';
-
-  @override
-  String get webRelayUnavailable => 'DSH Remote経由ではDSH Webを開けません。対象のPC上で開いてください';
-
-  @override
-  String get webSshHost => 'SSHホスト';
-
-  @override
-  String get webLocalAppOnly => 'ローカルURLには起動トークンが含まれるため、アプリ内でのみ開けます';
-
-  @override
-  String get webEngineStatus => 'エンジン状態';
-
-  @override
-  String get webEngineStarting => 'エンジンを起動中';
-
-  @override
-  String get webEngineStartFailed => 'エンジンを起動できませんでした';
-
-  @override
-  String get webEngineNotRunning => 'エンジンは停止中です';
-
-  @override
-  String get webEngineProblem => 'エンジンで問題が発生しました';
-
-  @override
-  String get webStartingSoon => 'まもなくDSH Webの準備が整います';
-
-  @override
-  String get webStartToOpen => 'DSH Webはローカルエンジンで動作します。エンジンを起動すると開けます';
-
-  @override
-  String get webRestart => '再起動';
-
-  @override
-  String get webStartEngine => 'エンジンを起動';
-
-  @override
-  String get webSwitchToWeb => 'Web画面に切り替え';
-
-  @override
-  String get webNativeFeatures => 'ネイティブ機能';
-
-  @override
-  String get webSwitchToNative => 'ネイティブ画面に戻る';
-
-  @override
-  String get webAppSettings => 'アプリ設定';
-
-  @override
-  String get webSwitchHost => 'ホストを切り替え';
-
-  @override
-  String get webAttachmentTooLarge => '添付ファイルが大きすぎるためDSH Webに渡せませんでした';
-
-  @override
-  String get webTextCopied => 'テキストをコピーしました。入力欄に貼り付けてください';
-
-  @override
-  String get webAttachmentFailed => '添付ファイルをDSH Webに渡せませんでした';
-
-  @override
-  String get webHostUnavailable => 'このホストではDSH Webを利用できません';
-
-  @override
-  String get webChatGone => 'このチャットはもう存在しません';
+  String get webRelayUnavailable => 'DSH Remote では音声文字起こし設定を利用できません。';
 
   @override
   String get webPageClosed => 'ページが閉じられました';
 
   @override
-  String get webChatsWorkspaces => 'チャットとワークスペース';
-
-  @override
-  String get webRefresh => '更新';
-
-  @override
-  String get webOpenInBrowser => 'ブラウザで開く';
-
-  @override
-  String get webBrowserUnavailable => 'ブラウザでは開けません';
-
-  @override
   String get webReopen => '開き直す';
-
-  @override
-  String get webPageNotOpened => 'ページを開けませんでした';
-
-  @override
-  String get webCheckConnection => 'ネットワークやエンジン状態を確認して再試行してください';
-
-  @override
-  String get webTargetSessionMissing => 'DSH Webでこのチャットが見つかりませんでした。ホームページを表示しています';
-
-  @override
-  String get webTargetNotLoaded => 'DSH Webの読み込みが完了していません';
-
-  @override
-  String get webTargetSettingsMissing => 'この設定ページが見つかりませんでした。ログインまたは対応プラグインの有効化が必要な場合があります';
-
-  @override
-  String get webTargetPluginMissing => 'このプラグインが見つかりませんでした。現在のプロファイルに含まれていない可能性があります';
-
-  @override
-  String get webTargetSidebarFailed => 'サイドバーを開けませんでした。先にDSH Webでこのチャットを開いてから再試行してください';
-
-  @override
-  String get webTargetCordisMissing => 'Cordisパネルが見つかりませんでした。プラグインが削除された可能性があります';
-
-  @override
-  String get webTargetNewChatFailed => '新しいチャットを作成できませんでした。DSH Webのホームページを表示しています';
-
-  @override
-  String get webTargetPageFailed => 'このページを直接開けませんでした。DSH Webのホームページを表示しています';
-
-  @override
-  String webConnectHostFirst(String name) {
-    return '「$name」に未接続です。接続してからDSH Webを開いてください';
-  }
-
-  @override
-  String get webTargetTabMissing => 'このタブが見つかりませんでした。対応プラグインが無効になっている可能性があります';
 
   @override
   String get workshopTitle => 'ワークショップ';

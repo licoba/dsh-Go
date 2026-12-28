@@ -15,9 +15,9 @@ import '../../../l10n/l10n.dart';
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
-import '../../web/web_view_background.dart';
-import '../../web/web_view_guard.dart';
-import '../../web/web_view_page.dart' show RendererGone;
+import '../../common/web_view_background.dart';
+import '../../common/web_view_guard.dart';
+import '../../common/web_view_renderer_gone.dart' show RendererGone;
 
 /// Where Mermaid is fetched from, in order: npmmirror first (reachable in
 /// mainland China), then jsDelivr and unpkg.

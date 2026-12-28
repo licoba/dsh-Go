@@ -373,7 +373,6 @@
   "engineModelVision": "Vision",
   "engineModelLevels": "Available levels",
   "engineModelNeedLevel": "Pick at least one level",
-  "engineFieldEditOnWeb": "Edit this item on the web",
   "engineSettingsHostChanged": "The host changed. Reopen these settings to edit.",
   "engineSecretTargetChanged": "This field changed. Reopen it to edit.",
   "engineSettingsGroupCount": "{count, plural, =1{1 setting} other{{count} settings}}",

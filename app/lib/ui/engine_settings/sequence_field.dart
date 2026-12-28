@@ -8,8 +8,6 @@ import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/engine_settings_state.dart';
 import '../theme/app_icons.dart';
-import '../web/dsh_web_launcher.dart';
-import '../web/web_target.dart';
 import 'field_sheets.dart';
 import 'schema_fields.dart';
 
@@ -23,7 +21,6 @@ Future<void> showSequenceFieldSheet(
   required bool modified,
   required Future<bool> Function(Object?) onSubmit,
   required Future<bool> Function() onReset,
-  required String namespace,
 }) => showFieldSheet<void>(
   context,
   (_) => SequenceFieldSheet(
@@ -33,7 +30,6 @@ Future<void> showSequenceFieldSheet(
     modified: modified,
     onSubmit: onSubmit,
     onReset: onReset,
-    namespace: namespace,
   ),
 );
 
@@ -46,7 +42,6 @@ class SequenceFieldSheet extends ConsumerStatefulWidget {
     required this.modified,
     required this.onSubmit,
     required this.onReset,
-    required this.namespace,
   });
   final String title;
   final SchemaNode node;
@@ -54,7 +49,6 @@ class SequenceFieldSheet extends ConsumerStatefulWidget {
   final bool modified;
   final Future<bool> Function(Object?) onSubmit;
   final Future<bool> Function() onReset;
-  final String namespace;
   @override
   ConsumerState<SequenceFieldSheet> createState() => _SequenceFieldSheetState();
 }
@@ -190,8 +184,7 @@ class _SequenceFieldSheetState extends ConsumerState<SequenceFieldSheet> {
     // Preserve unknown, nested and secret values. Never stringify a secret.
     return ListTile(
       title: Text(title),
-      subtitle: Text(context.l10n.engineFieldEditOnWeb),
-      onTap: () => openDshWeb(context, ref, target: DshWebTarget(pluginItem: [widget.namespace])),
+      subtitle: Text(context.l10n.pluginConfigUnsupported),
     );
   }
 

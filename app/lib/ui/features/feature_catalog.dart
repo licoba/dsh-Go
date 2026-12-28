@@ -1,6 +1,4 @@
-// Every user-facing surface of the official DSH Web client and where it lives
-// in the app: a native page, the official page inside the app (DSH Web with a
-// deep link), or both.
+// Native pages and actions available from 全部功能.
 
 import 'dart:async';
 
@@ -44,7 +42,6 @@ import '../share_code/profile_share_sheet.dart';
 import '../shell/session_search_page.dart';
 import '../terminal/terminal_page.dart';
 import '../theme/app_icons.dart';
-import '../web/web_target.dart';
 import '../workspace/workspaces_page.dart';
 import 'feature_widgets.dart' show openSessionInChat;
 import 'jobs_page.dart';
@@ -69,13 +66,11 @@ class FeatureItem {
     this.tile,
     this.native,
     this.action,
-    this.web,
     this.needsSession = false,
-    this.webInSession = false,
     this.requiresDsh = false,
   }) : _localizedTitle = null,
        _localizedSummary = null,
-       assert(native != null || action != null || web != null);
+       assert(native != null || action != null);
 
   const FeatureItem.localized({
     required this.id,
@@ -85,15 +80,13 @@ class FeatureItem {
     this.tile,
     this.native,
     this.action,
-    this.web,
     this.needsSession = false,
-    this.webInSession = false,
     this.requiresDsh = false,
   }) : _title = '',
        _summary = '',
        _localizedTitle = title,
        _localizedSummary = summary,
-       assert(native != null || action != null || web != null);
+       assert(native != null || action != null);
 
   final String id;
   final String _title;
@@ -119,25 +112,11 @@ class FeatureItem {
   /// The app's own way in when it isn't a page (a sheet, the composer).
   final FeatureAction? action;
 
-  /// The official page inside the app.
-  final DshWebTarget? web;
-
   /// Only makes sense for an open conversation (disabled without one).
   final bool needsSession;
 
-  /// The web page belongs to the open conversation: open it there first.
-  final bool webInSession;
-
   /// Needs a DSH host (hidden on pure-agents hosts or external agents without DSH).
   final bool requiresDsh;
-
-  /// The app has its own page or flow for it.
-  bool get hasNative => native != null || action != null;
-
-  bool get webOnly => !hasNative;
-
-  /// [web] aimed at [sessionId] when it belongs to a conversation.
-  DshWebTarget? webFor(String? sessionId) => webInSession && sessionId != null ? web?.inSession(sessionId) : web;
 }
 
 class FeatureSection {
@@ -352,8 +331,6 @@ final featureSections = <FeatureSection>[
       summary: (l10n) => l10n.catalogVoiceInputSummary,
       icon: AppIcons.voice,
       action: _backToChat,
-      // l10n:keep DSH Web plugin title aliases used for deep-link matching
-      web: const DshWebTarget(pluginItem: ['语音输入', 'Voice input']),
     ),
   ]),
   FeatureSection.localized((l10n) => l10n.catalogCommunitySharingSection, [
@@ -411,14 +388,6 @@ final featureSections = <FeatureSection>[
       tile: FeatureKind.workspace,
       requiresDsh: true,
       native: (_) => const WorkspacesPage(),
-    ),
-    FeatureItem.localized(
-      id: 'web',
-      title: (l10n) => l10n.commonWeb,
-      summary: (l10n) => l10n.catalogWebSummary,
-      icon: AppIcons.webApp,
-      requiresDsh: true,
-      web: const DshWebTarget(),
     ),
   ]),
   // The same pages as in 设置 (one home, one name), for people who look
@@ -548,7 +517,7 @@ final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref)
   final sections = community ? base : _withoutCommunity(base);
   if (!ref.watch(dshFeaturesAvailableProvider)) return _withoutDsh(sections);
   final plan = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
-  final items = plan.visible;
+  final items = plan.visible.where((item) => item.mode != SeatMode.webLink);
   final canvases = [
     for (final c in ref.watch(nativeCanvasesProvider('dsh')))
       if (c.placement.contains(DshGoPanel.features)) c,
@@ -581,10 +550,6 @@ final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref)
   ];
 });
 
-/// One plugin panel as an entry: its native or island page, or DSH Web (the
-/// card then says 「网页版」) when neither can come up. [owner] is the
-/// plugin's name for people (its declared title); a package name is never
-/// shown: then the card just says 「插件面板」.
 FeatureItem pluginPanelFeature(SeatItem item, {List<PluginBundle>? bundles, SeatInventory? inventory, String? owner}) {
   final o = item.occupant;
   final bundle = seatBundleOf(bundles, o.package);
@@ -600,8 +565,7 @@ FeatureItem pluginPanelFeature(SeatItem item, {List<PluginBundle>? bundles, Seat
     summary: (l10n) => named ? by : l10n.catalogPluginPanel,
     icon: nativeIcon(native?.icon) ?? AppIcons.plugin,
     requiresDsh: true,
-    native: item.mode == SeatMode.webLink ? null : (_) => PluginSeatPage(title: title, request: page),
-    web: item.mode == SeatMode.webLink ? seatWebTarget(o, bundle: bundle) : null,
+    native: (_) => PluginSeatPage(title: title, request: page),
   );
 }
 

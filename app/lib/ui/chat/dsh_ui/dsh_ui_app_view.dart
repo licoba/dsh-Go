@@ -19,7 +19,7 @@ import '../../../l10n/l10n.dart';
 import '../../common/smooth_size.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
-import '../../web/web_view_page.dart' show RendererGone;
+import '../../common/web_view_renderer_gone.dart' show RendererGone;
 import 'dsh_ui_app_budget.dart';
 import 'dsh_ui_app_document.dart';
 import 'dsh_ui_app_frame.dart';

@@ -32,8 +32,8 @@ import '../../tavern/tavern_settings.dart';
 import '../../tavern/tavern_st_theme.dart';
 import '../common/brief_notice.dart';
 import '../theme/theme.dart';
-import '../web/web_view_background.dart';
-import '../web/web_view_guard.dart';
+import '../common/web_view_background.dart';
+import '../common/web_view_guard.dart';
 import 'tavern_ink.dart';
 import 'tavern_toasts.dart';
 

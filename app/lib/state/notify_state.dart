@@ -354,7 +354,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
       }
       _trackers.clear();
     });
-    // Watching the phone task from the start, wherever alerts are (web mode too), so the turn
+    // Watching the phone task from the start, wherever alerts are, so the turn
     // that drove the phone is known when it ends (_onAlert).
     ref.listen(phoneTurnEndProvider, (_, _) {});
     ref.listen(localConnectionProvider, (_, next) {

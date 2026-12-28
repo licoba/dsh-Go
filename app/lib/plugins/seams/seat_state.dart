@@ -124,7 +124,7 @@ typedef IslandSeatBuilder = Widget Function(
   WidgetBuilder fallback,
 );
 
-/// Draws one "open in DSH Web" entry.
+/// Draws a fallback for a web occupant.
 typedef WebLinkSeatBuilder = Widget Function(BuildContext context, SeatContext seat, SeatItem item);
 
 /// How seats draw what is not native. Unset parts draw nothing: an island
@@ -137,8 +137,7 @@ class SeatRenderers {
   final WebLinkSeatBuilder? webLink;
 }
 
-/// `island` → the islands runtime's `IslandView`, `webLink` → the entry that
-/// opens DSH Web at the occupant.
+/// Islands render in place. The fallback can open a supported plugin page.
 final seatRenderersProvider = Provider<SeatRenderers>(
   (ref) => SeatRenderers(
     island: (context, spec, items, fallback) => SeatIslandView(spec: spec, items: items, fallback: fallback),

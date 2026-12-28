@@ -4,8 +4,6 @@
   "pluginConfigAdvanced": "Avanzado",
   "pluginConfigSearchHint": "Buscar ajustes",
   "pluginConfigNoMatch": "No hay ajustes coincidentes",
-  "pluginConfigOpenWeb": "Configurar en la web",
-  "pluginConfigOpenWebHint": "Página propia de ajustes del plugin",
   "pluginConfigResetAll": "Restablecer todo a valores por defecto",
   "pluginConfigResetAllTitle": "¿Restablecer todo a valores por defecto?",
   "pluginConfigReset": "Restablecer",

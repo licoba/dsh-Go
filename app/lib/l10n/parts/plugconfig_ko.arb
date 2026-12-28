@@ -4,8 +4,6 @@
   "pluginConfigAdvanced": "고급",
   "pluginConfigSearchHint": "설정 검색",
   "pluginConfigNoMatch": "일치하는 설정이 없어요",
-  "pluginConfigOpenWeb": "웹에서 설정",
-  "pluginConfigOpenWebHint": "플러그인 자체 설정 페이지",
   "pluginConfigResetAll": "모두 기본값으로 복원",
   "pluginConfigResetAllTitle": "모두 기본값으로 복원할까요?",
   "pluginConfigReset": "복원",

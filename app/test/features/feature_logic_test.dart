@@ -5,15 +5,15 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dsh_app/links/page_links.dart';
 import 'package:dsh_app/state/commands_state.dart';
+import 'package:dsh_app/state/web_target.dart';
 import 'package:dsh_app/ui/chat/slash_palette.dart';
 import 'package:dsh_app/ui/engine_settings/runtime_settings_pages.dart';
-import 'package:dsh_app/links/page_links.dart';
 import 'package:dsh_app/ui/features/feature_catalog.dart';
 import 'package:dsh_app/ui/features/feature_format.dart';
 import 'package:dsh_app/ui/settings/index/spots.dart';
 import 'package:dsh_app/ui/terminal/terminal_page.dart';
-import 'package:dsh_app/ui/web/web_target.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
@@ -78,13 +78,6 @@ void main() {
       expect(files.inSession(null), files);
     });
 
-    test('bridge results become a short Chinese line on a miss', () {
-      expect(DshWebOpenResult.parse('{"ok":true,"step":null}')!.problem, isNull);
-      expect(DshWebOpenResult.parse('{"ok":false,"step":"pluginItem"}')!.problem, contains('没找到这个插件'));
-      expect(DshWebOpenResult.parse('{"ok":false}')!.problem, isNotNull);
-      expect(DshWebOpenResult.parse('not json'), isNull);
-    });
-
     test('the bridge script knows every key the app sends', () {
       final js = File('assets/web/dsh_web_open.js').readAsStringSync();
       for (final p in DshWebPanel.values) {
@@ -105,22 +98,21 @@ void main() {
     final items = [for (final s in featureSections) ...s.items];
 
     test('ids are unique and every item has a way in', () {
-      expect(items.map((i) => i.id).toSet(), hasLength(items.length));
+      final ids = items.map((i) => i.id).toSet();
+      expect(ids, hasLength(items.length));
+      expect(ids, isNot(contains('web')));
       for (final item in items) {
-        expect(item.native != null || item.action != null || item.web != null, isTrue, reason: item.id);
+        expect(item.native != null || item.action != null, isTrue, reason: item.id);
         expect(item.summary, isNotEmpty, reason: item.id);
       }
     });
 
-    test('native terminal and global settings have no redundant web fallback', () {
+    test('native terminal keeps its session and settings links still resolve', () {
       final terminal = items.firstWhere((i) => i.id == 'terminal');
       expect(terminal.needsSession, isTrue);
-      expect(terminal.webOnly, isFalse);
       final page = terminal.native!('s1');
       expect(page, isA<TerminalPage>());
       expect((page as TerminalPage).sessionId, 's1');
-      expect(terminal.webFor(null), isNull);
-      expect(terminal.webFor('s1'), isNull);
       // Settings left 全部功能 for 设置; their links still open the page.
       expect(pageForId('agent-loop', null), isA<AgentLoopSettingsPage>());
     });
@@ -161,15 +153,6 @@ void main() {
       );
     });
 
-    test('only the web itself is web-only now', () {
-      expect(
-        [
-          for (final i in items)
-            if (i.webOnly) i.id,
-        ],
-        ['web'],
-      );
-    });
   });
 
   group('wording', () {

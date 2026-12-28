@@ -597,8 +597,6 @@
   "remoteSshRequirements": "只需远端开启 SSH；支持仅 Agent（免装 DSH）或完整 DSH",
   "remoteAddSshHost": "添加 SSH 主机",
   "remoteSshDirect": "不经过第三方服务器",
-  "remoteWebConsole": "网页版远程控制台",
-  "remoteWebConsoleProvider": "dsh.r2049.cn · 第三方页面",
   "remoteActiveHost": "正在使用「{name}」",
   "@remoteActiveHost": {
     "placeholders": {
@@ -1288,6 +1286,5 @@
       }
     }
   },
-  "remoteErrRemoveHostUnsupported": "当前服务器暂不支持直接移除设备，请前往网页控制台管理",
-  "remoteOpenConsoleShort": "网页控制台"
+  "remoteErrRemoveHostUnsupported": "当前服务器暂不支持直接移除设备，请前往网页控制台管理"
 }

@@ -13,7 +13,6 @@ import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/state/draft_store.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
-import 'package:dsh_app/state/ui_mode_state.dart';
 import 'package:dsh_app/state/voice_state.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
@@ -21,7 +20,6 @@ import 'package:dsh_app/ui/chat/widgets/attachments.dart';
 import 'package:dsh_app/ui/common/discard_guard.dart';
 import 'package:dsh_app/ui/phone/phone_skills_page.dart';
 import 'package:dsh_app/ui/shell/system_entry_host.dart';
-import 'package:dsh_app/ui/web/web_home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -331,20 +329,6 @@ void main() {
     'skipped': [],
   };
 
-  Future<ProviderContainer> pumpWeb(WidgetTester tester, {required String os}) async {
-    natives(tester);
-    await tester.pumpWidget(
-      testApp(
-        const Stack(fit: StackFit.expand, children: [LinkHost(), WebEntryHost(), Scaffold()]),
-        overrides: [...ChatHarness().overrides, operatingSystemProvider.overrideWithValue(os)],
-      ),
-    );
-    await pumpFrames(tester);
-    final container = ProviderScope.containerOf(tester.element(find.byType(WebEntryHost)));
-    await openDirtyPage(tester, find.byType(WebEntryHost));
-    return container;
-  }
-
   group('on HarmonyOS, behind an unanswered 放弃修改: its inbox holds the batch', () {
     testWidgets('a share stays in the cache until the person leaves the page', (tester) async {
       natives(tester);
@@ -382,32 +366,6 @@ void main() {
       await _unmount(tester);
     });
 
-    testWidgets('the web home reads a share once the person leaves the page', (tester) async {
-      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
-      final container = await pumpWeb(tester, os: 'ohos');
-      await _shares.push(sharing(file));
-      await untilAsked(tester);
-      expect(file.existsSync(), isTrue);
-
-      await tester.tap(dialogButton<FilledButton>());
-      await _settle(tester, () => container.read(webOpenProvider) != null);
-      expect([for (final a in container.read(webOpenProvider)!.compose!.attachments) a.name], ['a.pdf']);
-      expect(file.existsSync(), isFalse);
-      await _unmount(tester);
-    });
-
-    testWidgets('the web home drops a share unread when the person keeps editing', (tester) async {
-      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
-      final container = await pumpWeb(tester, os: 'ohos');
-      await _shares.push(sharing(file));
-      await untilAsked(tester);
-      expect(file.existsSync(), isTrue);
-
-      await tester.tap(dialogButton<TextButton>());
-      await _settle(tester, () => !file.existsSync());
-      expect(container.read(webOpenProvider), isNull);
-      await _unmount(tester);
-    });
   });
 
   group('on Android, behind an unanswered 放弃修改: its native cache can drop what waits', () {
@@ -445,31 +403,6 @@ void main() {
       await _unmount(tester);
     });
 
-    testWidgets('the web home reads first too; keeping on editing drops what it read', (tester) async {
-      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
-      final container = await pumpWeb(tester, os: 'android');
-      await _shares.push(sharing(file));
-      await untilAsked(tester);
-      expect(file.existsSync(), isFalse);
-
-      await tester.tap(dialogButton<TextButton>());
-      await pumpFrames(tester);
-      expect(container.read(webOpenProvider), isNull);
-      await _unmount(tester);
-    });
-
-    testWidgets('the web home opens with it once the person leaves', (tester) async {
-      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
-      final container = await pumpWeb(tester, os: 'android');
-      await _shares.push(sharing(file));
-      await untilAsked(tester);
-      expect(file.existsSync(), isFalse);
-
-      await tester.tap(dialogButton<FilledButton>());
-      await _settle(tester, () => container.read(webOpenProvider) != null);
-      expect([for (final a in container.read(webOpenProvider)!.compose!.attachments) a.name], ['a.pdf']);
-      await _unmount(tester);
-    });
   });
 
   testWidgets('a share joins what the new chat already holds and says what did not fit', (tester) async {

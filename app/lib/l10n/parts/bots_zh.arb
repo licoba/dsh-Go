@@ -1065,8 +1065,8 @@
     }
   },
   "botsMobileUnsupportedTitle": "DS Bot 暂不支持手机端",
-  "botsMobileApiRequired": "可先在网页版中使用",
-  "botsMobileApiMissing": "手机端暂不支持，可先在网页版中使用",
+  "botsMobileApiRequired": "请更新主机上的 DS Bot 后重试。",
+  "botsMobileApiMissing": "请在主机上安装 DS Bot。",
   "botsCreationConnectionChanged": "连接已变化，请重新打开创建页面后再操作。",
   "botsTeamModeOff": "这个对话没开团队模式",
   "botsTeamModeHint": "开启后，主智能体可以招募队友分工，大家共用一块任务板。",

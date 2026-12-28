@@ -4,8 +4,6 @@
   "pluginConfigAdvanced": "詳細",
   "pluginConfigSearchHint": "設定を検索",
   "pluginConfigNoMatch": "一致する設定がありません",
-  "pluginConfigOpenWeb": "Web 版で設定",
-  "pluginConfigOpenWebHint": "プラグイン独自の設定ページ",
   "pluginConfigResetAll": "すべてデフォルトに戻す",
   "pluginConfigResetAllTitle": "すべてデフォルトに戻しますか？",
   "pluginConfigReset": "リセット",

@@ -21,9 +21,9 @@ import '../../tavern/tavern_islands.dart';
 import '../../tavern/tavern_page_perf.dart';
 import '../../tavern/tavern_provider.dart' show tavernPersonaSelectionProvider;
 import '../../tavern/tavern_settings.dart';
-import '../web/web_view_background.dart';
-import '../web/web_view_guard.dart';
-import '../web/web_view_page.dart' show RendererGone;
+import '../common/web_view_background.dart';
+import '../common/web_view_guard.dart';
+import '../common/web_view_renderer_gone.dart' show RendererGone;
 import 'tavern_canvas_view.dart' show tavernLibrariesProvider, tavernWebViewTextZoom;
 import 'tavern_toasts.dart';
 

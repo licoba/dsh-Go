@@ -1685,9 +1685,6 @@ class L10nZh extends L10n {
   String get activityTipArchiveRestore => '已归档对话能在搜索里找回';
 
   @override
-  String get activityTipWebMode => '可随时切到完整 DSH 网页模式';
-
-  @override
   String get activityTipRemoteHosts => '能连电脑 DSH Remote 或 SSH';
 
   @override
@@ -5774,10 +5771,10 @@ class L10nZh extends L10n {
   String get botsMobileUnsupportedTitle => 'DS Bot 暂不支持手机端';
 
   @override
-  String get botsMobileApiRequired => '可先在网页版中使用';
+  String get botsMobileApiRequired => '请更新主机上的 DS Bot 后重试。';
 
   @override
-  String get botsMobileApiMissing => '手机端暂不支持，可先在网页版中使用';
+  String get botsMobileApiMissing => '请在主机上安装 DS Bot。';
 
   @override
   String get botsCreationConnectionChanged => '连接已变化，请重新打开创建页面后再操作。';
@@ -6066,9 +6063,6 @@ class L10nZh extends L10n {
 
   @override
   String get catalogDiagnosticsSummary => '导出诊断包';
-
-  @override
-  String get catalogWebSummary => 'DSH 官方界面';
 
   @override
   String get catalogPluginPanel => '插件面板';
@@ -13240,9 +13234,6 @@ class L10nZh extends L10n {
   String get engineModelNeedLevel => '至少选一个档位';
 
   @override
-  String get engineFieldEditOnWeb => '在网页版编辑此项';
-
-  @override
   String get engineSettingsHostChanged => '主机已切换，请重新打开设置后编辑。';
 
   @override
@@ -16106,12 +16097,6 @@ class L10nZh extends L10n {
   String get hubSettingsCollapseStepsHint => '思考与工具调用收成一行';
 
   @override
-  String get hubSettingsWebPhoneLayout => '网页版手机布局';
-
-  @override
-  String get hubSettingsWebPhoneLayoutHint => '为手机屏幕重排网页版';
-
-  @override
   String get hubSettingsEngineExtensions => '引擎与扩展';
 
   @override
@@ -16384,15 +16369,6 @@ class L10nZh extends L10n {
 
   @override
   String get hubInterfaceHome => '首页';
-
-  @override
-  String get hubInterfaceWebHint => 'DSH 官方网页版';
-
-  @override
-  String get hubInterfaceOpenWeb => '打开网页版';
-
-  @override
-  String get hubInterfacePhoneLayout => '手机布局';
 
   @override
   String get hubTableTint => '表格底色';
@@ -22031,12 +22007,6 @@ class L10nZh extends L10n {
   String get pluginConfigNoMatch => '没有匹配的设置';
 
   @override
-  String get pluginConfigOpenWeb => '在网页版设置';
-
-  @override
-  String get pluginConfigOpenWebHint => '插件自带的设置页';
-
-  @override
   String get pluginConfigResetAll => '全部恢复默认';
 
   @override
@@ -25142,12 +25112,6 @@ class L10nZh extends L10n {
   String get remoteSshDirect => '不经过第三方服务器';
 
   @override
-  String get remoteWebConsole => '网页版远程控制台';
-
-  @override
-  String get remoteWebConsoleProvider => 'dsh.r2049.cn · 第三方页面';
-
-  @override
   String remoteActiveHost(String name) {
     return '正在使用「$name」';
   }
@@ -26160,9 +26124,6 @@ class L10nZh extends L10n {
   String get remoteErrRemoveHostUnsupported => '当前服务器暂不支持直接移除设备，请前往网页控制台管理';
 
   @override
-  String get remoteOpenConsoleShort => '网页控制台';
-
-  @override
   String get remotePairEntry => '扫码配对电脑';
 
   @override
@@ -26345,48 +26306,6 @@ class L10nZh extends L10n {
 
   @override
   String get stateRemoteUploadTooLarge => '文件超过远程上传协议的大小上限';
-
-  @override
-  String get remoteWebTitle => 'DSH Web';
-
-  @override
-  String get remoteWebOpening => '正在打开 DSH Web…';
-
-  @override
-  String get remoteWebFailed => '没能打开 DSH Web';
-
-  @override
-  String get remoteWebRefresh => '刷新首页';
-
-  @override
-  String get remoteWebBusy => '人太多了，请稍后重试';
-
-  @override
-  String get remoteWebPairingRequired => '连接授权失效，请重新连接或配对主机。';
-
-  @override
-  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
-
-  @override
-  String get remoteWebReconnect => '连接已断开，请重新连接主机后再打开。';
-
-  @override
-  String get remoteWebUnsafeUrl => '网页地址无法验证，已停止打开。请检查主机配置。';
-
-  @override
-  String get remoteWebExchangeRejected => '访问验证没有通过，请重试。';
-
-  @override
-  String get remoteWebSessionExpired => '网页连接已过期，请重试。';
-
-  @override
-  String get remoteWebPlatformUnavailable => '当前平台暂不支持此网页入口。请使用原生远程界面。';
-
-  @override
-  String get remoteWebTryAgain => '暂时无法打开网页，请检查主机连接后重试。';
-
-  @override
-  String get remoteWebUnavailable => '暂时无法打开，请稍后重试';
 
   @override
   String get riskDontShowAgain => '不再提示';
@@ -26779,9 +26698,6 @@ class L10nZh extends L10n {
   String get searchKwAgentPresets => '预设,模式,工作方式';
 
   @override
-  String get searchKwUiMode => '原生,网页,网页模式,界面,切换界面';
-
-  @override
   String get searchKwLanguage => '中文,英文,简体,English';
 
   @override
@@ -26803,13 +26719,7 @@ class L10nZh extends L10n {
   String get searchKwFoldTurns => '收起,折叠,过程,步骤';
 
   @override
-  String get searchKwWebPhoneLayout => '网页版手机布局,布局';
-
-  @override
   String get searchKwShareConfig => '分享,导出配置,分享码,配置';
-
-  @override
-  String get searchKwOpenWeb => '网页版,网页,浏览器,官方网页版';
 
   @override
   String get searchKwSafeMode => '安全模式,恢复正常模式,排障,插件崩溃';
@@ -27015,7 +26925,7 @@ class L10nZh extends L10n {
   String get searchKwPersonalization => '个性化,偏好,风格,习惯';
 
   @override
-  String get searchKwInterface => '原生,网页,网页模式,网页版,通用设置';
+  String get searchKwInterface => '界面,显示,通用设置';
 
   @override
   String get searchKwPrivacy => '隐私,数据,日志,分享,统计';
@@ -27025,15 +26935,6 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwPhoneConfirmEntry => '确认方式,手机操控,免确认';
-
-  @override
-  String get searchKwWebCodingView => '代码视图,工作视图,网页版';
-
-  @override
-  String get searchKwWebCollapse => '工作步骤,收起,折叠,网页版';
-
-  @override
-  String get searchKwWebBusySend => '发送,排队,插话,AI 工作时';
 
   @override
   String get searchKwPluginsMarket => '插件市场,安装插件,市场,获取插件';
@@ -27900,7 +27801,7 @@ class L10nZh extends L10n {
   String get shellSeatIsland => '内嵌网页';
 
   @override
-  String get shellSeatWeb => '网页版打开';
+  String get shellSeatWeb => '仅浏览器';
 
   @override
   String get shellPlugins => '插件';
@@ -38021,132 +37922,13 @@ class L10nZh extends L10n {
   String get searchKwWallpaper => '背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF,视频壁纸,MP4,壁纸声音';
 
   @override
-  String get webTitle => 'DSH 网页版';
-
-  @override
-  String get webSshAppOnly => '经 SSH 隧道的地址只能在 App 内打开';
-
-  @override
-  String get webRelayUnavailable => '经 DSH Remote 中转时打不开网页版，请在那台电脑上打开';
-
-  @override
-  String get webSshHost => 'SSH 主机';
-
-  @override
-  String get webLocalAppOnly => '本机地址带启动令牌，只能在 App 内打开';
-
-  @override
-  String get webEngineStatus => '引擎状态';
-
-  @override
-  String get webEngineStarting => '正在启动引擎';
-
-  @override
-  String get webEngineStartFailed => '引擎没能启动';
-
-  @override
-  String get webEngineNotRunning => '引擎没有运行';
-
-  @override
-  String get webEngineProblem => '引擎遇到了问题';
-
-  @override
-  String get webStartingSoon => '稍等片刻，网页版马上就好';
-
-  @override
-  String get webStartToOpen => '网页版由本机引擎提供，启动后就能打开';
-
-  @override
-  String get webRestart => '重新启动';
-
-  @override
-  String get webStartEngine => '启动引擎';
-
-  @override
-  String get webSwitchToWeb => '切换到网页界面';
-
-  @override
-  String get webNativeFeatures => '原生功能';
-
-  @override
-  String get webSwitchToNative => '切回原生界面';
-
-  @override
-  String get webAppSettings => 'App 设置';
-
-  @override
-  String get webSwitchHost => '切换主机';
-
-  @override
-  String get webAttachmentTooLarge => '附件太大，没能带进网页版';
-
-  @override
-  String get webTextCopied => '文字已复制，粘贴到输入框即可';
-
-  @override
-  String get webAttachmentFailed => '附件没能带进网页版';
-
-  @override
-  String get webHostUnavailable => '这台主机打不开网页版';
-
-  @override
-  String get webChatGone => '这个对话已不在了';
+  String get webRelayUnavailable => '当前远程连接不支持语音转写设置。';
 
   @override
   String get webPageClosed => '网页已关闭';
 
   @override
-  String get webChatsWorkspaces => '对话与工作区';
-
-  @override
-  String get webRefresh => '刷新';
-
-  @override
-  String get webOpenInBrowser => '在浏览器打开';
-
-  @override
-  String get webBrowserUnavailable => '不能在浏览器打开';
-
-  @override
   String get webReopen => '重新打开';
-
-  @override
-  String get webPageNotOpened => '页面没有打开';
-
-  @override
-  String get webCheckConnection => '检查网络或引擎状态后再试';
-
-  @override
-  String get webTargetSessionMissing => '网页版里没找到这个对话，已停在首页';
-
-  @override
-  String get webTargetNotLoaded => '网页版没有加载完成';
-
-  @override
-  String get webTargetSettingsMissing => '没找到这页设置，可能需要先登录或开启对应插件';
-
-  @override
-  String get webTargetPluginMissing => '没找到这个插件，可能当前配置里没有它';
-
-  @override
-  String get webTargetSidebarFailed => '没能打开侧边栏，先在网页版里打开这个对话再试';
-
-  @override
-  String get webTargetCordisMissing => '没找到 Cordis 面板，插件可能已经移除';
-
-  @override
-  String get webTargetNewChatFailed => '没能新建对话，已停在网页版首页';
-
-  @override
-  String get webTargetPageFailed => '没能直接打开这一页，已停在网页版首页';
-
-  @override
-  String webConnectHostFirst(String name) {
-    return '还没连上「$name」，连上后再打开网页版';
-  }
-
-  @override
-  String get webTargetTabMissing => '没找到这个标签页，可能它的插件没开';
 
   @override
   String get workshopTitle => '创意工坊';

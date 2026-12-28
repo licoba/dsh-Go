@@ -75,7 +75,6 @@
   "catalogEngineSummary": "로컬 엔진 상태 및 로그",
   "catalogDiagnostics": "진단",
   "catalogDiagnosticsSummary": "진단 패키지 내보내기",
-  "catalogWebSummary": "DSH 공식 인터페이스",
   "catalogPluginPanel": "플러그인 패널",
   "catalogHostPluginMissing": "이 호스트에는 해당 플러그인이 없어요",
   "catalogAllFeatures": "모든 기능",

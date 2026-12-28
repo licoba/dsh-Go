@@ -70,7 +70,7 @@ class _PluginSeamControlsState extends ConsumerState<PluginSeamControls> {
       );
       return spec != null && (enabled || fromUiJson || budget.canOpen(spec));
     });
-    final pages = <(SlotOccupant, SeatRequest, String, IconData, bool)>[];
+    final pages = <(SlotOccupant, SeatRequest, String, IconData)>[];
     for (final (slot, label, icon) in [
       (Slots.sidebarFooter, l10n.seamsSidebarPage, AppIcons.sidebar),
       (Slots.settingsPluginsTab, l10n.seamsSettingsPage, AppIcons.settings),
@@ -79,9 +79,8 @@ class _PluginSeamControlsState extends ConsumerState<PluginSeamControls> {
       for (final o in reported(slot)) {
         final request = SeatRequest(slot: slot, placement: SeatPlacement.page, package: widget.package, cell: o.cell);
         final visible = ref.watch(seatPlanProvider(request)).visible;
-        if (visible.isNotEmpty) {
-          final onWeb = visible.every((i) => i.mode == SeatMode.webLink);
-          pages.add((o, request, label, icon, onWeb));
+        if (visible.any((i) => i.mode != SeatMode.webLink)) {
+          pages.add((o, request, label, icon));
         }
       }
     }
@@ -110,13 +109,12 @@ class _PluginSeamControlsState extends ConsumerState<PluginSeamControls> {
                 ),
               ),
             ),
-          for (final (o, request, label, icon, onWeb) in pages)
+          for (final (o, request, label, icon) in pages)
             ListPageRow(
               key: ValueKey('seam-page-${o.slot}-${o.package}-${o.cell}'),
               icon: icon,
               title: o.label?.isNotEmpty == true ? o.label! : label,
               subtitle: o.label?.isNotEmpty == true ? label : null,
-              meta: onWeb ? l10n.commonWeb : null,
               chevron: true,
               onTap: () => unawaited(
                 Navigator.of(

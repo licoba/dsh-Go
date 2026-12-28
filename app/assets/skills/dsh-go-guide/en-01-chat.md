@@ -103,7 +103,7 @@ Hold your sent message text and tap **Edit and resend** in the toolbar, or **Mor
 
 ## All features
 
-The round button at the bottom of the chat list opens **All features** for DSH Web features on the phone; see [All features](14-all-features.md).
+The round button at the bottom of the chat list opens **All features**; see [All features](14-all-features.md).
 
 ## Organize the chat list and Days you came by
 

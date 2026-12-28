@@ -4,9 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:dsh_client/dsh_client.dart' show PluginBundle;
 
-import '../l10n/l10n.dart';
-
-/// A page of the official DSH Web client the app can land on.
+/// A destination understood by the plugin island navigation bridge.
 ///
 /// DSH Web has no URLs for its pages (no router, no hash, no query): the
 /// injected bridge (`assets/web/dsh_web_open.js`) gets there by restoring the
@@ -178,39 +176,4 @@ enum DshWebRightbar {
 
   const DshWebRightbar(this.key);
   final String key;
-}
-
-/// What the bridge reported back (`DshAppOpen` channel): [step] names the
-/// part that didn't land when [ok] is false.
-class DshWebOpenResult {
-  const DshWebOpenResult({required this.ok, this.step});
-
-  static DshWebOpenResult? parse(String message) {
-    try {
-      final json = jsonDecode(message);
-      if (json is! Map) return null;
-      final step = json['step'];
-      return DshWebOpenResult(ok: json['ok'] == true, step: step is String ? step : null);
-    } on FormatException {
-      return null;
-    }
-  }
-
-  final bool ok;
-  final String? step;
-
-  /// A short localized line for a miss, or null on success.
-  String? get problem => ok
-      ? null
-      : switch (step) {
-          'session' => appL10n.webTargetSessionMissing,
-          'boot' => appL10n.webTargetNotLoaded,
-          'settings' => appL10n.webTargetSettingsMissing,
-          'pluginItem' => appL10n.webTargetPluginMissing,
-          'pluginsTab' => appL10n.webTargetTabMissing,
-          'rightbar' => appL10n.webTargetSidebarFailed,
-          'cordis' => appL10n.webTargetCordisMissing,
-          'newSession' => appL10n.webTargetNewChatFailed,
-          _ => appL10n.webTargetPageFailed,
-        };
 }

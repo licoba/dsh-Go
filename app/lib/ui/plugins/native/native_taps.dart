@@ -35,7 +35,6 @@ import '../../../state/hosts_state.dart';
 import '../../../state/root_state.dart';
 import '../../../state/sessions_state.dart';
 import '../../../ui_config/ui_config_model.dart';
-import '../../features/all_features_page.dart' show dshWebOpenerProvider;
 import '../../common/app_dialog.dart';
 import '../../features/feature_catalog.dart';
 import '../../files/files_page.dart' show WorkspaceFilesPage;
@@ -1304,8 +1303,6 @@ Future<void> openNativePage(
     await navigator.push(MaterialPageRoute<void>(builder: (_) => builder(effectiveSession)));
   } else if (item.action case final action?) {
     await Future.sync(() => action(context, ref, effectiveSession));
-  } else if (item.webFor(effectiveSession) case final target?) {
-    ref.read(dshWebOpenerProvider)(context, ref, target);
   }
 }
 

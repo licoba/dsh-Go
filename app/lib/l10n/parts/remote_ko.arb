@@ -254,8 +254,6 @@
   "remoteSshRequirements": "호스트에 SSH만 켜져 있으면 돼요 — 에이전트 전용(DSH 불필요) 또는 전체 DSH 지원",
   "remoteAddSshHost": "SSH 호스트 추가",
   "remoteSshDirect": "타사 서버를 거치지 않아요",
-  "remoteWebConsole": "웹 원격 콘솔",
-  "remoteWebConsoleProvider": "dsh.r2049.cn · 타사 페이지",
   "remoteActiveHost": "'{name}' 사용 중",
   "remoteSwitchToPhone": "이 휴대폰으로 전환",
   "remoteSignInAgain": "다시 로그인",
@@ -559,6 +557,5 @@
   "remoteRemoveHostTitle": "‘{name}’을(를) 제거할까요?",
   "remoteRemoveHostBody": "이 기기와 호스트 간의 연결 권한을 해제합니다. 계정의 다른 기기에는 영향을 주지 않습니다. 다시 연결하려면 재페어링하거나 로그인하세요.",
   "remoteHostRemoved": "‘{name}’을(를) 제거했습니다",
-  "remoteErrRemoveHostUnsupported": "이 서버는 아직 호스트 직접 제거를 지원하지 않습니다. 웹 콘솔에서 관리해 주세요.",
-  "remoteOpenConsoleShort": "웹 콘솔"
+  "remoteErrRemoveHostUnsupported": "이 서버는 아직 호스트 직접 제거를 지원하지 않습니다. 웹 콘솔에서 관리해 주세요."
 }

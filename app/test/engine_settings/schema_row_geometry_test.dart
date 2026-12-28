@@ -1,6 +1,5 @@
 // Measured layout of the schema form's rows at 320dp and large text: a
-// title keeps priority over its value, and the local fallback row says
-// 「在网页版编辑此项」 in full under its title with the open-external glyph
+// title keeps priority over its value, and the unsupported field note wraps under its title
 // on the chevrons' column.
 
 import 'package:dsh_app/ui/common/overview_card.dart' show OverviewChevron;
@@ -48,12 +47,6 @@ Future<void> pumpCatalogFields(WidgetTester tester, Map<String, Object?> values,
 }
 
 Finder rowOf(String title) => find.ancestor(of: find.text(title), matching: find.byType(EngineFieldRow)).first;
-
-/// Where a trailing glyph's ink ends on screen, from its glyph's geometry.
-double inkRight(WidgetTester tester, Finder row, IconData icon, double inkFraction) {
-  final glyph = tester.getRect(find.descendant(of: row, matching: find.byIcon(icon)));
-  return glyph.left + inkFraction * glyph.width;
-}
 
 void main() {
   testWidgets('a title comes before its value: one-word titles stay on one line beside a long value, 320 at 1.3×', (
@@ -118,29 +111,27 @@ void main() {
 
   for (final scale in [1.0, 1.3, 2.0]) {
     testWidgets(
-      'the local fallback row: the web line in full under the title, glyph on the chevrons\' column, $scale×',
+      'the unsupported field note wraps under the title, $scale×',
       (tester) async {
         await pumpCatalogFields(tester, {'text': 'Voice input', 'callable': null}, scale: scale);
-        const web = '在网页版编辑此项';
+        const note = '暂不支持在这里设置';
         final fallback = rowOf('Callable');
-        final line = find.descendant(of: fallback, matching: find.text(web));
+        final line = find.descendant(of: fallback, matching: find.text(note));
         expect(line, findsOneWidget);
-        expect(find.text(web), findsOneWidget, reason: 'a subtitle, not also a value');
+        expect(find.text(note), findsOneWidget, reason: 'a subtitle, not also a value');
         expect(tester.renderObject<RenderParagraph>(line).didExceedMaxLines, isFalse, reason: 'never cut');
         expect(tester.getRect(line).left, tester.getRect(find.text('Callable')).left, reason: 'under the title');
         expect(tester.getRect(line).top, greaterThan(tester.getRect(find.text('Callable')).bottom - 0.5));
         expect(find.descendant(of: fallback, matching: find.byType(OverviewChevron)), findsNothing);
-        final external = inkRight(tester, fallback, AppIcons.openExternal, ExternalGlyph.inkRight);
-        final chevron = inkRight(tester, rowOf('Text'), AppIcons.disclosure, DisclosureChevron.inkRight);
-        expect(external, closeTo(chevron, 0.5), reason: 'open-external ink at $external, chevron ink at $chevron');
+        expect(find.descendant(of: fallback, matching: find.byIcon(AppIcons.openExternal)), findsNothing);
         expect(
           tester.getRect(fallback).width,
           tester.getRect(rowOf('Text')).width,
-          reason: 'the whole row is the target',
+          reason: 'fields share the same column',
         );
         expect(
           tester.getSemantics(fallback),
-          isSemantics(isButton: true, isEnabled: true, hasTapAction: true, label: 'Callable\n$web'),
+          isSemantics(hasTapAction: false, label: 'Callable\n$note'),
         );
         expect(tester.takeException(), isNull);
       },

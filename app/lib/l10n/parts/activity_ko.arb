@@ -430,7 +430,6 @@
   "activityTipReadAloud": "답변 아래 읽어주기를 눌러 다른 일을 하며 들을 수 있어요",
   "activityTipShareReplay": "공유한 채팅 링크는 재생하고 이어서 대화할 수 있어요",
   "activityTipArchiveRestore": "보관한 채팅도 검색에서 다시 찾을 수 있어요",
-  "activityTipWebMode": "언제든 전체 DSH Web 모드로 전환할 수 있어요",
   "activityTipRemoteHosts": "DSH Remote나 SSH로 내 컴퓨터에 연결할 수 있어요",
   "activityTipAllFeatures": "채팅 목록 하단 둥근 버튼으로 모든 기능에 바로 가요",
   "activityTipPetDrag": "펫을 좌우로 끌어 옮기고, 길게 눌러 바꿀 수 있어요",

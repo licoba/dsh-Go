@@ -150,6 +150,5 @@ Future<ComposeRequest> askAiQuestionRequest(
   }
 }
 
-/// Whether 「问 AI」 entries show: not in 网页模式, where the home is the web
-/// page and the native composer isn't there to take the question.
+/// Whether 「问 AI」 can use the chat composer.
 final askAiAvailableProvider = Provider<bool>((ref) => !ref.watch(uiModeProvider.select((s) => s.web)));

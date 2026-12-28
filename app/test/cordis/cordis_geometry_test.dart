@@ -46,12 +46,9 @@ void main() {
       expect(card.left, closeTo(gutter, .5));
       expect(card.right, closeTo(width - gutter, .5));
 
-      final open = rect(find.widgetWithText(FilledButton, '在网页版打开'));
       final stop = rect(find.widgetWithText(OutlinedButton, '停止'));
       final remove = rect(find.widgetWithText(OutlinedButton, '移除'));
-      expect(open.left, closeTo(gutter, .5));
-      expect(open.right, closeTo(width - gutter, .5));
-      for (final button in [open, stop, remove]) {
+      for (final button in [stop, remove]) {
         expect(button.height, 50);
       }
       if ((stop.top - remove.top).abs() < .5) {
@@ -67,9 +64,6 @@ void main() {
           expect(button.right, closeTo(width - gutter, .5));
         }
       }
-      // The facts card and the buttons share both edges.
-      expect(card.left, closeTo(open.left, .5));
-      expect(card.right, closeTo(open.right, .5));
     });
   }
 

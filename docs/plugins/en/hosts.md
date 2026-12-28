@@ -45,7 +45,7 @@ The on-device engine runs in the app's own Linux environment (`/root` is home). 
 
 | Case | The app shows |
 |---|---|
-| No compatible bridge, or its HTTP routes are unreachable | Tool cards still travel with the conversation log; hosts with an HTTP channel can fall back to web plugins (web island or "Open in web"). Relay hosts do not open web islands |
+| No compatible bridge, or its HTTP routes are unreachable | Tool cards still travel with the conversation log; web islands depend on host and slot support. Relay hosts do not open web islands |
 | `minApp` newer than the app | No native part; a hint to update the app |
 | Unsupported `v` | Same |
 | One wrong entry | Only that entry is dropped; plugin details shows "Native UI · N issues" |

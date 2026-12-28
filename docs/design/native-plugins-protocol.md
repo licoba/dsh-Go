@@ -293,7 +293,7 @@ HTTP 错误（守卫的 401/403/503 除外）的正文：
       "icon": "chart",
       "wants": [],
       "state": "ok",                // ok | degraded | unsupported | needs-app | invalid
-      "native": true,               // state == "ok"；false → App 退回网页岛 / 「在网页版打开」
+      "native": true,               // state == "ok"；false → App 在有可用网页岛时显示它
       "contributes": {
         "composer.actions": [],
         "message.actions": [],
@@ -505,7 +505,7 @@ handler 在 3 秒内返回 `{ pending, result }`（§2.2），桥接立即回：
 |---|---|
 | 视图函数抛错 / 超时 / 返回不合格或超 32 KiB 的视图；数据函数抛错；`emit` 非对象、不可序列化或超 32 KiB；handler 抛错 / 超时 / 返回结构不对或超上限的效果；延后请求形状不对、延后结果含不允许或不合格的效果 | 文字超长截断、条目超数截断、未知效果类型、App 侧的 429、插件主动返回空效果、延后结果过期或出错、`no-stream`、`too-many-pending` |
 
-- **连续 5 次**违规（中间任一次成功的视图 / 数据 / invoke 清零）→ 该插件本次运行**降级**：`state: "degraded"`、`native: false`，取消它的全部数据源，流里给订阅者发 `end {reason: "degraded"}`，之后的视图和 invoke 返回 409 `degraded`，并推 `changed`。App 把它的原生位置换成网页岛或「在网页版打开」。
+- **连续 5 次**违规（中间任一次成功的视图 / 数据 / invoke 清零）→ 该插件本次运行**降级**：`state: "degraded"`、`native: false`，取消它的全部数据源，流里给订阅者发 `end {reason: "degraded"}`，之后的视图和 invoke 返回 409 `degraded`，并推 `changed`。App 在有可用网页岛时显示它。
 - 降级持续到该插件重新加载（停用再启用、热重载）或引擎重启。
 - 每次违规在插件 `issues` 里留一条 `violation`（只保留最近一条，附累计次数）。
 

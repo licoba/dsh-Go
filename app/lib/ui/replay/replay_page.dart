@@ -185,12 +185,7 @@ class _ReplayPageState extends ConsumerState<ReplayPage> with SingleTickerProvid
 
   void _continue() {
     final request = continueChatRequest(widget.share);
-    if (ref.read(uiModeProvider).web) {
-      // The web home has no native composer: the page opens a new chat with it.
-      ref.read(webOpenProvider.notifier).request(const DshWebTarget(newSession: true), compose: request);
-    } else {
-      ref.read(composeInboxProvider.notifier).push(request);
-    }
+    ref.read(composeInboxProvider.notifier).push(request);
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 

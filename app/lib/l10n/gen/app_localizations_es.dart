@@ -1787,9 +1787,6 @@ class L10nEs extends L10n {
   String get activityTipArchiveRestore => 'Encuentra chats archivados al buscar';
 
   @override
-  String get activityTipWebMode => 'Cambia a DSH Web completo cuando quieras';
-
-  @override
   String get activityTipRemoteHosts => 'Conecta equipos con DSH Remote o SSH';
 
   @override
@@ -6089,10 +6086,10 @@ class L10nEs extends L10n {
   String get botsMobileUnsupportedTitle => 'DS Bot aún no está en móvil';
 
   @override
-  String get botsMobileApiRequired => 'Úsalo en DSH Web por ahora';
+  String get botsMobileApiRequired => 'Actualiza DS Bot en este host y vuelve a intentarlo.';
 
   @override
-  String get botsMobileApiMissing => 'Aún no está en móvil. Úsalo en DSH Web por ahora';
+  String get botsMobileApiMissing => 'Instala DS Bot en este host para usarlo en la aplicación.';
 
   @override
   String get botsCreationConnectionChanged =>
@@ -6383,9 +6380,6 @@ class L10nEs extends L10n {
 
   @override
   String get catalogDiagnosticsSummary => 'Exportar paquete de diagnóstico';
-
-  @override
-  String get catalogWebSummary => 'Interfaz oficial de DSH';
 
   @override
   String get catalogPluginPanel => 'Panel de plugin';
@@ -14018,9 +14012,6 @@ class L10nEs extends L10n {
   String get engineModelNeedLevel => 'Selecciona al menos un nivel';
 
   @override
-  String get engineFieldEditOnWeb => 'Editar este elemento en la web';
-
-  @override
   String get engineSettingsHostChanged => 'El host ha cambiado. Vuelve a abrir estos ajustes para editarlos.';
 
   @override
@@ -17039,12 +17030,6 @@ class L10nEs extends L10n {
   String get hubSettingsCollapseStepsHint => 'Agrupa el razonamiento y las herramientas en una línea';
 
   @override
-  String get hubSettingsWebPhoneLayout => 'Diseño móvil para la web';
-
-  @override
-  String get hubSettingsWebPhoneLayoutHint => 'Adapta DSH Web a pantallas de teléfono';
-
-  @override
   String get hubSettingsEngineExtensions => 'Motor y extensiones';
 
   @override
@@ -17349,15 +17334,6 @@ class L10nEs extends L10n {
 
   @override
   String get hubInterfaceHome => 'Inicio';
-
-  @override
-  String get hubInterfaceWebHint => 'App web oficial de DSH';
-
-  @override
-  String get hubInterfaceOpenWeb => 'Abrir versión web';
-
-  @override
-  String get hubInterfacePhoneLayout => 'Diseño móvil';
 
   @override
   String get hubTableTint => 'Fondo de tabla';
@@ -23451,12 +23427,6 @@ class L10nEs extends L10n {
   String get pluginConfigNoMatch => 'No hay ajustes coincidentes';
 
   @override
-  String get pluginConfigOpenWeb => 'Configurar en la web';
-
-  @override
-  String get pluginConfigOpenWebHint => 'Página propia de ajustes del plugin';
-
-  @override
   String get pluginConfigResetAll => 'Restablecer todo a valores por defecto';
 
   @override
@@ -26711,12 +26681,6 @@ class L10nEs extends L10n {
   String get remoteSshDirect => 'Sin servidor de terceros';
 
   @override
-  String get remoteWebConsole => 'Consola remota web';
-
-  @override
-  String get remoteWebConsoleProvider => 'dsh.r2049.cn · Página de terceros';
-
-  @override
   String remoteActiveHost(String name) {
     return 'Usando \"$name\"';
   }
@@ -27840,9 +27804,6 @@ class L10nEs extends L10n {
       'Este servidor aún no admite quitar hosts directamente. Adminístralo en la consola web.';
 
   @override
-  String get remoteOpenConsoleShort => 'Consola web';
-
-  @override
   String get remotePairEntry => 'Emparejar equipo con QR';
 
   @override
@@ -28039,53 +28000,6 @@ class L10nEs extends L10n {
 
   @override
   String get stateRemoteUploadTooLarge => 'El archivo supera el límite de tamaño del protocolo de subida remota';
-
-  @override
-  String get remoteWebTitle => 'DSH Web';
-
-  @override
-  String get remoteWebOpening => 'Abriendo DSH Web…';
-
-  @override
-  String get remoteWebFailed => 'No se pudo abrir DSH Web';
-
-  @override
-  String get remoteWebRefresh => 'Actualizar inicio';
-
-  @override
-  String get remoteWebBusy => 'Hay demasiada demanda ahora mismo. Inténtalo más tarde.';
-
-  @override
-  String get remoteWebPairingRequired =>
-      'La autorización de conexión ha caducado. Vuelve a conectar o emparejar el host.';
-
-  @override
-  String get remoteWebHostNotReady =>
-      'La versión web del host aún no está lista. Inicia DSH Web y actualiza el plugin Remote a la versión 0.6.6 o posterior.';
-
-  @override
-  String get remoteWebReconnect => 'Se perdió la conexión. Vuelve a conectar el host antes de abrirla.';
-
-  @override
-  String get remoteWebUnsafeUrl =>
-      'No se pudo verificar la dirección web y se detuvo la apertura. Revisa la configuración del host.';
-
-  @override
-  String get remoteWebExchangeRejected => 'La verificación de acceso falló. Inténtalo de nuevo.';
-
-  @override
-  String get remoteWebSessionExpired => 'La conexión web ha caducado. Inténtalo de nuevo.';
-
-  @override
-  String get remoteWebPlatformUnavailable =>
-      'Esta plataforma aún no admite este acceso web. Usa la interfaz remota nativa.';
-
-  @override
-  String get remoteWebTryAgain =>
-      'No se puede abrir la página temporalmente. Revisa la conexión del host e inténtalo de nuevo.';
-
-  @override
-  String get remoteWebUnavailable => 'No disponible temporalmente. Inténtalo más tarde.';
 
   @override
   String get riskDontShowAgain => 'No volver a mostrar';
@@ -28504,9 +28418,6 @@ class L10nEs extends L10n {
   String get searchKwAgentPresets => 'preajustes,modo,modo de agente';
 
   @override
-  String get searchKwUiMode => 'nativo,web,modo web,interfaz';
-
-  @override
   String get searchKwLanguage => 'español,chino,inglés,idioma,región';
 
   @override
@@ -28528,13 +28439,7 @@ class L10nEs extends L10n {
   String get searchKwFoldTurns => 'contraer,plegar,pasos,proceso';
 
   @override
-  String get searchKwWebPhoneLayout => 'diseño móvil web,diseño';
-
-  @override
   String get searchKwShareConfig => 'compartir,exportar,código para compartir,configuración';
-
-  @override
-  String get searchKwOpenWeb => 'web,navegador,interfaz web,DSH Web';
 
   @override
   String get searchKwSafeMode => 'modo seguro,salir del modo seguro,solución de problemas';
@@ -28746,7 +28651,7 @@ class L10nEs extends L10n {
   String get searchKwPersonalization => 'personalización,preferencias,estilo,hábitos';
 
   @override
-  String get searchKwInterface => 'nativo,web,modo web,app web,general';
+  String get searchKwInterface => 'interfaz,pantalla,general';
 
   @override
   String get searchKwPrivacy => 'privacidad,datos,registros,compartir,estadísticas';
@@ -28756,15 +28661,6 @@ class L10nEs extends L10n {
 
   @override
   String get searchKwPhoneConfirmEntry => 'confirmación,control del teléfono,no preguntar';
-
-  @override
-  String get searchKwWebCodingView => 'vista de código,vista de trabajo,web';
-
-  @override
-  String get searchKwWebCollapse => 'pasos de trabajo,contraer,plegar,web';
-
-  @override
-  String get searchKwWebBusySend => 'enviar,cola,mientras la IA trabaja';
 
   @override
   String get searchKwPluginsMarket => 'mercado de plugins,instalar plugins,tienda';
@@ -29730,7 +29626,7 @@ class L10nEs extends L10n {
   String get shellSeatIsland => 'Web integrada';
 
   @override
-  String get shellSeatWeb => 'Abrir en DSH Web';
+  String get shellSeatWeb => 'Solo en el navegador';
 
   @override
   String get shellPlugins => 'Plugins';
@@ -40659,134 +40555,13 @@ class L10nEs extends L10n {
       'fondo,imagen de fondo,fondo de chat,fondo personalizado,desenfoque,foto,animado,gif,fondo animado,fondo de video,mp4,sonido de fondo';
 
   @override
-  String get webTitle => 'DSH Web';
-
-  @override
-  String get webSshAppOnly => 'Los enlaces por túnel SSH solo se abren en la app';
-
-  @override
-  String get webRelayUnavailable => 'DSH Web no está disponible a través de DSH Remote. Ábrelo en ese equipo.';
-
-  @override
-  String get webSshHost => 'Host SSH';
-
-  @override
-  String get webLocalAppOnly => 'El enlace de este teléfono incluye un token de inicio y solo se abre en la app';
-
-  @override
-  String get webEngineStatus => 'Estado del motor';
-
-  @override
-  String get webEngineStarting => 'Iniciando motor';
-
-  @override
-  String get webEngineStartFailed => 'No se pudo iniciar el motor';
-
-  @override
-  String get webEngineNotRunning => 'El motor no está en ejecución';
-
-  @override
-  String get webEngineProblem => 'El motor encontró un problema';
-
-  @override
-  String get webStartingSoon => 'DSH Web estará listo en un momento';
-
-  @override
-  String get webStartToOpen => 'Inicia el motor de este teléfono para abrir DSH Web';
-
-  @override
-  String get webRestart => 'Reiniciar';
-
-  @override
-  String get webStartEngine => 'Iniciar motor';
-
-  @override
-  String get webSwitchToWeb => 'Cambiar a vista web';
-
-  @override
-  String get webNativeFeatures => 'Funciones nativas';
-
-  @override
-  String get webSwitchToNative => 'Cambiar a vista nativa';
-
-  @override
-  String get webAppSettings => 'Ajustes de la app';
-
-  @override
-  String get webSwitchHost => 'Cambiar de host';
-
-  @override
-  String get webAttachmentTooLarge => 'El archivo adjunto es demasiado grande para DSH Web';
-
-  @override
-  String get webTextCopied => 'Texto copiado. Pégalo en el cuadro de entrada.';
-
-  @override
-  String get webAttachmentFailed => 'No se pudieron agregar los adjuntos a DSH Web';
-
-  @override
-  String get webHostUnavailable => 'DSH Web no está disponible en este host';
-
-  @override
-  String get webChatGone => 'Este chat ya no existe';
+  String get webRelayUnavailable => 'Los ajustes de transcripción de voz no están disponibles mediante DSH Remote.';
 
   @override
   String get webPageClosed => 'Página cerrada';
 
   @override
-  String get webChatsWorkspaces => 'Chats y espacios de trabajo';
-
-  @override
-  String get webRefresh => 'Actualizar';
-
-  @override
-  String get webOpenInBrowser => 'Abrir en el navegador';
-
-  @override
-  String get webBrowserUnavailable => 'No se puede abrir en el navegador';
-
-  @override
   String get webReopen => 'Volver a abrir';
-
-  @override
-  String get webPageNotOpened => 'No se pudo abrir la página';
-
-  @override
-  String get webCheckConnection => 'Comprueba tu conexión o el estado del motor e inténtalo de nuevo';
-
-  @override
-  String get webTargetSessionMissing => 'No se encontró este chat en DSH Web. Estás en la página de inicio.';
-
-  @override
-  String get webTargetNotLoaded => 'DSH Web aún no terminó de cargar';
-
-  @override
-  String get webTargetSettingsMissing =>
-      'No se encontraron estos ajustes. Puede que necesites iniciar sesión o activar el plugin.';
-
-  @override
-  String get webTargetPluginMissing => 'No se encontró este plugin. Puede que no esté en este perfil.';
-
-  @override
-  String get webTargetSidebarFailed =>
-      'No se pudo abrir la barra lateral. Abre este chat en DSH Web e inténtalo de nuevo.';
-
-  @override
-  String get webTargetCordisMissing => 'No se encontró el panel de Cordis. Puede que el plugin se haya eliminado.';
-
-  @override
-  String get webTargetNewChatFailed => 'No se pudo iniciar un chat nuevo. Estás en la página de inicio de DSH Web.';
-
-  @override
-  String get webTargetPageFailed => 'No se pudo abrir esta página. Estás en la página de inicio de DSH Web.';
-
-  @override
-  String webConnectHostFirst(String name) {
-    return 'Conéctate a \"$name\" para abrir DSH Web';
-  }
-
-  @override
-  String get webTargetTabMissing => 'No se encontró esta pestaña. Puede que su plugin esté desactivado.';
 
   @override
   String get workshopTitle => 'Taller';

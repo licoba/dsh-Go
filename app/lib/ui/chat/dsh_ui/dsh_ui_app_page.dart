@@ -14,7 +14,7 @@ import '../../../state/chat_state.dart' show ChatState, chatProvider;
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
-import '../../web/web_view_page.dart' show RendererGone;
+import '../../common/web_view_renderer_gone.dart' show RendererGone;
 import 'dsh_ui_app_document.dart';
 import 'dsh_ui_app_frame.dart';
 import 'dsh_ui_app_session.dart';

@@ -4,8 +4,6 @@
   "pluginConfigAdvanced": "Дополнительно",
   "pluginConfigSearchHint": "Поиск настроек",
   "pluginConfigNoMatch": "Подходящие настройки не найдены",
-  "pluginConfigOpenWeb": "Настроить в веб-версии",
-  "pluginConfigOpenWebHint": "Собственная страница настроек плагина",
   "pluginConfigResetAll": "Сбросить всё по умолчанию",
   "pluginConfigResetAllTitle": "Сбросить всё по умолчанию?",
   "pluginConfigReset": "Сбросить",

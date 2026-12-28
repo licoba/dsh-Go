@@ -366,7 +366,6 @@
   "engineModelVision": "Зрение",
   "engineModelLevels": "Доступные уровни",
   "engineModelNeedLevel": "Выберите хотя бы один уровень",
-  "engineFieldEditOnWeb": "Редактировать в веб-версии",
   "engineSettingsHostChanged": "Хост изменился. Откройте настройки заново для редактирования.",
   "engineSecretTargetChanged": "Это поле изменилось. Откройте его заново для редактирования.",
   "engineSettingsGroupCount": "{count, plural, one{{count} параметр} few{{count} параметра} many{{count} параметров} other{{count} параметра}}",

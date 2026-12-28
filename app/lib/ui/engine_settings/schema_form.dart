@@ -30,8 +30,6 @@ import '../settings/settings_widgets.dart' show SettingsMetrics;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/dsh_web_launcher.dart';
-import '../web/web_target.dart';
 import 'field_row.dart';
 import 'field_sheets.dart';
 import 'schema_fields.dart';
@@ -223,7 +221,7 @@ class SchemaFieldView extends ConsumerWidget {
     }
 
     if (spec.fallbackNode != null || kind == FieldKind.readOnly) {
-      return SchemaUnsupportedField(title: title, ns: spec.ns);
+      return SchemaUnsupportedField(title: title);
     }
 
     switch (kind) {
@@ -305,7 +303,6 @@ class SchemaFieldView extends ConsumerWidget {
                 return controller.set(field, next, fallback: copy.fallback);
               },
               onReset: () => controller.reset(field),
-              namespace: spec.ns,
             ),
           ),
         );
@@ -572,23 +569,15 @@ class SecretFieldTile extends ConsumerWidget {
 
 // ── Sections ─────────────────────────────────────────────────────────────────
 
-/// A titled group of fields (or of ready-made rows).
-@immutable
-/// One unsupported item still leaves the rest of the native form available:
-/// its title over 「在网页版编辑此项」 (wrapping, never cut), the
-/// open-external glyph where a chevron would be, the row opening the item on
-/// the web.
-class SchemaUnsupportedField extends ConsumerWidget {
-  const SchemaUnsupportedField({super.key, required this.title, required this.ns});
+class SchemaUnsupportedField extends StatelessWidget {
+  const SchemaUnsupportedField({super.key, required this.title});
   final String title;
-  final String ns;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => EngineFieldRow(
+  Widget build(BuildContext context) => EngineFieldRow(
     title: title,
-    subtitle: context.l10n.engineFieldEditOnWeb,
-    opensExternally: true,
-    onTap: () => openDshWeb(context, ref, target: DshWebTarget(pluginItem: [ns])),
+    subtitle: context.l10n.pluginConfigUnsupported,
+    chevron: false,
   );
 }
 

@@ -15,8 +15,6 @@ import 'package:dsh_app/state/plugins_state.dart' show installedPluginsProvider;
 import 'package:dsh_app/ui/engine_settings/engine_settings_hub.dart';
 import 'package:dsh_app/ui/plugins/config/plugin_config_page.dart';
 import 'package:dsh_app/ui/plugins/plugin_detail_sheet.dart';
-import 'package:dsh_app/ui/plugins/seats/seat_links.dart' show seatWebOpenerProvider;
-import 'package:dsh_app/ui/web/web_target.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -139,27 +137,6 @@ void main() {
     expect(find.text('未设置'), findsWidgets);
   });
 
-  testWidgets('a plugin with its own web page keeps the way there, and its native fields', (tester) async {
-    final api = sampleConfigApi();
-    final opened = <DshWebTarget>[];
-    await pumpPage(
-      tester,
-      const PluginConfigPage(ns: 'weather'),
-      overrides: [
-        ...configOverrides(api),
-        seatWebOpenerProvider.overrideWithValue((context, ref, target) => opened.add(target)),
-      ],
-    );
-    expect(find.text('城市'), findsOneWidget);
-    expect(find.text('单位'), findsOneWidget);
-    final web = find.text('在网页版设置');
-    expect(web, findsOneWidget);
-    expect(tester.getTopLeft(web).dy, lessThan(tester.getTopLeft(find.text('城市')).dy), reason: 'its page comes first');
-    await tester.tap(web);
-    await settle(tester);
-    expect(opened.single.pluginItem, ['天气', 'Weather', '@acme/dsh-weather']);
-  });
-
   testWidgets('a Host that reads forms one at a time: the page reads its own', (tester) async {
     final api = MemoryPluginConfigApi([translatorEntry()], lazy: true)
       ..unavailable['nested'] = ('unsupported', 'nested-include')
@@ -220,11 +197,6 @@ void main() {
     await tester.tap(find.text('插件清单读取失败，稍后重试'));
     await flush(tester);
     expect(find.text('翻译'), findsOneWidget);
-  });
-
-  testWidgets('a plugin without a web page has no such row', (tester) async {
-    await _open(tester, 'translator', sampleConfigApi());
-    expect(find.text('在网页版设置'), findsNothing);
   });
 
   testWidgets('search finds folded fields; nothing found says so', (tester) async {

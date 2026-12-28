@@ -8,7 +8,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../l10n/l10n.dart';
 import '../../../plugins/seams/seams.dart';
 import '../../../state/plugins_state.dart';
 import '../../engine_settings/engine_settings_page.dart' show openSettingsPage, namespaceTitle;
@@ -39,8 +38,7 @@ Iterable<(SeatContext, SeatItem)> _items(WidgetRef ref, String slot) {
   return [for (final item in plan.visible) (plan.seat, item)];
 }
 
-/// One plugin section as a hub row: its settings form, its island page, or
-/// 「网页版」 when it only opens there.
+/// One plugin section as a hub row for its settings form or island page.
 class PluginSettingsTile extends ConsumerWidget {
   const PluginSettingsTile({super.key, required this.seat, required this.item, this.tint = 0});
 
@@ -50,27 +48,24 @@ class PluginSettingsTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final o = item.occupant;
     final bundle = seatBundleOf(ref.watch(installedPluginsProvider.select((s) => s.value)), o.package);
     if (item.configNamespace case final ns?) {
       final title =
           bundle?.rows.where((row) => row.rowId == ns).firstOrNull?.meta?.title?.resolve() ?? namespaceTitle(ns);
-      return SchemaUnsupportedField(title: title, ns: ns);
+      return SchemaUnsupportedField(title: title);
     }
     final title = seatEntryTitle(o, inventory: ref.watch(seatInventoryProvider), bundle: bundle);
-    final bool web;
-    final void Function(BuildContext context) open;
+    final VoidCallback? open;
     if (item.mode == SeatMode.native) {
       // One settings namespace opens the same page the plugin's detail does.
       final info = ref.watch(seatInventoryProvider)?.infoOf(o.package);
       final namespaces = item.adapter is SchemaConfigAdapter && info != null
           ? SchemaConfigAdapter.namespacesFor(o, info)
           : const <String>[];
-      web = false;
       open = namespaces.length == 1
-          ? (context) => unawaited(openSettingsPage(context, namespaces.single, title: title))
-          : (context) => unawaited(
+          ? () => unawaited(openSettingsPage(context, namespaces.single, title: title))
+          : () => unawaited(
               Navigator.of(context).push(
                 PluginSeatPage.route(
                   title: title,
@@ -79,16 +74,14 @@ class PluginSettingsTile extends ConsumerWidget {
               ),
             );
     } else {
-      final entry = seatRowEntry(ref, seat, item, title: title);
-      web = entry.web;
-      open = entry.open;
+      open = seatRowAction(context, ref, seat, item, title: title);
     }
+    if (open == null) return const SizedBox.shrink();
     return SettingsTile(
       icon: AppIcons.plugin,
       tint: tint,
       title: title,
-      value: web ? Text(l10n.commonWeb) : null,
-      onTap: () => open(context),
+      onTap: open,
     );
   }
 }

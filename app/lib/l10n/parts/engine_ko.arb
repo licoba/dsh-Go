@@ -366,7 +366,6 @@
   "engineModelVision": "이미지 인식",
   "engineModelLevels": "선택 가능 단계",
   "engineModelNeedLevel": "최소 한 개 단계를 선택해 주세요",
-  "engineFieldEditOnWeb": "DSH Web에서 이 항목 편집",
   "engineSettingsHostChanged": "호스트가 바뀌었어요. 설정을 다시 연 뒤 편집해 주세요.",
   "engineSecretTargetChanged": "이 항목이 변경되었어요. 다시 연 뒤 편집해 주세요.",
   "engineSettingsGroupCount": "설정 {count}개",

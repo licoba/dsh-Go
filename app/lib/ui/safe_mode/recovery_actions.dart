@@ -10,8 +10,8 @@ import '../../l10n/l10n.dart';
 class RecoveryActions extends StatelessWidget {
   const RecoveryActions({
     super.key,
-    required this.primaryLabel,
-    required this.onPrimary,
+    this.primaryLabel,
+    this.onPrimary,
     this.secondary = const [],
     this.onLog,
     this.onExport,
@@ -19,7 +19,7 @@ class RecoveryActions extends StatelessWidget {
 
   static const double gap = 8;
 
-  final String primaryLabel;
+  final String? primaryLabel;
   final VoidCallback? onPrimary;
   final List<({String label, VoidCallback? onPressed})> secondary;
   final VoidCallback? onLog;
@@ -84,8 +84,12 @@ class RecoveryActions extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            FilledButton(onPressed: onPrimary, child: labelText(primaryLabel, insets: 48)),
-            for (final row in rows) ...[const SizedBox(height: gap), row],
+            if (primaryLabel case final label?)
+              FilledButton(onPressed: onPrimary, child: labelText(label, insets: 48)),
+            for (final (index, row) in rows.indexed) ...[
+              if (primaryLabel != null || index > 0) const SizedBox(height: gap),
+              row,
+            ],
             if (linksPaired) ...[
               const SizedBox(height: gap),
               Row(

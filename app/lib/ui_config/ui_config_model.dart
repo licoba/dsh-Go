@@ -225,7 +225,7 @@ enum UiPetPosition {
   final String wire;
 }
 
-/// `plugins.seats` values; [web] is the seat's 「在网页版打开」 row.
+/// `plugins.seats` values. [web] keeps the slot in the browser client.
 enum UiSeatMode { native, island, web, hidden }
 
 /// `theme.accentPreset` ([presetId]) or `theme.accent` ([rgb], 0xRRGGBB).

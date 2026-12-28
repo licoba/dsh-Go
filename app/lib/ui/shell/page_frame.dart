@@ -81,7 +81,7 @@ class AppPage extends StatefulWidget {
   final bool solidBar;
 
   /// Takes the back button's seat (a page that is the app's home, with
-  /// nothing to go back to: 网页模式's native handle).
+  /// nothing to go back to).
   final Widget? leading;
 
   /// The widest the page's column gets: the chat's reading width.

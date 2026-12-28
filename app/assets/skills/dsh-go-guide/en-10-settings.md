@@ -1,6 +1,6 @@
 # Settings
 
-Tap the gear at the bottom of the chat list to open Settings; touch and hold it to search right away. The round button beside it opens All features, which ends with shortcuts to common settings. In Web mode, tap the app logo and choose **App settings**.
+Tap the gear at the bottom of the chat list to open Settings; touch and hold it to search right away. The round button beside it opens All features, which ends with shortcuts to common settings.
 
 <!-- nav: commonSettings -->
 `Settings` · [Open](dshgo://open/settings)
@@ -40,7 +40,7 @@ The top card shows your DeepSeek account or API key and balance; tap it to open 
 
 - **Interface** ([Open](dshgo://open/interface)):
   - **Simple mode**: at the top of Interface settings to put away features you don't use; see below.
-  - **Mode** and home: set **Open on launch** (Work, Companion or Tavern), choose **Native** or **Web** as home, and adjust DSH Web options; see [Web mode](05-web.md).
+  - **Mode**: set **Open on launch** (Work, Companion or Tavern).
   - Chat and shortcuts: toggle new-chat **Chat suggestions**, **Send with hardware Enter**, **Table tint**, and configure **Swipe-left shortcuts** (see [Chat](01-chat.md)).
   - **Sounds & haptics**: **Haptic feedback**, **Haptics while replying**, **UI sounds** and **Launch sound** are all on by default. Completion, approval prompts, questions and errors each have distinct rhythms and cues. Sounds follow media volume on Android and ringer volume on iPhone, and stay silent on silent or vibrate. Turning off system touch vibration usually turns off app haptics too.
 - **Language**: **System**, **简体中文** or **English**.
@@ -64,7 +64,7 @@ Put away what you won't use: **Companion room**, **Tavern**, **Pet** and **Commu
 
 - On first launch, after you pick **This phone** or **Remote host**, the app asks once: **Keep it simple?** **Everything** changes nothing; **Simple mode** goes on to **What won't you use?**, then **Put these away**.
 - Putting the **Companion room** away also turns off **Stay with me**; her memories and chats stay. Once the room is back, turn it on again in the room if you want it.
-- With both the Companion room and the Tavern put away, the drawer drops its Mode button and Web is switched on the Interface page; if the mode you open on launch is put away, the app opens in Work.
+- With both the Companion room and the Tavern put away, the drawer drops its Mode button; if the mode you open on launch is put away, the app opens in Work.
 
 ## Hosts
 
@@ -73,7 +73,7 @@ Put away what you won't use: **Companion room**, **Tavern**, **Pet** and **Commu
 
 ## Help and about
 
-- **Help**: starts a new chat asking what the app can do so the AI answers from this guide (hidden in Web mode).
+- **Help**: starts a new chat asking what the app can do so the AI answers from this guide.
 - **Community** ([Open](dshgo://open/community)): user groups and the forum.
 - **Diagnostics** ([Open](dshgo://open/diagnostics)): inspect the environment, export a diagnostics bundle, **Let the AI read diagnostics**, or turn on **Automatic failure analysis** (off by default); see [Troubleshooting](11-faq.md).
 - **About DSH Go** ([Open](dshgo://open/about)):
@@ -92,6 +92,6 @@ Put away what you won't use: **Companion room**, **Tavern**, **Pet** and **Commu
 `Settings › Permissions` · [Open](dshgo://open/permission)
 
 - **Current chat**: shown when a chat is open; changes that chat only.
-- **Default for new chats**: **Read only**, **Workspace write** or **Full access**. Selecting **Full access** asks **Turn on Full access?** first; on the local engine, native new chats and automations run commands and edit files without asking (remote hosts, Web mode, Safe mode and existing chats aren't affected). Switching back leaves already-created chats unchanged.
+- **Default for new chats**: **Read only**, **Workspace write** or **Full access**. Selecting **Full access** asks **Turn on Full access?** first; on the local engine, native new chats and automations run commands and edit files without asking (remote hosts, Safe mode and existing chats aren't affected). Switching back leaves already-created chats unchanged.
 - **Access phone files** (local engine only): grants storage access so phone files appear under `/sdcard` in Linux for the AI to read and write. Toggling restarts a running engine and interrupts active replies.
 - **Phone control confirmation**: opens **Confirmation** on the Phone control page; see [Phone control](04-phone-control.md).

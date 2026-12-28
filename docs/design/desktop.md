@@ -147,7 +147,7 @@ DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start
 - **开机自启**：系统的登录项（`SMAppService`），由登录项打开时不弹窗口。用户在系统设置里关掉过的，App 打不开它，会带用户到那一页。
 - **密钥**：存登录钥匙串。插件默认用的「数据保护钥匙串」只收带描述文件签名的 App 的东西，其余一律报 -34018。
 - **打开文件**：App、脚本、安装包、描述文件和没有后缀的可执行文件只在访达里显示，不直接打开；没有后缀的可执行文件交给 `open` 会在终端里跑起来。
-- **网页**：`webview_flutter` 在 macOS 上不能设背景色，一设就抛错，所以 App 里统一用 `setBackdrop`（`app/lib/ui/web/web_view_background.dart`）；网页卡片要的深浅色、字号、销毁由 `IslandsChannel.swift` 补齐。
+- **网页**：`webview_flutter` 在 macOS 上不能设背景色，一设就抛错，所以 App 里统一用 `setBackdrop`（`app/lib/ui/common/web_view_background.dart`）；网页卡片要的深浅色、字号、销毁由 `IslandsChannel.swift` 补齐。
 - **自带 Node 与 npm**：从访达打开的 App 看不到终端里的 PATH，主机会读一次登录 shell 的环境。装 Agent 时优先用用户自己的 npm，没有才用 App 里的，装到 `~/.local`：往签过名的 App 里写文件会毁掉签名，更新时也会一起丢。不设 `NPM_CONFIG_PREFIX`，nvm 见到它会拒绝工作。
 - **应用内更新**（`app/lib/update/macos_installer.dart`）：下载自己芯片的 `.dmg`，核对 SHA-256 与签名，原地换掉 App，退出后自动打开新版。系统不让换时（在磁盘映像里直接运行、装在别人的账号下）改为打开 `.dmg` 手动拖。签名怎么选见 `docs/release.md`。
 - **打包与验收**：`tooling/build-desktop-macos.sh` 一次编译，按芯片拆成两个 `.dmg`。`.github/workflows/desktop-macos.yml` 在真的 Mac 上装好并走一遍（`tooling/desktop/macos/smoke.sh`、`probe.sh`），截图在产物 `macos-desktop-screens` 里。

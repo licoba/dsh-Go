@@ -163,7 +163,7 @@
   "shellEarlier": "이전",
   "shellSeatNative": "네이티브",
   "shellSeatIsland": "내장 웹",
-  "shellSeatWeb": "DSH Web에서 열기",
+  "shellSeatWeb": "브라우저 전용",
   "shellPlugins": "플러그인",
   "shellHeaderActions": "상단 바 버튼",
   "shellAllHidden": "모두 숨김",

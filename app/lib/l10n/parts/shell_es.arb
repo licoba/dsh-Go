@@ -163,7 +163,7 @@
   "shellEarlier": "Anteriores",
   "shellSeatNative": "Nativo",
   "shellSeatIsland": "Web integrada",
-  "shellSeatWeb": "Abrir en DSH Web",
+  "shellSeatWeb": "Solo en el navegador",
   "shellPlugins": "Plugins",
   "shellHeaderActions": "Botones de barra superior",
   "shellAllHidden": "Todo oculto",

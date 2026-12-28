@@ -1,18 +1,12 @@
-// 插件详情 › 网页版界面 (docs/design/plugin-seams.md): where a plugin's web
-// part lives that the app has no seat for, in plain words, each a way to DSH
-// Web. Nothing is dropped silently: an installed plugin with a browser half
-// always has at least one way to be seen.
+// Lists the web-only parts of a plugin that have no in-app seat.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../plugins/seams/seams.dart';
-import '../../../state/sessions_state.dart';
 import '../../common/list_page_row.dart';
 import '../../theme/app_icons.dart';
-import '../../web/web_target.dart';
-import 'seat_links.dart' show seatWebOpenerProvider;
 
 /// A place in DSH Web, in the order the section lists them.
 enum WebPlace {
@@ -65,16 +59,6 @@ enum WebPlace {
     if (slot.startsWith('conversation.hero.')) return newChat;
     return elsewhere;
   }
-
-  /// Where 「网页版」 lands for this place.
-  DshWebTarget target({String? sessionId, List<String> pluginNames = const []}) => switch (this) {
-    besideComposer || header || messages || rightbar || files => DshWebTarget(sessionId: sessionId),
-    sidebar => const DshWebTarget(sidebar: true),
-    settings => const DshWebTarget(settings: DshWebSettings.general),
-    plugins => DshWebTarget(pluginItem: pluginNames),
-    newChat => const DshWebTarget(newSession: true),
-    overlay || elsewhere || unknown => const DshWebTarget(),
-  };
 }
 
 /// The places of [package]'s web part the app can't show, in order. Empty
@@ -107,12 +91,9 @@ List<WebPlace> pluginWebPlaces(
 
 /// The section in a plugin's details; nothing when there's nothing to list.
 class PluginWebPlacesSection extends ConsumerWidget {
-  const PluginWebPlacesSection({super.key, required this.package, this.pluginNames = const []});
+  const PluginWebPlacesSection({super.key, required this.package});
 
   final String package;
-
-  /// The plugin's names on DSH Web's Plugins page (its titles, its package).
-  final List<String> pluginNames;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -140,13 +121,6 @@ class PluginWebPlacesSection extends ConsumerWidget {
               key: ValueKey('web-place-${place.name}'),
               icon: AppIcons.webApp,
               title: place.label,
-              meta: l10n.commonWeb,
-              chevron: true,
-              onTap: () => ref.read(seatWebOpenerProvider)(
-                context,
-                ref,
-                place.target(sessionId: ref.read(currentSessionProvider), pluginNames: [...pluginNames, package]),
-              ),
             ),
         ],
       ),

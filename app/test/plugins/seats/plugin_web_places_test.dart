@@ -1,5 +1,5 @@
 // 插件详情 › 网页版界面 (docs/design/plugin-seams.md): where a plugin's web
-// part lives that the app has no seat for, each a way to DSH Web. Goldens
+// part lives that the app has no seat for. Goldens
 // (light + dark) and behaviour. Regenerate with
 // `flutter test --update-goldens test/plugins/seats/plugin_web_places_test.dart`.
 
@@ -70,7 +70,6 @@ Future<void> _openProbe(
 
 void main() {
   setUpAll(chat.loadTestFonts);
-  setUp(openedWeb.clear);
 
   group('places', () {
     test(
@@ -176,7 +175,7 @@ void main() {
   });
 
   group('section', () {
-    testWidgets('rows open DSH Web where the place is', (tester) async {
+    testWidgets('rows show where each web part belongs', (tester) async {
       await _openProbe(tester, seatInventory(occupancy: _spread));
       final section = find.byKey(const ValueKey('plugin-web-places'));
       await tester.scrollUntilVisible(section, 200, scrollable: find.byType(Scrollable).last);
@@ -185,8 +184,6 @@ void main() {
       for (final place in ['besideComposer', 'messages', 'overlay']) {
         expect(find.byKey(ValueKey('web-place-$place')), findsOneWidget, reason: place);
       }
-      await tester.tap(find.byKey(const ValueKey('web-place-overlay')));
-      expect(openedWeb.single.isHome, isTrue);
     });
 
     testWidgets('renderable opted-in shell.overlay hides the overlay row while keeping other web places', (

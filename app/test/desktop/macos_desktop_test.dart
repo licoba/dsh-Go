@@ -16,7 +16,7 @@ import 'package:dsh_app/desktop/ui/mac_window_insets.dart';
 import 'package:dsh_app/desktop/ui/window_controls.dart';
 import 'package:dsh_app/desktop/window.dart';
 import 'package:dsh_app/l10n/l10n.dart';
-import 'package:dsh_app/ui/web/web_view_background.dart';
+import 'package:dsh_app/ui/common/web_view_background.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

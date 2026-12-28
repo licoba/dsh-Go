@@ -75,7 +75,6 @@
   "catalogEngineSummary": "Состояние и журналы движка на этом устройстве",
   "catalogDiagnostics": "Диагностика",
   "catalogDiagnosticsSummary": "Экспорт пакета диагностики",
-  "catalogWebSummary": "Официальный интерфейс DSH",
   "catalogPluginPanel": "Панель плагина",
   "catalogHostPluginMissing": "На этом хосте нет такого плагина",
   "catalogAllFeatures": "Все функции",

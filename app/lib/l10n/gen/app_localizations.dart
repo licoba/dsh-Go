@@ -3205,12 +3205,6 @@ abstract class L10n {
   /// **'已归档对话能在搜索里找回'**
   String get activityTipArchiveRestore;
 
-  /// No description provided for @activityTipWebMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'可随时切到完整 DSH 网页模式'**
-  String get activityTipWebMode;
-
   /// No description provided for @activityTipRemoteHosts.
   ///
   /// In zh, this message translates to:
@@ -10576,13 +10570,13 @@ abstract class L10n {
   /// No description provided for @botsMobileApiRequired.
   ///
   /// In zh, this message translates to:
-  /// **'可先在网页版中使用'**
+  /// **'请更新主机上的 DS Bot 后重试。'**
   String get botsMobileApiRequired;
 
   /// No description provided for @botsMobileApiMissing.
   ///
   /// In zh, this message translates to:
-  /// **'手机端暂不支持，可先在网页版中使用'**
+  /// **'请在主机上安装 DS Bot。'**
   String get botsMobileApiMissing;
 
   /// No description provided for @botsCreationConnectionChanged.
@@ -11160,12 +11154,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'导出诊断包'**
   String get catalogDiagnosticsSummary;
-
-  /// No description provided for @catalogWebSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'DSH 官方界面'**
-  String get catalogWebSummary;
 
   /// No description provided for @catalogPluginPanel.
   ///
@@ -24431,12 +24419,6 @@ abstract class L10n {
   /// **'至少选一个档位'**
   String get engineModelNeedLevel;
 
-  /// No description provided for @engineFieldEditOnWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'在网页版编辑此项'**
-  String get engineFieldEditOnWeb;
-
   /// No description provided for @engineSettingsHostChanged.
   ///
   /// In zh, this message translates to:
@@ -29537,18 +29519,6 @@ abstract class L10n {
   /// **'思考与工具调用收成一行'**
   String get hubSettingsCollapseStepsHint;
 
-  /// No description provided for @hubSettingsWebPhoneLayout.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版手机布局'**
-  String get hubSettingsWebPhoneLayout;
-
-  /// No description provided for @hubSettingsWebPhoneLayoutHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'为手机屏幕重排网页版'**
-  String get hubSettingsWebPhoneLayoutHint;
-
   /// No description provided for @hubSettingsEngineExtensions.
   ///
   /// In zh, this message translates to:
@@ -30016,24 +29986,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'首页'**
   String get hubInterfaceHome;
-
-  /// No description provided for @hubInterfaceWebHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'DSH 官方网页版'**
-  String get hubInterfaceWebHint;
-
-  /// No description provided for @hubInterfaceOpenWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开网页版'**
-  String get hubInterfaceOpenWeb;
-
-  /// No description provided for @hubInterfacePhoneLayout.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机布局'**
-  String get hubInterfacePhoneLayout;
 
   /// No description provided for @hubTableTint.
   ///
@@ -40421,18 +40373,6 @@ abstract class L10n {
   /// **'没有匹配的设置'**
   String get pluginConfigNoMatch;
 
-  /// No description provided for @pluginConfigOpenWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'在网页版设置'**
-  String get pluginConfigOpenWeb;
-
-  /// No description provided for @pluginConfigOpenWebHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'插件自带的设置页'**
-  String get pluginConfigOpenWebHint;
-
   /// No description provided for @pluginConfigResetAll.
   ///
   /// In zh, this message translates to:
@@ -45941,18 +45881,6 @@ abstract class L10n {
   /// **'不经过第三方服务器'**
   String get remoteSshDirect;
 
-  /// No description provided for @remoteWebConsole.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版远程控制台'**
-  String get remoteWebConsole;
-
-  /// No description provided for @remoteWebConsoleProvider.
-  ///
-  /// In zh, this message translates to:
-  /// **'dsh.r2049.cn · 第三方页面'**
-  String get remoteWebConsoleProvider;
-
   /// No description provided for @remoteActiveHost.
   ///
   /// In zh, this message translates to:
@@ -47777,12 +47705,6 @@ abstract class L10n {
   /// **'当前服务器暂不支持直接移除设备，请前往网页控制台管理'**
   String get remoteErrRemoveHostUnsupported;
 
-  /// No description provided for @remoteOpenConsoleShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页控制台'**
-  String get remoteOpenConsoleShort;
-
   /// No description provided for @remotePairEntry.
   ///
   /// In zh, this message translates to:
@@ -48130,90 +48052,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'文件超过远程上传协议的大小上限'**
   String get stateRemoteUploadTooLarge;
-
-  /// No description provided for @remoteWebTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'DSH Web'**
-  String get remoteWebTitle;
-
-  /// No description provided for @remoteWebOpening.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在打开 DSH Web…'**
-  String get remoteWebOpening;
-
-  /// No description provided for @remoteWebFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开 DSH Web'**
-  String get remoteWebFailed;
-
-  /// No description provided for @remoteWebRefresh.
-  ///
-  /// In zh, this message translates to:
-  /// **'刷新首页'**
-  String get remoteWebRefresh;
-
-  /// No description provided for @remoteWebBusy.
-  ///
-  /// In zh, this message translates to:
-  /// **'人太多了，请稍后重试'**
-  String get remoteWebBusy;
-
-  /// No description provided for @remoteWebPairingRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接授权失效，请重新连接或配对主机。'**
-  String get remoteWebPairingRequired;
-
-  /// No description provided for @remoteWebHostNotReady.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。'**
-  String get remoteWebHostNotReady;
-
-  /// No description provided for @remoteWebReconnect.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接已断开，请重新连接主机后再打开。'**
-  String get remoteWebReconnect;
-
-  /// No description provided for @remoteWebUnsafeUrl.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页地址无法验证，已停止打开。请检查主机配置。'**
-  String get remoteWebUnsafeUrl;
-
-  /// No description provided for @remoteWebExchangeRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'访问验证没有通过，请重试。'**
-  String get remoteWebExchangeRejected;
-
-  /// No description provided for @remoteWebSessionExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页连接已过期，请重试。'**
-  String get remoteWebSessionExpired;
-
-  /// No description provided for @remoteWebPlatformUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前平台暂不支持此网页入口。请使用原生远程界面。'**
-  String get remoteWebPlatformUnavailable;
-
-  /// No description provided for @remoteWebTryAgain.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时无法打开网页，请检查主机连接后重试。'**
-  String get remoteWebTryAgain;
-
-  /// No description provided for @remoteWebUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时无法打开，请稍后重试'**
-  String get remoteWebUnavailable;
 
   /// No description provided for @riskDontShowAgain.
   ///
@@ -48959,12 +48797,6 @@ abstract class L10n {
   /// **'预设,模式,工作方式'**
   String get searchKwAgentPresets;
 
-  /// No description provided for @searchKwUiMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'原生,网页,网页模式,界面,切换界面'**
-  String get searchKwUiMode;
-
   /// No description provided for @searchKwLanguage.
   ///
   /// In zh, this message translates to:
@@ -49007,23 +48839,11 @@ abstract class L10n {
   /// **'收起,折叠,过程,步骤'**
   String get searchKwFoldTurns;
 
-  /// No description provided for @searchKwWebPhoneLayout.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版手机布局,布局'**
-  String get searchKwWebPhoneLayout;
-
   /// No description provided for @searchKwShareConfig.
   ///
   /// In zh, this message translates to:
   /// **'分享,导出配置,分享码,配置'**
   String get searchKwShareConfig;
-
-  /// No description provided for @searchKwOpenWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版,网页,浏览器,官方网页版'**
-  String get searchKwOpenWeb;
 
   /// No description provided for @searchKwSafeMode.
   ///
@@ -49430,7 +49250,7 @@ abstract class L10n {
   /// No description provided for @searchKwInterface.
   ///
   /// In zh, this message translates to:
-  /// **'原生,网页,网页模式,网页版,通用设置'**
+  /// **'界面,显示,通用设置'**
   String get searchKwInterface;
 
   /// No description provided for @searchKwPrivacy.
@@ -49450,24 +49270,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'确认方式,手机操控,免确认'**
   String get searchKwPhoneConfirmEntry;
-
-  /// No description provided for @searchKwWebCodingView.
-  ///
-  /// In zh, this message translates to:
-  /// **'代码视图,工作视图,网页版'**
-  String get searchKwWebCodingView;
-
-  /// No description provided for @searchKwWebCollapse.
-  ///
-  /// In zh, this message translates to:
-  /// **'工作步骤,收起,折叠,网页版'**
-  String get searchKwWebCollapse;
-
-  /// No description provided for @searchKwWebBusySend.
-  ///
-  /// In zh, this message translates to:
-  /// **'发送,排队,插话,AI 工作时'**
-  String get searchKwWebBusySend;
 
   /// No description provided for @searchKwPluginsMarket.
   ///
@@ -51038,7 +50840,7 @@ abstract class L10n {
   /// No description provided for @shellSeatWeb.
   ///
   /// In zh, this message translates to:
-  /// **'网页版打开'**
+  /// **'仅浏览器'**
   String get shellSeatWeb;
 
   /// No description provided for @shellPlugins.
@@ -69085,149 +68887,11 @@ abstract class L10n {
   /// **'背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF,视频壁纸,MP4,壁纸声音'**
   String get searchKwWallpaper;
 
-  /// No description provided for @webTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'DSH 网页版'**
-  String get webTitle;
-
-  /// No description provided for @webSshAppOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'经 SSH 隧道的地址只能在 App 内打开'**
-  String get webSshAppOnly;
-
   /// No description provided for @webRelayUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时打不开网页版，请在那台电脑上打开'**
+  /// **'当前远程连接不支持语音转写设置。'**
   String get webRelayUnavailable;
-
-  /// No description provided for @webSshHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 主机'**
-  String get webSshHost;
-
-  /// No description provided for @webLocalAppOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机地址带启动令牌，只能在 App 内打开'**
-  String get webLocalAppOnly;
-
-  /// No description provided for @webEngineStatus.
-  ///
-  /// In zh, this message translates to:
-  /// **'引擎状态'**
-  String get webEngineStatus;
-
-  /// No description provided for @webEngineStarting.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在启动引擎'**
-  String get webEngineStarting;
-
-  /// No description provided for @webEngineStartFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'引擎没能启动'**
-  String get webEngineStartFailed;
-
-  /// No description provided for @webEngineNotRunning.
-  ///
-  /// In zh, this message translates to:
-  /// **'引擎没有运行'**
-  String get webEngineNotRunning;
-
-  /// No description provided for @webEngineProblem.
-  ///
-  /// In zh, this message translates to:
-  /// **'引擎遇到了问题'**
-  String get webEngineProblem;
-
-  /// No description provided for @webStartingSoon.
-  ///
-  /// In zh, this message translates to:
-  /// **'稍等片刻，网页版马上就好'**
-  String get webStartingSoon;
-
-  /// No description provided for @webStartToOpen.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版由本机引擎提供，启动后就能打开'**
-  String get webStartToOpen;
-
-  /// No description provided for @webRestart.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新启动'**
-  String get webRestart;
-
-  /// No description provided for @webStartEngine.
-  ///
-  /// In zh, this message translates to:
-  /// **'启动引擎'**
-  String get webStartEngine;
-
-  /// No description provided for @webSwitchToWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换到网页界面'**
-  String get webSwitchToWeb;
-
-  /// No description provided for @webNativeFeatures.
-  ///
-  /// In zh, this message translates to:
-  /// **'原生功能'**
-  String get webNativeFeatures;
-
-  /// No description provided for @webSwitchToNative.
-  ///
-  /// In zh, this message translates to:
-  /// **'切回原生界面'**
-  String get webSwitchToNative;
-
-  /// No description provided for @webAppSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'App 设置'**
-  String get webAppSettings;
-
-  /// No description provided for @webSwitchHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换主机'**
-  String get webSwitchHost;
-
-  /// No description provided for @webAttachmentTooLarge.
-  ///
-  /// In zh, this message translates to:
-  /// **'附件太大，没能带进网页版'**
-  String get webAttachmentTooLarge;
-
-  /// No description provided for @webTextCopied.
-  ///
-  /// In zh, this message translates to:
-  /// **'文字已复制，粘贴到输入框即可'**
-  String get webTextCopied;
-
-  /// No description provided for @webAttachmentFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'附件没能带进网页版'**
-  String get webAttachmentFailed;
-
-  /// No description provided for @webHostUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'这台主机打不开网页版'**
-  String get webHostUnavailable;
-
-  /// No description provided for @webChatGone.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个对话已不在了'**
-  String get webChatGone;
 
   /// No description provided for @webPageClosed.
   ///
@@ -69235,107 +68899,11 @@ abstract class L10n {
   /// **'网页已关闭'**
   String get webPageClosed;
 
-  /// No description provided for @webChatsWorkspaces.
-  ///
-  /// In zh, this message translates to:
-  /// **'对话与工作区'**
-  String get webChatsWorkspaces;
-
-  /// No description provided for @webRefresh.
-  ///
-  /// In zh, this message translates to:
-  /// **'刷新'**
-  String get webRefresh;
-
-  /// No description provided for @webOpenInBrowser.
-  ///
-  /// In zh, this message translates to:
-  /// **'在浏览器打开'**
-  String get webOpenInBrowser;
-
-  /// No description provided for @webBrowserUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'不能在浏览器打开'**
-  String get webBrowserUnavailable;
-
   /// No description provided for @webReopen.
   ///
   /// In zh, this message translates to:
   /// **'重新打开'**
   String get webReopen;
-
-  /// No description provided for @webPageNotOpened.
-  ///
-  /// In zh, this message translates to:
-  /// **'页面没有打开'**
-  String get webPageNotOpened;
-
-  /// No description provided for @webCheckConnection.
-  ///
-  /// In zh, this message translates to:
-  /// **'检查网络或引擎状态后再试'**
-  String get webCheckConnection;
-
-  /// No description provided for @webTargetSessionMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版里没找到这个对话，已停在首页'**
-  String get webTargetSessionMissing;
-
-  /// No description provided for @webTargetNotLoaded.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版没有加载完成'**
-  String get webTargetNotLoaded;
-
-  /// No description provided for @webTargetSettingsMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'没找到这页设置，可能需要先登录或开启对应插件'**
-  String get webTargetSettingsMissing;
-
-  /// No description provided for @webTargetPluginMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'没找到这个插件，可能当前配置里没有它'**
-  String get webTargetPluginMissing;
-
-  /// No description provided for @webTargetSidebarFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开侧边栏，先在网页版里打开这个对话再试'**
-  String get webTargetSidebarFailed;
-
-  /// No description provided for @webTargetCordisMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'没找到 Cordis 面板，插件可能已经移除'**
-  String get webTargetCordisMissing;
-
-  /// No description provided for @webTargetNewChatFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能新建对话，已停在网页版首页'**
-  String get webTargetNewChatFailed;
-
-  /// No description provided for @webTargetPageFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能直接打开这一页，已停在网页版首页'**
-  String get webTargetPageFailed;
-
-  /// No description provided for @webConnectHostFirst.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没连上「{name}」，连上后再打开网页版'**
-  String webConnectHostFirst(String name);
-
-  /// No description provided for @webTargetTabMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'没找到这个标签页，可能它的插件没开'**
-  String get webTargetTabMissing;
 
   /// No description provided for @workshopTitle.
   ///

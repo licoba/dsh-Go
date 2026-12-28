@@ -711,7 +711,6 @@
   "engineModelVision": "识图",
   "engineModelLevels": "可选档位",
   "engineModelNeedLevel": "至少选一个档位",
-  "engineFieldEditOnWeb": "在网页版编辑此项",
   "engineSettingsHostChanged": "主机已切换，请重新打开设置后编辑。",
   "engineSecretTargetChanged": "此项已变化，请重新打开后编辑。",
   "engineSettingsGroupCount": "{count} 项",

@@ -21,8 +21,8 @@ import '../../performance/performance_state.dart';
 import '../../pets/pet_pack_validator.dart' show pngIntact, pngSize;
 import '../../workshop/workshop_models.dart' show workshopPreviewBytes, workshopPreviewSide;
 import '../plugins/islands/island_platform.dart';
-import '../web/web_view_background.dart';
-import '../web/web_view_guard.dart';
+import '../common/web_view_background.dart';
+import '../common/web_view_guard.dart';
 
 /// Phones with less memory than this get a smaller texture (4096² is about
 /// 64 MB of GPU memory, more with mipmaps).

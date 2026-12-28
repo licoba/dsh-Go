@@ -8,7 +8,6 @@ import 'package:dsh_client/dsh_client.dart' show DshGoPanel;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../l10n/l10n.dart';
 import '../../../plugins/native/native_icons.dart';
 import '../../../plugins/native/native_model.dart';
 import '../../../plugins/native/native_state.dart';
@@ -67,12 +66,16 @@ final sessionPluginPlanProvider = Provider.autoDispose.family<SeatPlan, String>(
         _NativeCanvasSeatAdapter(c),
       ),
   ];
-  final sessionItems = [...tabs.items, ...canvasItems];
+  final sessionItems = [...tabs.items.where((i) => i.mode != SeatMode.webLink), ...canvasItems];
   if (sessionItems.any((i) => i.mode != SeatMode.hidden)) {
-    return SeatPlan(tabs.seat, [...sessionItems, ...views.items]);
+    return SeatPlan(tabs.seat, [...sessionItems, ...views.items.where((i) => i.mode != SeatMode.webLink)]);
   }
   final panels = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
-  return views.isEmpty ? panels : SeatPlan(views.seat, [...views.items, ...panels.items]);
+  final viewItems = views.visible.where((i) => i.mode != SeatMode.webLink);
+  return SeatPlan(viewItems.isEmpty ? panels.seat : views.seat, [
+    ...viewItems,
+    ...panels.visible.where((i) => i.mode != SeatMode.webLink),
+  ]);
 });
 
 class SessionPluginsTab extends ConsumerWidget {
@@ -91,7 +94,6 @@ class SessionPluginsTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final plan = ref.watch(sessionPluginPlanProvider(sessionId));
     final items = plan.visible;
     if (items.isEmpty) return const SizedBox.shrink();
@@ -131,13 +133,11 @@ class SessionPluginsTab extends ConsumerWidget {
                       ? item.adapter as _NativeCanvasSeatAdapter
                       : null;
                   final title = canvasAdapter?.canvas.title ?? name(o);
-                  final web = item.mode == SeatMode.webLink;
                   return ListPageRow(
                     icon: canvasAdapter != null
                         ? (nativeIcon(canvasAdapter.canvas.icon) ?? AppIcons.browser)
                         : AppIcons.plugin,
                     title: title,
-                    meta: web ? l10n.commonWeb : null,
                     chevron: true,
                     onTap: () {
                       if (canvasAdapter != null) {
@@ -147,13 +147,6 @@ class SessionPluginsTab extends ConsumerWidget {
                             openNativeCanvas(context, ref, plugin, canvasAdapter.canvas, sessionId: seat.sessionId),
                           );
                         }
-                      } else if (web) {
-                        final target = seatWebTarget(
-                          o,
-                          sessionId: o.slot == Slots.main ? null : seat.sessionId,
-                          bundle: seatBundleOf(bundles, o.package),
-                        );
-                        ref.read(seatWebOpenerProvider)(context, ref, target);
                       } else {
                         Navigator.of(context).push(PluginSeatPage.route(title: title, request: pageOf(o)));
                       }
@@ -169,7 +162,7 @@ class SessionPluginsTab extends ConsumerWidget {
 }
 
 /// One plugin tab filling the page under its name; when its island can't
-/// come up, the way to DSH Web alone (it names the tab itself).
+/// come up, keep the tab empty.
 class _SingleTab extends ConsumerStatefulWidget {
   const _SingleTab({required this.seat, required this.item, required this.name});
 
@@ -222,11 +215,11 @@ class _SingleTabState extends ConsumerState<_SingleTab> {
         ],
       );
     }
-    Widget web(BuildContext context) => SeatWebLink(seat: widget.seat, item: item);
+
     final spec = item.island;
     final island = ref.watch(seatRenderersProvider).island;
     if (item.mode != SeatMode.island || spec == null || spec == _fallen || island == null) {
-      return item.mode == SeatMode.hidden ? const SizedBox.shrink() : web(context);
+      return const SizedBox.shrink();
     }
     Widget fallback(BuildContext context) {
       if (_fallen != spec) {
@@ -234,7 +227,7 @@ class _SingleTabState extends ConsumerState<_SingleTab> {
           if (mounted) setState(() => _fallen = spec);
         });
       }
-      return web(context);
+      return const SizedBox.shrink();
     }
 
     return Column(

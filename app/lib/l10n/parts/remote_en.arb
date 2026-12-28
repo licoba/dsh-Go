@@ -254,8 +254,6 @@
   "remoteSshRequirements": "Requires SSH on the host — supports Agent-only (no DSH) or full DSH",
   "remoteAddSshHost": "Add SSH host",
   "remoteSshDirect": "No third-party server",
-  "remoteWebConsole": "Web remote console",
-  "remoteWebConsoleProvider": "dsh.r2049.cn · Third-party page",
   "remoteActiveHost": "Using “{name}”",
   "remoteSwitchToPhone": "Use this phone",
   "remoteSignInAgain": "Sign in again",
@@ -691,6 +689,5 @@
       }
     }
   },
-  "remoteErrRemoveHostUnsupported": "This server does not support removing hosts directly yet. Manage it in the web console.",
-  "remoteOpenConsoleShort": "Web console"
+  "remoteErrRemoveHostUnsupported": "This server does not support removing hosts directly yet. Manage it in the web console."
 }

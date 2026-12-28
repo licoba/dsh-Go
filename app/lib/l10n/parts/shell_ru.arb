@@ -163,7 +163,7 @@
   "shellEarlier": "Ранее",
   "shellSeatNative": "Нативный",
   "shellSeatIsland": "Встроенный веб",
-  "shellSeatWeb": "Открыть в DSH Web",
+  "shellSeatWeb": "Только в браузере",
   "shellPlugins": "Плагины",
   "shellHeaderActions": "Кнопки шапки",
   "shellAllHidden": "Всё скрыто",

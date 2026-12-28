@@ -430,7 +430,6 @@
   "activityTipReadAloud": "Нажмите «Озвучить» под ответом, чтобы слушать",
   "activityTipShareReplay": "По ссылке чата можно смотреть повтор и продолжить",
   "activityTipArchiveRestore": "Архивные чаты легко найти через поиск",
-  "activityTipWebMode": "В любой момент можно перейти в полный DSH Web",
   "activityTipRemoteHosts": "Подключайте ПК через DSH Remote или SSH",
   "activityTipAllFeatures": "Круглая кнопка внизу списка открывает все функции",
   "activityTipPetDrag": "Питомца можно перетаскивать, а удержание меняет его",

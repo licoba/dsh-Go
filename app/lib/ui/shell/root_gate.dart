@@ -25,7 +25,6 @@ import '../../state/notify_state.dart';
 import '../../state/ohos_linux_state.dart';
 import '../../state/onboarding_state.dart';
 import '../../state/settings_state.dart';
-import '../../state/ui_mode_state.dart';
 import '../../ui_config/ui_skill.dart';
 import '../../usage/usage_stats.dart';
 import '../common/usage_privacy_notice.dart';
@@ -33,9 +32,9 @@ import '../onboarding/onboarding_flow.dart';
 import '../onboarding/setup_progress.dart';
 import '../remote/remote_screen.dart';
 import '../theme/theme.dart';
-import '../web/mode_home.dart';
 import 'brand_mark.dart';
 import 'usage_upgrade_notice.dart';
+import 'home_shell.dart';
 
 /// Where a launch should start, given what is installed and configured.
 ///
@@ -112,7 +111,7 @@ bool runtimeStepAsks(RuntimeStatus status) =>
 class RootGate extends ConsumerStatefulWidget {
   const RootGate({super.key, this.home});
 
-  /// Stands in for [ModeHome] (tests).
+  /// Optional home used by tests.
   @visibleForTesting
   final Widget? home;
 
@@ -393,9 +392,6 @@ class _RootGateState extends ConsumerState<RootGate> {
     final settingsLoaded = ref.watch(settingsProvider.select((s) => s.loaded));
     final runtimeLoaded = isDesktop || ref.watch(localRuntimeProvider.select((s) => s.loaded));
     final prefsLoaded = ref.watch(onboardingPrefsProvider.select((p) => p.loaded));
-    // Pre-warm the stored UI mode (native / web) alongside settings & runtime
-    // so ModeHome does not flash an extra blank AppBackdrop after _Splash.
-    final uiModeLoaded = widget.home != null || ref.watch(uiModeProvider.select((m) => m.loaded));
     // The last host comes back while the splash shows, so a phone without
     // the runtime doesn't open on 本机 for a frame before its remote host.
     ref.read(activeHostProvider);
@@ -463,8 +459,7 @@ class _RootGateState extends ConsumerState<RootGate> {
                   );
                 }()
               : null);
-    final waitingUiMode = pendingStep == null && !uiModeLoaded;
-    if (!loaded || waitingUiMode) {
+    if (!loaded) {
       StartupTrace.mark(
         'waiting: settings $settingsLoaded, engine $runtimeLoaded, setup $prefsLoaded, uiMode $uiModeLoaded',
       );
@@ -509,9 +504,8 @@ class _RootGateState extends ConsumerState<RootGate> {
             if (mounted) _maybeAutoStart();
           });
         }
-        // The native shell or the web page, by 界面 (ui_mode_state.dart); an
-        // install from before usage statistics is told about them there, once.
-        child = UsageUpgradeNotice(child: widget.home ?? const ModeHome());
+        // The native shell is the app home.
+        child = UsageUpgradeNotice(child: widget.home ?? const HomeShell());
       }
     }
     if (child is! _Splash && !_launchReady) {

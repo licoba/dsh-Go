@@ -366,7 +366,6 @@
   "engineModelVision": "画像認識",
   "engineModelLevels": "選択可能なレベル",
   "engineModelNeedLevel": "少なくとも1つのレベルを選択してください",
-  "engineFieldEditOnWeb": "Web版でこの項目を編集",
   "engineSettingsHostChanged": "ホストが切り替わりました。設定を開き直してから編集してください。",
   "engineSecretTargetChanged": "この項目が変更されました。開き直してから編集してください。",
   "engineSettingsGroupCount": "{count}項目",

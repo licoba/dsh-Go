@@ -13,9 +13,9 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import '../../../l10n/l10n.dart';
-import '../../web/web_file_chooser.dart';
-import '../../web/web_view_background.dart';
-import '../../web/web_view_guard.dart';
+import '../../common/web_file_chooser.dart';
+import '../../common/web_view_background.dart';
+import '../../common/web_view_guard.dart';
 import 'dsh_ui_app_budget.dart';
 import 'dsh_ui_app_document.dart';
 import 'dsh_ui_app_prompts.dart';

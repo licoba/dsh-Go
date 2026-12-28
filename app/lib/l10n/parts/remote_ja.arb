@@ -254,8 +254,6 @@
   "remoteSshRequirements": "ホストで SSH が有効なら利用可能。エージェントのみ（DSH 不要）またはフル DSH に対応",
   "remoteAddSshHost": "SSH ホストを追加",
   "remoteSshDirect": "サードパーティサーバーを経由しない",
-  "remoteWebConsole": "Web リモートコンソール",
-  "remoteWebConsoleProvider": "dsh.r2049.cn · サードパーティページ",
   "remoteActiveHost": "「{name}」を使用中",
   "remoteSwitchToPhone": "ローカルに戻す",
   "remoteSignInAgain": "再ログイン",
@@ -559,6 +557,5 @@
   "remoteRemoveHostTitle": "「{name}」を削除しますか？",
   "remoteRemoveHostBody": "この端末とホスト間の接続許可を解除します。アカウント内の他の端末には影響しません。再接続する場合は再度ペアリングまたはログインしてください。",
   "remoteHostRemoved": "「{name}」を削除しました",
-  "remoteErrRemoveHostUnsupported": "このサーバーはホストの直接削除にまだ対応していません。Web コンソールで管理してください。",
-  "remoteOpenConsoleShort": "Web コンソール"
+  "remoteErrRemoveHostUnsupported": "このサーバーはホストの直接削除にまだ対応していません。Web コンソールで管理してください。"
 }

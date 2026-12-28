@@ -254,8 +254,6 @@
   "remoteSshRequirements": "Solo requiere SSH activo en el host: admite Solo agente (sin DSH) o DSH completo",
   "remoteAddSshHost": "Añadir host SSH",
   "remoteSshDirect": "Sin servidor de terceros",
-  "remoteWebConsole": "Consola remota web",
-  "remoteWebConsoleProvider": "dsh.r2049.cn · Página de terceros",
   "remoteActiveHost": "Usando \"{name}\"",
   "remoteSwitchToPhone": "Volver a este dispositivo",
   "remoteSignInAgain": "Iniciar sesión de nuevo",
@@ -559,6 +557,5 @@
   "remoteRemoveHostTitle": "¿Quitar «{name}»?",
   "remoteRemoveHostBody": "Esto revoca la autorización entre este dispositivo y el host sin afectar a otros dispositivos de tu cuenta. Podrás volver a emparejar o iniciar sesión más adelante.",
   "remoteHostRemoved": "Se quitó «{name}»",
-  "remoteErrRemoveHostUnsupported": "Este servidor aún no admite quitar hosts directamente. Adminístralo en la consola web.",
-  "remoteOpenConsoleShort": "Consola web"
+  "remoteErrRemoveHostUnsupported": "Este servidor aún no admite quitar hosts directamente. Adminístralo en la consola web."
 }

@@ -75,7 +75,6 @@
   "catalogEngineSummary": "Estado y registros del motor local",
   "catalogDiagnostics": "Diagnóstico",
   "catalogDiagnosticsSummary": "Exportar paquete de diagnóstico",
-  "catalogWebSummary": "Interfaz oficial de DSH",
   "catalogPluginPanel": "Panel de plugin",
   "catalogHostPluginMissing": "Este host no tiene este plugin",
   "catalogAllFeatures": "Todas las funciones",

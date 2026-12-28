@@ -366,7 +366,6 @@
   "engineModelVision": "Visión",
   "engineModelLevels": "Niveles disponibles",
   "engineModelNeedLevel": "Selecciona al menos un nivel",
-  "engineFieldEditOnWeb": "Editar este elemento en la web",
   "engineSettingsHostChanged": "El host ha cambiado. Vuelve a abrir estos ajustes para editarlos.",
   "engineSecretTargetChanged": "Este campo ha cambiado. Vuelve a abrirlo para editarlo.",
   "engineSettingsGroupCount": "{count, plural, one{1 ajuste} other{{count} ajustes}}",

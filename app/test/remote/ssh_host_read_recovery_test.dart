@@ -6,7 +6,6 @@ import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/shell/system_entry_host.dart';
-import 'package:dsh_app/ui/web/web_home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,8 +73,7 @@ void main() {
   });
 
   for (final (entry, newerChoice) in [
-    for (final shortcut in ['native shortcut', 'web shortcut'])
-      for (final choice in [null, 'host', 'session']) (shortcut, choice),
+    for (final choice in [null, 'host', 'session']) ('native shortcut', choice),
     ('host list', null),
     ('retry from the host list', null),
   ]) {
@@ -116,7 +114,6 @@ void main() {
       }
       page.value = switch (entry) {
         'native shortcut' => const SystemEntryHost(),
-        'web shortcut' => const WebEntryHost(),
         _ => const RemoteScreen(),
       };
       await pumpFrames(tester);

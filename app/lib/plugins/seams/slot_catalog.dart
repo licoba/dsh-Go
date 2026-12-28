@@ -27,10 +27,10 @@ enum SeatPriority {
   p2,
 
   /// Message-level slots: one platform view per message would sink scrolling
-  /// and memory, so only an "open in DSH Web" entry.
+  /// and memory, so skip embedded rendering.
   message,
 
-  /// A slot §3 does not plan for: an "open in DSH Web" entry at most.
+  /// A slot without a dedicated seat policy.
   other,
 
   /// Replacement points of the app's own UI: no seat at all.
@@ -80,7 +80,7 @@ class SeatPolicy {
   /// Islands only when the person (or ui.json) asked for one.
   final bool optIn;
 
-  /// An "open in DSH Web" entry is a meaningful fallback.
+  /// Keep the occupant available for row routing or fallback rendering.
   final bool webLink;
   final SlotInference inference;
 

@@ -594,8 +594,7 @@ class BundleSheet extends ConsumerWidget {
                 ),
               if (!gone) PluginReloadAction(bundle: bundle),
               if (configSeats.isNotEmpty) ...[
-                // A third-party plugin's own config page in DSH Web: its
-                // schema form, its island page, or the way to DSH Web.
+                // A third-party plugin can supply a configuration island.
                 const SizedBox(height: 16),
                 ListPageCard(
                   margin: EdgeInsets.zero,
@@ -660,7 +659,7 @@ class BundleSheet extends ConsumerWidget {
                   NativePluginPanels(package: package),
                 ],
               if (!gone) PluginSeamControls(package: bundle.name),
-              if (!gone) PluginWebPlacesSection(package: bundle.name, pluginNames: [...?bundle.meta?.title?.all]),
+              if (!gone) PluginWebPlacesSection(package: bundle.name),
               if (job != null && job.isActive) ...[
                 const SizedBox(height: 16),
                 PluginInstallProgress(

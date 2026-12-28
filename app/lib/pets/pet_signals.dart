@@ -521,7 +521,7 @@ final petCompactingProvider = NotifierProvider.autoDispose.family<PetCompactingC
 
 /// The conversation the native chat page shows, and what it is doing. The
 /// chat page's pet stage reports it ([PetFocusController.report]); null when
-/// no chat page is up (网页模式, before the first frame). Read from the page,
+/// no chat page is up (before the first frame). Read from the page,
 /// not from `chatProvider`, so nothing here opens a conversation's stream.
 class PetFocusController extends Notifier<PetFocus?> {
   @override
@@ -958,6 +958,6 @@ final petScopedStateProvider = Provider.family<PetState, PetScope>((ref, scope) 
 final petStateProvider = Provider<PetState>((ref) => ref.watch(petScopedStateProvider(PetScope.global)));
 
 /// The pet is drawn on the chat page: the empty state's still whale tail
-/// steps aside — one mascot a screen. Hidden, 不显示 or 网页模式: the whale
+/// steps aside — one mascot a screen. Hidden or 不显示: the whale
 /// is back.
 final petTakesWhaleProvider = Provider<bool>((ref) => ref.watch(petLayerShownProvider));

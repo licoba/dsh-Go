@@ -855,10 +855,9 @@ class _BotQuestionCardState extends State<BotQuestionCard> {
 /// A view card from `show_view` that waits: its text, then the first thing to
 /// answer (options, a confirmation or a short form).
 class BotViewCard extends StatefulWidget {
-  const BotViewCard({super.key, required this.view, required this.onAnswer, required this.onDismiss, this.onOpenInWeb});
+  const BotViewCard({super.key, required this.view, required this.onAnswer, required this.onDismiss});
 
   final DsBotViewCard view;
-  final VoidCallback? onOpenInWeb;
   final Future<bool> Function(String action, Map<String, Object?> values) onAnswer;
   final VoidCallback onDismiss;
 
@@ -1028,16 +1027,7 @@ class _BotViewCardState extends State<BotViewCard> {
         titleMaxLines: 2,
         tone: ChatCardTone.ask,
         trailing: CardCloseKey(onTap: widget.onDismiss),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(ChatCard.inset, 4, ChatCard.inset, ChatCard.inset),
-            child: FilledButton(
-              key: const ValueKey('bot-view-open-web'),
-              onPressed: widget.onOpenInWeb,
-              child: Text(l10n.commonOpenInWeb, textAlign: TextAlign.center),
-            ),
-          ),
-        ],
+        children: const [],
       );
     }
     final (:lines, :control) = readView(widget.view.view);

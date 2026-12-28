@@ -233,7 +233,6 @@ List<String> get universalTipPhrases => [
   appL10n.activityTipReadAloud,
   appL10n.activityTipShareReplay,
   appL10n.activityTipArchiveRestore,
-  appL10n.activityTipWebMode,
   appL10n.activityTipRemoteHosts,
   appL10n.activityTipAllFeatures,
   appL10n.activityTipPetDrag,

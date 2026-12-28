@@ -1,5 +1,5 @@
 // A native adapter must not claim a namespace that its form renders empty.
-// Exercise the real inventory, planner, schema seat, island and web fallback.
+// Exercise the real inventory, planner, schema seat and island.
 
 // ignore_for_file: depend_on_referenced_packages
 
@@ -76,7 +76,7 @@ EngineSettings _settings(int nesting, {bool hidden = false}) {
 }
 
 /// A namespace whose schema the native form has no control for: the form
-/// would hold only a web fallback row.
+/// has no editable native fields.
 EngineSettings _fallbackOnly() {
   final description = SettingsDescription.fromJson({
     'namespaces': [
@@ -167,7 +167,7 @@ void main() {
     });
   }
 
-  testWidgets('a fallback-only namespace uses an island and exposes its web fallback on failure', (tester) async {
+  testWidgets('a fallback-only namespace uses an island and clears it on failure', (tester) async {
     await open(tester, _fallbackOnly());
     expect(find.byType(SchemaConfigSeat), findsNothing);
     expect(find.byType(IslandView), findsOneWidget);
@@ -182,20 +182,12 @@ void main() {
     expect(find.byKey(fakeWebViewKey), findsOneWidget);
     page.fail();
     await settle(tester);
-    expect(find.text('在网页版打开'), findsOneWidget);
+    expect(find.byKey(fakeWebViewKey), findsNothing);
     expect(find.byType(IslandSkeleton), findsNothing);
     await tester.pumpWidget(const SizedBox());
     host.dispose();
     disposed = true;
     await tester.pump();
-  });
-
-  testWidgets('a fallback-only namespace has a web entry when islands are unavailable', (tester) async {
-    await open(tester, _fallbackOnly(), islands: false);
-    expect(find.text('在网页版打开'), findsOneWidget);
-    expect(find.byType(SchemaConfigSeat), findsNothing);
-    expect(web.controllers, isEmpty);
-    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('an unreachable web host does not advertise an empty native form', (tester) async {
@@ -205,7 +197,6 @@ void main() {
     expect(plan.visible, isEmpty);
     expect(find.byType(SchemaConfigSeat), findsNothing);
     expect(find.byType(IslandView), findsNothing);
-    expect(find.text('在网页版打开'), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 }

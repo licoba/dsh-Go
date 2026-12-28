@@ -10,8 +10,6 @@ import 'package:dsh_app/companion/social/social_store.dart';
 import 'package:dsh_app/links/app_links.dart';
 import 'package:dsh_app/remote/secret_store.dart';
 import 'package:dsh_app/state/sessions_state.dart';
-import 'package:dsh_app/state/ui_mode_state.dart';
-import 'package:dsh_app/ui/web/mode_home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,8 +64,8 @@ void main() {
   });
 
   for (final scenario in ['existing identity', 'no identity', 'initial HTTP failure']) {
-    testWidgets('startup LinkHost across interface modes: $scenario', (tester) async {
-      SharedPreferences.setMockInitialValues({UiModeController.key: UiMode.native.name});
+    testWidgets('startup LinkHost: $scenario', (tester) async {
+      SharedPreferences.setMockInitialValues({});
       binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       final fresh = scenario == 'no identity';
       var failNext = scenario == 'initial HTTP failure';
@@ -107,7 +105,7 @@ void main() {
       Widget shell(String name) => Scaffold(body: Column(children: [Text(name), const LinkHost()]));
       await tester.pumpWidget(
         testApp(
-          ModeHome(native: shell('native home'), web: (_) => shell('web home')),
+          shell('native home'),
           overrides: [
             currentSessionProvider.overrideWith(() => FixedSession(null)),
             socialIdentityStoreProvider.overrideWithValue(secrets),
@@ -141,17 +139,6 @@ void main() {
         expect(db.neighborWire(neighbor.card.fishId), renamed.json);
       }
 
-      Future<void> switchTo(UiMode mode, String label) async {
-        await container.read(uiModeProvider.notifier).set(mode);
-        await settle();
-        expect(find.text(label), findsOneWidget);
-        expect(find.byType(LinkHost), findsOneWidget);
-      }
-
-      await switchTo(UiMode.web, 'web home');
-      final web = gets();
-      await switchTo(UiMode.native, 'native home');
-      final native = gets();
       if (fresh) {
         expect(requests, isEmpty);
         expect(secrets.values, isEmpty);
@@ -163,7 +150,7 @@ void main() {
       binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await settle();
       final resumed = gets();
-      expect(resumed, native + 1);
+      expect(resumed, cold + 1);
       expect(ackIds, ['first']);
       expect(db.neighborWire(neighbor.card.fishId), renamed.json);
 
@@ -183,7 +170,6 @@ void main() {
         reopened.close();
         await settle();
       }
-      expect([cold, web, native], [1, 1, 1], reason: 'same-process mode remounts did not open the social room');
     });
   }
 }

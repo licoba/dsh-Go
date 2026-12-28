@@ -153,7 +153,6 @@ Future<void> _tapCustom(WidgetTester tester) async {
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
-    openedWeb.clear();
   });
 
   testWidgets('混合包的原生 A 不吞掉只有 rowConfig 的自定义 B', (tester) async {
@@ -177,7 +176,6 @@ void main() {
       (spec.slot, spec.package, spec.cell, spec.form),
       (Slots.rowConfig, probe, '$probe#$_customRow', IslandForm.page),
     );
-    expect(openedWeb, isEmpty);
   });
 
   testWidgets('已被原生配置覆盖的 A 不重复生成 rowConfig 入口', (tester) async {
@@ -187,22 +185,6 @@ void main() {
     final seats = tester.widgetList<PluginSeat>(find.byType(PluginSeat)).where((seat) => seat.slot == Slots.rowConfig);
     expect(seats.map((seat) => seat.cell), ['$probe#$_customRow']);
   });
-
-  for (final guarded in [true, false]) {
-    testWidgets('自定义 B 在${guarded ? '岛预算不足' : '本机无路由保护'}时保留网页兜底', (tester) async {
-      await _pump(
-        tester,
-        inventory: _inventory(routeGuard: guarded),
-        budget: guarded ? const NoIslandBudget() : const OpenIslandBudget(),
-      );
-      await _reveal(tester, _customEntry());
-      expect(tester.widget<ListPageRow>(_customEntry()).meta, '网页版');
-      await _tapCustom(tester);
-      expect(find.byType(PluginSeatPage), findsNothing);
-      expect(find.byType(FakeIsland), findsNothing);
-      expect(openedWeb.single.pluginItem, ['混合设置', 'Mixed settings', probe]);
-    });
-  }
 
   testWidgets('停用包即使还报告旧占位也不生成设置入口', (tester) async {
     await _pump(tester, inventory: _inventory(enabled: false, bundleConfig: true), enabled: false);
@@ -233,21 +215,6 @@ void main() {
     expect(find.byType(PluginSeat), findsNothing);
   });
 
-  testWidgets('旧主机没有原生配置时仍保留整包通用网页兜底', (tester) async {
-    final inventory = _legacyInventory(native: false);
-    expect(inventory.occupantsFor(Slots.bundleConfig, package: probe).single.inferred, isTrue);
-    await _pump(tester, inventory: inventory, native: false, budget: const NoIslandBudget());
-    await _reveal(tester, _settingsRows());
-    expect(_settingsRows(), findsOneWidget);
-    expect(tester.widget<PluginSeat>(find.byType(PluginSeat)).slot, Slots.bundleConfig);
-    expect(tester.widget<ListPageRow>(_settingsRows()).meta, '网页版');
-    expect(_customEntry(), findsNothing);
-    await tester.tap(_settingsRows());
-    expect(openedWeb.single.pluginItem, ['混合设置', 'Mixed settings', probe]);
-    expect(find.byType(PluginSeatPage), findsNothing);
-    expect(find.byType(FakeIsland), findsNothing);
-  });
-
   testWidgets('没有座位清单时不生成自定义入口', (tester) async {
     await _pump(tester, inventory: null, native: false);
     expect(_settingsRows(), findsNothing);
@@ -261,7 +228,6 @@ void main() {
     await _tapCustom(tester);
     expect(find.byType(PluginSeatPage), findsOneWidget);
     expect(tester.widget<FakeIsland>(find.byType(FakeIsland)).spec.cell, '$probe#$_customRow');
-    expect(openedWeb, isEmpty);
   });
 
   testWidgets('没有原生配置时保留整包入口而不重复列出它的逐行入口', (tester) async {

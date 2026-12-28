@@ -18,10 +18,8 @@ import 'package:dsh_app/ui/plugins/islands/islands.dart';
 import 'package:dsh_app/ui/plugins/native/chat_plugins_sheet.dart';
 import 'package:dsh_app/ui/plugins/native/composer_capsules.dart';
 import 'package:dsh_app/ui/plugins/native/native_composer_bar.dart';
-import 'package:dsh_app/ui/plugins/seats/seat_links.dart' show seatWebOpenerProvider;
 import 'package:dsh_app/ui/plugins/view/plugin_view.dart';
 import 'package:dsh_app/ui/theme/glass.dart';
-import 'package:dsh_app/ui/web/web_target.dart';
 import 'package:dsh_app/ui_config/ui_config.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
@@ -103,14 +101,6 @@ final _web = <String, List<SlotOccupant>>{
   Slots.headerActions: [seats.occupant(Slots.headerActions, seats.pet, 'pet-bell')],
 };
 
-/// Islands for everything but the sheet's one island.
-class _NoSheetRoom implements IslandBudget {
-  const _NoSheetRoom();
-
-  @override
-  bool canOpen(IslandSpec spec) => spec.slot != Slots.chatSheet;
-}
-
 List<Override> _overrides(
   FakeBridge bridge, {
   Map<String, List<SlotOccupant>> web = const {},
@@ -123,7 +113,6 @@ List<Override> _overrides(
   seatInventoryProvider.overrideWith((ref) => seats.seatInventory(occupancy: web, routeGuard: routeGuard)),
   islandBudgetProvider.overrideWithValue(budget),
   seatRenderersProvider.overrideWithValue(renderers ?? seats.testRenderers()),
-  seatWebOpenerProvider.overrideWithValue((context, ref, target) => seats.openedWeb.add(target)),
   seatOverridesProvider.overrideWithValue(seatOverrides),
 ];
 
@@ -176,7 +165,6 @@ void main() {
   setUpAll(loadTestFonts);
   setUp(() {
     SharedPreferences.setMockInitialValues({});
-    seats.openedWeb.clear();
   });
 
   group('content', () {
@@ -194,19 +182,6 @@ void main() {
       expect(spec.form, IslandForm.panel);
       expect(spec.sessionId, 's1');
       expect(spec.maskOfficial, isTrue);
-    });
-
-    test('no route guard on this phone\'s engine: 在网页版打开', () {
-      final web = _container(_overrides(_bridge(panels: false), web: _web, routeGuard: false))
-          .read(chatWebPluginsProvider('s1'));
-      expect(web.isEmpty, isFalse);
-      expect(web.island, isNull);
-    });
-
-    test('no room for the sheet\'s island: 在网页版打开', () {
-      final web = _container(_overrides(_bridge(panels: false), web: _web, budget: const _NoSheetRoom()))
-          .read(chatWebPluginsProvider('s1'));
-      expect(web.island, isNull);
     });
 
     test('a part ui.json sends to the web or hides: no island (it would show there all the same)', () {
@@ -402,23 +377,6 @@ void main() {
       // opens something the island never shows still has a way in.
       expect(find.byKey(const ValueKey('chat-plugins-ways-in')), findsOneWidget);
       expect(find.byKey(const ValueKey('chat-plugins-web-link')), findsOneWidget);
-    });
-
-    testWidgets('an island that can\'t come up is one 在网页版打开 row into the conversation', (tester) async {
-      await _openSheet(
-        tester,
-        _overrides(
-          _bridge(panels: false),
-          web: _web,
-          renderers: seats.testRenderers(island: (context, spec, items, fallback) => fallback(context)),
-        ),
-      );
-      await pumpFrames(tester);
-      expect(find.byType(seats.FakeIsland), findsNothing);
-      expect(find.byKey(const ValueKey('chat-plugins-web-link')), findsOneWidget);
-      await tester.tap(find.text('在网页版打开'));
-      expect(seats.openedWeb.single, const DshWebTarget(sessionId: 's1'));
-      expect(tester.takeException(), isNull);
     });
 
     for (final brightness in Brightness.values) {

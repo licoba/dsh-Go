@@ -1,6 +1,6 @@
 package io.github.ccch1mneyyy.dsh_app.mlkit
 
-/** Shared by barcode scanning and OCR; construction does not initialize the SDK. */
+/** Construction does not initialize the SDK. */
 internal class MlKitInitialization {
     private var attempted = false
     private var succeeded = false

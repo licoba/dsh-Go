@@ -17,7 +17,6 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import android.provider.Settings
-import io.github.ccch1mneyyy.dsh_app.MainActivity
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -44,7 +43,6 @@ class RuntimePlugin :
     private var activity: ActivityPluginBinding? = null
     private var pendingStorageResult: MethodChannel.Result? = null
     private var pendingLocationResult: (() -> Unit)? = null
-    private var remoteCoarseRequested = false
     private val protection get() = AndroidBackgroundProtection.get(appContext)
     private var managedSkillOwner: ManagedSkillOwner? = null
     @Volatile private var engineAttached = false
@@ -401,26 +399,6 @@ class RuntimePlugin :
             return
         }
         requestCoarseLocation(host, { result.success(protection.status()) }, { result.error(it, null, null) })
-    }
-
-    /** Called by a foreground settings action, never by a preference update or the service. */
-    internal fun requestRemoteLocation(result: MethodChannel.Result) {
-        val host = activity?.activity ?: return result.success(false)
-        if (!MainActivity.inForeground || pendingLocationResult != null) return result.success(false)
-
-        fun isReady() = protection.hasBackgroundLocation() && protection.locationEnabledInSystem
-        val hasCoarse = protection.hasCoarseLocation()
-        val hasBackground = protection.hasBackgroundLocation()
-        if (isReady()) return result.success(true)
-        if (hasCoarse || remoteCoarseRequested && !host.shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)) {
-            // Launching settings does not mean permission has already been granted.
-            openLocationSettings(host, locationDisabled = hasBackground)
-            return result.success(false)
-        }
-        requestCoarseLocation(host, {
-            remoteCoarseRequested = true
-            result.success(isReady())
-        }, { result.success(false) })
     }
 
     private fun requestCoarseLocation(host: Activity, onFinished: () -> Unit, onError: (String) -> Unit) {

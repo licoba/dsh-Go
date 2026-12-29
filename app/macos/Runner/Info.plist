@@ -39,8 +39,6 @@
 	</dict>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>Lets the agents you run here control other apps when a task needs it.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Scans pairing codes.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>Lets the agents you run here work with files on your desktop.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

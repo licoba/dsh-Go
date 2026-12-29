@@ -323,24 +323,14 @@
                 android:value="Runs the user's local DeepSeek Harness agent server" />
         </service>
 
-        <!-- Helps keep the active remote connection running in the background. -->
-        <service
-            android:name=".remote.RemoteBackgroundService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse|location">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Helps keep the user's active remote host connection running in the background" />
-        </service>
-
-        <!-- Keeps the floating pet's process up when only remote hosts are used (pet/PetOverlayService.kt). -->
+        <!-- Keeps the floating pet's process up while the local engine is stopped (pet/PetOverlayService.kt). -->
         <service
             android:name=".pet.PetOverlayService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Shows the user's floating assistant pet while their remote agent session runs" />
+                android:value="Shows the user's floating assistant pet" />
         </service>
 
         <!-- Keeps an active voice call running in the background (speech/VoiceCallService.kt). -->
@@ -455,7 +445,7 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-        <!-- Initialized on demand by Remote pairing or an admitted local OCR call, never at app startup. -->
+        <!-- Initialized on demand by an admitted local OCR call, never at app startup. -->
         <provider
             android:name="com.google.mlkit.common.internal.MlKitInitProvider"
             android:authorities="${applicationId}.mlkitinitprovider"

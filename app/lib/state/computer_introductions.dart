@@ -64,24 +64,4 @@ final computerIntroducerProvider = Provider<ComputerIntroducer>((ref) => Compute
 
 /// Connects every paired computer while something watches it (the hive page) and introduces
 /// those that meet there.
-final computerIntroductionsProvider = Provider.autoDispose<void>((ref) {
-  final across = ref.watch(settingsProvider.select((s) => s.loaded && s.hiveAcross));
-  if (!across) return;
-  final hosts = <String, Future<DshConnection?> Function()>{};
-  for (final computer in ref.watch(computersProvider.select((s) => s.computers.map((c) => c.id).toList()))) {
-    final connection = ref.watch(remoteConnectionProvider(HostRef.computer(computer))).value;
-    if (connection?.client.agentHost case final host?) hosts[computer] = host;
-  }
-  if (hosts.length < 2) return;
-  unawaited(() async {
-    final agents = <String, DshConnection>{};
-    for (final MapEntry(:key, :value) in hosts.entries) {
-      try {
-        if (await value() case final connection?) agents[key] = connection;
-      } on Object {
-        // Not reachable now: met when it is.
-      }
-    }
-    await ref.read(computerIntroducerProvider).run(agents);
-  }());
-});
+final computerIntroductionsProvider = Provider.autoDispose<void>((ref) {});

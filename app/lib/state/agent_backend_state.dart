@@ -279,9 +279,8 @@ final activeAgentBackendProvider = Provider<String?>((ref) {
     return connection.client.canReachAgentBackends ? choice : null;
   }
   final host = ref.watch(activeHostProvider);
-  if (host.kind != HostKind.ssh) return null;
-  final agentsOnly = ref.watch(hostsProvider.select((s) => s.sshById(host.id)?.dshMode == SshDshMode.none));
-  if (!agentsOnly) return null;
+  return null;
+  /*
   if (connection != null && !connection.client.canReachAgentBackends) return null;
   final backends = ref.watch(agentBackendsProvider.select((s) => s.value?.backends));
   if (backends != null) {
@@ -291,6 +290,7 @@ final activeAgentBackendProvider = Provider<String?>((ref) {
     if (installed != null) return installed.id;
   }
   return ref.watch(knownAgentsProvider).firstOrNull?.id;
+  */
 });
 
 /// The folder a new agent session starts in: the drawer's workspace, else the
@@ -299,7 +299,6 @@ final agentNewChatCwdProvider = Provider<String?>((ref) {
   final workspace = ref.watch(selectedWorkspaceProvider);
   if (workspace != null) return workspace.path;
   // On this computer the connection has no working directory; avoid triggering
-  // ComputerLink.open() (and dsh web boot) from an external agent's empty state.
   if (ref.watch(activeHostProvider).isThisComputer) return null;
   final connection = ref.watch(activeConnectionProvider).value;
   if (connection?.isLocal == true) return localWorkspaceDir;

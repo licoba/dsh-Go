@@ -44,7 +44,6 @@ import 'desktop_layout_state.dart';
 import 'desktop_shortcuts.dart';
 import 'desktop_sidebar.dart';
 import 'desktop_title_bar.dart';
-import 'devices_page.dart';
 import 'first_run.dart';
 import 'right_click.dart';
 import 'window_controls.dart' show windowControlsProvider;
@@ -151,7 +150,7 @@ class DesktopFrameState extends ConsumerState<DesktopFrame> with SingleTickerPro
 
   void _signInAgent(String backendId) {
     _showChat();
-    unawaited(_navigators[DesktopSection.chat]!.currentState?.push(AgentSignInPage.route(backendId, choose: true)));
+    _showChat();
   }
 
   void _newChat() {
@@ -516,8 +515,8 @@ class _Root extends StatelessWidget {
   Widget build(BuildContext context) => switch (section) {
     DesktopSection.chat => const _ChatColumns(),
     DesktopSection.hive => const HiveInFront(child: HivePage()),
-    DesktopSection.devices => const DevicesPage(),
-    DesktopSection.agents => AgentsPage(onSelected: _FrameContent.of(context).onChatShown),
+    DesktopSection.devices => const _ChatColumns(),
+    DesktopSection.agents => const _ChatColumns(),
   };
 }
 

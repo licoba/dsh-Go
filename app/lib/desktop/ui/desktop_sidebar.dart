@@ -476,7 +476,7 @@ class DesktopAgentSwitcher extends ConsumerWidget {
           ),
         ),
         // What the chosen agent runs on; a click switches it.
-        if (choice != null && agentHasChannels(chosen))
+        if (false)
           Padding(
             padding: const EdgeInsets.fromLTRB(DesktopSidebar.edge, 0, DesktopSidebar.edge, 10),
             child: Align(

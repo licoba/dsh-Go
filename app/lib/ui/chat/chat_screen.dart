@@ -1865,38 +1865,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
 
   /// What a host without DSH offers: start/install on a computer, open external agents on SSH,
   /// or show an explanatory message on agents-only DSH Remote hosts.
-  ChatIdleAction _noDshAction(HostRef host) {
-    final l10n = context.l10n;
-    final link = ref.read(hostLinkProvider(host));
-    final ComputerLink? computerLink = switch (link) {
-      ComputerLink() => link,
-      UnifiedComputerLink() => link.activeComputerLink,
-      _ => null,
-    };
-    if (computerLink != null) {
-      final install = !computerLink.dshInstalled;
-      return ChatIdleAction(
-        message: install ? l10n.computerNoDshTitle : l10n.computerDshIdleTitle,
-        label: install ? l10n.computerInstallDsh : l10n.computerStartDsh,
-        onTap: () async {
-          final messenger = ScaffoldMessenger.maybeOf(context);
-          try {
-            await computerLink.useDsh(install: install);
-          } catch (e) {
-            messenger?.showSnackBar(SnackBar(content: Text(l10n.computerDshFailed('$e'))));
-          }
-        },
-      );
-    }
-    if (host.kind == HostKind.ssh) {
-      return ChatIdleAction(
-        message: l10n.remoteAgentsOnlyConnected,
-        label: l10n.agentBackendGroup,
-        onTap: () => unawaited(Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentsPage()))),
-      );
-    }
-    return ChatIdleAction(message: l10n.computerNoDshTitle);
-  }
+  ChatIdleAction _noDshAction(HostRef host) => ChatIdleAction(message: context.l10n.chatConnectToSend);
 
   @override
   Widget build(BuildContext context) {

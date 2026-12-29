@@ -114,7 +114,7 @@ class _Harness {
     final previous = clients.last;
     clients.add(client);
     container.updateOverrides([activeConnectionProvider.overrideWithValue(connection(client))]);
-    // SshHostLink publishes the new client, then gracefully closes the old
+    // The host publishes the new client, then gracefully closes the old
     // one. The real fetcher rebuilds while the host/cache key stays the same.
     await previous.close();
     await flush();

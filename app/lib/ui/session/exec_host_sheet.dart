@@ -126,16 +126,6 @@ class _ExecHostSheetState extends ConsumerState<ExecHostSheet> {
   /// again until it shows up.
   Future<void> _add() async {
     Feel.tick();
-    final provider = execHostStateProvider(widget.sessionId);
-    final before = ref.read(provider).value?.hosts.length ?? 0;
-    final saved = await Navigator.of(context)
-        .push<SshHostConfig>(MaterialPageRoute(builder: (_) => const SshHostFormPage()));
-    for (var i = 0; saved != null && mounted && i < 10; i++) {
-      ref.invalidate(provider);
-      final state = await ref.read(provider.future).catchError((Object _) => null);
-      if (!mounted || (state?.hosts.length ?? 0) > before) return;
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-    }
   }
 
   @override

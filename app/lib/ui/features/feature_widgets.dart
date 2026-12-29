@@ -50,37 +50,10 @@ class FeatureMessage extends StatelessWidget {
 /// connecting, a retry when the connection failed.
 class FeatureOffline extends ConsumerWidget {
   const FeatureOffline({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
+  @override Widget build(BuildContext context, WidgetRef ref) {
     final connection = ref.watch(activeConnectionProvider);
-    final host = ref.watch(activeHostProvider);
-    final name = host.isLocal ? null : ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
-    if (connection.hasError) {
-      if (host.isLocal) {
-        return FeatureMessage(
-          icon: AppIcons.error,
-          title: l10n.commonEngineUnreachable,
-          action: (l10n.commonRetry, () => ref.invalidate(localConnectionProvider)),
-        );
-      }
-      final status = ref.watch(hostLinkStatusProvider(host)).value ?? HostLinkStatus.idle;
-      return FeatureMessage(
-        icon: AppIcons.disconnected,
-        title: l10n.featuresHostUnreachable(name ?? l10n.commonRemoteHost),
-        body: status.error?.message,
-        action: status.error?.retryable ?? true
-            ? (l10n.commonRetry, () => ref.read(remoteConnectionProvider(host).notifier).retry())
-            : null,
-      );
-    }
-    if (connection.isLoading) {
-      return host.isLocal
-          ? const QuietSpinner()
-          : QuietSpinner(label: l10n.featuresHostConnecting(name ?? l10n.commonRemoteHost));
-    }
-    return FeatureMessage(icon: AppIcons.offline, title: l10n.commonEngineUnreachable);
+    if (connection.isLoading) return const QuietSpinner();
+    return FeatureMessage(icon: AppIcons.offline, title: context.l10n.commonEngineUnreachable);
   }
 }
 

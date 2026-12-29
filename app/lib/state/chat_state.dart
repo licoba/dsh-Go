@@ -696,12 +696,6 @@ class ChatController extends Notifier<ChatState> {
     _compaction = null;
     _commands.removeWhere((_, command) => command is CompactNotice);
     if (client == null) return _retained(loading: false);
-    if (client.carrier case final RemoteTunnelCarrier carrier) {
-      _compaction = _RemoteCompaction(ref, carrier, sessionId, (notice) {
-        _commands[notice.id] = notice;
-        state = state.copyWith(commands: _commandList());
-      });
-    }
     final continuation = sessionPanelsProvider(sessionId).select((panels) => panels.conversationContinuation);
     final continuationOwner = ref;
     ref.listen(continuation, (_, ending) {
@@ -1201,18 +1195,6 @@ class ChatController extends Notifier<ChatState> {
     final client = _client;
     final trimmed = line.trim();
     if (client == null || !trimmed.startsWith('/')) return false;
-    final compaction = _compaction;
-    if (trimmed == '/compact' && compaction != null) {
-      final session = compaction.carrier.session;
-      if (session == null || session.isClosed) {
-        state = state.copyWith(error: appL10n.chatConnectToSend);
-        return false;
-      }
-      if (compaction.supported) {
-        state = state.copyWith(clearError: true);
-        return compaction.run(start: true);
-      }
-    }
     final space = trimmed.indexOf(RegExp(r'\s'));
     final name = trimmed.substring(1, space < 0 ? trimmed.length : space);
     final args = space < 0 ? null : trimmed.substring(space);

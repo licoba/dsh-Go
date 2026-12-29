@@ -129,21 +129,10 @@ final islandHostGateProvider = Provider.family<bool, HostRef>((ref, host) {
 /// `localWebUri`): the on-device engine while it runs, an SSH host through
 /// the app's forward while connected, nothing over the relay.
 final islandHostUrlProvider = Provider.autoDispose.family<Uri?, HostRef>((ref, host) {
-  switch (host.kind) {
-    case HostKind.local:
-      final status = ref.watch(localRuntimeProvider.select((s) => s.status));
-      if (!status.isRunning || status.baseUrl == null || status.token == null) return null;
-      return islandLaunchUri(status.baseUrl!, status.token!);
-    case HostKind.ssh:
-      ref.watch(hostLinkStatusProvider(host));
-      final link = ref.watch(hostLinkProvider(host));
-      final port = link is SshHostLink ? link.localPort : null;
-      final token = link is SshHostLink ? link.endpoint?.token : null;
-      if (port == null || token == null) return null;
-      return islandLaunchUri('http://127.0.0.1:$port', token);
-    case HostKind.relay || HostKind.computer:
-      return null;
-  }
+  if (host.kind != HostKind.local) return null;
+  final status = ref.watch(localRuntimeProvider.select((s) => s.status));
+  if (!status.isRunning || status.baseUrl == null || status.token == null) return null;
+  return islandLaunchUri(status.baseUrl!, status.token!);
 });
 
 /// `http://127.0.0.1:3080/?token=…`: the token only buys the session cookie,

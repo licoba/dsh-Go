@@ -1053,66 +1053,12 @@ class _EmptyState extends ConsumerWidget {
 
 /// Empty list on a remote host: connecting, failed (with the reason and a
 /// retry), or connected with no conversations yet.
-class _RemoteEmptyState extends ConsumerWidget {
+class _RemoteEmptyState extends StatelessWidget {
   const _RemoteEmptyState({required this.host});
-
   final HostRef host;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final name = ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
-    final status = ref.watch(hostLinkStatusProvider(host)).value ?? HostLinkStatus.idle;
-    final liveConnected = ref.watch(
-      activeConnectionProvider.select(
-        (c) =>
-            !c.isLoading &&
-            !c.hasError &&
-            c.value != null &&
-            c.value!.hasDsh &&
-            c.value!.kind == host.kind &&
-            c.value!.hostId == host.id,
-      ),
-    );
-    void retry() => ref.read(remoteConnectionProvider(host).notifier).retry();
-    final effectivePhase =
-        status.phase == HostLinkPhase.idle && liveConnected ? HostLinkPhase.connected : status.phase;
-    final view = switch (effectivePhase) {
-      HostLinkPhase.connected => EmptyView(
-        compact: true,
-        icon: AppIcons.chat,
-        title: l10n.shellNoChatsYet,
-        message: l10n.shellNewChatsHint,
-      ),
-      HostLinkPhase.failed => EmptyView(
-        compact: true,
-        icon: AppIcons.disconnected,
-        title: l10n.shellHostUnreachable(name),
-        message: status.error?.message ?? l10n.commonConnectionFailed,
-        actionLabel: status.error?.retryable ?? true ? l10n.commonRetry : null,
-        onAction: retry,
-      ),
-      HostLinkPhase.reconnecting => EmptyView(
-        compact: true,
-        icon: AppIcons.reconnecting,
-        title: l10n.shellHostReconnecting(name),
-        message: status.error?.message,
-        actionLabel: l10n.shellRetryNow,
-        onAction: retry,
-      ),
-      _ => EmptyView(
-        compact: true,
-        icon: AppIcons.reconnecting,
-        title: l10n.shellHostConnecting(name),
-        message: status.step == null ? l10n.shellHostChatsAfterConnecting : '${status.step!.label}…',
-      ),
-    };
-    return _Centered(child: view);
-  }
+  @override Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
-/// The drawer's footer: the host icon opens its details; the name and dropdown
-/// switch hosts. 全部功能 and 设置 follow as two equal round buttons.
 class IdentityBar extends ConsumerWidget {
   const IdentityBar({
     super.key,

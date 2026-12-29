@@ -12,13 +12,12 @@ import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/agent_install_state.dart';
 import '../../state/agent_known_state.dart' show acpDshBackendId;
-import '../../state/connection_state.dart' show activeConnectionProvider, remoteConnectionProvider;
-import '../../state/hosts_state.dart' show HostKind, activeHostProvider, defaultHostProvider;
+import '../../state/connection_state.dart' show activeConnectionProvider;
+import '../../state/hosts_state.dart' show activeHostProvider, defaultHostProvider;
 import '../../ui/chat/agent/agent_mark.dart';
 import '../../ui/common/fluid_bits.dart' show DrawnCheck;
 import '../../ui/common/status_dot.dart' show StatusTone;
 import '../../ui/providers/provider_widgets.dart' show ProviderDot;
-    show AgentSettingsPage, agentBackendCanInstall, agentBackendStatus, installAgentWithNotice;
 import '../../ui/shell/brand_mark.dart';
 import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';
@@ -532,14 +531,7 @@ class _ScanState extends ConsumerState<_Scan> {
       return;
     }
     if (hasError && connectionFailed) {
-      final host = ref.read(activeHostProvider);
-      final target = host.kind == HostKind.local ? ref.read(defaultHostProvider) : host;
-      final container = ProviderScope.containerOf(context, listen: false);
-      if (target.kind != HostKind.local && container.exists(remoteConnectionProvider(target))) {
-        ref.read(remoteConnectionProvider(target).notifier).retry();
-      } else {
-        ref.invalidate(activeConnectionProvider);
-      }
+      ref.invalidate(activeConnectionProvider);
       return;
     }
     unawaited(ref.read(agentBackendsScanProvider.notifier).rescan());

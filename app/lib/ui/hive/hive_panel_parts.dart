@@ -325,23 +325,7 @@ class HivePanelDevice extends ConsumerStatefulWidget {
 class _HivePanelDeviceState extends ConsumerState<HivePanelDevice> {
   bool _pairingSsh = false;
 
-  Future<void> _pairSsh(HiveSource device) async {
-    if (_pairingSsh) return;
-    Feel.tap();
-    setState(() => _pairingSsh = true);
-    try {
-      PairedComputer? paired;
-      final ok = await hiveTry(context, () async {
-        paired = await pairSshHiveSource(ref, device);
-      });
-      if (ok && paired != null && mounted) {
-        ScaffoldMessenger.maybeOf(context)
-            ?.showSnackBar(SnackBar(content: Text(context.l10n.hivePairSshNodeDone(paired!.name))));
-      }
-    } finally {
-      if (mounted) setState(() => _pairingSsh = false);
-    }
-  }
+  Future<void> _pairSsh(HiveSource device) async {}
 
   @override
   Widget build(BuildContext context) {

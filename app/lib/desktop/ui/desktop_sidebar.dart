@@ -17,7 +17,6 @@
 //     2 台设备在线                   ⚙
 // ```
 
-import '../../ui/agents/channels/agent_route_chip.dart';
 import 'dart:async';
 import 'dart:ui' show lerpDouble;
 
@@ -473,15 +472,6 @@ class DesktopAgentSwitcher extends ConsumerWidget {
             ],
           ),
         ),
-        // What the chosen agent runs on; a click switches it.
-        if (false)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(DesktopSidebar.edge, 0, DesktopSidebar.edge, 10),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: AgentRouteChip(backendId: choice),
-            ),
-          ),
         const _SidebarDivider(key: ValueKey('desktop-sidebar-switcher-divider')),
         const SizedBox(height: 8),
       ],

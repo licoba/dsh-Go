@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../desktop/platform.dart';
+import '../l10n/l10n.dart' show appL10n;
 import 'agent_settings_state.dart';
 import 'connection_state.dart';
 import 'hosts_state.dart';

@@ -30,17 +30,12 @@ class OnboardingProgress extends InheritedWidget {
   /// scaffold keeps it in view with a [SetupProgressCapsule].
   final bool runtime;
 
-  /// The way to a remote host when the unpack fails.
-
   static OnboardingProgress? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<OnboardingProgress>();
 
   @override
   bool updateShouldNotify(OnboardingProgress oldWidget) =>
-      step != oldWidget.step ||
-      steps != oldWidget.steps ||
-      runtime != oldWidget.runtime ||
-      onRemote != oldWidget.onRemote;
+      step != oldWidget.step || steps != oldWidget.steps || runtime != oldWidget.runtime;
 }
 
 /// Shared frame for the first-run pages: backdrop, safe area, a 440dp reading column

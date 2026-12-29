@@ -360,14 +360,6 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
     ref.listen(localConnectionProvider, (_, next) {
       _attach(HostRef.local, next.value);
     }, fireImmediately: true);
-    ref.listen(activeConnectionProvider, (_, next) {
-      final conn = next.value;
-      final host = conn == null ? null : _remoteRef(conn);
-      for (final other in [..._trackers.keys]) {
-        if (!other.isLocal && other != host) _attach(other, null);
-      }
-      if (host != null) _attach(host, conn);
-    }, fireImmediately: true);
     ref.listen(viewedChatProvider, (_, viewed) {
       if (viewed != null) _seen(viewed);
     }, fireImmediately: true);
@@ -544,19 +536,6 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
     } catch (_) {
       return NotifyActionResult.failed;
     }
-  }
-
-  /// The host a remote connection belongs to; null for 本机.
-  HostRef? _remoteRef(HostConnection connection) {
-    final id = connection.hostId;
-    if (connection.isLocal || id == null) return null;
-    final active = ref.read(activeHostProvider);
-    return switch (connection.kind) {
-      HostKind.local => null,
-      HostKind.ssh => HostRef.ssh(id),
-      HostKind.relay => HostRef.relay(id, name: active.id == id ? active.name : null),
-      HostKind.computer => HostRef.computer(id),
-    };
   }
 
   void _attach(HostRef host, HostConnection? connection) {

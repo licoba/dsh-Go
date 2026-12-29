@@ -160,19 +160,15 @@ final voiceCloudLikelyProvider = Provider<bool Function()>(
 
 /// The selected Host recognizer. A long call can outlive that selection.
 class EngineVoiceCloud implements VoiceCloud {
-  EngineVoiceCloud(this._client, this._catalog, {this.allowRemote});
+  EngineVoiceCloud(this._client, this._catalog);
   final DshClient _client;
   final SpeechCatalog _catalog;
-  final bool Function(DshClient client)? allowRemote;
 
   @override
   int get maxSeconds => _catalog.maxSeconds;
 
   @override
   Future<String> transcribe(Uint8List wav) async {
-    if (_client.isRemote && allowRemote?.call(_client) != true) {
-      throw const DeepSeekSpeechError(DeepSeekSpeechFailure.busy);
-    }
     try {
       final transcript = await _client.transcribe(wav, providerId: _catalog.providerId, language: _catalog.language);
       return transcript.text;
@@ -192,11 +188,11 @@ final callRecognizerProvider = Provider<Future<VoiceCloud?> Function()>((ref) {
     final cloud = ref.read(voiceCloudProvider);
     Future<VoiceCloud?> engine() async {
       final client = ref.read(activeConnectionProvider).value?.client;
-      if (client == null || (client.isRemote && !settings.allowsRemote(client))) return null;
+      if (client == null) return null;
       try {
         final catalog = await client.speechCatalog().timeout(const Duration(seconds: 4));
         if (catalog?.selected?.usable ?? false) {
-          return EngineVoiceCloud(client, catalog!, allowRemote: settings.allowsRemote);
+          return EngineVoiceCloud(client, catalog!);
         }
       } catch (_) {
         // No voice model on this engine.

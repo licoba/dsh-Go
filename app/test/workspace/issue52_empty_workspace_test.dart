@@ -48,7 +48,7 @@ void main() {
           expect(find.text('Earlier conversation'), findsNothing);
           final action = find.descendant(
             of: find.byType(EmptyView),
-            matching: find.widgetWithText(OutlinedButton, appL10n.remoteWorkspaceAllChats),
+            matching: find.widgetWithText(OutlinedButton, appL10n.workspaceAllChats),
           );
           expect(action, findsOneWidget);
           await tester.ensureVisible(action);

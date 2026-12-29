@@ -1115,9 +1115,7 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "# fail the client composition.\n"
                       "- insert:\n"
                       "    - id: dsh-go-bridge\n"
-                      "      name: %s/lib/index.js\n"
-                      "      config:\n"
-                      "        appExecHosts: true\n" % DSH_GO_BRIDGE)
+                      "      name: %s/lib/index.js\n" % DSH_GO_BRIDGE)
             patch += bridge_shared_rows()
         f(DSH_WEB_PATCH.lstrip("/"), patch)
     d("root/.dsh", 0o700)

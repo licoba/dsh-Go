@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../share_hosted/hosted_config.dart' show currentShareHostOrigin;
 import 'workshop_models.dart';
 
 /// Kept beside the installed pack, never inside an exported archive.
@@ -30,8 +29,13 @@ class WorkshopReceipt {
   String get identity => '$kind/$id';
 
   /// Both official hosts resolve to the same catalog and installed packages.
-  bool matchesOrigin(Uri other) =>
-      currentShareHostOrigin(origin.toString()) == currentShareHostOrigin(other.toString());
+  bool matchesOrigin(Uri other) {
+    final legacy = Uri.https('go.dshtui.com');
+    final current = Uri.https('go.chimneys.ai');
+    if (origin == legacy) return other == legacy || other == current;
+    if (other == legacy) return origin == current;
+    return origin == other;
+  }
 
   bool same(WorkshopReceipt other) => identity == other.identity && version == other.version && sha256 == other.sha256 && origin == other.origin;
   Map<String, Object?> toJson() => {'schema': 1, 'kind': kind, 'id': id, 'version': version, 'sha256': sha256, 'origin': origin.toString()};

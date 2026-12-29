@@ -137,7 +137,6 @@ class _RootGateState extends ConsumerState<RootGate> {
   bool _chooseRuntime = false;
 
   /// The host list is open over the setup step.
-  bool _pickingRemote = false;
 
   /// First run on this phone, setting up while the runtime unpacks.
   bool _beside = false;
@@ -146,24 +145,6 @@ class _RootGateState extends ConsumerState<RootGate> {
   bool _besideEngine = false;
 
   ProviderContainer get _container => ProviderScope.containerOf(context, listen: false);
-
-  StreamSubscription<void>? _pairRequests;
-
-  @override
-  void initState() {
-    super.initState();
-    if (!isDesktop) return;
-    // The tray's 配对手机 opens 设备; one asked for before this was built is answered now.
-    void showDevices() => ref.read(desktopSectionProvider.notifier).show(DesktopSection.devices);
-    _pairRequests = DesktopWindow.instance.onPairRequested.listen((_) => showDevices());
-    if (DesktopWindow.instance.consumePairRequest()) showDevices();
-  }
-
-  @override
-  void dispose() {
-    unawaited(_pairRequests?.cancel());
-    super.dispose();
-  }
 
   void _goTo(OnboardingStep? step) {
     if (!mounted) return;
@@ -287,34 +268,6 @@ class _RootGateState extends ConsumerState<RootGate> {
   void _leaveBeside() {
     _beside = false;
     unawaited(_prefs.setSetupStep(null));
-  }
-
-  /// 「远程主机」: the host list over the setup step. Picking a host there
-  /// (it closes itself) finishes first run without the runtime; coming back
-  /// without one returns to the choice.
-  Future<void> _useRemote() async {
-    if (_pickingRemote) return;
-    // Picked on first run's choice: 要精简一点吗 follows, as it does for 本机.
-    final fromChoice = _chooseRuntime && !_beside && _step == OnboardingStep.runtime;
-    _pickingRemote = true;
-    _observeSetup(UsageOperation.onboardingRemote);
-    try {
-      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RemoteScreen()));
-    } finally {
-      _pickingRemote = false;
-    }
-    if (!mounted || ref.read(activeHostProvider).isLocal) {
-      _setupUsage?.call(UsageOutcome.cancelled);
-      _setupUsage = null;
-      return;
-    }
-    if (_beside) _leaveBeside();
-    await ref.read(onboardingPrefsProvider.notifier).setLocalDeclined(true);
-    // What installing does on the other path: Android 13 asks about
-    // notifications once the channels exist, before the first reply lands.
-    unawaited(ref.read(notifyChannelProvider).status().then<void>((_) {}, onError: (_) {}));
-    _autoStartDone = true;
-    _goTo(fromChoice ? OnboardingStep.slim : null);
   }
 
   /// 「和角色聊天」: 酒馆 talks to the model itself, so it needs neither the
@@ -486,7 +439,6 @@ class _RootGateState extends ConsumerState<RootGate> {
           onAppearanceDone: _afterAppearance,
           onAccessDone: _afterAccess,
           onFinished: _afterFinishing,
-          onRemote: _useRemote,
           onWelcomeDone: () {
             unawaited(ref.read(onboardingPrefsProvider.notifier).markWelcomeSeen());
             _chooseRuntime = runtimeStepAsks(ref.read(localRuntimeProvider).status);

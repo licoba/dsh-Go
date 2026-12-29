@@ -12,7 +12,6 @@ import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/session_deletion_state.dart';
-import '../../state/session_list_refresh.dart';
 import '../../state/session_search.dart';
 import '../../state/sessions_state.dart';
 import '../common/app_sheet.dart';
@@ -440,22 +439,13 @@ class _SearchBody extends ConsumerWidget {
     final l10n = context.l10n;
     final view = ref.watch(sessionSearchViewProvider);
     final sessions = ref.watch(sessionsProvider);
-    if ((archivedOnly || view.query.isNotEmpty) &&
-        TickerMode.valuesOf(context).enabled &&
-        ModalRoute.isCurrentOf(context) != false) {
-      ref.watch(sessionListRefreshProvider(archivedOnly ? SessionArchiveFilter.archived : null));
-    }
     final connected = ref.watch(activeConnectionProvider.select((c) => c.value?.hasDsh ?? false));
-    final host = ref.watch(activeHostProvider);
-    final hostName =
-        ref.watch(hostNameProvider(host)) ??
-        (host.isLocal ? (isDesktop ? l10n.desktopThisComputer : l10n.commonThisPhone) : l10n.commonRemoteHost);
-
+    final hostName = isDesktop ? l10n.desktopThisComputer : l10n.commonThisPhone;
     if (!connected && (sessions.value?.isEmpty ?? true)) {
       onResults(const []);
       return _Notice(
-        icon: host.isLocal ? AppIcons.power : AppIcons.disconnected,
-        title: host.isLocal ? l10n.shellEngineNotRunning : l10n.shellHostNotConnected(hostName),
+        icon: AppIcons.power,
+        title: l10n.shellEngineNotRunning,
         body: l10n.shellSearchAfterConnecting,
       );
     }

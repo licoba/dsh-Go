@@ -379,5 +379,6 @@
   "statePasteEmpty": "No hay texto en el portapapeles para pegar",
   "statePasteDenied": "No se permitió pegar. Toca Pegar de nuevo.",
   "statePasteBusy": "El aviso de pegado aún se está cerrando. Complétalo o cancélalo y vuelve a intentarlo.",
-  "statePasteFailed": "No se pudo leer el portapapeles. Inténtalo de nuevo o escríbelo."
+  "statePasteFailed": "No se pudo leer el portapapeles. Inténtalo de nuevo o escríbelo.",
+  "stateWorkspaceFilesHint": "Archivos subidos al espacio de trabajo actual:"
 }

@@ -673,7 +673,7 @@ final nativeCapabilityRuntimeProvider = Provider.autoDispose<NativeCapabilityRun
     overlayTop: () => ref.read(nativeOverlayTopProvider),
     onNativeFailure: fault.fail,
     hostIdentity: uiHostKey(host),
-    hostTitle: hostLabel(host.kind, host.name),
+    hostTitle: hostLabel(host.kind, null),
     session: () => ref.read(currentSessionProvider),
     foreground: onScreen(WidgetsBinding.instance.lifecycleState),
   );

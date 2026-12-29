@@ -9,9 +9,7 @@ Outputs:
       inlined, `__DSHGO_TITLE__` / `__DSHGO_DATA__` left for the app, no network
       (`connect-src 'none'`).
   <out>/ (default site/build/share, or --out DIR)
-      What the share host publishes: c.html (the hosted viewer, the same page
-      with `connect-src 'self'`, served for /c/<id>), and the landing page
-      (index.html, share.js, viewer.js, viewer.css, icons) as is.
+      The share-code landing page and local file viewer (HTML, scripts, CSS, icons).
 
 The inline script is pinned by a CSP hash, so a page can't run anything else.
 
@@ -99,7 +97,6 @@ def main():
     DART.write_text(generated, encoding='utf-8', newline='\n')
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'c.html').write_text(page(src, connect="'self'", title='dsh-go 对话', data=''), encoding='utf-8', newline='\n')
     for name in LANDING:
         shutil.copyfile(SITE / name, out / name)
     print(f'wrote {DART.relative_to(ROOT)} and {out}')

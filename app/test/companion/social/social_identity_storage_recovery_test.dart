@@ -7,7 +7,7 @@ import 'package:dsh_app/companion/social/social_identity.dart';
 import 'package:dsh_app/companion/social/social_mail.dart';
 import 'package:dsh_app/companion/social/social_models.dart';
 import 'package:dsh_app/companion/social/social_store.dart';
-import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/secrets/secret_store.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

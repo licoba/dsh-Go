@@ -34,7 +34,6 @@ void main() {
         brightness: Brightness.light,
         overrides: [
           activeHostProvider.overrideWith(() => FixedActiveHost(HostRef.local)),
-          hostsProvider.overrideWith(FixedHosts.new),
           localRuntimeProvider.overrideWith(
             () => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus)),
           ),

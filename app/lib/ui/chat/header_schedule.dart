@@ -381,7 +381,7 @@ class _ScheduleTaskSheetPageState extends ConsumerState<ScheduleTaskSheetPage> w
       setState(() {
         _sending = false;
         _error = _task.usesTargetProtocol && client.isOptionalEndpointAbsent(error, 'schedule/run')
-            ? appL10n.remoteWorkspaceErrUnsupported
+            ? appL10n.workspaceErrUnsupported
             : appL10n.viewScheduleSendFailed;
       });
     }

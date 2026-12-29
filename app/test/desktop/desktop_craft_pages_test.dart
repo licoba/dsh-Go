@@ -5,7 +5,6 @@
 import 'package:dsh_app/desktop/this_computer.dart';
 import 'package:dsh_app/desktop/ui/desktop_bits.dart';
 import 'package:dsh_app/desktop/ui/desktop_layout_state.dart';
-import 'package:dsh_app/desktop/ui/devices_page.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/ui/chat/agent/agent_empty_state.dart';
 import 'package:dsh_app/ui/chat/chat_header.dart';
@@ -218,102 +217,8 @@ void main() {
 
   group('DevicesPage cohesive frosted glass cards & hover feedback', () {
     for (final size in [const Size(1180, 760), const Size(880, 600)]) {
-      testWidgets('unifies firewall banner, pair pane and device list onto GlassTier.card with zero overflow at ${size.width.toInt()}x${size.height.toInt()}', (
-        tester,
-      ) async {
-        useDesktop(tester, size);
-        mockClipboard(tester);
-        final fake = FakeComputer(
-          ThisComputer(
-            phase: ThisComputerPhase.ready,
-            gateway: sampleGateway(pairing: samplePairing(), firewall: 'missing'),
-          ),
-        );
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: desktopOverrides(fake: fake),
-            child: testApp(const DevicesPage()),
-          ),
-        );
-        await _settle(tester);
-        expect(tester.takeException(), isNull);
-
-        for (final key in ['devices-firewall-notice', 'devices-pair-pane', 'devices-list-card']) {
-          final surface = tester.widget<GlassSurface>(find.byKey(ValueKey(key)));
-          expect(surface.tier, GlassTier.card, reason: key);
-          expect(surface.borderRadius, AppShape.radiusXl, reason: key);
-        }
-        // Zero live BackdropFilter blur passes on DevicesPage (GlassTier.card has blurSigma == 0).
-        expect(find.byType(BackdropFilter), findsNothing);
-
-        // QR plate stays pure white for reliable camera scanning.
-        final qrPlate = tester.widget<Container>(
-          find.ancestor(of: find.byType(QrCodeView), matching: find.byType(Container)).first,
-        );
-        expect((qrPlate.decoration! as ShapeDecoration).color, Colors.white);
-
-        // Side-by-side at >=720px aligns pair pane and device list cards flush at top.
-        final pairRect = tester.getRect(find.byKey(const ValueKey('devices-pair-pane')));
-        final listRect = tester.getRect(find.byKey(const ValueKey('devices-list-card')));
-        expect(pairRect.top, closeTo(listRect.top, 0.5));
-        expect(pairRect.overlaps(listRect), isFalse);
-      });
     }
 
-    testWidgets('DevicesPage remove icon shows red-tinted hover and click cursor; empty list renders cleanly', (
-      tester,
-    ) async {
-      useDesktop(tester, const Size(1180, 760));
-      mockClipboard(tester);
-      final fake = FakeComputer(
-        ThisComputer(
-          phase: ThisComputerPhase.ready,
-          gateway: sampleGateway(pairing: samplePairing()),
-        ),
-      );
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: desktopOverrides(fake: fake),
-          child: testApp(const DevicesPage()),
-        ),
-      );
-      await _settle(tester);
-
-      final removeFinder = find.byTooltip('移除').first;
-      final detector = tester.widget<FocusableActionDetector>(
-        find.descendant(of: removeFinder, matching: find.byType(FocusableActionDetector)).first,
-      );
-      expect(detector.mouseCursor, SystemMouseCursors.click);
-
-      // Hovering remove icon transitions its icon tint to DshColors.danger.
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(removeFinder));
-      await tester.pump();
-      final icon = tester.widget<Icon>(find.descendant(of: removeFinder, matching: find.byType(Icon)));
-      final danger = DshColors.of(tester.element(removeFinder)).danger;
-      expect(icon.color, danger);
-
-      // Empty device list renders cleanly inside the same frosted glass card.
-      final emptyFake = FakeComputer(
-        ThisComputer(
-          phase: ThisComputerPhase.ready,
-          gateway: sampleGateway(pairing: samplePairing(), devices: const []),
-        ),
-      );
-      await tester.pumpWidget(
-        ProviderScope(
-          key: const ValueKey('empty-devices-scope'),
-          overrides: desktopOverrides(fake: emptyFake),
-          child: testApp(const DevicesPage()),
-        ),
-      );
-      await _settle(tester);
-      expect(find.byKey(const ValueKey('devices-list-card')), findsOneWidget);
-      expect(find.text(appL10n.desktopDevicesNone), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
   });
 
   group('AgentsPage & Desktop SettingsScreen micro-interactions', () {

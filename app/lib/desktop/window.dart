@@ -5,7 +5,6 @@
 //   DesktopWindow.instance.dragArea(child: ...)   the bar's empty part moves the window
 //   .minimize() / .toggleMaximize() / .close()    the system buttons; close hides to the tray
 //   .isMaximized                                  the maximise button's icon
-//   .onPairRequested                              the tray's 配对手机 (see [consumePairRequest])
 //   .onMenuCommand                                what was picked in a Mac's menu bar
 //
 // A Mac keeps its own three buttons over the bar, has a menu bar beside the tray icon, and quits
@@ -148,10 +147,8 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
   /// login items).
   final autoStart = ValueNotifier(false);
 
-  final _pairRequests = StreamController<void>.broadcast();
   final _updateCheckRequests = StreamController<void>.broadcast();
   final _menuCommands = StreamController<DesktopCommand>.broadcast();
-  bool _pairPending = false;
   bool _updateCheckPending = false;
   DesktopCommand? _pendingCommand;
   bool _trayReady = false;
@@ -206,17 +203,6 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
 
   @visibleForTesting
   Future<bool> Function()? debugLinuxTrayHostAvailable;
-
-  /// The tray menu's 配对手机: the screens show the pairing page. The window is already in front.
-  Stream<void> get onPairRequested => _pairRequests.stream;
-
-  /// True once if a pairing was asked for before anyone listened (the window may have been hidden
-  /// and the screens not built yet).
-  bool consumePairRequest() {
-    final pending = _pairPending;
-    _pairPending = false;
-    return pending;
-  }
 
   /// The tray menu's 检查更新: the app brings itself forward and runs an interactive update check.
   Stream<void> get onUpdateCheckRequested => _updateCheckRequests.stream;
@@ -560,7 +546,6 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
 
   List<Map<String, Object?>> _nativeMenuItems(L10n l10n) => [
     {'key': 'open', 'label': l10n.desktopWindowTrayOpen},
-    {'key': 'pair', 'label': l10n.desktopWindowTrayPair},
     {'key': 'check_update', 'label': l10n.desktopWindowTrayCheckUpdate},
     {'separator': true},
     {
@@ -700,7 +685,6 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
     Menu(
       items: [
         MenuItem(key: 'open', label: l10n.desktopWindowTrayOpen),
-        MenuItem(key: 'pair', label: l10n.desktopWindowTrayPair),
         if (!_isLinux) MenuItem(key: 'check_update', label: l10n.desktopWindowTrayCheckUpdate),
         MenuItem.separator(),
         MenuItem(key: 'quit', label: l10n.desktopWindowTrayQuit),
@@ -747,10 +731,6 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
         _trayReady = false;
       case 'open':
         unawaited(bringForward());
-      case 'pair':
-        _pairPending = !_pairRequests.hasListener;
-        unawaited(bringForward());
-        _pairRequests.add(null);
       case 'check_update':
         _updateCheckPending = !_updateCheckRequests.hasListener;
         unawaited(bringForward());
@@ -773,7 +753,6 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
     _saveBounds?.cancel();
     _saveBounds = null;
     _prefs = null;
-    _pairPending = false;
     _updateCheckPending = false;
     _pendingCommand = null;
     _trayReady = false;

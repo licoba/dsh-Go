@@ -115,5 +115,14 @@
   "iosPetPipErrorClosed": "Picture-in-picture was closed",
   "iosPetPipErrorOther": "Picture-in-picture stopped ({code})",
   "iosPetPipChoosePetHint": "Pick one in pet settings",
-  "iosPetPipReopen": "Get picture-in-picture ready again"
+  "iosPetPipReopen": "Get picture-in-picture ready again",
+  "iosPhoneLinkStepPairing": "Import a pairing record",
+  "iosPhoneLinkPairingHint": "A remote pairing file (.plist) made on a Mac or Windows computer",
+  "iosPhoneLinkPairingDevice": "Kept on this phone",
+  "iosPhoneLinkPairingSession": "This time only, cleared when the app quits",
+  "iosPhoneLinkPairingLocked": "The saved record can be read once the phone is unlocked",
+  "iosPhoneLinkPairingUnreadable": "The saved record can't be read. Import it again.",
+  "iosPhoneLinkErrorPairingInvalid": "This file isn't a usable remote pairing record.",
+  "iosPhoneLinkErrorPairingRequired": "Import a pairing record first.",
+  "iosPhoneLinkErrorPairingRejected": "The phone didn't accept this pairing record. Make a new one and import it."
 }

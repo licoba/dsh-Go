@@ -114,5 +114,14 @@
   "iosPetPipErrorClosed": "화면 속 화면이 닫혔어요",
   "iosPetPipErrorOther": "화면 속 화면이 중지되었어요({code})",
   "iosPetPipChoosePetHint": "펫 설정에서 선택해 주세요",
-  "iosPetPipReopen": "화면 속 화면 다시 준비"
+  "iosPetPipReopen": "화면 속 화면 다시 준비",
+  "iosPhoneLinkStepPairing": "페어링 자격 증명 가져오기",
+  "iosPhoneLinkPairingHint": "Mac 또는 Windows 컴퓨터에서 생성한 원격 페어링 파일(.plist)",
+  "iosPhoneLinkPairingDevice": "이 기기에 저장",
+  "iosPhoneLinkPairingSession": "이번 한 번만 사용(앱 종료 시 삭제)",
+  "iosPhoneLinkPairingLocked": "저장된 자격 증명은 기기 잠금을 해제해야 읽을 수 있어요",
+  "iosPhoneLinkPairingUnreadable": "저장된 자격 증명을 읽을 수 없어요. 다시 가져와 주세요.",
+  "iosPhoneLinkErrorPairingInvalid": "사용할 수 있는 원격 페어링 자격 증명 파일이 아니에요.",
+  "iosPhoneLinkErrorPairingRequired": "먼저 페어링 자격 증명을 가져와 주세요.",
+  "iosPhoneLinkErrorPairingRejected": "기기에서 이 페어링 자격 증명을 수락하지 않았어요. 새로 생성해 다시 가져와 주세요."
 }

@@ -233,7 +233,6 @@ List<String> get universalTipPhrases => [
   appL10n.activityTipReadAloud,
   appL10n.activityTipShareReplay,
   appL10n.activityTipArchiveRestore,
-  appL10n.activityTipRemoteHosts,
   appL10n.activityTipAllFeatures,
   appL10n.activityTipPetDrag,
   appL10n.activityTipCompanionPat,
@@ -283,7 +282,6 @@ List<String> get desktopTipPhrases => [
   appL10n.desktopActivityTipShortcuts(commandKeysInText('/')),
   appL10n.activityTipShareReplay,
   appL10n.activityTipArchiveRestore,
-  appL10n.activityTipRemoteHosts,
   appL10n.activityTipSchedules,
 ];
 

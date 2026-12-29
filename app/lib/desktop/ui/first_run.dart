@@ -2,6 +2,9 @@
 // theme & background habits, pairs your phone (with optional Windows Firewall allow),
 // and confirms everything in one calm glass card.
 
+import '../../ui/agents/agent_sign_in_page.dart';
+import '../../ui/agents/agent_scan_widgets.dart';
+import '../../ui/agents/agent_settings_page.dart';
 import 'dart:async';
 
 import 'package:dsh_client/dsh_client.dart';
@@ -13,7 +16,6 @@ import '../../state/agent_backend_state.dart';
 import '../../state/agent_install_state.dart';
 import '../../state/agent_known_state.dart' show acpDshBackendId;
 import '../../state/connection_state.dart' show activeConnectionProvider;
-import '../../state/hosts_state.dart' show activeHostProvider, defaultHostProvider;
 import '../../ui/chat/agent/agent_mark.dart';
 import '../../ui/common/fluid_bits.dart' show DrawnCheck;
 import '../../ui/common/status_dot.dart' show StatusTone;
@@ -36,10 +38,9 @@ class DesktopFirstRun extends ConsumerStatefulWidget {
 }
 
 class _DesktopFirstRunState extends ConsumerState<DesktopFirstRun> {
-  static const _stepCount = 4;
+  static const _stepCount = 3;
   int _step = 0;
   bool _forward = true;
-  GatewayDevice? _phone;
 
   void _go(int step) {
     final target = step.clamp(0, _stepCount - 1);
@@ -58,17 +59,9 @@ class _DesktopFirstRunState extends ConsumerState<DesktopFirstRun> {
     final page = switch (_step) {
       0 => _Scan(key: const ValueKey(0), onNext: () => _go(1)),
       1 => DesktopSetupPrefsStep(key: const ValueKey(1), onBack: () => _go(0), onNext: () => _go(2)),
-      2 => DesktopSetupPhoneStep(
-        key: const ValueKey(2),
-        onArrived: (device) => setState(() => _phone = device),
-        onBack: () => _go(1),
-        onNext: () => _go(3),
-        phone: _phone,
-      ),
       _ => DesktopSetupReadyStep(
-        key: const ValueKey(3),
-        phone: _phone,
-        onBack: () => _go(2),
+        key: const ValueKey(2),
+        onBack: () => _go(1),
         onStart: widget.onDone,
       ),
     };
@@ -150,7 +143,6 @@ class _DesktopFirstRunState extends ConsumerState<DesktopFirstRun> {
                                 labels: [
                                   l10n.desktopStepComputer,
                                   l10n.desktopStepPrefs,
-                                  l10n.desktopStepPhone,
                                   l10n.desktopStepStart,
                                 ],
                                 onSelect: _go,

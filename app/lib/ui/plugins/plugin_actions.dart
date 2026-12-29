@@ -36,17 +36,8 @@ Future<PluginInstallJob> runPluginInstall(BuildContext context, PluginInstallReq
   if (job.phase == PluginInstallPhase.succeeded) Feel.finished(once: job.requestId);
   switch (job.phase) {
     case PluginInstallPhase.succeeded when job.needsRestart:
-      if (host?.isLocal ?? false) {
-        if (navigator.mounted) {
-          unawaited(offerEngineRestart(navigator.context, container, name));
-        }
-      } else {
-        messenger?.showSnackBar(
-          SnackBar(
-            duration: const Duration(seconds: 6),
-            content: Text(l10n.pluginsInstalledRemoteRestart(name, host?.label ?? l10n.commonRemoteHost)),
-          ),
-        );
+      if (navigator.mounted) {
+        unawaited(offerEngineRestart(navigator.context, container, name));
       }
     case PluginInstallPhase.succeeded:
       messenger?.showBriefNotice(l10n.pluginsInstalledNamed(name));
@@ -519,11 +510,7 @@ Future<bool> removePluginBundle(BuildContext context, PluginBundle bundle, {Rout
       final local = host.isLocal;
       await publishResult(
         SnackBar(
-          content: Text(
-            local
-                ? l10n.pluginsUninstalledRestartLocal(title)
-                : l10n.pluginsUninstalledRestartRemote(title, host.label),
-          ),
+          content: Text(l10n.pluginsUninstalledRestartLocal(title)),
           persist: false,
           action: local
               ? SnackBarAction(
@@ -565,13 +552,7 @@ Future<void> togglePluginBundle(BuildContext context, PluginBundle bundle, bool 
         ?..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
-            content: Text(
-              local
-                  ? (enabled ? l10n.pluginsEnabledRestartLocal : l10n.pluginsDisabledRestartLocal)
-                  : (enabled
-                        ? l10n.pluginsEnabledRestartRemote(host!.label)
-                        : l10n.pluginsDisabledRestartRemote(host!.label)),
-            ),
+            content: Text(enabled ? l10n.pluginsEnabledRestartLocal : l10n.pluginsDisabledRestartLocal),
             persist: false,
             action: local
                 ? SnackBarAction(
@@ -626,7 +607,7 @@ Future<void> showPluginCommandSheet(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      l10n.pluginsRelayCommandInstruction(hostLabel ?? l10n.pluginsThatComputer),
+                      l10n.pluginsCopyCommand,
                       style: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
                     ),
                     const SizedBox(height: 12),

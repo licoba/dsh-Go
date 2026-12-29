@@ -2,9 +2,7 @@
 // belong —
 //
 //   share sheet        a lone `.dshgo` file or a share link → the share-code
-//                      importer (as if opened); a hosted conversation link →
-//                      its replay; a lone character card → 酒馆; anything
-//                      else → 新对话 with the text and attachments in the
+//                      importer; a lone character card → 酒馆; other shares → 新对话 with the text and attachments in the
 //                      composer, not sent
 //   launcher shortcut  新对话 / 语音输入 → 新对话 (listening) · a recent
 //                      conversation → that conversation, on its host
@@ -38,7 +36,6 @@ import '../../state/android_features.dart';
 import '../../state/attachments.dart';
 import '../../state/compose_inbox.dart';
 import '../../state/draft_store.dart';
-import '../../state/hosts_state.dart';
 import '../../state/phone_skill_draft_target.dart';
 import '../../state/sessions_state.dart';
 import '../common/discard_guard.dart';
@@ -90,10 +87,6 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
     // A share code goes to its importer, the same way as when it's opened.
     if (share.shareCodeFile case final file?) {
       ref.read(appLinksProvider).add(Uri.file(file.path));
-      return;
-    }
-    if (share.hostedLink case final link?) {
-      ref.read(appLinksProvider).add(link);
       return;
     }
     if (share.shareLink case final link?) {
@@ -179,31 +172,8 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
         );
         await _untilResumed();
         if (mounted) await _compose(request);
-      case OpenChatEntry(:final host, :final sessionId, :final draftId):
+      case OpenChatEntry(:final sessionId, :final draftId):
         if (!await _showChat(current: current) || !current()) return;
-        if (host.kind == HostKind.ssh) {
-          final selection = ref.read(currentSessionProvider.notifier).selectionRevision;
-          await ref.read(hostsProvider.notifier).ready;
-          if (!mounted || generation != _entryGeneration) return;
-          if (ref.read(currentSessionProvider.notifier).selectionRevision != selection) return;
-          final hosts = ref.read(hostsProvider);
-          if (hosts.sshById(host.id) == null) {
-            final problem = hosts.loaded ? appL10n.shellChatGone : appL10n.commonFailedTryAgain;
-            ref.read(composeInboxProvider.notifier).push(ComposeRequest(problems: [problem]));
-            return;
-          }
-        }
-        // Always select the host: it also stops a pending restore of the last
-        // one from switching away on a cold start (as notification taps do).
-        if (draftId != null && !ref.read(activeHostProvider).isLocal && ref.read(currentSessionProvider) != null) {
-          final previousHost = ref.read(activeHostProvider);
-          final session = ref.read(currentSessionProvider.notifier)..select(null);
-          selection = session.selectionRevision;
-          await WidgetsBinding.instance.endOfFrame;
-          if (!mounted) return;
-          if (!current() || ModalRoute.isCurrentOf(context) == false || ref.read(activeHostProvider) != previousHost) return;
-        }
-        ref.read(activeHostProvider.notifier).select(host);
         ref.read(currentSessionProvider.notifier).select(sessionId);
         if (draftId != null || ref.exists(phoneSkillDraftTargetProvider)) {
           ref.read(phoneSkillDraftTargetProvider.notifier).open(sessionId, draftId);

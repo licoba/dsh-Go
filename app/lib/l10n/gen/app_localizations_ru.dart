@@ -1843,9 +1843,6 @@ class L10nRu extends L10n {
   String get activityTipArchiveRestore => 'Архивные чаты легко найти через поиск';
 
   @override
-  String get activityTipRemoteHosts => 'Подключайте ПК через DSH Remote или SSH';
-
-  @override
   String get activityTipAllFeatures => 'Круглая кнопка внизу списка открывает все функции';
 
   @override
@@ -4612,20 +4609,6 @@ class L10nRu extends L10n {
   String get backgroundProtectionUpdateFailed => 'Не удалось обновить защиту в фоне. Проверьте состояние и повторите.';
 
   @override
-  String get remoteBackgroundProtectionTitle => 'Защита удалённого подключения в фоне';
-
-  @override
-  String get remoteBackgroundAudioHint =>
-      'Воспроизводит тихий звук в фоне (может слегка увеличить расход батареи). Система всё равно может приостановить соединение.';
-
-  @override
-  String get remoteBackgroundLocationHint =>
-      'Использует только приблизительную фоновую геолокацию (координаты не сохраняются и не отправляются). Может слегка увеличить расход батареи.';
-
-  @override
-  String get remoteBackgroundLocationPermission => 'Сначала выдайте разрешение на фоновую геолокацию.';
-
-  @override
   String get botsFolderGone => 'Этой папки больше нет';
 
   @override
@@ -6562,9 +6545,6 @@ class L10nRu extends L10n {
 
   @override
   String get catalogAccountSummary => 'Вход, баланс и пополнение';
-
-  @override
-  String get catalogRemoteSummary => 'Подключение к компьютеру или серверу';
 
   @override
   String get catalogPhoneControl => 'Управление телефоном';
@@ -8649,9 +8629,6 @@ class L10nRu extends L10n {
   String get commonThisPhone => 'Этот телефон';
 
   @override
-  String get commonRemoteHost => 'Удалённый хост';
-
-  @override
   String get commonWeb => 'Веб';
 
   @override
@@ -8758,6 +8735,9 @@ class L10nRu extends L10n {
     });
     return '$day $_temp0';
   }
+
+  @override
+  String get remoteUnavailable => 'Недоступно';
 
   @override
   String get companionPhoneConnectionReplaced =>
@@ -9256,9 +9236,6 @@ class L10nRu extends L10n {
 
   @override
   String get companionMemoryUnsupported => 'Этот хост пока не умеет хранить её память';
-
-  @override
-  String get companionMemoryUnsupportedHint => 'Недоступно через реле DSH Remote или мост dsh-go на хосте устарел.';
 
   @override
   String get companionMemoryLoadFailed => 'Не удалось загрузить';
@@ -12042,171 +12019,6 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get computerThisComputer => 'Этот компьютер';
-
-  @override
-  String computerErrUnknown(String name) {
-    return '$name больше не узнаёт это устройство — возможно, его удалили на компьютере. Отсканируйте QR-код для сопряжения снова.';
-  }
-
-  @override
-  String computerErrVersion(String name) {
-    return 'Версия на $name несовместима с этим приложением. Обновите обе стороны.';
-  }
-
-  @override
-  String computerErrUnreachable(String name) {
-    return 'Не удаётся связаться с $name. Убедитесь, что компьютер включён и находится в той же сети.';
-  }
-
-  @override
-  String get computerNoDshTitle =>
-      'На этом компьютере нет DSH. Остальные агенты и Улей работают как обычно, но для чатов и файлов нужен DSH.';
-
-  @override
-  String get computerDshIdleTitle =>
-      'DSH ещё не запущен. Остальные агенты и Улей работают как обычно, но для чатов и файлов сначала запустите его.';
-
-  @override
-  String get computerNoChatsYet => 'Чаты появятся здесь после запуска DSH';
-
-  @override
-  String get computerStartDsh => 'Запустить DSH';
-
-  @override
-  String get computerInstallDsh => 'Установить DSH';
-
-  @override
-  String computerDshFailed(String error) {
-    return 'Не удалось запустить DSH: $error';
-  }
-
-  @override
-  String get computerSectionTitle => 'Компьютеры';
-
-  @override
-  String get computerSectionFooter =>
-      'Для компьютера с DSH Go для ПК просто отсканируйте его QR-код сопряжения — без аккаунта и SSH.';
-
-  @override
-  String get computerPairEntry => 'Сканировать QR для подключения компьютера';
-
-  @override
-  String get computerPairSubtitle => 'Отсканируйте QR-код в DSH Go на компьютере или вставьте ссылку сопряжения';
-
-  @override
-  String get computerPairAddress => 'Адрес';
-
-  @override
-  String get computerPairHint =>
-      'Сопрягайте только свой компьютер: эта ссылка даёт устройству доступ ко всем его агентам.';
-
-  @override
-  String get computerPairErrNotLink => 'Это не ссылка сопряжения компьютера.';
-
-  @override
-  String get computerPairErrExpired => 'Код сопряжения истёк или уже использован. Создайте новый на компьютере.';
-
-  @override
-  String get computerPairErrUnreachable =>
-      'Не удаётся связаться с этим компьютером. Убедитесь, что он включён и находится в той же сети.';
-
-  @override
-  String get computerPairErrRefused => 'Компьютер отклонил сопряжение (несовместимая версия или неизвестный код).';
-
-  @override
-  String computerRemoveTitle(String name) {
-    return 'Удалить $name?';
-  }
-
-  @override
-  String get computerRemoveBody =>
-      'Это устройство перестанет подключаться к нему; для повторного подключения потребуется новое сопряжение. Запись на компьютере при этом не удаляется.';
-
-  @override
-  String get computerRemove => 'Удалить';
-
-  @override
-  String get computerRename => 'Название';
-
-  @override
-  String get computerScanConnectSubtitle => 'Автоматически распознаёт QR-коды DSH Go для ПК и DSH Remote';
-
-  @override
-  String computerErrRelayAuth(String name) {
-    return 'Ретранслятор отклонил токен доступа для $name. Проверьте токен и выполните сопряжение заново.';
-  }
-
-  @override
-  String computerErrRelayBusy(String name) {
-    return 'Ретранслятор для $name перегружен. Повторите попытку позже.';
-  }
-
-  @override
-  String get computerPairRelay => 'Ретранслятор';
-
-  @override
-  String get computerPairRelayTokenTitle => 'Требуется токен доступа ретранслятора';
-
-  @override
-  String get computerPairRelayTokenBody =>
-      'Этот собственный ретранслятор требует токен доступа. Введите его для продолжения сопряжения — токен хранится только в защищённом хранилище этого устройства.';
-
-  @override
-  String get computerPairRelayTokenHint => 'Введите токен доступа ретранслятора';
-
-  @override
-  String get computerPairRelayTokenSubmit => 'Продолжить сопряжение';
-
-  @override
-  String get computerPairErrRelayAuthInvalid => 'Неверный токен доступа ретранслятора. Проверьте и повторите попытку.';
-
-  @override
-  String get computerPairErrRelayBusy => 'Ретранслятор сейчас перегружен. Повторите попытку чуть позже.';
-
-  @override
-  String get computerPairErrRelayUnreachable =>
-      'Не удаётся подключиться к компьютеру. Убедитесь, что он в сети и ретранслятор доступен.';
-
-  @override
-  String get computerRelayUrlLabel => 'URL своего ретранслятора (необязательно)';
-
-  @override
-  String get computerRelayUrlHelp => 'Пусто — только локальная сеть; без входа и независимо от DSH Remote';
-
-  @override
-  String get computerRelayTokenLabel => 'Токен доступа ретранслятора (необязательно)';
-
-  @override
-  String get computerScopeLanOnly => 'Только LAN';
-
-  @override
-  String get computerScopeCrossNetwork => 'Удалённый доступ';
-
-  @override
-  String get computerScopeRelay => 'Свой ретранслятор';
-
-  @override
-  String get computerPairScope => 'Доступ';
-
-  @override
-  String get computerPairLanOnlyHint =>
-      'Этот QR-код работает только в одной локальной сети. Для доступа из других сетей включите «Свой ретранслятор» (без входа) или войдите в DSH Remote в разделе «Устройства» на компьютере.';
-
-  @override
-  String get computerPairRelayCrossNetHint =>
-      'В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.';
-
-  @override
-  String get computerSectionLanOnlyFooter =>
-      'Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.';
-
-  @override
-  String computerPairedLanOnlyNotice(String name) {
-    return 'Подключено к «$name» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере';
-  }
-
-  @override
   String get desktopChats => 'Чаты';
 
   @override
@@ -12652,10 +12464,6 @@ class L10nRu extends L10n {
   String get desktopPhoneStep2 => 'Нажмите «Сканировать» и наведите камеру на QR-код слева';
 
   @override
-  String get desktopPhoneStep3 =>
-      'Мгновенное подключение в одной LAN; для доступа извне включите свой ретранслятор или DSH Remote в «Устройствах»';
-
-  @override
   String get desktopFirewallAllowed => 'Входящее правило LAN разрешено';
 
   @override
@@ -12694,10 +12502,6 @@ class L10nRu extends L10n {
 
   @override
   String get desktopRelayHint => 'Без аккаунта — укажите свой URL ретранслятора для шифрованного доступа между сетями';
-
-  @override
-  String get desktopRelayDeployNote =>
-      'Разворачивается отдельно в Docker или Cloudflare Workers, не зависит от DSH Remote';
 
   @override
   String get desktopRelayStatusOff => 'Выкл.';
@@ -12756,86 +12560,6 @@ class L10nRu extends L10n {
   String get desktopJoinRelayAuthFailed => 'Не удалось присоединиться — ретранслятор отклонил токен доступа';
 
   @override
-  String get desktopRemoteAccountTitle => 'DSH Remote';
-
-  @override
-  String get desktopRemoteOptionalBadge => 'Необязательно';
-
-  @override
-  String get desktopRemoteAccountHint =>
-      'Подключайте несколько компьютеров между сетями под одним аккаунтом или на своём сервере';
-
-  @override
-  String get desktopRemoteHostOnline => 'Хост в сети';
-
-  @override
-  String get desktopRemoteHostOnlyBadge => 'Режим привязанного хоста';
-
-  @override
-  String get desktopRemoteHostOnlyHint =>
-      'В сети через QR-сопряжение с телефоном. Войдите в аккаунт, чтобы подключать другие хосты в Улей.';
-
-  @override
-  String get desktopRemoteServerLabel => 'Адрес сервера';
-
-  @override
-  String get desktopRemoteServerApply => 'Применить';
-
-  @override
-  String get desktopRemoteInvalidServer =>
-      'Введите корректный https:// адрес сервера (http:// разрешён только для локальных адресов)';
-
-  @override
-  String get desktopRemoteOAuthWaiting => 'Завершите вход в браузере…';
-
-  @override
-  String get desktopRemotePairStart => 'Привязать по QR с телефона';
-
-  @override
-  String get desktopRemotePairQrHint => 'Отсканируйте в DSH Go на телефоне и введите показанный 8-значный код';
-
-  @override
-  String desktopRemotePairClaimedBy(String name) {
-    return 'Отсканировано: «$name»';
-  }
-
-  @override
-  String get desktopRemotePairCodeHint => 'Введите 8-значный код';
-
-  @override
-  String get desktopRemotePairConfirm => 'Подтвердить привязку';
-
-  @override
-  String get desktopRemotePasswordLogin => 'Почта и пароль';
-
-  @override
-  String get desktopRemote2faHint => 'Введите код двухфакторной аутентификации';
-
-  @override
-  String get desktopRemote2faSubmit => 'Подтвердить и войти';
-
-  @override
-  String get desktopRemoteSiblingHosts => 'Другие хосты этого аккаунта';
-
-  @override
-  String get desktopRemoteNoSiblingHosts => 'Других хостов пока нет — нажмите «Обновить»';
-
-  @override
-  String get desktopRemoteJoinHive => 'В Улей';
-
-  @override
-  String get desktopRemoteDisconnectHive => 'Отключить';
-
-  @override
-  String get desktopRemoteInHive => 'В Улье';
-
-  @override
-  String get desktopRemoteActionFailed => 'Не удалось выполнить действие. Повторите попытку.';
-
-  @override
-  String get desktopRemoteCollapse => 'Скрыть';
-
-  @override
   String get desktopSshTitle => 'SSH-хосты';
 
   @override
@@ -12851,14 +12575,10 @@ class L10nRu extends L10n {
   String get desktopSshHiveUnverified => 'Отпечаток не подтверждён';
 
   @override
-  String get desktopPairScopeLanOnly =>
-      'QR только для LAN · Включите справа «Свой ретранслятор» или DSH Remote для доступа извне';
-
-  @override
   String get desktopPairScopeRelay => 'Со своим ретранслятором · Доступ из других сетей';
 
   @override
-  String get desktopPairScopeLanWithRemote => 'QR для LAN · Удалённый доступ работает через DSH Remote';
+  String get computerNoChatsYet => 'Чаты появятся здесь после запуска DSH';
 
   @override
   String get macAutoStartHint => 'Запускать при входе в систему без открытия окна, чтобы хост всегда был готов';
@@ -14482,9 +14202,6 @@ class L10nRu extends L10n {
   String get featuresCordisUnavailable => 'Cordis недоступен в этом подключении';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'Недоступно через DSH Remote';
-
-  @override
   String get featuresCordisReadFailed => 'Не удалось загрузить плагины';
 
   @override
@@ -15615,10 +15332,6 @@ class L10nRu extends L10n {
   String get featuresExportUnavailable => 'Экспорт недоступен в этом подключении';
 
   @override
-  String get featuresExportRemoteHint =>
-      'Через DSH Remote журналы недоступны. Экспортируйте их через DSH Web на компьютере.';
-
-  @override
   String get featuresExportShareHint => 'Прикрепите к отзыву или отправьте себе';
 
   @override
@@ -16056,6 +15769,523 @@ class L10nRu extends L10n {
   String get fileSharingErrorFailed => 'Операция не завершена. Проверьте статус движка и логи.';
 
   @override
+  String get remoteForumSignIn => 'Войти на форум';
+
+  @override
+  String get remoteForumSignInBenefits => 'Создавайте темы, отвечайте и ставьте лайки';
+
+  @override
+  String get remoteForumFinishSignIn => 'Завершите вход в браузере';
+
+  @override
+  String get remoteReopenBrowser => 'Открыть браузер снова';
+
+  @override
+  String get remoteForumSettings => 'Настройки форума';
+
+  @override
+  String get remoteForumAccount => 'Аккаунт форума';
+
+  @override
+  String get remoteForumTopic => 'Тема';
+
+  @override
+  String get remoteForumLikesReceived => 'Лайков';
+
+  @override
+  String get remoteForumDaysVisited => 'Дней на форуме';
+
+  @override
+  String get remoteForumNotifications => 'Уведомления';
+
+  @override
+  String remoteForumUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count непрочитанных',
+      many: '$count непрочитанных',
+      few: '$count непрочитанных',
+      one: '$count непрочитанное',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remoteForumErrAddress => 'Неверный адрес';
+
+  @override
+  String get remoteForumAddress => 'Адрес форума';
+
+  @override
+  String remoteForumDefaultAddress(String host) {
+    return 'По умолчанию: $host';
+  }
+
+  @override
+  String get remoteRestoreDefault => 'Сбросить по умолчанию';
+
+  @override
+  String get remoteForumUploadingImage => 'Загрузка изображения…';
+
+  @override
+  String get remoteForumErrUploadImage => 'Не удалось загрузить изображение';
+
+  @override
+  String get remoteForumTitleRequired => 'Сначала укажите заголовок';
+
+  @override
+  String get remoteForumCategoryRequired => 'Выберите категорию';
+
+  @override
+  String get remoteForumBodyRequired => 'Напишите текст перед отправкой';
+
+  @override
+  String remoteForumReplyCaption(String username, String title) {
+    return 'Ответ @$username · $title';
+  }
+
+  @override
+  String get remoteForumNewTopic => 'Новая тема';
+
+  @override
+  String get remoteForumTitle => 'Заголовок';
+
+  @override
+  String get remoteForumComposerHint => 'Напишите что-нибудь (поддерживается Markdown)';
+
+  @override
+  String get remoteForumPublish => 'Опубликовать';
+
+  @override
+  String get remoteForumImage => 'Изображение';
+
+  @override
+  String get remoteForumAttachShareCode => 'Прикрепить код обмена';
+
+  @override
+  String get remoteForumPendingApproval => 'Отправлено. Станет видно после проверки.';
+
+  @override
+  String get remoteForumLatest => 'Новые';
+
+  @override
+  String get remoteForumTop => 'Популярные';
+
+  @override
+  String get remoteForumErrOpen => 'Не удалось открыть форум';
+
+  @override
+  String get remoteForumNoTopics => 'Тем пока нет';
+
+  @override
+  String get remoteForumPost => 'Создать';
+
+  @override
+  String get remoteForum => 'Форум';
+
+  @override
+  String remoteForumNotificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Уведомления, $count непрочитанных',
+      many: 'Уведомления, $count непрочитанных',
+      few: 'Уведомления, $count непрочитанных',
+      one: 'Уведомления, $count непрочитанное',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remoteForumSearch => 'Поиск';
+
+  @override
+  String get remoteForumSearchHint => 'Поиск тем и сообщений';
+
+  @override
+  String get remoteForumSignedIn => 'Вы вошли на форум';
+
+  @override
+  String get remoteForumSignInForNotifications => 'Войдите, чтобы видеть уведомления';
+
+  @override
+  String get remoteForumErrNotifications => 'Не удалось загрузить уведомления';
+
+  @override
+  String get remoteForumNoNotifications => 'Уведомлений пока нет';
+
+  @override
+  String get remoteForumMarkAllRead => 'Прочитать все';
+
+  @override
+  String get remoteForumSomeone => 'Кто-то';
+
+  @override
+  String remoteForumNotificationMention(String who) {
+    return '$who упомянул вас';
+  }
+
+  @override
+  String remoteForumNotificationGroupMention(String who) {
+    return '$who упомянул вашу группу';
+  }
+
+  @override
+  String remoteForumNotificationReply(String who) {
+    return '$who ответил вам';
+  }
+
+  @override
+  String remoteForumNotificationQuote(String who) {
+    return '$who процитировал вас';
+  }
+
+  @override
+  String remoteForumNotificationEdit(String who) {
+    return '$who отредактировал ваш пост';
+  }
+
+  @override
+  String remoteForumNotificationLikes(String who, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$who и другие ($count человек) оценили ваш пост',
+      many: '$who и другие ($count человек) оценили ваш пост',
+      few: '$who и другие ($count человека) оценили ваш пост',
+      one: '$who и другие ($count человек) оценили ваш пост',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumNotificationLike(String who) {
+    return '$who оценил ваш пост';
+  }
+
+  @override
+  String remoteForumNotificationLikedPosts(String who, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$who оценил $count ваших постов',
+      many: '$who оценил $count ваших постов',
+      few: '$who оценил $count ваших поста',
+      one: '$who оценил $count ваш пост',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumNotificationReaction(String who) {
+    return '$who отреагировал на ваш пост';
+  }
+
+  @override
+  String remoteForumNotificationMessage(String who) {
+    return '$who прислал личное сообщение';
+  }
+
+  @override
+  String remoteForumNotificationMessageInvite(String who) {
+    return '$who пригласил вас в личную переписку';
+  }
+
+  @override
+  String remoteForumNotificationTopicInvite(String who) {
+    return '$who пригласил вас в тему';
+  }
+
+  @override
+  String remoteForumNotificationNewReply(String who) {
+    return '$who оставил новый ответ';
+  }
+
+  @override
+  String remoteForumNotificationNewTopic(String who) {
+    return '$who создал новую тему';
+  }
+
+  @override
+  String remoteForumNotificationLink(String who) {
+    return '$who сослался на ваш пост';
+  }
+
+  @override
+  String remoteForumNotificationBadge(String badge) {
+    return 'Получен значок «$badge»';
+  }
+
+  @override
+  String remoteForumNotificationMoved(String who) {
+    return '$who переместил ваш пост';
+  }
+
+  @override
+  String get remoteForumBookmarkReminder => 'Напоминание о закладке';
+
+  @override
+  String get remoteForumTopicReminder => 'Напоминание о теме';
+
+  @override
+  String get remoteForumPostApproved => 'Ваш пост прошёл проверку';
+
+  @override
+  String get remoteForumAdminProblems => 'На форуме есть вопросы для решения';
+
+  @override
+  String get remoteForumNewNotification => 'Новое уведомление';
+
+  @override
+  String get remoteForumUnread => 'Непрочитано';
+
+  @override
+  String get remoteForumErrShareCode => 'Не удалось открыть код обмена';
+
+  @override
+  String get remoteForumPoll => 'Опрос';
+
+  @override
+  String get remoteForumVideo => 'Видео';
+
+  @override
+  String get remoteForumEmbed => 'Встроенный контент';
+
+  @override
+  String get remoteForumVoteOnWeb => 'Голосовать в веб-версии';
+
+  @override
+  String get remoteForumErrSearch => 'Ошибка поиска';
+
+  @override
+  String remoteForumNoSearchResults(String term) {
+    return 'По запросу «$term» ничего не найдено';
+  }
+
+  @override
+  String get remoteForumBookmarkRemoved => 'Удалено из закладок';
+
+  @override
+  String get remoteForumBookmarkAdded => 'Добавлено в закладки';
+
+  @override
+  String get remoteLinkCopied => 'Ссылка скопирована';
+
+  @override
+  String get remoteForumErrTopic => 'Не удалось открыть тему';
+
+  @override
+  String get remoteForumTopicClosed => 'Тема закрыта';
+
+  @override
+  String get remoteForumReplyHint => 'Написать ответ…';
+
+  @override
+  String get remoteForumSignInToReply => 'Войдите, чтобы ответить';
+
+  @override
+  String remoteForumReplyTo(String username) {
+    return 'Ответить @$username';
+  }
+
+  @override
+  String get remoteForumPostDeleted => 'Пост удалён';
+
+  @override
+  String get remoteForumPostHidden => 'Пост скрыт';
+
+  @override
+  String get remoteForumUnlike => 'Убрать лайк';
+
+  @override
+  String get remoteForumLike => 'Нравится';
+
+  @override
+  String get remoteForumRemoveBookmark => 'Убрать закладку';
+
+  @override
+  String get remoteForumBookmark => 'В закладки';
+
+  @override
+  String get remoteForumActionPinned => 'Закрепил тему';
+
+  @override
+  String get remoteForumActionUnpinned => 'Открепил тему';
+
+  @override
+  String get remoteForumActionClosed => 'Закрыл тему';
+
+  @override
+  String get remoteForumActionReopened => 'Снова открыл тему';
+
+  @override
+  String get remoteForumActionAutoClosed => 'Тема закрыта автоматически';
+
+  @override
+  String get remoteForumActionAutoOpened => 'Тема открыта автоматически';
+
+  @override
+  String get remoteForumActionArchived => 'Архивировал тему';
+
+  @override
+  String get remoteForumActionUnarchived => 'Разархивировал тему';
+
+  @override
+  String get remoteForumActionListed => 'Сделал тему публичной';
+
+  @override
+  String get remoteForumActionUnlisted => 'Скрыл тему из списка';
+
+  @override
+  String get remoteForumActionSplit => 'Разделил тему';
+
+  @override
+  String get remoteForumActionBanner => 'Сделал тему баннером';
+
+  @override
+  String get remoteForumActionRemoveBanner => 'Убрал баннер';
+
+  @override
+  String get remoteForumActionUpdated => 'Обновил тему';
+
+  @override
+  String get remoteLoading => 'Загрузка';
+
+  @override
+  String get remoteForumJustNow => 'Только что';
+
+  @override
+  String remoteForumMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count мин назад',
+      many: '$count мин назад',
+      few: '$count мин назад',
+      one: '$count мин назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ч назад',
+      many: '$count ч назад',
+      few: '$count ч назад',
+      one: '$count ч назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дней назад',
+      many: '$count дней назад',
+      few: '$count дня назад',
+      one: '$count день назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumReplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ответов',
+      many: '$count ответов',
+      few: '$count ответа',
+      one: '$count ответ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumNewReplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count новых ответов',
+      many: '$count новых ответов',
+      few: '$count новых ответа',
+      one: '$count новый ответ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remoteForumNew => 'Нов.';
+
+  @override
+  String remoteForumErrorRetry(String error) {
+    return '$error · Повторить';
+  }
+
+  @override
+  String get remoteForumNoMore => 'Больше нет';
+
+  @override
+  String remoteForumCompactReplies(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$label ответов',
+      many: '$label ответов',
+      few: '$label ответа',
+      one: '$label ответ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumCompactViews(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$label просмотров',
+      many: '$label просмотров',
+      few: '$label просмотра',
+      one: '$label просмотр',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumYearDate(int year, String month, int day) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'янв.',
+      '2': 'февр.',
+      '3': 'мар.',
+      '4': 'апр.',
+      '5': 'мая',
+      '6': 'июн.',
+      '7': 'июл.',
+      '8': 'авг.',
+      '9': 'сент.',
+      '10': 'окт.',
+      '11': 'нояб.',
+      '12': 'дек.',
+      'other': '$month',
+    });
+    return '$day $_temp0 $year';
+  }
+
+  @override
+  String remoteForumTenThousands(String value) {
+    return '$value × 10 000';
+  }
+
+  @override
+  String get remoteForumSemanticsSeparator => ', ';
+
+  @override
   String get harmonyUnknownResults =>
       'Часть вызовов инструментов прервалась с неизвестным результатом (возможно, они уже выполнились). Разберите их, прежде чем продолжать вызовы инструментов в этом чате.';
 
@@ -16103,19 +16333,10 @@ class L10nRu extends L10n {
       'Активные чаты вскоре приостанавливаются вместе с приложением (срок определяет система) и постараются продолжиться при возврате';
 
   @override
-  String get harmonyBackgroundRemoteTitle => 'Подключённый удалённый хост';
-
-  @override
-  String get harmonyBackgroundRemote => 'Ответы на нём продолжают выполняться без перерыва';
-
-  @override
   String get harmonyBackgroundLong => 'Длительные задачи';
 
   @override
   String get harmonyBackgroundStay => 'Держите приложение открытым на экране';
-
-  @override
-  String get harmonyBackgroundUseRemote => 'Или запускайте их на подключённом удалённом хосте';
 
   @override
   String get harmonyEngineBackgroundHint => 'Локальный движок быстро приостанавливается после ухода с экрана';
@@ -16159,10 +16380,6 @@ class L10nRu extends L10n {
 
   @override
   String get harmonyCredentialsClear => 'Очистить сохранённые ключи';
-
-  @override
-  String get harmonyCredentialsClearBody =>
-      'Повторная попытка не восстановит данные — потребуется очистка.\n\nБудут удалены сохранённые API-ключи, вход в DSH Remote, пароли и приватные ключи SSH, а также вход на форум (их придётся ввести заново). Уже опубликованные ссылки останутся, но удалить их с этого телефона больше не получится. Чаты и список хостов сохранятся. Действие необратимо.';
 
   @override
   String get harmonyCredentialsClearAction => 'Очистить ключи';
@@ -16437,6 +16654,10 @@ class L10nRu extends L10n {
 
   @override
   String get harmonyPluginVoiceUnavailable => 'Это устройство не может вас слушать';
+
+  @override
+  String get harmonyCredentialsClearBody =>
+      'Удаляет сохранённые на устройстве ключи API, вход на форум и учётные данные общения с компаньоном. Потребуется заново ввести ключи или войти. Чаты сохраняются. Отменить это действие нельзя.';
 
   @override
   String get hiveDesktopChat => 'Откройте чат в DSH Desktop или отправьте сообщение в группу улья.';
@@ -18099,44 +18320,6 @@ class L10nRu extends L10n {
       'Подсказка: поставьте звезду DSH Go на GitHub и проверьте её на странице «О приложении», чтобы выковать золотую медаль';
 
   @override
-  String get stargazerInviteEyebrow => 'STARGAZER · ПАМЯТНАЯ МЕДАЛЬ';
-
-  @override
-  String get stargazerInviteTitle => 'Звездочёт · Пиксельный жетон';
-
-  @override
-  String get stargazerInviteBody =>
-      'Поставьте звезду на GitHub, чтобы инкрустировать золотую звезду и выгравировать обратную сторону';
-
-  @override
-  String get stargazerInviteAction => 'Осмотреть';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
-
-  @override
-  String get stargazerPlaqueTitle => 'Нажмите для 3D-осмотра';
-
-  @override
-  String get stargazerTiltHint => 'Вращайте на 360° · Нажмите кнопку, чтобы перевернуть жетон';
-
-  @override
-  String get stargazerSheetTitle => 'Осмотр жетона';
-
-  @override
-  String get stargazerInspectFront => 'Лицевая';
-
-  @override
-  String get stargazerInspectBack => 'Оборот';
-
-  @override
-  String get stargazerInspectZoom => 'Макро';
-
-  @override
-  String get stargazerSheetLead =>
-      'Каждая звезда на GitHub — маяк, ведущий эту маленькую летучую рыбу в дальние моря. Подтвердите звезду с нулевыми правами доступа GitHub, чтобы навсегда выгравировать свой ник.';
-
-  @override
   String get stargazerSignInTitle => 'Подключите GitHub для проверки звезды';
 
   @override
@@ -18152,9 +18335,6 @@ class L10nRu extends L10n {
   String get stargazerConnectAndVerify => 'Подключить GitHub и проверить';
 
   @override
-  String get stargazerOpenRepo => 'Поставить звезду на GitHub';
-
-  @override
   String stargazerChecking(String login) {
     return 'Проверяем статус звезды на GitHub для @$login…';
   }
@@ -18165,75 +18345,10 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get stargazerVerifyAgain => 'Готово, проверить снова';
-
-  @override
   String get stargazerNetworkError => 'Сейчас не удалось связаться с GitHub. Попробуйте чуть позже.';
 
   @override
   String get stargazerUnconfigured => 'В этой сборке не настроен вход через GitHub.';
-
-  @override
-  String get stargazerForgedTitle => 'Золотая звёздная медаль выкована';
-
-  @override
-  String get stargazerForgedBody =>
-      'Теперь медаль навсегда на странице «О приложении» и в шкатулке глубин; а в Комнате компаньона для вас припасены тёплые слова.';
-
-  @override
-  String get stargazerEngravedAccount => 'Гравировка';
-
-  @override
-  String get stargazerEngravedDate => 'Дата звезды';
-
-  @override
-  String get stargazerSwitchAccount => 'Сменить аккаунт GitHub';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   @override
   String get iosSaveToFiles => 'Сохранить в «Файлы»';
@@ -18254,10 +18369,6 @@ class L10nRu extends L10n {
   @override
   String get iosNotificationSettingsFailed =>
       'Не удалось открыть системные настройки. Включите уведомления в «Настройки → DSH Go → Уведомления».';
-
-  @override
-  String get iosRemoteAlertsRequirement =>
-      'Для оповещений удалённого хоста держите приложение открытым — в фоне iOS вскоре приостанавливает соединение; локальные задачи продолжают работать с защитой в фоне';
 
   @override
   String get iosVoiceSystemHint => 'Использует системное распознавание речи';
@@ -18383,25 +18494,6 @@ class L10nRu extends L10n {
 
   @override
   String get iosPhoneLinkUnavailable => 'Требуется iOS 17 или новее.';
-
-  @override
-  String get iosPhoneLinkStepPairing => 'Импорт файла сопряжения';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'Файл удалённого сопряжения (.plist), созданный на Mac или Windows';
-
-  @override
-  String get iosPhoneLinkPairingDevice => 'Сохранить на этом телефоне';
-
-  @override
-  String get iosPhoneLinkPairingSession => 'Только на этот раз, очистится после выхода из приложения';
-
-  @override
-  String get iosPhoneLinkPairingLocked => 'Сохранённые учётные данные доступны после разблокировки телефона';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable =>
-      'Не удалось прочитать сохранённый файл сопряжения — импортируйте его заново.';
 
   @override
   String get iosPhoneLinkImport => 'Импортировать';
@@ -18533,14 +18625,8 @@ class L10nRu extends L10n {
       'Выполняйте это действие при открытом приложении и разблокированном телефоне.';
 
   @override
-  String get iosPhoneLinkErrorPairingInvalid => 'Этот файл не является корректным файлом удалённого сопряжения.';
-
-  @override
   String get iosPhoneLinkErrorStorage =>
       'Не удалось сохранить: для опции «Сохранить на этом телефоне» требуется код-пароль экрана блокировки.';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => 'Сначала импортируйте файл сопряжения.';
 
   @override
   String get iosPhoneLinkErrorTunnel =>
@@ -18549,14 +18635,6 @@ class L10nRu extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizer =>
       'Нет доступного способа распознавания речи: войдите в аккаунт DeepSeek, укажите API-ключ или настройте другой облачный сервис.\n\nЗагрузка локальных голосовых моделей на iOS пока недоступна.';
-
-  @override
-  String get iosSpeechCallEndNoRecognizerSignedIn =>
-      'Текущее подключение не может использовать ваш аккаунт для распознавания записи (например, через ретранслятор DSH Remote).\n\nУкажите API-ключ DeepSeek или другой облачный сервис (локальные голосовые модели на iOS пока недоступны).';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected =>
-      'Телефон не принял эти данные сопряжения. Создайте новый файл и импортируйте его заново.';
 
   @override
   String get iosPhoneLinkErrorDdiNeeded => 'Сначала нужно подготовить образ разработчика.';
@@ -18658,6 +18736,35 @@ class L10nRu extends L10n {
 
   @override
   String get iosPetPipReopen => 'Снова подготовить «Картинку в картинке»';
+
+  @override
+  String get iosPhoneLinkStepPairing => 'Импорт файла сопряжения';
+
+  @override
+  String get iosPhoneLinkPairingHint => 'Файл удалённого сопряжения (.plist), созданный на Mac или Windows';
+
+  @override
+  String get iosPhoneLinkPairingDevice => 'Сохранить на этом телефоне';
+
+  @override
+  String get iosPhoneLinkPairingSession => 'Только на этот раз, очистится после выхода из приложения';
+
+  @override
+  String get iosPhoneLinkPairingLocked => 'Сохранённые учётные данные доступны после разблокировки телефона';
+
+  @override
+  String get iosPhoneLinkPairingUnreadable =>
+      'Не удалось прочитать сохранённый файл сопряжения — импортируйте его заново.';
+
+  @override
+  String get iosPhoneLinkErrorPairingInvalid => 'Этот файл не является корректным файлом удалённого сопряжения.';
+
+  @override
+  String get iosPhoneLinkErrorPairingRequired => 'Сначала импортируйте файл сопряжения.';
+
+  @override
+  String get iosPhoneLinkErrorPairingRejected =>
+      'Телефон не принял эти данные сопряжения. Создайте новый файл и импортируйте его заново.';
 
   @override
   String get launchScreenTitle => 'Экран запуска';
@@ -19167,9 +19274,6 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => 'Подключиться к DSH на компьютере или сервере';
-
-  @override
   String get localEnvUnavailable => 'DSH пока не может работать локально на этом устройстве';
 
   @override
@@ -19193,9 +19297,6 @@ class L10nRu extends L10n {
   String localEnvFactMemory(int memory) {
     return 'Около $memory МБ ОЗУ при работе';
   }
-
-  @override
-  String get localEnvUseRemote => 'Использовать удалённый хост';
 
   @override
   String get localEnvNotInstalled => 'Не установлено на этом телефоне';
@@ -20978,9 +21079,6 @@ class L10nRu extends L10n {
   String get performanceFollowMode => 'Следовать режиму производительности';
 
   @override
-  String get performanceRemoteHint => 'Подключитесь к компьютеру или серверу, чтобы снизить нагрузку на телефон';
-
-  @override
   String get performanceRefresh => 'Частота обновления';
 
   @override
@@ -21581,23 +21679,6 @@ class L10nRu extends L10n {
       'Подключитесь к Wi‑Fi и включите «Беспроводная отладка» в разделе «Для разработчиков» (обычно в «Система» или «Расширенные настройки»).';
 
   @override
-  String get phoneDndStartPairingStep => 'Вернитесь сюда и нажмите «Начать сопряжение» — DSH пришлёт уведомление.';
-
-  @override
-  String get phoneDndGetPairingCodeStep =>
-      'В «Беспроводной отладке» нажмите «Подключить устройство с помощью кода подключения» и запомните 6-значный код.';
-
-  @override
-  String get phoneDndEnterPairingCodeStep =>
-      'Откройте шторку уведомлений, введите код в уведомлении DSH, а после сопряжения нажмите «Подключить».';
-
-  @override
-  String get phoneDndStartPairing => 'Начать сопряжение';
-
-  @override
-  String get phoneDndPairingNotificationSent => 'Уведомление отправлено — посмотрите код в «Беспроводной отладке»';
-
-  @override
   String get phoneDndManualEntry => 'Ввести вручную';
 
   @override
@@ -21704,9 +21785,6 @@ class L10nRu extends L10n {
   String get phoneDndChangeChannel => 'Сменить способ подключения';
 
   @override
-  String get phoneDndPairingHelp => 'Помощь с сопряжением / ввод вручную';
-
-  @override
   String get phoneDndConnectHelp => 'Не удаётся подключиться?';
 
   @override
@@ -21775,9 +21853,6 @@ class L10nRu extends L10n {
   String get phoneControlNotifications => 'Уведомления';
 
   @override
-  String get phoneControlNotificationsPairingHint => 'Нужны для подтверждений, остановки и кодов сопряжения';
-
-  @override
   String get phoneControlNotificationsHint => 'Нужны для подтверждений и кнопки «Стоп»';
 
   @override
@@ -21818,9 +21893,6 @@ class L10nRu extends L10n {
 
   @override
   String get phoneControlSafeModeHint => 'В безопасном режиме плагины не загружаются — вернитесь в обычный режим';
-
-  @override
-  String get phoneControlRemoteHost => 'Подключён удалённый хост';
 
   @override
   String get phoneControlCapabilities => 'Что станет доступно';
@@ -22409,11 +22481,6 @@ class L10nRu extends L10n {
       one: '$confirmed приложение — подтверждать шаги',
     );
     return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String phoneControlRemoteHint(String host) {
-    return 'DSH на «$host» не может управлять этим телефоном — переключитесь на «Этот телефон»';
   }
 
   @override
@@ -23035,10 +23102,6 @@ class L10nRu extends L10n {
       'Распознавание идёт на устройстве, скриншоты и текст не отправляются в Google; SDK Google собирает статистику (модель, версия приложения, время работы).';
 
   @override
-  String get phoneLocalOcrDetails =>
-      'Включено по умолчанию. После выключения SDK распознавания текста не загружается, не инициализируется и не запускает новых задач (текущие могут завершиться); сопряжение по QR в DSH Remote отдельно инициализирует общий SDK по запросу, не включая OCR.\n\nСкриншоты и распознанный текст могут отправляться выбранной вами модели. Отключение не удаляет SDK и не гарантирует очистку или остановку отправки ранее собранной статистики SDK.';
-
-  @override
   String get phoneBackgroundParallelTitle => 'Лимит фоновых задач';
 
   @override
@@ -23138,6 +23201,30 @@ class L10nRu extends L10n {
 
   @override
   String get phoneIosNeedsSetup => 'Исполнитель не готов — проверьте локальный движок и настройки среды разработчика.';
+
+  @override
+  String get phoneDndStartPairingStep => 'Вернитесь сюда и нажмите «Начать сопряжение» — DSH пришлёт уведомление.';
+
+  @override
+  String get phoneDndGetPairingCodeStep =>
+      'В «Беспроводной отладке» нажмите «Подключить устройство с помощью кода подключения» и запомните 6-значный код.';
+
+  @override
+  String get phoneDndEnterPairingCodeStep =>
+      'Откройте шторку уведомлений, введите код в уведомлении DSH, а после сопряжения нажмите «Подключить».';
+
+  @override
+  String get phoneDndStartPairing => 'Начать сопряжение';
+
+  @override
+  String get phoneDndPairingNotificationSent => 'Уведомление отправлено — посмотрите код в «Беспроводной отладке»';
+
+  @override
+  String get phoneDndPairingHelp => 'Помощь с сопряжением / ввод вручную';
+
+  @override
+  String get phoneLocalOcrDetails =>
+      'По умолчанию включено. При отключении OCR не загружает и не инициализирует SDK и не запускает новое распознавание. Текущая обработка может завершиться.\n\nСкриншоты и распознанный текст могут отправляться выбранной вами модели. Отключение не удаляет SDK и не гарантирует очистку или остановку отправки ранее собранной статистики SDK.';
 
   @override
   String get phoneTaskResultReady => 'Задача выполнена · Посмотреть результат';
@@ -24628,11 +24715,6 @@ class L10nRu extends L10n {
   String get pluginsFeatured => 'Рекомендуемые';
 
   @override
-  String pluginsInstalledRemoteRestart(String name, String host) {
-    return 'Плагин «$name» установлен. Перезапустите DSH на $host, чтобы применить.';
-  }
-
-  @override
   String pluginsInstalledNamed(String name) {
     return 'Плагин «$name» установлен';
   }
@@ -25202,9 +25284,6 @@ class L10nRu extends L10n {
   String get pluginsAlerts => 'Оповещения';
 
   @override
-  String get pluginsRemoteAlertsRequirement => 'Для оповещений с удалённого хоста приложение должно работать в сети';
-
-  @override
   String get pluginsTurnComplete => 'Ход завершён';
 
   @override
@@ -25363,11 +25442,6 @@ class L10nRu extends L10n {
 
   @override
   String get pluginsEngineRestartToApply => 'Перезапустите движок, чтобы применить';
-
-  @override
-  String pluginsRemoteRestartToApply(String host) {
-    return 'Перезапустите DSH на $host, чтобы применить';
-  }
 
   @override
   String pluginsImportedCount(int count) {
@@ -25535,11 +25609,6 @@ class L10nRu extends L10n {
   }
 
   @override
-  String pluginsUninstalledRestartRemote(String title, String host) {
-    return 'Плагин «$title» удалён. Перезапустите DSH на $host для полного удаления.';
-  }
-
-  @override
   String get pluginsEnableFailed => 'Не удалось включить';
 
   @override
@@ -25549,22 +25618,7 @@ class L10nRu extends L10n {
   String get pluginsEnabledRestartLocal => 'Включено. Перезапустите движок, чтобы применить.';
 
   @override
-  String pluginsEnabledRestartRemote(String host) {
-    return 'Включено. Перезапустите DSH на $host, чтобы применить.';
-  }
-
-  @override
   String get pluginsDisabledRestartLocal => 'Отключено. Перезапустите движок, чтобы применить.';
-
-  @override
-  String pluginsDisabledRestartRemote(String host) {
-    return 'Отключено. Перезапустите DSH на $host, чтобы применить.';
-  }
-
-  @override
-  String pluginsRelayCommandInstruction(String host) {
-    return 'Через ретранслятор DSH Remote плагины можно только включать и выключать. Выполните в терминале на $host:';
-  }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
@@ -25573,14 +25627,6 @@ class L10nRu extends L10n {
   @override
   String get pluginsPermissionLocalTrusted =>
       'Работает с правами DSH вне песочницы рабочей области: может читать и изменять файлы, выполнять команды, получать доступ к API-ключам и разрешённому хранилищу телефона.\nУстанавливайте только доверенные плагины.';
-
-  @override
-  String get pluginsPermissionRemoteThirdParty =>
-      'Работает с правами DSH вне песочницы рабочей области: может читать и изменять файлы, выполнять команды и получать доступ к API-ключам.\nСторонний плагин — не проверен DSH.';
-
-  @override
-  String get pluginsPermissionRemoteTrusted =>
-      'Работает с правами DSH вне песочницы рабочей области: может читать и изменять файлы, выполнять команды и получать доступ к API-ключам.\nУстанавливайте только доверенные плагины.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -25659,9 +25705,6 @@ class L10nRu extends L10n {
 
   @override
   String get pluginsLoadNoRuntimeDetail => 'Хост не вернул подробности ошибки выполнения. Проверьте журналы движка.';
-
-  @override
-  String get pluginsLoadRemoteLogs => 'Проверьте журналы движка на этом хосте.';
 
   @override
   String get pluginsWorkshopSection => 'Работы из Мастерской';
@@ -26513,2302 +26556,6 @@ class L10nRu extends L10n {
   String get readListFailed => 'Не обновлено · прошлые данные';
 
   @override
-  String get remoteDshMode => 'Управление экземпляром';
-
-  @override
-  String get remoteManaged => 'Управляемый DSH';
-
-  @override
-  String get remoteAttachOnly => 'Готовый DSH';
-
-  @override
-  String get remoteAgentsOnly => 'Агенты';
-
-  @override
-  String get remoteManagedHelp =>
-      'Автоматически запускает или использует управляемый DSH. Живой экземпляр, который нельзя переиспользовать, не заменяется автоматически.';
-
-  @override
-  String get remoteAttachOnlyHelp =>
-      'Только перенаправляет трафик на заданный порт 127.0.0.1 на сервере — не запускает, не останавливает и не перезапускает DSH.';
-
-  @override
-  String get remoteAgentsOnlyConnected => 'Подключено по SSH (только Agent)';
-
-  @override
-  String get remoteDshPort => 'Удалённый порт DSH';
-
-  @override
-  String get remoteDshToken => 'Токен входа DSH';
-
-  @override
-  String get remoteDshTokenHelp =>
-      'Вставьте токен из ссылки запуска существующего экземпляра. Хранится безопасно только на этом телефоне.';
-
-  @override
-  String get remoteAttachWorkingDirectoryHelp =>
-      'Для существующих экземпляров домашняя папка не определяется автоматически. Укажите абсолютный путь или оставьте пустым для папки DSH по умолчанию.';
-
-  @override
-  String get remoteSshCompression => 'Сжатие SSH';
-
-  @override
-  String get remoteSshCompressionHelp =>
-      'Включено по умолчанию. Согласуется после авторизации; если сервер не поддерживает, автоматически отключается.';
-
-  @override
-  String get remoteRestartManaged => 'Перезапустить управляемый DSH';
-
-  @override
-  String get remoteRestartManagedWarning =>
-      'Удалённый DSH, отслеживаемый приложением, будет остановлен и перезапущен — это может прервать другие клиенты и активные чаты.\n\nУбедитесь, что им сейчас никто не пользуется. Обычная проверка подключения этого не делает.';
-
-  @override
-  String get remoteErrSharedInstance =>
-      'Управляемый DSH уже запущен на хосте, но его команда запуска отличается или отсутствует журнал запуска.\n\nЧтобы не мешать общему использованию, он не был перезапущен автоматически. Проверьте настройки, выберите «Только подключение» или нажмите «Перезапустить управляемый DSH» в «Изменить хост».';
-
-  @override
-  String get remoteErrAttachSettings => 'Укажите корректный удалённый порт DSH и токен запуска';
-
-  @override
-  String get remoteDshAttached => 'Подключено к существующему DSH';
-
-  @override
-  String get remoteConnectionSettings => 'Настройки подключения';
-
-  @override
-  String get remoteAutoConnectOnStartup => 'Подключаться к последнему хосту';
-
-  @override
-  String get remoteAutoConnectOnStartupHint => 'Если выключено, запуск начинается на этом телефоне';
-
-  @override
-  String get remoteStepConnect => 'Подключение к серверу';
-
-  @override
-  String get remoteStepVerifyHostKey => 'Проверка отпечатка хоста';
-
-  @override
-  String get remoteStepStartDsh => 'Запуск DSH';
-
-  @override
-  String get remoteStepTunnel => 'Создание туннеля';
-
-  @override
-  String get remoteConnecting => 'Подключение';
-
-  @override
-  String get remoteConnected => 'Подключено';
-
-  @override
-  String get remoteReconnecting => 'Переподключение';
-
-  @override
-  String remoteReconnectAttempt(int count) {
-    return 'Переподключение · Попытка $count';
-  }
-
-  @override
-  String get remoteErrInvalidServer => 'Неверный адрес сервера';
-
-  @override
-  String get remoteErrEmailPassword => 'Неверный email или пароль';
-
-  @override
-  String get remoteErrHostNotInAccount => 'Этот хост не найден в вашем аккаунте';
-
-  @override
-  String get remoteHostFallback => 'Этот хост';
-
-  @override
-  String get remoteErrHostOffline => 'Хост не в сети';
-
-  @override
-  String remoteErrHostRemoved(String name) {
-    return 'Хост $name больше не привязан к вашему аккаунту DSH Remote';
-  }
-
-  @override
-  String get remoteErrRelaySignInExpired => 'Сессия DSH Remote истекла';
-
-  @override
-  String get remoteErrIdentityKeyChanged => 'Ключ идентификации хоста изменился';
-
-  @override
-  String get remoteErrIdentityUnconfirmed => 'Отпечаток хоста ещё не подтверждён';
-
-  @override
-  String get remoteErrConnectionReplaced => 'Удалённое подключение было заменено';
-
-  @override
-  String get remoteErrHostRejected => 'Хост отклонил подключение';
-
-  @override
-  String get remoteErrHostNotOwned => 'Хост не принадлежит вашему аккаунту DSH Remote';
-
-  @override
-  String get remoteErrUpdateNeeded => 'Несовпадение версий. Обновите DSH Go и плагин Remote на хосте';
-
-  @override
-  String get remoteErrVersionIncompatible => 'Нужно обновить DSH или плагин Remote на хосте';
-
-  @override
-  String get remoteErrSignInTimeout => 'Время ожидания входа истекло';
-
-  @override
-  String get remoteSignInCancelled => 'Вход отменён';
-
-  @override
-  String get remoteErrBrowserSignInUnsupported => 'Сервер не поддерживает вход через браузер';
-
-  @override
-  String get remoteErrTooManyRequests => 'Слишком много запросов';
-
-  @override
-  String get remoteErrHostUnreachable => 'Не удалось связаться с удалённым хостом';
-
-  @override
-  String get remoteErrRemoteConnection => 'Ошибка удалённого подключения';
-
-  @override
-  String get remoteOnline => 'В сети';
-
-  @override
-  String get remoteOffline => 'Не в сети';
-
-  @override
-  String get remoteUnavailable => 'Недоступно';
-
-  @override
-  String get remoteErrHostNotFound => 'Хост не найден';
-
-  @override
-  String get remoteConnectionStopped => 'Удалённое подключение остановлено';
-
-  @override
-  String remoteBootstrapReusePort(int port) {
-    return 'Используется запущенный DSH (порт $port)';
-  }
-
-  @override
-  String get remoteBootstrapStarting => 'Запуск удалённого DSH…';
-
-  @override
-  String remoteErrCommandNotFound(String command) {
-    return 'Команда «$command» не найдена на хосте';
-  }
-
-  @override
-  String get remoteErrDshMissing =>
-      'На этом хосте не установлен dsh. Установите его или укажите полный путь в команде запуска.';
-
-  @override
-  String get remoteStartCommandExample => 'Пример команды запуска: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
-
-  @override
-  String get remoteErrDshStartTimeout => 'Превышено время запуска удалённого DSH';
-
-  @override
-  String get remoteErrDshExited => 'Удалённый DSH сразу завершился после запуска';
-
-  @override
-  String get remoteErrDshStart => 'Не удалось запустить удалённый DSH';
-
-  @override
-  String remoteExitCode(int code) {
-    return 'Код выхода $code';
-  }
-
-  @override
-  String get remoteErrNoShell => 'На хосте нет доступного sh. Для Windows нужен Git for Windows.';
-
-  @override
-  String get remoteErrFingerprintChanged => 'Отпечаток хоста изменился. Подключение разорвано.';
-
-  @override
-  String get remoteErrFingerprintUnconfirmed => 'Отпечаток хоста ещё не подтверждён';
-
-  @override
-  String get remoteHostTrustCancelled => 'Доверие к хосту отменено';
-
-  @override
-  String get remoteCheckingDsh => 'Проверка удалённого DSH…';
-
-  @override
-  String get remoteErrDshPort => 'Удалённый порт DSH недоступен';
-
-  @override
-  String get remoteDshReused => 'Используется уже запущенный на хосте DSH';
-
-  @override
-  String get remoteDshStarted => 'DSH запущен на хосте';
-
-  @override
-  String get remoteErrDshTokenRejected =>
-      'Удалённый DSH отклонил токен и не был перезапущен автоматически. Проверьте токен или перезапустите управляемый экземпляр в «Изменить хост».';
-
-  @override
-  String get remoteErrDshSignIn => 'Не удалось войти в удалённый DSH';
-
-  @override
-  String get remoteErrDshTunnel => 'Не удалось подключиться к DSH через туннель';
-
-  @override
-  String get remoteErrDshSignInExpired => 'Сессия удалённого DSH истекла';
-
-  @override
-  String get remoteErrDshStopped => 'Удалённый DSH остановлен';
-
-  @override
-  String get remoteErrSshDisconnected => 'SSH-соединение разорвано';
-
-  @override
-  String get remoteErrSshUnresponsive => 'SSH-соединение не отвечает';
-
-  @override
-  String remoteRetryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Повтор $count раз',
-      many: 'Повтор $count раз',
-      few: 'Повтор $count раза',
-      one: 'Повтор $count раз',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteErrSshNetworkChanged => 'SSH-соединение прервано после смены сети';
-
-  @override
-  String get remoteErrReadFingerprint => 'Не удалось прочитать отпечаток хоста';
-
-  @override
-  String get remoteErrNoFingerprint => 'Сервер не передал отпечаток хоста';
-
-  @override
-  String get remoteErrPasswordMissing => 'Введите пароль';
-
-  @override
-  String remoteErrAddressUnresponsive(String host, int port) {
-    return '$host:$port не отвечает';
-  }
-
-  @override
-  String get remoteErrPrivateKeyMissing => 'Введите приватный ключ';
-
-  @override
-  String get remoteErrKeyNeedsPassword => 'Для этого приватного ключа нужна парольная фраза';
-
-  @override
-  String get remoteErrKeyPassword => 'Неверная парольная фраза приватного ключа';
-
-  @override
-  String get remoteErrKeyUnreadable => 'Не удалось прочитать приватный ключ';
-
-  @override
-  String remotePrivateKeyFormats(String error) {
-    return 'Поддерживаются приватные ключи Ed25519, RSA и ECDSA в форматах OpenSSH и PEM.\n$error';
-  }
-
-  @override
-  String remoteErrAddressRejected(String address) {
-    return '$address отклонил подключение';
-  }
-
-  @override
-  String remoteErrSshHostNotFound(String host) {
-    return 'Хост $host не найден';
-  }
-
-  @override
-  String remoteErrSshAddressUnresponsive(String address) {
-    return '$address не отвечает';
-  }
-
-  @override
-  String get remoteErrUsernamePassword => 'Неверное имя пользователя или пароль';
-
-  @override
-  String get remoteErrPrivateKeyRejected => 'Сервер не принимает этот приватный ключ';
-
-  @override
-  String remoteAuthorizedKeysHelp(String username, String error) {
-    return 'Проверьте, что публичный ключ добавлен в ~/.ssh/authorized_keys пользователя $username.\n$error';
-  }
-
-  @override
-  String get remoteErrFingerprintUntrusted => 'Отпечаток хоста не входит в доверенные';
-
-  @override
-  String get remoteErrSshHandshakeTimeout => 'Время ожидания SSH-рукопожатия истекло';
-
-  @override
-  String get remoteErrSshInterrupted => 'SSH-соединение прервано';
-
-  @override
-  String get remoteErrSshConnection => 'Не удалось подключиться по SSH';
-
-  @override
-  String get remoteErrCommandTimeout => 'Время выполнения удалённой команды истекло';
-
-  @override
-  String get remoteHostedErrNetwork => 'Не удалось связаться с сервисом обмена. Проверьте сеть и попробуйте снова.';
-
-  @override
-  String get remoteHostedErrTooLarge => 'Чат слишком большой для создания ссылки';
-
-  @override
-  String get remoteHostedErrRateLimited => 'Слишком частые публикации. Попробуйте позже.';
-
-  @override
-  String get remoteHostedErrCreate => 'Не удалось создать ссылку';
-
-  @override
-  String get remoteHostedErrUnavailable => 'Сервис обмена временно недоступен. Попробуйте позже.';
-
-  @override
-  String get remoteHostedErrGone => 'Ссылка истекла или была удалена';
-
-  @override
-  String get remoteHostedErrForbidden => 'Нет прав для удаления этой ссылки';
-
-  @override
-  String get remoteHostedErrBroken => 'Ссылка неполная или повреждена';
-
-  @override
-  String get remoteChat => 'Чат';
-
-  @override
-  String get remoteHostedTtlWeek => '7 дней';
-
-  @override
-  String get remoteHostedTtlMonth => '30 дней';
-
-  @override
-  String get remoteHostedTtlForever => 'Навсегда';
-
-  @override
-  String get remoteForumSignIn => 'Войти на форум';
-
-  @override
-  String get remoteForumSignInBenefits => 'Создавайте темы, отвечайте и ставьте лайки';
-
-  @override
-  String get remoteForumFinishSignIn => 'Завершите вход в браузере';
-
-  @override
-  String get remoteReopenBrowser => 'Открыть браузер снова';
-
-  @override
-  String get remoteForumSettings => 'Настройки форума';
-
-  @override
-  String get remoteForumAccount => 'Аккаунт форума';
-
-  @override
-  String get remoteForumTopic => 'Тема';
-
-  @override
-  String get remoteForumLikesReceived => 'Лайков';
-
-  @override
-  String get remoteForumDaysVisited => 'Дней на форуме';
-
-  @override
-  String get remoteForumNotifications => 'Уведомления';
-
-  @override
-  String remoteForumUnreadCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count непрочитанных',
-      many: '$count непрочитанных',
-      few: '$count непрочитанных',
-      one: '$count непрочитанное',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumErrAddress => 'Неверный адрес';
-
-  @override
-  String get remoteForumAddress => 'Адрес форума';
-
-  @override
-  String remoteForumDefaultAddress(String host) {
-    return 'По умолчанию: $host';
-  }
-
-  @override
-  String get remoteRestoreDefault => 'Сбросить по умолчанию';
-
-  @override
-  String get remoteForumUploadingImage => 'Загрузка изображения…';
-
-  @override
-  String get remoteForumErrUploadImage => 'Не удалось загрузить изображение';
-
-  @override
-  String get remoteForumTitleRequired => 'Сначала укажите заголовок';
-
-  @override
-  String get remoteForumCategoryRequired => 'Выберите категорию';
-
-  @override
-  String get remoteForumBodyRequired => 'Напишите текст перед отправкой';
-
-  @override
-  String remoteForumReplyCaption(String username, String title) {
-    return 'Ответ @$username · $title';
-  }
-
-  @override
-  String get remoteForumNewTopic => 'Новая тема';
-
-  @override
-  String get remoteForumTitle => 'Заголовок';
-
-  @override
-  String get remoteForumComposerHint => 'Напишите что-нибудь (поддерживается Markdown)';
-
-  @override
-  String get remoteForumPublish => 'Опубликовать';
-
-  @override
-  String get remoteForumImage => 'Изображение';
-
-  @override
-  String get remoteForumAttachShareCode => 'Прикрепить код обмена';
-
-  @override
-  String get remoteForumPendingApproval => 'Отправлено. Станет видно после проверки.';
-
-  @override
-  String get remoteForumLatest => 'Новые';
-
-  @override
-  String get remoteForumTop => 'Популярные';
-
-  @override
-  String get remoteForumErrOpen => 'Не удалось открыть форум';
-
-  @override
-  String get remoteForumNoTopics => 'Тем пока нет';
-
-  @override
-  String get remoteForumPost => 'Создать';
-
-  @override
-  String get remoteForum => 'Форум';
-
-  @override
-  String remoteForumNotificationsUnread(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Уведомления, $count непрочитанных',
-      many: 'Уведомления, $count непрочитанных',
-      few: 'Уведомления, $count непрочитанных',
-      one: 'Уведомления, $count непрочитанное',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumSearch => 'Поиск';
-
-  @override
-  String get remoteForumSearchHint => 'Поиск тем и сообщений';
-
-  @override
-  String get remoteForumSignedIn => 'Вы вошли на форум';
-
-  @override
-  String get remoteForumSignInForNotifications => 'Войдите, чтобы видеть уведомления';
-
-  @override
-  String get remoteForumErrNotifications => 'Не удалось загрузить уведомления';
-
-  @override
-  String get remoteForumNoNotifications => 'Уведомлений пока нет';
-
-  @override
-  String get remoteForumMarkAllRead => 'Прочитать все';
-
-  @override
-  String get remoteForumSomeone => 'Кто-то';
-
-  @override
-  String remoteForumNotificationMention(String who) {
-    return '$who упомянул вас';
-  }
-
-  @override
-  String remoteForumNotificationGroupMention(String who) {
-    return '$who упомянул вашу группу';
-  }
-
-  @override
-  String remoteForumNotificationReply(String who) {
-    return '$who ответил вам';
-  }
-
-  @override
-  String remoteForumNotificationQuote(String who) {
-    return '$who процитировал вас';
-  }
-
-  @override
-  String remoteForumNotificationEdit(String who) {
-    return '$who отредактировал ваш пост';
-  }
-
-  @override
-  String remoteForumNotificationLikes(String who, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$who и другие ($count человек) оценили ваш пост',
-      many: '$who и другие ($count человек) оценили ваш пост',
-      few: '$who и другие ($count человека) оценили ваш пост',
-      one: '$who и другие ($count человек) оценили ваш пост',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNotificationLike(String who) {
-    return '$who оценил ваш пост';
-  }
-
-  @override
-  String remoteForumNotificationLikedPosts(String who, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$who оценил $count ваших постов',
-      many: '$who оценил $count ваших постов',
-      few: '$who оценил $count ваших поста',
-      one: '$who оценил $count ваш пост',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNotificationReaction(String who) {
-    return '$who отреагировал на ваш пост';
-  }
-
-  @override
-  String remoteForumNotificationMessage(String who) {
-    return '$who прислал личное сообщение';
-  }
-
-  @override
-  String remoteForumNotificationMessageInvite(String who) {
-    return '$who пригласил вас в личную переписку';
-  }
-
-  @override
-  String remoteForumNotificationTopicInvite(String who) {
-    return '$who пригласил вас в тему';
-  }
-
-  @override
-  String remoteForumNotificationNewReply(String who) {
-    return '$who оставил новый ответ';
-  }
-
-  @override
-  String remoteForumNotificationNewTopic(String who) {
-    return '$who создал новую тему';
-  }
-
-  @override
-  String remoteForumNotificationLink(String who) {
-    return '$who сослался на ваш пост';
-  }
-
-  @override
-  String remoteForumNotificationBadge(String badge) {
-    return 'Получен значок «$badge»';
-  }
-
-  @override
-  String remoteForumNotificationMoved(String who) {
-    return '$who переместил ваш пост';
-  }
-
-  @override
-  String get remoteForumBookmarkReminder => 'Напоминание о закладке';
-
-  @override
-  String get remoteForumTopicReminder => 'Напоминание о теме';
-
-  @override
-  String get remoteForumPostApproved => 'Ваш пост прошёл проверку';
-
-  @override
-  String get remoteForumAdminProblems => 'На форуме есть вопросы для решения';
-
-  @override
-  String get remoteForumNewNotification => 'Новое уведомление';
-
-  @override
-  String get remoteForumUnread => 'Непрочитано';
-
-  @override
-  String get remoteForumErrShareCode => 'Не удалось открыть код обмена';
-
-  @override
-  String get remoteForumPoll => 'Опрос';
-
-  @override
-  String get remoteForumVideo => 'Видео';
-
-  @override
-  String get remoteForumEmbed => 'Встроенный контент';
-
-  @override
-  String get remoteForumVoteOnWeb => 'Голосовать в веб-версии';
-
-  @override
-  String get remoteForumErrSearch => 'Ошибка поиска';
-
-  @override
-  String remoteForumNoSearchResults(String term) {
-    return 'По запросу «$term» ничего не найдено';
-  }
-
-  @override
-  String get remoteForumBookmarkRemoved => 'Удалено из закладок';
-
-  @override
-  String get remoteForumBookmarkAdded => 'Добавлено в закладки';
-
-  @override
-  String get remoteLinkCopied => 'Ссылка скопирована';
-
-  @override
-  String get remoteForumErrTopic => 'Не удалось открыть тему';
-
-  @override
-  String get remoteForumTopicClosed => 'Тема закрыта';
-
-  @override
-  String get remoteForumReplyHint => 'Написать ответ…';
-
-  @override
-  String get remoteForumSignInToReply => 'Войдите, чтобы ответить';
-
-  @override
-  String remoteForumReplyTo(String username) {
-    return 'Ответить @$username';
-  }
-
-  @override
-  String get remoteForumPostDeleted => 'Пост удалён';
-
-  @override
-  String get remoteForumPostHidden => 'Пост скрыт';
-
-  @override
-  String get remoteForumUnlike => 'Убрать лайк';
-
-  @override
-  String get remoteForumLike => 'Нравится';
-
-  @override
-  String get remoteForumRemoveBookmark => 'Убрать закладку';
-
-  @override
-  String get remoteForumBookmark => 'В закладки';
-
-  @override
-  String get remoteForumActionPinned => 'Закрепил тему';
-
-  @override
-  String get remoteForumActionUnpinned => 'Открепил тему';
-
-  @override
-  String get remoteForumActionClosed => 'Закрыл тему';
-
-  @override
-  String get remoteForumActionReopened => 'Снова открыл тему';
-
-  @override
-  String get remoteForumActionAutoClosed => 'Тема закрыта автоматически';
-
-  @override
-  String get remoteForumActionAutoOpened => 'Тема открыта автоматически';
-
-  @override
-  String get remoteForumActionArchived => 'Архивировал тему';
-
-  @override
-  String get remoteForumActionUnarchived => 'Разархивировал тему';
-
-  @override
-  String get remoteForumActionListed => 'Сделал тему публичной';
-
-  @override
-  String get remoteForumActionUnlisted => 'Скрыл тему из списка';
-
-  @override
-  String get remoteForumActionSplit => 'Разделил тему';
-
-  @override
-  String get remoteForumActionBanner => 'Сделал тему баннером';
-
-  @override
-  String get remoteForumActionRemoveBanner => 'Убрал баннер';
-
-  @override
-  String get remoteForumActionUpdated => 'Обновил тему';
-
-  @override
-  String get remoteLoading => 'Загрузка';
-
-  @override
-  String get remoteForumJustNow => 'Только что';
-
-  @override
-  String remoteForumMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count мин назад',
-      many: '$count мин назад',
-      few: '$count мин назад',
-      one: '$count мин назад',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ч назад',
-      many: '$count ч назад',
-      few: '$count ч назад',
-      one: '$count ч назад',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count дней назад',
-      many: '$count дней назад',
-      few: '$count дня назад',
-      one: '$count день назад',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ответов',
-      many: '$count ответов',
-      few: '$count ответа',
-      one: '$count ответ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNewReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count новых ответов',
-      many: '$count новых ответов',
-      few: '$count новых ответа',
-      one: '$count новый ответ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumNew => 'Нов.';
-
-  @override
-  String remoteForumErrorRetry(String error) {
-    return '$error · Повторить';
-  }
-
-  @override
-  String get remoteForumNoMore => 'Больше нет';
-
-  @override
-  String get remoteHostKeyTrustTitle => 'Доверять этому хосту?';
-
-  @override
-  String remoteHostKeyFirstConnection(String name, String address) {
-    return 'Первое подключение к «$name» ($address). Сверьте отпечаток, чтобы убедиться, что это ваш хост.';
-  }
-
-  @override
-  String get remoteHostKeyTrustConnect => 'Доверять и подключиться';
-
-  @override
-  String get remoteHostKeyChangedTitle => 'Отпечаток хоста изменился';
-
-  @override
-  String remoteRelayKeyChangedBody(String name) {
-    return 'Ключ идентификации «$name» изменился.\n\nПродолжайте только если вы переустанавливали плагин Remote на хосте — иначе возможна подмена хоста.';
-  }
-
-  @override
-  String remoteRelayKeyFirstBody(String name) {
-    return 'Первое подключение к «$name». Перед продолжением убедитесь, что отпечаток совпадает с плагином Remote на хосте.';
-  }
-
-  @override
-  String get remoteHostKeyChangeWarning => 'В дальнейшем при изменении отпечатка приложение отклонит подключение.';
-
-  @override
-  String get remoteHostKeyTrustAgain => 'Доверять снова';
-
-  @override
-  String get remoteHostKeyReading => 'Чтение отпечатка хоста…';
-
-  @override
-  String remoteHostSwitcherSemantics(String name, String status) {
-    return 'Текущий хост: $name, $status. Сменить хост';
-  }
-
-  @override
-  String get remoteSwitchHost => 'Сменить хост';
-
-  @override
-  String get remoteThisPhoneDsh => 'DSH на этом телефоне';
-
-  @override
-  String get remoteRemoteLabel => 'Удалённо';
-
-  @override
-  String remoteRemotePlatform(String platform) {
-    return 'Удалённо · $platform';
-  }
-
-  @override
-  String get remoteConnectComputer => 'Подключить компьютер или сервер';
-
-  @override
-  String get remoteManageHosts => 'Удалённые хосты';
-
-  @override
-  String get remoteConnectionMethods => 'Через SSH или DSH Remote';
-
-  @override
-  String get remoteRelayLoginRequired => 'Укажите адрес сервера, email и пароль';
-
-  @override
-  String get remoteErrSignIn => 'Не удалось войти';
-
-  @override
-  String get remoteSelfHostedServer => 'Свой сервер';
-
-  @override
-  String get remoteSelfHostedSignInHelp =>
-      'Введите адрес сервера, чтобы войти по email и паролю, или переключитесь на него для других способов входа.';
-
-  @override
-  String get remoteUseServer => 'Использовать этот сервер';
-
-  @override
-  String get remoteServerAddress => 'Адрес сервера';
-
-  @override
-  String get remoteEmail => 'Email';
-
-  @override
-  String get remotePassword => 'Пароль';
-
-  @override
-  String get remoteRestoreServer => 'Вернуть сервер по умолчанию dsh.r2049.cn';
-
-  @override
-  String get remoteConsole => 'Удалённая консоль';
-
-  @override
-  String get remoteHostsIntro => 'Продолжайте работать с DSH на компьютере или сервере прямо с телефона';
-
-  @override
-  String get remoteSshHosts => 'SSH-хосты';
-
-  @override
-  String get remoteSshRequirements =>
-      'Достаточно SSH на хосте — поддерживается режим «Только агенты» (без DSH) или полный DSH';
-
-  @override
-  String get remoteAddSshHost => 'Добавить SSH-хост';
-
-  @override
-  String get remoteSshDirect => 'Без сторонних серверов';
-
-  @override
-  String remoteActiveHost(String name) {
-    return 'Используется «$name»';
-  }
-
-  @override
-  String get remoteSwitchToPhone => 'Перейти на этот телефон';
-
-  @override
-  String get remoteSignInAgain => 'Войти снова';
-
-  @override
-  String get remoteHostSettings => 'Настройки хоста';
-
-  @override
-  String get remoteReconnect => 'Переподключиться';
-
-  @override
-  String get remoteReconnectingEllipsis => 'Переподключение…';
-
-  @override
-  String remoteReconnectReason(String reason) {
-    return 'Переподключение · $reason';
-  }
-
-  @override
-  String get remoteConnectedEncrypted => 'Подключено · Сквозное шифрование';
-
-  @override
-  String remoteConnectedVia(String path) {
-    return 'Подключено · $path · Сквозное шифрование';
-  }
-
-  @override
-  String get remotePathDirect => 'Напрямую';
-
-  @override
-  String get remotePathTurn => 'TURN';
-
-  @override
-  String get remotePathRelay => 'Relay';
-
-  @override
-  String remoteConnectedSsh(String address) {
-    return 'Подключено · SSH $address';
-  }
-
-  @override
-  String get remoteErrRefreshHosts => 'Не удалось обновить список хостов';
-
-  @override
-  String remoteHostOfflineHint(String name) {
-    return '«$name» не в сети. Запустите DSH на этом компьютере и попробуйте снова.';
-  }
-
-  @override
-  String get remoteRefreshHosts => 'Обновить список хостов';
-
-  @override
-  String get remoteSignOut => 'Выйти';
-
-  @override
-  String get remoteErrHostsRetry => 'Не удалось загрузить хосты · Нажмите для повтора';
-
-  @override
-  String get remoteNoHosts => 'Хостов пока нет';
-
-  @override
-  String get remoteRelaySetupHelp => 'Установите плагин Remote в DSH на хосте и войдите в аккаунт';
-
-  @override
-  String get remoteRelaySignOutTitle => 'Выйти из DSH Remote?';
-
-  @override
-  String get remoteRelaySignOutBody =>
-      'Этот телефон будет удалён из аккаунта. DSH и чаты на ваших хостах не пострадают, вы сможете войти снова в любой момент.';
-
-  @override
-  String get remoteRelaySignInTitle => 'Вход в DSH Remote';
-
-  @override
-  String get remoteRelaySignInHelp =>
-      'Синхронизация нескольких компьютеров между сетями через аккаунт DSH Remote (необязательно)';
-
-  @override
-  String get remoteBrowserSignIn => 'Войти в браузере';
-
-  @override
-  String remoteSignInWithProvider(String provider) {
-    return 'Войти через $provider';
-  }
-
-  @override
-  String get remoteComingSoon => 'Скоро';
-
-  @override
-  String get remoteSelfHostedEmailSignIn => 'Свой сервер · Вход по email';
-
-  @override
-  String get remoteBrowserSignInPending => 'Завершите вход в браузере…';
-
-  @override
-  String get remoteCopySignInLink => 'Копировать ссылку для входа';
-
-  @override
-  String get remoteSshAddressRequired => 'Введите адрес хоста (IP или домен)';
-
-  @override
-  String get remoteSshUsernameRequired => 'Введите имя пользователя';
-
-  @override
-  String get remoteSshPasswordRequired => 'Введите пароль SSH или выберите приватный ключ';
-
-  @override
-  String get remoteSshKeyRequired => 'Вставьте приватный ключ целиком (начиная с -----BEGIN)';
-
-  @override
-  String get remoteHostKeyResetTitle => 'Сбросить отпечаток хоста?';
-
-  @override
-  String get remoteHostKeyResetBody =>
-      'Используйте только после переустановки или замены хоста. При следующем подключении потребуется снова сверить отпечаток.';
-
-  @override
-  String get remoteReset => 'Сбросить';
-
-  @override
-  String remoteDeleteHostTitle(String name) {
-    return 'Удалить «$name»?';
-  }
-
-  @override
-  String get remoteDeleteHostBody =>
-      'Настройки хоста, сохранённый пароль и приватный ключ будут удалены с телефона. DSH и чаты на хосте не пострадают.';
-
-  @override
-  String remoteErrReadKey(String error) {
-    return 'Не удалось прочитать: $error';
-  }
-
-  @override
-  String get remoteErrPublicKeyFile =>
-      'Это не приватный ключ. Выберите файл без расширения .pub (например, id_ed25519).';
-
-  @override
-  String get remotePrivateKeyImported => 'Приватный ключ импортирован. Исходный файл можно удалить.';
-
-  @override
-  String get remoteEditHost => 'Изменить хост';
-
-  @override
-  String get remoteSshHostIntro => 'Подключение к DSH на компьютере или сервере';
-
-  @override
-  String get remoteHostBasicInfo => 'Основное';
-
-  @override
-  String get remoteHostNameHint => 'Например: рабочий ПК, домашний Mac';
-
-  @override
-  String get remoteHost => 'Хост';
-
-  @override
-  String get remoteHostAddressHint => '192.168.1.20 или example.com';
-
-  @override
-  String get remoteUsername => 'Имя пользователя';
-
-  @override
-  String get remotePort => 'Порт';
-
-  @override
-  String get remoteAuthentication => 'Способ входа';
-
-  @override
-  String get remotePasswordStorageHelp => 'Хранится только на этом телефоне и шифруется через Android Keystore';
-
-  @override
-  String get remoteKeyStorageHelp =>
-      'Хранится только на этом телефоне и шифруется через Android Keystore. Поддерживаются Ed25519, RSA и ECDSA.';
-
-  @override
-  String get remotePasswordStorageHelpIos => 'Хранится только на этом телефоне и шифруется в системной связке ключей';
-
-  @override
-  String get remoteKeyStorageHelpIos =>
-      'Хранится только на этом телефоне и шифруется в системной связке ключей. Поддерживаются Ed25519, RSA и ECDSA.';
-
-  @override
-  String get remotePrivateKey => 'Приватный ключ';
-
-  @override
-  String get remotePrivateKeySavedKeep => 'Закрытый ключ сохранён (оставьте пустым, чтобы сохранить)';
-
-  @override
-  String get remotePasswordSavedKeep => 'Пароль сохранён (оставьте пустым, чтобы сохранить)';
-
-  @override
-  String get remotePassphraseSavedKeep => 'Парольная фраза сохранена (оставьте пустой, чтобы сохранить)';
-
-  @override
-  String get remoteAttachTokenSavedKeep => 'Токен входа сохранён (оставьте пустым, чтобы сохранить)';
-
-  @override
-  String get remoteShow => 'Показать';
-
-  @override
-  String get remoteImportKeyFile => 'Импорт из файла';
-
-  @override
-  String get remotePrivateKeyPassword => 'Парольная фраза ключа (необязательно)';
-
-  @override
-  String get remoteStartCommand => 'Команда запуска';
-
-  @override
-  String get remoteStartCommandHelp => 'Если установлено через nvm, можно указать полный путь';
-
-  @override
-  String get remoteWorkingDirectory => 'Рабочая папка (необязательно)';
-
-  @override
-  String get remoteWorkingDirectoryHelp => 'Папка по умолчанию для новых чатов. Поддерживается ~/.';
-
-  @override
-  String get remoteHostFingerprint => 'Отпечаток хоста';
-
-  @override
-  String get remoteHostKeyNotConfirmed => 'Ещё не подтверждён';
-
-  @override
-  String get remoteHostKeyFirstCheck => 'При первом подключении вам будет предложено сверить отпечаток';
-
-  @override
-  String get remoteDeleteHost => 'Удалить этот хост';
-
-  @override
-  String get remoteTesting => 'Проверка';
-
-  @override
-  String get remoteTestConnection => 'Проверить';
-
-  @override
-  String get remoteHostedUpdateRequired => 'Обновите приложение, чтобы открыть ссылку';
-
-  @override
-  String get remoteHostedCannotOpen => 'Не удаётся открыть эту ссылку';
-
-  @override
-  String get remoteOpening => 'Открытие…';
-
-  @override
-  String get remoteHostedNeverExpires => 'Бессрочно';
-
-  @override
-  String get remoteHostedExpired => 'Истекла';
-
-  @override
-  String get remoteHostedExpiresToday => 'Истекает сегодня';
-
-  @override
-  String get remoteHostedExpiresTomorrow => 'Истекает завтра';
-
-  @override
-  String remoteHostedExpiresOn(String date) {
-    return 'До $date';
-  }
-
-  @override
-  String get remoteHostedDeleteTitle => 'Удалить эту ссылку?';
-
-  @override
-  String remoteHostedDeleteBody(String title) {
-    return 'Ссылка на «$title» перестанет работать немедленно';
-  }
-
-  @override
-  String get remoteHostedLinkDeleted => 'Ссылка удалена';
-
-  @override
-  String get remoteUndo => 'Отменить';
-
-  @override
-  String get remoteHostedMyLinks => 'Мои ссылки обмена';
-
-  @override
-  String get remoteHostedNoLinks => 'Ссылок пока нет';
-
-  @override
-  String get remoteHostedErrDeleteNetwork => 'Не удалось удалить. Проверьте сеть и попробуйте снова.';
-
-  @override
-  String get remoteHostedErrDelete => 'Не удалось удалить. Попробуйте позже.';
-
-  @override
-  String get remoteDirectoryPickerTitle => 'Выбор папки';
-
-  @override
-  String get remoteDirectoryChoose => 'Выбрать';
-
-  @override
-  String get remoteDirectoryDefault => 'Рабочая папка по умолчанию';
-
-  @override
-  String get remoteDirectoryHome => 'Домашняя папка';
-
-  @override
-  String get remoteDirectoryPhoneStorage => 'Память телефона';
-
-  @override
-  String get remoteDirectoryDownloads => 'Загрузки';
-
-  @override
-  String get remoteDirectoryDownloadsPath => 'Память телефона/Download';
-
-  @override
-  String get remoteDirectoryDocuments => 'Документы';
-
-  @override
-  String get remoteDirectoryDocumentsPath => 'Память телефона/Documents';
-
-  @override
-  String get remoteDirectoryLocations => 'Места';
-
-  @override
-  String get remoteDirectoryRecent => 'Недавние';
-
-  @override
-  String get remoteDirectoryEnterPath => 'Ввести путь';
-
-  @override
-  String get remoteDirectoryGo => 'Перейти';
-
-  @override
-  String get remoteDirectoryAbsolutePath => 'Укажите полный путь, например /root/workspace или C:/Users/me';
-
-  @override
-  String get remoteDirectoryNewFolder => 'Новая папка';
-
-  @override
-  String remoteDirectoryParentCaption(String name) {
-    return 'В «$name»';
-  }
-
-  @override
-  String get remoteDirectoryFolderName => 'Имя папки';
-
-  @override
-  String get remoteDirectoryRoot => 'Корень';
-
-  @override
-  String get remoteDirectoryErrCreate => 'Не удалось создать папку';
-
-  @override
-  String get remoteDirectoryNoSubfolders => 'Здесь нет подпапок';
-
-  @override
-  String get remoteDirectoryHideHidden => 'Скрыть скрытые папки';
-
-  @override
-  String remoteDirectoryShowHidden(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Показать $count скрытых папок',
-      many: 'Показать $count скрытых папок',
-      few: 'Показать $count скрытые папки',
-      one: 'Показать $count скрытую папку',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteDirectoryTruncated => 'Слишком много папок — показана только первая часть.';
-
-  @override
-  String get remoteWorkspaceAdd => 'Добавить рабочую область';
-
-  @override
-  String remoteWorkspaceAdded(String name) {
-    return 'Добавлено: «$name»';
-  }
-
-  @override
-  String get remoteWorkspaceErrAdd => 'Не удалось добавить рабочую область';
-
-  @override
-  String get remoteWorkspaceNoChats => 'Нет чатов';
-
-  @override
-  String remoteWorkspaceChatCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count чатов',
-      many: '$count чатов',
-      few: '$count чата',
-      one: '$count чат',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteWorkspaceErrRename => 'Не удалось переименовать';
-
-  @override
-  String remoteWorkspaceRemoved(String name) {
-    return 'Удалено: «$name»';
-  }
-
-  @override
-  String get remoteWorkspaceErrRemove => 'Не удалось удалить рабочую область';
-
-  @override
-  String get remoteWorkspaceRename => 'Переименовать рабочую область';
-
-  @override
-  String get remoteWorkspaceName => 'Название рабочей области';
-
-  @override
-  String get remoteWorkspaceNameRequired => 'Введите название';
-
-  @override
-  String remoteWorkspaceRemoveTitle(String name) {
-    return 'Удалить «$name»?';
-  }
-
-  @override
-  String get remoteWorkspaceRemoveBody => 'Папка и чаты останутся на месте';
-
-  @override
-  String get remoteWorkspaceRemove => 'Удалить';
-
-  @override
-  String get remoteWorkspace => 'Рабочая область';
-
-  @override
-  String get remoteWorkspaceNewChatHere => 'Новый чат здесь';
-
-  @override
-  String get remoteWorkspaceUnpin => 'Открепить';
-
-  @override
-  String get remoteWorkspaceGroup => 'Группа';
-
-  @override
-  String get remoteWorkspaceUngrouped => 'Без группы';
-
-  @override
-  String get remoteWorkspaceRemoveAction => 'Удалить рабочую область';
-
-  @override
-  String get remoteWorkspaceNewGroup => 'Новая группа';
-
-  @override
-  String get remoteWorkspaceGroupName => 'Название группы';
-
-  @override
-  String remoteDirectoryPhonePath(String path) {
-    return 'Память телефона/$path';
-  }
-
-  @override
-  String get remoteDirectoryInvalidName => 'Имя не может содержать «/»';
-
-  @override
-  String get remoteWorkspaceErrNameConflict => 'Рабочая область с таким названием уже существует';
-
-  @override
-  String get remoteWorkspaceErrInvalidPath => 'Эту папку нельзя использовать как рабочую область';
-
-  @override
-  String get remoteWorkspaceErrNotFound => 'Эта рабочая область больше не существует';
-
-  @override
-  String get remoteDirectoryErrUnreadable => 'Не удалось открыть эту папку';
-
-  @override
-  String get remoteDirectoryErrExists => 'Папка с таким именем уже существует';
-
-  @override
-  String get remoteDirectoryErrUnavailable => 'Этот хост не может просматривать папки здесь';
-
-  @override
-  String get remoteDirectorySystemPicker => 'Выбрать в системном окне';
-
-  @override
-  String get remoteWorkspaceErrUnsupported => 'Этот хост не поддерживает это действие';
-
-  @override
-  String get remoteWorkspaceAllChats => 'Все чаты';
-
-  @override
-  String remoteWorkspaceSwitcherSemantics(String name) {
-    return 'Рабочая область: $name. Сменить рабочую область';
-  }
-
-  @override
-  String get remoteWorkspaceManage => 'Управление рабочими областями';
-
-  @override
-  String get remoteWorkspaceErrLoad => 'Не удалось загрузить рабочие области';
-
-  @override
-  String get remoteWorkspaceEmpty => 'Рабочих областей пока нет';
-
-  @override
-  String get remoteWorkspaceEmptyHint => 'Добавьте папки, которыми пользуетесь чаще всего';
-
-  @override
-  String remoteWorkspaceCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count рабочих областей',
-      many: '$count рабочих областей',
-      few: '$count рабочие области',
-      one: '$count рабочая область',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteDirectoryConfirmFolder(String action, String name) {
-    return '$action «$name»';
-  }
-
-  @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return 'Если хост переустановили или заменили, сбросьте его отпечаток в настройках хоста.\nСохранён: $saved\nПолучен: $received ($type)';
-  }
-
-  @override
-  String remoteForumCompactReplies(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$label ответов',
-      many: '$label ответов',
-      few: '$label ответа',
-      one: '$label ответ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumCompactViews(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$label просмотров',
-      many: '$label просмотров',
-      few: '$label просмотра',
-      one: '$label просмотр',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumYearDate(int year, String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'янв.',
-      '2': 'февр.',
-      '3': 'мар.',
-      '4': 'апр.',
-      '5': 'мая',
-      '6': 'июн.',
-      '7': 'июл.',
-      '8': 'авг.',
-      '9': 'сент.',
-      '10': 'окт.',
-      '11': 'нояб.',
-      '12': 'дек.',
-      'other': '$month',
-    });
-    return '$day $_temp0 $year';
-  }
-
-  @override
-  String remoteHostedMonthDate(String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'янв.',
-      '2': 'февр.',
-      '3': 'мар.',
-      '4': 'апр.',
-      '5': 'мая',
-      '6': 'июн.',
-      '7': 'июл.',
-      '8': 'авг.',
-      '9': 'сент.',
-      '10': 'окт.',
-      '11': 'нояб.',
-      '12': 'дек.',
-      'other': '$month',
-    });
-    return '$day $_temp0';
-  }
-
-  @override
-  String remoteHostedYearDate(int year, String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'янв.',
-      '2': 'февр.',
-      '3': 'мар.',
-      '4': 'апр.',
-      '5': 'мая',
-      '6': 'июн.',
-      '7': 'июл.',
-      '8': 'авг.',
-      '9': 'сент.',
-      '10': 'окт.',
-      '11': 'нояб.',
-      '12': 'дек.',
-      'other': '$month',
-    });
-    return '$day $_temp0 $year';
-  }
-
-  @override
-  String remoteForumTenThousands(String value) {
-    return '$value × 10 000';
-  }
-
-  @override
-  String get remoteForumSemanticsSeparator => ', ';
-
-  @override
-  String remoteHostKeyVerifyCommand(String command) {
-    return 'Выполните $command на хосте, чтобы сверить этот отпечаток. Если отпечаток изменится, DSH заблокирует подключение.';
-  }
-
-  @override
-  String remoteSshInstallCommand(String command) {
-    return 'DSH ещё не установлен? Выполните на хосте $command';
-  }
-
-  @override
-  String remoteRelayProvider(String project) {
-    return 'Сервис предоставлен $project';
-  }
-
-  @override
-  String remoteRelayProviderServer(String project, String server) {
-    return 'Сервис предоставлен $project · Текущий сервер: $server';
-  }
-
-  @override
-  String remoteQuotedHostName(String name) {
-    return '«$name»';
-  }
-
-  @override
-  String remoteErrorDetail(String message, String detail) {
-    return '$message ($detail)';
-  }
-
-  @override
-  String get remotePathLan => 'Локальная сеть (LAN)';
-
-  @override
-  String get remotePathP2p => 'P2P';
-
-  @override
-  String get remoteNetworkDetails => 'Сетевые сведения';
-
-  @override
-  String get remoteNetworkAutomatic =>
-      'Автоматически пробует LAN → P2P → TURN → Relay со сквозным шифрованием на всём пути.';
-
-  @override
-  String get remoteNetworkCurrentPath => 'Текущий маршрут';
-
-  @override
-  String get remoteNetworkConnectDuration => 'Время подключения';
-
-  @override
-  String get remoteNetworkRoundTripTime => 'Задержка туда-обратно (RTT)';
-
-  @override
-  String get remoteNetworkUnmeasured => 'Не измерено';
-
-  @override
-  String get remoteNetworkUnknownPath => 'Не подтверждено';
-
-  @override
-  String remoteNetworkMilliseconds(int value) {
-    return '$value мс';
-  }
-
-  @override
-  String get remoteNetworkMeasure => 'Обновить сеть / измерить задержку';
-
-  @override
-  String get remoteNetworkMeasuring => 'Измерение…';
-
-  @override
-  String get remoteNetworkMeasureFailed => 'Не удалось измерить задержку. Попробуйте позже.';
-
-  @override
-  String get remoteNetworkDisconnected => 'Отключено. Переподключитесь для замера задержки.';
-
-  @override
-  String get remoteNetworkFallback => 'Причина переключения';
-
-  @override
-  String get remoteNetworkFallbackUnknown => 'Прямое подключение не удалось; выбран доступный маршрут.';
-
-  @override
-  String get remoteNetworkFallbackWebrtcUnavailable => 'WebRTC недоступен на этом устройстве; используется Relay.';
-
-  @override
-  String get remoteNetworkFallbackDirectFailed => 'Сбой прямого соединения LAN / P2P; используется запасной маршрут.';
-
-  @override
-  String get remoteNetworkFallbackDirectTimeout => 'Превышено время ожидания LAN / P2P; используется запасной маршрут.';
-
-  @override
-  String get remoteNetworkFallbackDirectRecentlyFailed =>
-      'Недавняя попытка прямого подключения не удалась; временно используется ретрансляция.';
-
-  @override
-  String get remoteNetworkFallbackTurnUnavailable => 'Сервис TURN недоступен; используется Relay.';
-
-  @override
-  String get remoteNetworkFallbackTurnFailed => 'Не удалось подключиться через TURN; используется Relay.';
-
-  @override
-  String get remoteNetworkFallbackTurnTimeout => 'Превышено время ожидания TURN; используется Relay.';
-
-  @override
-  String get remoteNetworkFallbackPathUnverified => 'Тип маршрута WebRTC ещё не подтверждён.';
-
-  @override
-  String get remoteNetworkSnapshotHint =>
-      'Показаны последний замеренный маршрут и задержка. Обновите для повторной проверки.';
-
-  @override
-  String get remoteNetworkObservedAt => 'Последняя проверка';
-
-  @override
-  String get remoteHostedLoadFailed => 'Не удалось загрузить сохранённые ссылки. Попробуйте снова.';
-
-  @override
-  String get remoteHostedSaveFailed => 'Изменения ссылок не сохранились. Попробуйте снова.';
-
-  @override
-  String get remoteHostedDeleteSaveFailed => 'Удаление не сохранилось — ссылка всё ещё активна. Попробуйте снова.';
-
-  @override
-  String get remoteHostedUndoUnsaved =>
-      'Удаление пока отменено, но отмена не сохранилась и может продолжиться после перезапуска. Повторите сохранение в «Моих ссылках обмена».';
-
-  @override
-  String get remoteHostedUndoFailed =>
-      'Не удалось восстановить доступ — удаление уже могло начаться. Проверьте «Мои ссылки обмена».';
-
-  @override
-  String get remoteHostedCreatedUnsaved =>
-      'Ссылка создана и готова к отправке, но не сохранилась на устройстве. Скопируйте её и повторите сохранение в «Моих ссылках обмена».';
-
-  @override
-  String get remoteHostedStopFailed => 'Не удалось закрыть доступ — ссылка всё ещё активна. Попробуйте снова.';
-
-  @override
-  String get remoteNetworkLocalIpVersion => 'Версия ICE IP телефона';
-
-  @override
-  String get remoteNetworkRemoteIpVersion => 'Версия ICE IP хоста';
-
-  @override
-  String get remoteNetworkIceProtocol => 'Протокол ICE';
-
-  @override
-  String get remoteCompactHistory => 'Сжатая история';
-
-  @override
-  String get remoteErrHistoryModeChanged =>
-      'Этот хост больше не поддерживает сжатую историю. Переключите хост туда и обратно или перезапустите приложение.';
-
-  @override
-  String get remoteCompactHistoryHint =>
-      'Сокращает детали инструментов в старых сообщениях, не затрагивая живые ответы и подтверждения.\n\nВступает в силу после смены хоста или перезапуска; старые хосты по-прежнему отправляют полную историю.';
-
-  @override
-  String get searchKwRemoteCompactHistory => 'сжатая история компактная трафик инструменты удалённый compact slim lite';
-
-  @override
-  String get devicesTitle => 'Авторизованные устройства';
-
-  @override
-  String get devicesHint =>
-      'Телефоны, компьютеры и браузеры, входившие на этот хост. Незнакомые устройства можно отключить.';
-
-  @override
-  String get devicesEntryHint => 'Посмотреть устройства, подключённые к этому хосту';
-
-  @override
-  String get devicesLoadFailed => 'Не удалось загрузить список устройств';
-
-  @override
-  String get devicesUnavailable => 'Этот хост не предоставляет список устройств';
-
-  @override
-  String get devicesThisDevice => 'Это устройство';
-
-  @override
-  String get devicesOnline => 'В сети';
-
-  @override
-  String devicesLastSignIn(String when) {
-    return 'Вход: $when';
-  }
-
-  @override
-  String get devicesInsecure => 'Без шифрования';
-
-  @override
-  String get devicesKindPhone => 'Телефон';
-
-  @override
-  String get devicesKindDesktop => 'Приложение для ПК';
-
-  @override
-  String get devicesKindBrowser => 'Браузер';
-
-  @override
-  String get devicesKindOther => 'Другое устройство';
-
-  @override
-  String get devicesSignOut => 'Выйти';
-
-  @override
-  String devicesSignOutTitle(String name) {
-    return 'Отключить «$name»?';
-  }
-
-  @override
-  String get devicesSignOutBody => 'Для повторного подключения к этому хосту устройству придётся снова войти.';
-
-  @override
-  String devicesSignedOut(String name) {
-    return 'Устройство «$name» отключено';
-  }
-
-  @override
-  String devicesSignOutUnconfirmed(String name) {
-    return 'Не удалось подтвердить полный выход «$name». Часть сессий уже могла быть отозвана — проверьте чуть позже.';
-  }
-
-  @override
-  String get devicesSignOutNotFound => 'Это устройство не найдено — возможно, оно уже вышло.';
-
-  @override
-  String get devicesSignOutInProgress => 'Выполняется выход. Проверьте через мгновение.';
-
-  @override
-  String get devicesSignOutUnsupported => 'Вход этого устройства нельзя отозвать удалённо';
-
-  @override
-  String get devicesSignOutFailed => 'Не удалось выполнить выход. Попробуйте снова.';
-
-  @override
-  String get dsImportTitle => 'Импорт чатов из DeepSeek';
-
-  @override
-  String dsImportHint(int max) {
-    return 'История чатов DeepSeek импортируется в эту рабочую область — по сессии на чат, до $max за раз.';
-  }
-
-  @override
-  String get dsImportUnavailable => 'Этот хост не поддерживает импорт чатов DeepSeek';
-
-  @override
-  String get dsImportFromAccount => 'Из аккаунта DeepSeek на хосте';
-
-  @override
-  String get dsImportFromAccountHint =>
-      'Хост запросит экспорт у DeepSeek, затем скачает и импортирует его — это может занять несколько минут';
-
-  @override
-  String get dsImportFromArchive => 'Выбрать ZIP-архив экспорта';
-
-  @override
-  String get dsImportFromArchiveHint => 'Файл из пункта «Экспортировать все чаты» в настройках DeepSeek';
-
-  @override
-  String get dsImportStarting => 'Запуск…';
-
-  @override
-  String get dsImportExporting => 'DeepSeek готовит экспорт…';
-
-  @override
-  String dsImportDownloading(String received, String total) {
-    return 'Загрузка экспорта $received / $total МБ';
-  }
-
-  @override
-  String dsImportProgress(int done, int total) {
-    return 'Импорт $done / $total';
-  }
-
-  @override
-  String get dsImportKeepsWritten => 'При отмене или обрыве связи уже импортированные чаты сохранятся';
-
-  @override
-  String dsImportDone(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Импортировано $count чатов',
-      many: 'Импортировано $count чатов',
-      few: 'Импортированы $count чата',
-      one: 'Импортирован $count чат',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dsImportSkipped(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Не удалось импортировать $count чатов',
-      many: 'Не удалось импортировать $count чатов',
-      few: 'Не удалось импортировать $count чата',
-      one: 'Не удалось импортировать $count чат',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dsImportOmitted(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Превышен лимит за один раз: ещё $count чатов не импортировано',
-      many: 'Превышен лимит за один раз: ещё $count чатов не импортировано',
-      few: 'Превышен лимит за один раз: ещё $count чата не импортированы',
-      one: 'Превышен лимит за один раз: ещё $count чат не импортирован',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dsImportOpen => 'Открыть первый';
-
-  @override
-  String get dsImportCancelled => 'Отменено. Уже импортированные чаты сохранены.';
-
-  @override
-  String get dsImportInterrupted =>
-      'Соединение прервалось. Уже импортированные чаты сохранены — импорт можно запустить снова.';
-
-  @override
-  String get dsImportFailed => 'Ошибка импорта. Попробуйте снова.';
-
-  @override
-  String get dsImportBusy => 'На хосте уже идёт другой импорт. Попробуйте позже.';
-
-  @override
-  String get dsImportSignedOut => 'На хосте не выполнен вход в DeepSeek, либо в аккаунте нет чатов';
-
-  @override
-  String get dsImportExportTimeout => 'Экспорт из DeepSeek занял слишком много времени. Попробуйте позже.';
-
-  @override
-  String get dsImportExportFailed => 'Не удалось получить экспорт из DeepSeek. Попробуйте позже.';
-
-  @override
-  String get dsImportTooLarge => 'Файл превышает допустимый лимит хоста';
-
-  @override
-  String get dsImportNotExport => 'Это не ZIP-архив экспорта DeepSeek, либо файл повреждён';
-
-  @override
-  String get dsImportEmpty => 'В экспорте нет чатов';
-
-  @override
-  String get dsImportNoWorkspace => 'Эта рабочая область больше не существует';
-
-  @override
-  String get dsImportPhaseExport => 'Экспорт';
-
-  @override
-  String get dsImportPhaseDownload => 'Загрузка';
-
-  @override
-  String get dsImportPhaseWrite => 'Запись';
-
-  @override
-  String get dsImportWriting => 'Запись сессий';
-
-  @override
-  String get devicesSignOutShort => 'Выйти';
-
-  @override
-  String get execHostTitle => 'Выполняется на';
-
-  @override
-  String get execHostLocal => 'Этот хост';
-
-  @override
-  String get execHostLocalHint => 'Команды и файлы остаются на машине, где запущен DSH';
-
-  @override
-  String get execHostHint =>
-      'Где выполняются команды и работа с файлами этой сессии. Другие компьютеры подключаются по SSH: выберите компьютер, затем папку.';
-
-  @override
-  String get execHostPickFolder => 'Выбрать папку';
-
-  @override
-  String get execHostFailed => 'Не удалось переключить. Попробуйте снова';
-
-  @override
-  String get execHostListFailed => 'Не удалось прочитать папки на этом компьютере';
-
-  @override
-  String get execHostNoFolders => 'Здесь нет подпапок';
-
-  @override
-  String get execHostTruncated => 'Слишком много папок — показана только часть';
-
-  @override
-  String execHostRunHere(String folder) {
-    return 'Выполнять в «$folder»';
-  }
-
-  @override
-  String get execHostRunHereEmpty => 'Выполнять здесь';
-
-  @override
-  String get execHostLocalPhone => 'Этот телефон';
-
-  @override
-  String get execHostLocalPhoneHint => 'Команды и файлы остаются на этом телефоне';
-
-  @override
-  String get execHostEmptyTitle => 'Пока нет компьютеров для выполнения';
-
-  @override
-  String get execHostEmptyRemote => 'Добавьте Host в ~/.ssh/config на компьютере с DSH, и он появится здесь.';
-
-  @override
-  String get execHostEmptyLocal =>
-      'Здесь появятся компьютеры, добавленные в «Удалённых хостах». После выбора команды выполняются там, а чат остаётся на телефоне.';
-
-  @override
-  String get execHostAdd => 'Добавить компьютер';
-
-  @override
-  String execHostConnecting(String host) {
-    return 'Подключение к $host…';
-  }
-
-  @override
-  String get execHostPreparing =>
-      'При первом подключении на компьютере готовится среда выполнения — это может занять полминуты';
-
-  @override
-  String get execHostHome => 'Домашняя папка';
-
-  @override
-  String get execHostEnterPath => 'Ввести путь';
-
-  @override
-  String get execHostPathHint => 'Полный путь';
-
-  @override
-  String execHostHiddenCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ещё $count скрытых папок',
-      many: 'Ещё $count скрытых папок',
-      few: 'Ещё $count скрытые папки',
-      one: 'Ещё $count скрытая папка',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get execHostShowHidden => 'Показать';
-
-  @override
-  String get execHostErrNoFolder => 'На этом компьютере нет такой папки';
-
-  @override
-  String get execHostErrUnknownHost => 'Этого компьютера больше нет в списке';
-
-  @override
-  String get execHostErrRefused => 'Сейчас нельзя сменить место выполнения для этой сессии';
-
-  @override
-  String get execHostErrHostKey => 'Отпечаток хоста не совпадает с сохранённым, подключение не выполнено';
-
-  @override
-  String get execHostErrAuth => 'Вход отклонён. Проверьте имя пользователя и ключ';
-
-  @override
-  String get execHostErrNoHost => 'Не удалось найти этот компьютер. Проверьте адрес';
-
-  @override
-  String get execHostErrConnRefused => 'Компьютер отклонил подключение. Убедитесь, что SSH включён';
-
-  @override
-  String get execHostErrNetwork => 'Нет связи с этим компьютером. Проверьте сеть';
-
-  @override
-  String get execHostErrPrepare => 'Не удалось подготовить среду выполнения на этом компьютере';
-
-  @override
-  String get execHostErrUnavailable => 'Не удаётся связаться с этим компьютером';
-
-  @override
-  String get remoteSshConnectionMode => 'Режим подключения';
-
-  @override
-  String get remoteSshModeAgentHostHelp =>
-      'Без установки DSH — нужен только Node 22+ на хосте; автоматически управляет агентами и может войти в Улей';
-
-  @override
-  String get remoteSshAgentHostFooter =>
-      'Достаточно Node 22+ на хосте — лёгкий хост агентов развернётся при первом подключении.';
-
-  @override
-  String get remoteSshJoinHive => 'Автоматически входить в Улей';
-
-  @override
-  String get remoteSshJoinHiveHelp => 'Позволяет вызывать агентов этого хоста прямо в Улье без переключения хоста';
-
-  @override
-  String get remoteRemoveHost => 'Удалить хост';
-
-  @override
-  String remoteRemoveHostTitle(String name) {
-    return 'Удалить «$name»?';
-  }
-
-  @override
-  String get remoteRemoveHostBody =>
-      'Это отзовёт авторизацию между этим устройством и хостом, не затрагивая другие устройства аккаунта. Позже можно снова выполнить сопряжение или вход.';
-
-  @override
-  String remoteHostRemoved(String name) {
-    return 'Хост «$name» удалён';
-  }
-
-  @override
-  String get remoteErrRemoveHostUnsupported =>
-      'Этот сервер пока не поддерживает прямое удаление хостов. Управляйте ими в веб-консоли.';
-
-  @override
-  String get remotePairEntry => 'Сопрячь компьютер по QR';
-
-  @override
-  String get remotePairTitle => 'Сопряжение с компьютером';
-
-  @override
-  String get remotePairSubtitle => 'Без аккаунта Remote; пароль и токены DeepSeek не передаются.';
-
-  @override
-  String get remotePairNeedsDeepSeek => 'Сначала войдите в DeepSeek';
-
-  @override
-  String get remotePairNeedsDeepSeekBody =>
-      'Сначала войдите в аккаунт DeepSeek в DSH Go.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.';
-
-  @override
-  String get remotePairScanHint => 'Наведите камеру на QR-код сопряжения в плагине Remote на компьютере';
-
-  @override
-  String get remotePairPasteLink => 'Вставить ссылку сопряжения';
-
-  @override
-  String get remotePairPasteEmpty => 'В буфере обмена нет ссылки сопряжения';
-
-  @override
-  String get remotePairScannerFailed => 'Сканер QR недоступен. Вставьте ссылку сопряжения вручную.';
-
-  @override
-  String get remotePairFromImage => 'Из галереи';
-
-  @override
-  String get remotePairImageNoCode => 'На этом изображении не найден QR-код';
-
-  @override
-  String get remotePairCameraDenied =>
-      'Нет доступа к камере. Включите его в системных настройках или выберите «Из галереи» / «Вставить ссылку сопряжения».';
-
-  @override
-  String get remotePairCameraFailed =>
-      'Не удалось открыть камеру. Попробуйте «Из галереи» или «Вставить ссылку сопряжения».';
-
-  @override
-  String get remotePairSystemScan => 'Сканировать';
-
-  @override
-  String get remotePairSystemScanHint => 'Системный сканер; также можно выбрать скриншот из галереи';
-
-  @override
-  String get remotePairReading => 'Чтение кода сопряжения…';
-
-  @override
-  String get remotePairConfirmTitle => 'Подключиться к этому компьютеру?';
-
-  @override
-  String get remotePairComputer => 'Компьютер';
-
-  @override
-  String get remotePairServer => 'Сервер';
-
-  @override
-  String get remotePairFingerprint => 'Отпечаток компьютера';
-
-  @override
-  String get remotePairFingerprintHint => 'Сверьте с отпечатком в плагине Remote на компьютере перед продолжением.';
-
-  @override
-  String get remotePairConfirm => 'Да, сопрячь этот компьютер';
-
-  @override
-  String get remotePairNotThis => 'Не этот, сканировать снова';
-
-  @override
-  String get remotePairClaiming => 'Получение кода подтверждения…';
-
-  @override
-  String get remotePairCodeTitle => 'Введите этот 8-значный код на компьютере';
-
-  @override
-  String remotePairCodeSemantics(String digits) {
-    return 'Код подтверждения $digits';
-  }
-
-  @override
-  String get remotePairCodeHint =>
-      'Введите его в плагине Remote на компьютере и нажмите «Подтвердить привязку». На телефоне больше ничего делать не нужно.';
-
-  @override
-  String get remotePairOneAttempt =>
-      'Только одна попытка: при ошибке код сгорит и понадобится новый QR-код на компьютере.';
-
-  @override
-  String remotePairWaiting(String countdown) {
-    return 'Ожидание компьютера · осталось $countdown';
-  }
-
-  @override
-  String get remotePairApproved => 'Компьютер подтвердил, завершаем привязку…';
-
-  @override
-  String get remotePairCodeExpired => 'Код истёк. Создайте новый QR-код сопряжения на компьютере.';
-
-  @override
-  String remotePairConnecting(String name) {
-    return 'Сопряжено. Подключение к $name…';
-  }
-
-  @override
-  String get remotePairFailedTitle => 'Не удалось сопрячь';
-
-  @override
-  String remotePairOtherServerBody(String server) {
-    return 'Этот QR-код с сервера $server, который отличается от текущего сервера Remote.\n\nПереключиться и продолжить? Оба входа сохранятся.';
-  }
-
-  @override
-  String get remotePairSwitchServer => 'Сменить сервер и продолжить';
-
-  @override
-  String get remotePairScanAgain => 'Сканировать снова';
-
-  @override
-  String get remotePairErrInvalidCode => 'Это не QR-код сопряжения DSH Go';
-
-  @override
-  String get remotePairErrOtherServer => 'Этот QR-код от другого сервера Remote';
-
-  @override
-  String get remotePairErrUnsupported => 'Этот сервер Remote пока не поддерживает сопряжение по QR';
-
-  @override
-  String get remotePairErrExpired => 'QR-код истёк или уже использован. Создайте новый на компьютере.';
-
-  @override
-  String get remotePairErrCodeRejected =>
-      'Введён неверный код — сопряжение аннулировано. Создайте новый QR-код на компьютере.';
-
-  @override
-  String get remotePairErrCancelled => 'Сопряжение отменено';
-
-  @override
-  String get remotePairErrAccountConflict =>
-      'На телефоне выполнен вход в другой аккаунт Remote, отличный от компьютера.\n\nТекущий вход сохранён; чтобы перепривязать, сначала выйдите из аккаунта Remote.';
-
-  @override
-  String get remotePairErrIdentity =>
-      'Несовпадение устройства — сопряжение остановлено. Создайте новый QR-код на компьютере.';
-
-  @override
-  String get remotePairErrHostLimit => 'Достигнут лимит компьютеров для этого аккаунта';
-
-  @override
-  String get remotePairErrNetwork => 'Нет связи с сервером Remote. Проверьте сеть и попробуйте снова.';
-
-  @override
-  String get remotePairErrFailed => 'Сопряжение не завершено. Отсканируйте код снова.';
-
-  @override
-  String remotePairSwitchFailedTitle(String name) {
-    return 'Сопряжено с $name';
-  }
-
-  @override
-  String get remotePairSwitchFailedBody =>
-      'Но не удалось сразу переключиться. Попробуйте ещё раз или выберите компьютер в «Удалённых хостах».';
-
-  @override
-  String get remotePairDone => 'Готово';
-
-  @override
-  String get remotePairErrPinSave =>
-      'Сопряжено, но не удалось сохранить отпечаток компьютера. Создайте новый QR-код и отсканируйте снова.';
-
-  @override
-  String get stateWorkspaceFilesHint => 'Файлы, загруженные в текущую рабочую область:';
-
-  @override
-  String get stateRemoteUploadNameInvalid =>
-      'Хост отклонил имя файла. Уберите спецсимволы или сократите его и попробуйте снова.';
-
-  @override
-  String get stateRemoteUploadWorkspaceUnavailable => 'У этого чата нет рабочей папки с правами на запись';
-
-  @override
-  String get stateRemoteUploadWorkspaceChanged => 'Рабочая папка изменилась. Проверьте её перед повторной загрузкой.';
-
-  @override
-  String get stateRemoteUploadLimit => 'Хост отклонил загрузку. Проверьте размер файла или попробуйте позже.';
-
-  @override
-  String get stateRemoteUploadUnsupported =>
-      'Этот хост не поддерживает загрузку файлов. Обновите плагин Remote на хосте и переподключитесь.';
-
-  @override
-  String get stateRemoteUploadTooLarge => 'Файл превышает лимит размера протокола удалённой загрузки';
-
-  @override
   String get riskDontShowAgain => 'Больше не показывать';
 
   @override
@@ -28906,10 +26653,6 @@ class L10nRu extends L10n {
 
   @override
   String get askAiQuestionPlugins => 'Что умеют плагины и на что обращать внимание при установке сторонних плагинов?';
-
-  @override
-  String get askAiQuestionRemote =>
-      'Как подключить свой компьютер или сервер и чем это отличается от работы на этом телефоне?';
 
   @override
   String get rootTerminalTitle => 'Root-терминал';
@@ -29213,9 +26956,6 @@ class L10nRu extends L10n {
   String get searchKwAccount => 'аккаунт,баланс,пополнение,вход,выход,API-ключ,расход,DeepSeek';
 
   @override
-  String get searchKwRemote => 'удалённо,SSH,компьютер,сервер,DSH Remote,подключение';
-
-  @override
   String get searchKwPermission =>
       'разрешения,подтверждение,не спрашивать,только чтение,полный доступ,автозапуск команд';
 
@@ -29404,12 +27144,6 @@ class L10nRu extends L10n {
   String get searchKwPairComputer => 'компьютер,ПК,сканировать,привязать,QR,LAN';
 
   @override
-  String get searchKwAddSshHost => 'SSH,добавить хост,подключить компьютер';
-
-  @override
-  String get searchKwRemoteAutoConnect => 'автоподключение,при запуске';
-
-  @override
   String get searchKwPermissionCurrent => 'разрешить для этого чата,текущие разрешения';
 
   @override
@@ -29532,9 +27266,6 @@ class L10nRu extends L10n {
       'Использует сопряжение беспроводной отладки этого телефона и подключается только при нажатии «Установить» — включать «Управление телефоном» или AI Shell не нужно. Коды сопряжения и порты не сохраняются и не пишутся в логи.';
 
   @override
-  String get selfUpdatePairing => 'Открыть руководство по сопряжению Android Shell';
-
-  @override
   String get selfUpdateAdbPaired => 'Локальный ADB сопряжён';
 
   @override
@@ -29583,117 +27314,6 @@ class L10nRu extends L10n {
   @override
   String get selfUpdateEndWaitingNote =>
       'Нажимайте только после завершения работы системного установщика. Это сбросит статус ожидания, но не отменит установку и не запустит повтор; для новой установки потребуется подтверждение.';
-
-  @override
-  String get backupRecordFailed =>
-      'Не удалось сохранить запись о восстановлении локально. Запишите ID чата выше и проверьте целевой хост — не импортируйте повторно.';
-
-  @override
-  String get backupSearchKeywords =>
-      'резервная копия,бэкап,восстановление,перенос,копировать чаты,синхронизация,backup,restore';
-
-  @override
-  String get backupTitle => 'Резервные копии чатов';
-
-  @override
-  String get backupHint =>
-      'Сохраняйте чаты на этот телефон и восстанавливайте их в рабочую область любого хоста. При восстановлении создаётся новый чат без вложений, исходников и связей между чатами.';
-
-  @override
-  String get backupCancelled => 'Отменено. Ранее сохранённые резервные копии по-прежнему доступны.';
-
-  @override
-  String get backupUnknown =>
-      'Результат восстановления неизвестен (автоповтор отключён). Переподключитесь к целевому хосту или проверьте там напрямую.';
-
-  @override
-  String backupPartial(String id) {
-    return 'На целевом хосте создан чат (ID: $id), но его история может быть неполной. Проверьте его перед повторным импортом.';
-  }
-
-  @override
-  String backupFailed(String code) {
-    return 'Ошибка ($code). Проверьте соединение или память и попробуйте снова.';
-  }
-
-  @override
-  String backupSaved(int count) {
-    return 'Сохранено резервных копий: $count.';
-  }
-
-  @override
-  String backupSavedCloseFailed(int count) {
-    return 'Сохранено резервных копий: $count. Сессия экспорта на исходном хосте не закрылась вовремя и освободится после отключения или простоя.';
-  }
-
-  @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return 'Восстановить «$title» в «$workspace»? Будет создан новый чат без перезаписи существующей истории.';
-  }
-
-  @override
-  String backupRestored(String id) {
-    return 'Восстановлено. Новый чат: $id';
-  }
-
-  @override
-  String backupRestoredDetached(String id) {
-    return 'История восстановлена, но не привязана к рабочей области (ID: $id). Найдите её на целевом хосте — не импортируйте повторно.';
-  }
-
-  @override
-  String get backupOriginalDevice =>
-      'Переподключитесь с исходным идентификатором устройства Remote, чтобы проверить результат.';
-
-  @override
-  String get backupStorageFailed =>
-      'Не удаётся прочитать резервные копии. Проверьте хранилище приложения и системные ключи — существующие копии в сохранности.';
-
-  @override
-  String get backupConnectHost => 'Подключите привязанный хост Remote для резервного копирования или восстановления.';
-
-  @override
-  String get backupNoWorkspace =>
-      'Загрузка рабочих областей хоста… Создайте рабочую область на хосте, если их ещё нет.';
-
-  @override
-  String get backupWorkspace => 'Вся рабочая область';
-
-  @override
-  String get backupToPhone => 'Сохранить на телефон';
-
-  @override
-  String get backupExportUnsupported => 'Этот хост пока не поддерживает экспорт. Обновите на нём плагин Remote.';
-
-  @override
-  String get backupImportUnsupported => 'Этот хост пока не поддерживает восстановление. Обновите на нём плагин Remote.';
-
-  @override
-  String get backupPending => 'Восстановления на проверку';
-
-  @override
-  String get backupCheck => 'Проверить';
-
-  @override
-  String get backupAcknowledge => 'Проверено на целевом хосте';
-
-  @override
-  String get backupAcknowledgeConfirm =>
-      'Уже проверили на целевом хосте? Очистка этой записи позволит импортировать снова вручную, что может создать дубликат чата.';
-
-  @override
-  String get backupOnPhone => 'Копии на этом телефоне';
-
-  @override
-  String get backupEmpty =>
-      'Резервных копий пока нет. Они хранятся только на этом телефоне и удаляются вместе с приложением.';
-
-  @override
-  String get backupRestore => 'Восстановить в текущую рабочую область';
-
-  @override
-  String get backupDeleteConfirm =>
-      'Удалить эту локальную резервную копию и записи о восстановлении? Чат на хосте останется в сохранности.';
 
   @override
   String get shellDeletePermanently => 'Удалить навсегда';
@@ -31610,11 +29230,6 @@ class L10nRu extends L10n {
   String get porchStampVisitor => 'ГОСТЬ';
 
   @override
-  String porchStampSerial(String serial) {
-    return '№ $serial';
-  }
-
-  @override
   String get porchEditName => 'Её имя';
 
   @override
@@ -31689,9 +29304,6 @@ class L10nRu extends L10n {
 
   @override
   String get porchPostcardTranscriptHide => 'Скрыть беседу';
-
-  @override
-  String get porchPostcardIsland => 'Заглянуть на остров';
 
   @override
   String get porchPostcardKeep => 'Сохранить в альбом';
@@ -32282,10 +29894,6 @@ class L10nRu extends L10n {
 
   @override
   String get speechCallEndMicrophone => 'Микрофон занят или недоступен';
-
-  @override
-  String get speechCallEndNoRecognizerSignedIn =>
-      'Не удалось распознать речь в звонке: при этом подключении аккаунт не может оплачивать голос DeepSeek (устаревший DSH или соединение через DSH Remote).\n\nДобавьте API-ключ DeepSeek в настройках или скачайте голосовую модель в «Настройки › Голос».';
 
   @override
   String get speechCallEndNoRecognizer =>
@@ -33128,9 +30736,6 @@ class L10nRu extends L10n {
   String get stateGoalStateChanged => 'Статус цели изменился';
 
   @override
-  String get stateSshHost => 'SSH-хост';
-
-  @override
   String get stateHostBrowserFailed => 'Не удалось открыть браузер. Скопируйте ссылку для входа и откройте её вручную.';
 
   @override
@@ -33270,9 +30875,6 @@ class L10nRu extends L10n {
 
   @override
   String get statePluginOperationIncomplete => 'Операция не завершена';
-
-  @override
-  String get statePluginRemoteForbidden => 'Этот хост запрещает удалённую установку';
 
   @override
   String get statePluginRelayToggleOnly => 'Через ретранслятор можно только включать и выключать плагины';
@@ -33737,11 +31339,6 @@ class L10nRu extends L10n {
   }
 
   @override
-  String stateHostRemoteLabel(String name) {
-    return '$name · Удалённый';
-  }
-
-  @override
   String stateMarketHttpError(int status) {
     return 'Не удаётся открыть каталог плагинов (HTTP $status)';
   }
@@ -33869,6 +31466,9 @@ class L10nRu extends L10n {
   String get statePasteFailed => 'Не удалось прочитать буфер обмена. Повторите попытку или введите вручную.';
 
   @override
+  String get stateWorkspaceFilesHint => 'Файлы, загруженные в текущую рабочую область:';
+
+  @override
   String get systemActionsTitle => 'Системные действия';
 
   @override
@@ -33895,12 +31495,6 @@ class L10nRu extends L10n {
 
   @override
   String get systemActionsToggleFailed => 'Не удалось сохранить. Повторите попытку';
-
-  @override
-  String get systemActionsRemoteTitle => 'Вы подключены к удалённому хосту';
-
-  @override
-  String get systemActionsRemoteHint => 'Системные действия работают только в чатах локального движка';
 
   @override
   String get systemActionsOnScreenTitle => 'Работает только когда DSH Go на экране';
@@ -38496,6 +36090,9 @@ class L10nRu extends L10n {
   String get updateDesktopOpenInstaller => 'Открыть установщик вручную';
 
   @override
+  String get selfUpdatePairing => 'Открыть руководство по сопряжению Android Shell';
+
+  @override
   String get usageStatsTitle => 'Отправлять анонимную статистику';
 
   @override
@@ -41442,27 +39039,6 @@ class L10nRu extends L10n {
   String get voiceModeEngineHint => 'Распознавание речи через голосовую модель движка';
 
   @override
-  String get voiceRemoteHint =>
-      'Записи отправляются на текущий удалённый хост для распознавания его моделью или облачным сервисом';
-
-  @override
-  String get voiceRemoteNotReady =>
-      'Распознавание речи на удалённом хосте не готово. Проверьте настройки голоса или выберите другой способ.';
-
-  @override
-  String get voiceRemoteUnavailable => 'Этот хост не поддерживает распознавание речи или оно не включено';
-
-  @override
-  String get voiceRemoteFooter =>
-      'Загрузка модели или смена сервиса по умолчанию на хосте не меняет способ распознавания выше.';
-
-  @override
-  String get voiceRemoteCloud => 'Облачный сервис';
-
-  @override
-  String get voiceRemoteUse => 'По умолчанию';
-
-  @override
   String get voiceFallbackStarted => 'Переключено на голосовую модель. Пожалуйста, скажите ещё раз.';
 
   @override
@@ -41869,9 +39445,6 @@ class L10nRu extends L10n {
   @override
   String get searchKwWallpaper =>
       'фон,обои,фон чата,свои обои,размытие,картинка,анимация,gif,живые обои,видеообои,mp4,звук обоев';
-
-  @override
-  String get webRelayUnavailable => 'Настройки распознавания речи недоступны через DSH Remote.';
 
   @override
   String get webPageClosed => 'Страница закрыта';
@@ -43043,6 +40616,370 @@ class L10nRu extends L10n {
 
   @override
   String get workshopPublishLetGoUnsupported => 'В этой версии сбросить запись отсюда нельзя.';
+
+  @override
+  String get directoryPickerTitle => 'Выбор папки';
+
+  @override
+  String get directoryChoose => 'Выбрать';
+
+  @override
+  String get directoryDefault => 'Рабочая папка по умолчанию';
+
+  @override
+  String get directoryHome => 'Домашняя папка';
+
+  @override
+  String get directoryPhoneStorage => 'Память телефона';
+
+  @override
+  String get directoryDownloads => 'Загрузки';
+
+  @override
+  String get directoryDownloadsPath => 'Память телефона/Download';
+
+  @override
+  String get directoryDocuments => 'Документы';
+
+  @override
+  String get directoryDocumentsPath => 'Память телефона/Documents';
+
+  @override
+  String get directoryLocations => 'Места';
+
+  @override
+  String get directoryRecent => 'Недавние';
+
+  @override
+  String get directoryEnterPath => 'Ввести путь';
+
+  @override
+  String get directoryGo => 'Перейти';
+
+  @override
+  String get directoryAbsolutePath => 'Укажите полный путь, например /root/workspace или C:/Users/me';
+
+  @override
+  String get directoryNewFolder => 'Новая папка';
+
+  @override
+  String directoryParentCaption(String name) {
+    return 'В «$name»';
+  }
+
+  @override
+  String get directoryFolderName => 'Имя папки';
+
+  @override
+  String get directoryRoot => 'Корень';
+
+  @override
+  String get directoryErrCreate => 'Не удалось создать папку';
+
+  @override
+  String get directoryNoSubfolders => 'Здесь нет подпапок';
+
+  @override
+  String get directoryHideHidden => 'Скрыть скрытые папки';
+
+  @override
+  String directoryShowHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показать $count скрытых папок',
+      many: 'Показать $count скрытых папок',
+      few: 'Показать $count скрытые папки',
+      one: 'Показать $count скрытую папку',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get directoryTruncated => 'Слишком много папок — показана только первая часть.';
+
+  @override
+  String get workspaceAdd => 'Добавить рабочую область';
+
+  @override
+  String workspaceAdded(String name) {
+    return 'Добавлено: «$name»';
+  }
+
+  @override
+  String get workspaceErrAdd => 'Не удалось добавить рабочую область';
+
+  @override
+  String get workspaceNoChats => 'Нет чатов';
+
+  @override
+  String workspaceChatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count чатов',
+      many: '$count чатов',
+      few: '$count чата',
+      one: '$count чат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceErrRename => 'Не удалось переименовать';
+
+  @override
+  String workspaceRemoved(String name) {
+    return 'Удалено: «$name»';
+  }
+
+  @override
+  String get workspaceErrRemove => 'Не удалось удалить рабочую область';
+
+  @override
+  String get workspaceRename => 'Переименовать рабочую область';
+
+  @override
+  String get workspaceName => 'Название рабочей области';
+
+  @override
+  String get workspaceNameRequired => 'Введите название';
+
+  @override
+  String workspaceRemoveTitle(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String get workspaceRemoveBody => 'Папка и чаты останутся на месте';
+
+  @override
+  String get workspaceRemove => 'Удалить';
+
+  @override
+  String get workspace => 'Рабочая область';
+
+  @override
+  String get workspaceNewChatHere => 'Новый чат здесь';
+
+  @override
+  String get workspaceUnpin => 'Открепить';
+
+  @override
+  String get workspaceGroup => 'Группа';
+
+  @override
+  String get workspaceUngrouped => 'Без группы';
+
+  @override
+  String get workspaceRemoveAction => 'Удалить рабочую область';
+
+  @override
+  String get workspaceNewGroup => 'Новая группа';
+
+  @override
+  String get workspaceGroupName => 'Название группы';
+
+  @override
+  String directoryPhonePath(String path) {
+    return 'Память телефона/$path';
+  }
+
+  @override
+  String get directoryInvalidName => 'Имя не может содержать «/»';
+
+  @override
+  String get workspaceErrNameConflict => 'Рабочая область с таким названием уже существует';
+
+  @override
+  String get workspaceErrInvalidPath => 'Эту папку нельзя использовать как рабочую область';
+
+  @override
+  String get workspaceErrNotFound => 'Эта рабочая область больше не существует';
+
+  @override
+  String get directoryErrUnreadable => 'Не удалось открыть эту папку';
+
+  @override
+  String get directoryErrExists => 'Папка с таким именем уже существует';
+
+  @override
+  String get directoryErrUnavailable => 'Этот хост не может просматривать папки здесь';
+
+  @override
+  String get directorySystemPicker => 'Выбрать в системном окне';
+
+  @override
+  String get workspaceErrUnsupported => 'Этот хост не поддерживает это действие';
+
+  @override
+  String get workspaceAllChats => 'Все чаты';
+
+  @override
+  String workspaceSwitcherSemantics(String name) {
+    return 'Рабочая область: $name. Сменить рабочую область';
+  }
+
+  @override
+  String get workspaceManage => 'Управление рабочими областями';
+
+  @override
+  String get workspaceErrLoad => 'Не удалось загрузить рабочие области';
+
+  @override
+  String get workspaceEmpty => 'Рабочих областей пока нет';
+
+  @override
+  String get workspaceEmptyHint => 'Добавьте папки, которыми пользуетесь чаще всего';
+
+  @override
+  String workspaceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count рабочих областей',
+      many: '$count рабочих областей',
+      few: '$count рабочие области',
+      one: '$count рабочая область',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String directoryConfirmFolder(String action, String name) {
+    return '$action «$name»';
+  }
+
+  @override
+  String get dsImportTitle => 'Импорт чатов из DeepSeek';
+
+  @override
+  String dsImportHint(int max) {
+    return 'История чатов DeepSeek импортируется в эту рабочую область — по сессии на чат, до $max за раз.';
+  }
+
+  @override
+  String get dsImportUnavailable => 'Этот хост не поддерживает импорт чатов DeepSeek';
+
+  @override
+  String get dsImportFromAccount => 'Из аккаунта DeepSeek на хосте';
+
+  @override
+  String get dsImportFromAccountHint =>
+      'Хост запросит экспорт у DeepSeek, затем скачает и импортирует его — это может занять несколько минут';
+
+  @override
+  String get dsImportFromArchive => 'Выбрать ZIP-архив экспорта';
+
+  @override
+  String get dsImportFromArchiveHint => 'Файл из пункта «Экспортировать все чаты» в настройках DeepSeek';
+
+  @override
+  String get dsImportStarting => 'Запуск…';
+
+  @override
+  String get dsImportExporting => 'DeepSeek готовит экспорт…';
+
+  @override
+  String dsImportDownloading(String received, String total) {
+    return 'Загрузка экспорта $received / $total МБ';
+  }
+
+  @override
+  String dsImportProgress(int done, int total) {
+    return 'Импорт $done / $total';
+  }
+
+  @override
+  String get dsImportKeepsWritten => 'При отмене или обрыве связи уже импортированные чаты сохранятся';
+
+  @override
+  String dsImportDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Импортировано $count чатов',
+      many: 'Импортировано $count чатов',
+      few: 'Импортированы $count чата',
+      one: 'Импортирован $count чат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dsImportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Не удалось импортировать $count чатов',
+      many: 'Не удалось импортировать $count чатов',
+      few: 'Не удалось импортировать $count чата',
+      one: 'Не удалось импортировать $count чат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dsImportOmitted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Превышен лимит за один раз: ещё $count чатов не импортировано',
+      many: 'Превышен лимит за один раз: ещё $count чатов не импортировано',
+      few: 'Превышен лимит за один раз: ещё $count чата не импортированы',
+      one: 'Превышен лимит за один раз: ещё $count чат не импортирован',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dsImportOpen => 'Открыть первый';
+
+  @override
+  String get dsImportCancelled => 'Отменено. Уже импортированные чаты сохранены.';
+
+  @override
+  String get dsImportInterrupted =>
+      'Соединение прервалось. Уже импортированные чаты сохранены — импорт можно запустить снова.';
+
+  @override
+  String get dsImportFailed => 'Ошибка импорта. Попробуйте снова.';
+
+  @override
+  String get dsImportBusy => 'На хосте уже идёт другой импорт. Попробуйте позже.';
+
+  @override
+  String get dsImportSignedOut => 'На хосте не выполнен вход в DeepSeek, либо в аккаунте нет чатов';
+
+  @override
+  String get dsImportExportTimeout => 'Экспорт из DeepSeek занял слишком много времени. Попробуйте позже.';
+
+  @override
+  String get dsImportExportFailed => 'Не удалось получить экспорт из DeepSeek. Попробуйте позже.';
+
+  @override
+  String get dsImportTooLarge => 'Файл превышает допустимый лимит хоста';
+
+  @override
+  String get dsImportNotExport => 'Это не ZIP-архив экспорта DeepSeek, либо файл повреждён';
+
+  @override
+  String get dsImportEmpty => 'В экспорте нет чатов';
+
+  @override
+  String get dsImportNoWorkspace => 'Эта рабочая область больше не существует';
+
+  @override
+  String get dsImportPhaseExport => 'Экспорт';
+
+  @override
+  String get dsImportPhaseDownload => 'Загрузка';
+
+  @override
+  String get dsImportPhaseWrite => 'Запись';
+
+  @override
+  String get dsImportWriting => 'Запись сессий';
 
   @override
   String get workspaceRecoveryTitle => 'Восстановление индекса рабочей области';

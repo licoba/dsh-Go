@@ -19,7 +19,6 @@ import 'package:dsh_app/ui/onboarding/onboarding_scaffold.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
 import 'package:dsh_app/ui/onboarding/setup_progress.dart';
 import 'package:dsh_app/ui/onboarding/slim_step.dart';
-import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/shell/root_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -394,70 +393,6 @@ void main() {
     });
   });
 
-  group('a failed unpack', () {
-    testWidgets('the capsule turns red; its sheet retries through the one entry', (tester) async {
-      final rig = await pumpGate(tester);
-      await chooseThisPhone(tester);
-      rig.runtime.fail();
-      await frames(tester, 3);
-      expect(_capsuleText('安装未完成'), findsOneWidget);
-      // Still on 外观: nothing interrupted.
-      expect(find.byType(AppearanceStepPage), findsOneWidget);
-
-      await tester.tap(find.byKey(_capsule));
-      await frames(tester, 6);
-      final sheet = find.byKey(const ValueKey('setup-status-sheet'));
-      expect(sheet, findsOneWidget);
-      expect(find.descendant(of: sheet, matching: find.text('安装未完成')), findsOneWidget);
-      expect(find.widgetWithText(OutlinedButton, '改用远程主机'), findsOneWidget);
-      expect(find.widgetWithText(TextButton, '查看日志'), findsOneWidget);
-      // Only a drag handle closes it: no ×.
-      expect(find.byTooltip('关闭'), findsNothing);
-
-      await tester.tap(find.widgetWithText(FilledButton, '重试'));
-      await tester.pump();
-      expect(rig.runtime.calls, ['install', 'install']);
-      // A second tap while that one is on its way is the same request.
-      await tester.tap(find.widgetWithText(FilledButton, '重试'));
-      await tester.pump();
-      expect(rig.runtime.calls, ['install', 'install']);
-    });
-
-    testWidgets('改用远程主机 from the sheet: host list, a host, home; first run over', (tester) async {
-      final rig = await pumpGate(tester);
-      await chooseThisPhone(tester);
-      rig.runtime.fail();
-      await frames(tester, 3);
-      await tester.tap(find.byKey(_capsule));
-      await frames(tester, 6);
-      await tester.tap(find.widgetWithText(OutlinedButton, '改用远程主机'));
-      await frames(tester);
-      expect(find.byType(RemoteScreen), findsOneWidget);
-
-      final host = find.text('电脑').last;
-      await tester.scrollUntilVisible(host, 200, scrollable: find.byType(Scrollable).first);
-      await tester.tap(host);
-      await frames(tester);
-      expect(find.text('home'), findsOneWidget);
-      expect(rig.prefs.localDeclined, isTrue);
-      expect(rig.prefs.setupStep, isNull);
-    });
-
-    testWidgets('on the waiting page: retry, logs and the remote host', (tester) async {
-      final rig = await pumpGate(
-        tester,
-        runtime: unpackingState(0.7),
-        prefs: _seen.copyWith(setupStep: SetupStep.finishing, keySkipped: true),
-      );
-      expect(find.text('完成后自动进入'), findsOneWidget);
-      rig.runtime.fail();
-      await frames(tester, 3);
-      expect(find.text('安装未完成'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, '重试'), findsOneWidget);
-      expect(find.widgetWithText(OutlinedButton, '查看日志'), findsOneWidget);
-      expect(find.widgetWithText(TextButton, '改用远程主机'), findsOneWidget);
-    });
-  });
 
   group('coming back after the app went away', () {
     testWidgets('left on 要精简一点吗: that page again, unpacking again', (tester) async {
@@ -517,56 +452,6 @@ void main() {
     });
   });
 
-  group('the other ways are as they were', () {
-    testWidgets('远程主机: no unpack, no setup step; 要精简一点吗, then home', (tester) async {
-      final rig = await pumpGate(tester);
-      await tester.tap(find.byKey(const ValueKey('runtime-option-remote')));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.widgetWithText(FilledButton, '继续'));
-      await frames(tester);
-      expect(find.byType(RemoteScreen), findsOneWidget);
-      final host = find.text('电脑').last;
-      await tester.scrollUntilVisible(host, 200, scrollable: find.byType(Scrollable).first);
-      await tester.tap(host);
-      await frames(tester);
-      expect(find.byType(SlimStepPage), findsOneWidget);
-      // Two questions on this way, and no unpack to show.
-      expect(find.bySemanticsLabel('第 2 步，共 2 步'), findsOneWidget);
-      expect(find.byKey(_capsule), findsNothing);
-      await keepEverything(tester);
-      expect(find.text('home'), findsOneWidget);
-      expect(rig.container.read(activeHostProvider), isNot(HostRef.local));
-      expect(rig.runtime.calls, isEmpty);
-      expect(rig.prefs.setupStep, isNull);
-    });
-
-    testWidgets('an upgrade unpacks on its own page, then home', (tester) async {
-      final rig = await pumpGate(
-        tester,
-        runtime: const LocalRuntimeState(
-          loaded: true,
-          status: RuntimeStatus(phase: RuntimePhase.notInstalled, bundledVersion: bundled, installedVersion: 'r4'),
-        ),
-        settings: const AppSettings(loaded: true, apiKey: 'sk-1'),
-      );
-      expect(find.text('正在更新运行环境'), findsOneWidget);
-      expect(find.byKey(_capsule), findsNothing);
-      // Nothing is asked after it: no step bar promising a second step.
-      expect(find.byType(OnboardingStepBar), findsNothing);
-      expect(rig.runtime.calls, ['install']);
-      rig.runtime.finish();
-      await frames(tester, 20);
-      expect(find.text('home'), findsOneWidget);
-      expect(rig.prefs.setupStep, isNull);
-    });
-
-    testWidgets('installed without a key: just 连接 DeepSeek, no step bar, no capsule', (tester) async {
-      await pumpGate(tester, runtime: const LocalRuntimeState(loaded: true, status: stoppedStatus));
-      expect(find.byType(ConnectPage), findsOneWidget);
-      expect(find.byType(OnboardingStepBar), findsNothing);
-      expect(find.byKey(_capsule), findsNothing);
-    });
-  });
 
   group('外观 on a low-end phone', () {
     Future<GateRig> pumpLow(WidgetTester tester, DeviceTier tier) async {

@@ -1764,9 +1764,6 @@ class L10nEn extends L10n {
   String get activityTipArchiveRestore => 'Find archived chats via search';
 
   @override
-  String get activityTipRemoteHosts => 'Connect PCs via Remote or SSH';
-
-  @override
   String get activityTipAllFeatures => 'Use the hub button for all tools';
 
   @override
@@ -4444,20 +4441,6 @@ class L10nEn extends L10n {
   String get backgroundProtectionUpdateFailed => 'Couldn’t update background protection. Check status and retry.';
 
   @override
-  String get remoteBackgroundProtectionTitle => 'Remote connection protection';
-
-  @override
-  String get remoteBackgroundAudioHint =>
-      'Plays silent audio in the background (may use more battery). The system may still pause the connection.';
-
-  @override
-  String get remoteBackgroundLocationHint =>
-      'Uses coarse background location only (never saved or sent). May use more battery.';
-
-  @override
-  String get remoteBackgroundLocationPermission => 'Grant background location access first.';
-
-  @override
   String get botsFolderGone => 'This folder is gone';
 
   @override
@@ -6280,9 +6263,6 @@ class L10nEn extends L10n {
 
   @override
   String get catalogAccountSummary => 'Sign in, balance and top-ups';
-
-  @override
-  String get catalogRemoteSummary => 'Connect to a computer or server';
 
   @override
   String get catalogPhoneControl => 'Phone control';
@@ -8199,9 +8179,6 @@ class L10nEn extends L10n {
   String get commonThisPhone => 'This phone';
 
   @override
-  String get commonRemoteHost => 'Remote host';
-
-  @override
   String get commonWeb => 'Web';
 
   @override
@@ -8301,6 +8278,9 @@ class L10nEn extends L10n {
     });
     return '$_temp0 $day';
   }
+
+  @override
+  String get remoteUnavailable => 'Unavailable';
 
   @override
   String get companionPhoneConnectionReplaced =>
@@ -8784,10 +8764,6 @@ class L10nEn extends L10n {
 
   @override
   String get companionMemoryUnsupported => 'This host can\'t keep her memories yet';
-
-  @override
-  String get companionMemoryUnsupportedHint =>
-      'Unavailable over DSH Remote relay, or this host’s dsh-go bridge needs an update.';
 
   @override
   String get companionMemoryLoadFailed => 'Couldn\'t load';
@@ -11557,171 +11533,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get computerThisComputer => 'This computer';
-
-  @override
-  String computerErrUnknown(String name) {
-    return '$name no longer knows this device; it may have been removed there. Scan its code again to pair.';
-  }
-
-  @override
-  String computerErrVersion(String name) {
-    return '$name runs a version this app cannot talk to. Update both.';
-  }
-
-  @override
-  String computerErrUnreachable(String name) {
-    return 'Cannot reach $name. Make sure it is on and on the same network as this device.';
-  }
-
-  @override
-  String get computerNoDshTitle =>
-      'This computer has no DSH. Its other agents and the hive work as usual; conversations and files need DSH.';
-
-  @override
-  String get computerDshIdleTitle =>
-      'DSH is not running. Other agents and the hive work as usual; chats and files need it started.';
-
-  @override
-  String get computerNoChatsYet => 'Chats appear here once DSH runs';
-
-  @override
-  String get computerStartDsh => 'Start DSH';
-
-  @override
-  String get computerInstallDsh => 'Install DSH';
-
-  @override
-  String computerDshFailed(String error) {
-    return 'DSH did not start: $error';
-  }
-
-  @override
-  String get computerSectionTitle => 'Computers';
-
-  @override
-  String get computerSectionFooter =>
-      'Computers with DSH Go for desktop: scan the pairing code it shows. No account or SSH needed.';
-
-  @override
-  String get computerPairEntry => 'Scan QR to connect computer';
-
-  @override
-  String get computerPairSubtitle => 'Scan the code DSH Go shows on the computer, or paste its pairing link';
-
-  @override
-  String get computerPairAddress => 'Address';
-
-  @override
-  String get computerPairHint => 'Pair only your own computer: this link gives this device all of its agents.';
-
-  @override
-  String get computerPairErrNotLink => 'That is not a computer\'s pairing link.';
-
-  @override
-  String get computerPairErrExpired => 'The code has expired or was used already. Make a new one on the computer.';
-
-  @override
-  String get computerPairErrUnreachable =>
-      'Cannot reach this computer. Make sure it is on and on the same network as this device.';
-
-  @override
-  String get computerPairErrRefused =>
-      'The computer refused to pair (incompatible version, or it does not know this code).';
-
-  @override
-  String computerRemoveTitle(String name) {
-    return 'Remove $name?';
-  }
-
-  @override
-  String get computerRemoveBody =>
-      'This device will no longer connect to it; pair again to reconnect. The record on the computer is not deleted for you.';
-
-  @override
-  String get computerRemove => 'Remove';
-
-  @override
-  String get computerRename => 'Name';
-
-  @override
-  String get computerScanConnectSubtitle => 'Automatically detects DSH Go desktop & DSH Remote QR codes';
-
-  @override
-  String computerErrRelayAuth(String name) {
-    return 'The relay rejected the access token for $name. Check the token and pair again.';
-  }
-
-  @override
-  String computerErrRelayBusy(String name) {
-    return 'The relay for $name is busy. Try again shortly.';
-  }
-
-  @override
-  String get computerPairRelay => 'Relay';
-
-  @override
-  String get computerPairRelayTokenTitle => 'Relay access token required';
-
-  @override
-  String get computerPairRelayTokenBody =>
-      'This self-hosted relay requires an access token. Enter it to continue pairing; it is stored only in this device\'s secure storage.';
-
-  @override
-  String get computerPairRelayTokenHint => 'Enter relay access token';
-
-  @override
-  String get computerPairRelayTokenSubmit => 'Continue pairing';
-
-  @override
-  String get computerPairErrRelayAuthInvalid => 'Invalid relay access token. Check it and try again.';
-
-  @override
-  String get computerPairErrRelayBusy => 'The relay is currently busy. Please try again shortly.';
-
-  @override
-  String get computerPairErrRelayUnreachable =>
-      'Cannot reach this computer. Make sure it is online and the relay is reachable.';
-
-  @override
-  String get computerRelayUrlLabel => 'Self-hosted relay URL (optional)';
-
-  @override
-  String get computerRelayUrlHelp => 'Leave blank for LAN only — no sign-in, independent of DSH Remote';
-
-  @override
-  String get computerRelayTokenLabel => 'Relay access token (optional)';
-
-  @override
-  String get computerScopeLanOnly => 'LAN only';
-
-  @override
-  String get computerScopeCrossNetwork => 'Cross-network';
-
-  @override
-  String get computerScopeRelay => 'Self-hosted relay';
-
-  @override
-  String get computerPairScope => 'Scope';
-
-  @override
-  String get computerPairLanOnlyHint =>
-      'This QR code works on the same LAN only. For cellular or remote access, enable Self-hosted relay (no login) or sign in to DSH Remote under Devices on your computer.';
-
-  @override
-  String get computerPairRelayCrossNetHint =>
-      'Connects directly on the same LAN and switches automatically to your encrypted self-hosted relay away from home.';
-
-  @override
-  String get computerSectionLanOnlyFooter =>
-      'Computers marked LAN only need the same Wi-Fi as this phone. For remote access, enable Self-hosted relay (no login) or DSH Remote under Devices on your computer, or edit the relay URL on the right.';
-
-  @override
-  String computerPairedLanOnlyNotice(String name) {
-    return 'Connected to “$name” (LAN only) · Enable Self-hosted relay or DSH Remote on the computer for remote access';
-  }
-
-  @override
   String get desktopChats => 'Chats';
 
   @override
@@ -12158,10 +11969,6 @@ class L10nEn extends L10n {
   String get desktopPhoneStep2 => 'Tap Scan and point the camera at the QR code';
 
   @override
-  String get desktopPhoneStep3 =>
-      'Instant connection on the same LAN; enable Self-hosted relay or DSH Remote under Devices for remote access';
-
-  @override
   String get desktopFirewallAllowed => 'LAN inbound rule is allowed';
 
   @override
@@ -12200,10 +12007,6 @@ class L10nEn extends L10n {
 
   @override
   String get desktopRelayHint => 'No account needed — enter your relay URL for encrypted cross-network access';
-
-  @override
-  String get desktopRelayDeployNote =>
-      'Deploy standalone with Docker or Cloudflare Workers — independent of DSH Remote';
 
   @override
   String get desktopRelayStatusOff => 'Off';
@@ -12262,86 +12065,6 @@ class L10nEn extends L10n {
   String get desktopJoinRelayAuthFailed => 'Couldn\'t join; the relay access token was rejected';
 
   @override
-  String get desktopRemoteAccountTitle => 'DSH Remote';
-
-  @override
-  String get desktopRemoteOptionalBadge => 'Optional';
-
-  @override
-  String get desktopRemoteAccountHint =>
-      'Connect multiple computers across networks with one account, or use a self-hosted server';
-
-  @override
-  String get desktopRemoteHostOnline => 'Host online';
-
-  @override
-  String get desktopRemoteHostOnlyBadge => 'Paired host mode';
-
-  @override
-  String get desktopRemoteHostOnlyHint =>
-      'Online via phone QR pairing; phones can connect remotely. Sign in with an account to join sibling hosts’ Hive.';
-
-  @override
-  String get desktopRemoteServerLabel => 'Server URL';
-
-  @override
-  String get desktopRemoteServerApply => 'Apply';
-
-  @override
-  String get desktopRemoteInvalidServer =>
-      'Enter a valid https:// server URL (http:// is allowed only for local/private hosts)';
-
-  @override
-  String get desktopRemoteOAuthWaiting => 'Finish signing in in your browser…';
-
-  @override
-  String get desktopRemotePairStart => 'Pair with phone QR';
-
-  @override
-  String get desktopRemotePairQrHint => 'Scan with DSH Go on your phone, then enter the 8-digit code shown there';
-
-  @override
-  String desktopRemotePairClaimedBy(String name) {
-    return 'Scanned by “$name”';
-  }
-
-  @override
-  String get desktopRemotePairCodeHint => 'Enter 8-digit code';
-
-  @override
-  String get desktopRemotePairConfirm => 'Confirm pairing';
-
-  @override
-  String get desktopRemotePasswordLogin => 'Email & password';
-
-  @override
-  String get desktopRemote2faHint => 'Enter your two-factor code';
-
-  @override
-  String get desktopRemote2faSubmit => 'Verify & sign in';
-
-  @override
-  String get desktopRemoteSiblingHosts => 'Other hosts on this account';
-
-  @override
-  String get desktopRemoteNoSiblingHosts => 'No other hosts yet — click refresh to check';
-
-  @override
-  String get desktopRemoteJoinHive => 'Join Hive';
-
-  @override
-  String get desktopRemoteDisconnectHive => 'Disconnect';
-
-  @override
-  String get desktopRemoteInHive => 'In Hive';
-
-  @override
-  String get desktopRemoteActionFailed => 'Action couldn’t be completed. Try again.';
-
-  @override
-  String get desktopRemoteCollapse => 'Hide';
-
-  @override
   String get desktopSshTitle => 'SSH hosts';
 
   @override
@@ -12357,14 +12080,10 @@ class L10nEn extends L10n {
   String get desktopSshHiveUnverified => 'Fingerprint unverified';
 
   @override
-  String get desktopPairScopeLanOnly =>
-      'LAN-only QR · Enable Self-hosted relay or DSH Remote on the right for remote access';
-
-  @override
   String get desktopPairScopeRelay => 'Includes self-hosted relay · Cross-network ready';
 
   @override
-  String get desktopPairScopeLanWithRemote => 'LAN QR · Cross-network active via DSH Remote';
+  String get computerNoChatsYet => 'Chats appear here once DSH runs';
 
   @override
   String get macAutoStartHint => 'Launch at sign-in without opening a window so this host stays ready';
@@ -13903,9 +13622,6 @@ class L10nEn extends L10n {
   String get featuresCordisUnavailable => 'Cordis isn’t available here';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'Unavailable over DSH Remote';
-
-  @override
   String get featuresCordisReadFailed => 'Couldn’t load plugins';
 
   @override
@@ -15001,10 +14717,6 @@ class L10nEn extends L10n {
   String get featuresExportUnavailable => 'Can’t export over this connection';
 
   @override
-  String get featuresExportRemoteHint =>
-      'Logs aren’t available over DSH Remote. Export them from DSH Web on your computer.';
-
-  @override
   String get featuresExportShareHint => 'Attach to feedback or send to yourself';
 
   @override
@@ -15380,6 +15092,461 @@ class L10nEn extends L10n {
   String get fileSharingErrorFailed => 'Operation didn\'t finish. Check engine status and logs.';
 
   @override
+  String get remoteForumSignIn => 'Sign in to Forum';
+
+  @override
+  String get remoteForumSignInBenefits => 'Post, reply and like';
+
+  @override
+  String get remoteForumFinishSignIn => 'Finish signing in in your browser';
+
+  @override
+  String get remoteReopenBrowser => 'Reopen browser';
+
+  @override
+  String get remoteForumSettings => 'Forum settings';
+
+  @override
+  String get remoteForumAccount => 'Forum account';
+
+  @override
+  String get remoteForumTopic => 'Topic';
+
+  @override
+  String get remoteForumLikesReceived => 'Likes received';
+
+  @override
+  String get remoteForumDaysVisited => 'Days visited';
+
+  @override
+  String get remoteForumNotifications => 'Notifications';
+
+  @override
+  String remoteForumUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count unread', one: '1 unread');
+    return '$_temp0';
+  }
+
+  @override
+  String get remoteForumErrAddress => 'Invalid address';
+
+  @override
+  String get remoteForumAddress => 'Forum address';
+
+  @override
+  String remoteForumDefaultAddress(String host) {
+    return 'Default: $host';
+  }
+
+  @override
+  String get remoteRestoreDefault => 'Restore default';
+
+  @override
+  String get remoteForumUploadingImage => 'Uploading image…';
+
+  @override
+  String get remoteForumErrUploadImage => 'Couldn’t upload image';
+
+  @override
+  String get remoteForumTitleRequired => 'Add a title first';
+
+  @override
+  String get remoteForumCategoryRequired => 'Choose a category';
+
+  @override
+  String get remoteForumBodyRequired => 'Write something before sending';
+
+  @override
+  String remoteForumReplyCaption(String username, String title) {
+    return 'Reply to @$username · $title';
+  }
+
+  @override
+  String get remoteForumNewTopic => 'New topic';
+
+  @override
+  String get remoteForumTitle => 'Title';
+
+  @override
+  String get remoteForumComposerHint => 'Write something. Markdown supported.';
+
+  @override
+  String get remoteForumPublish => 'Publish';
+
+  @override
+  String get remoteForumImage => 'Image';
+
+  @override
+  String get remoteForumAttachShareCode => 'Attach share code';
+
+  @override
+  String get remoteForumPendingApproval => 'Submitted. Visible after approval.';
+
+  @override
+  String get remoteForumLatest => 'Latest';
+
+  @override
+  String get remoteForumTop => 'Top';
+
+  @override
+  String get remoteForumErrOpen => 'Couldn’t open Forum';
+
+  @override
+  String get remoteForumNoTopics => 'No topics yet';
+
+  @override
+  String get remoteForumPost => 'Post';
+
+  @override
+  String get remoteForum => 'Forum';
+
+  @override
+  String remoteForumNotificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count unread',
+      one: 'Notifications, 1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remoteForumSearch => 'Search';
+
+  @override
+  String get remoteForumSearchHint => 'Search topics and posts';
+
+  @override
+  String get remoteForumSignedIn => 'Signed in to Forum';
+
+  @override
+  String get remoteForumSignInForNotifications => 'Sign in to see notifications';
+
+  @override
+  String get remoteForumErrNotifications => 'Couldn’t load notifications';
+
+  @override
+  String get remoteForumNoNotifications => 'No notifications yet';
+
+  @override
+  String get remoteForumMarkAllRead => 'Mark all read';
+
+  @override
+  String get remoteForumSomeone => 'Someone';
+
+  @override
+  String remoteForumNotificationMention(String who) {
+    return '$who mentioned you';
+  }
+
+  @override
+  String remoteForumNotificationGroupMention(String who) {
+    return '$who mentioned your group';
+  }
+
+  @override
+  String remoteForumNotificationReply(String who) {
+    return '$who replied to you';
+  }
+
+  @override
+  String remoteForumNotificationQuote(String who) {
+    return '$who quoted you';
+  }
+
+  @override
+  String remoteForumNotificationEdit(String who) {
+    return '$who edited your post';
+  }
+
+  @override
+  String remoteForumNotificationLikes(String who, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$who and others ($count people) liked your post',
+      one: '$who liked your post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumNotificationLike(String who) {
+    return '$who liked your post';
+  }
+
+  @override
+  String remoteForumNotificationLikedPosts(String who, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$who liked $count of your posts',
+      one: '$who liked 1 of your posts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumNotificationReaction(String who) {
+    return '$who reacted to your post';
+  }
+
+  @override
+  String remoteForumNotificationMessage(String who) {
+    return '$who sent you a private message';
+  }
+
+  @override
+  String remoteForumNotificationMessageInvite(String who) {
+    return '$who invited you to a private message';
+  }
+
+  @override
+  String remoteForumNotificationTopicInvite(String who) {
+    return '$who invited you to a topic';
+  }
+
+  @override
+  String remoteForumNotificationNewReply(String who) {
+    return '$who posted a new reply';
+  }
+
+  @override
+  String remoteForumNotificationNewTopic(String who) {
+    return '$who posted a new topic';
+  }
+
+  @override
+  String remoteForumNotificationLink(String who) {
+    return '$who linked to your post';
+  }
+
+  @override
+  String remoteForumNotificationBadge(String badge) {
+    return 'Earned the “$badge” badge';
+  }
+
+  @override
+  String remoteForumNotificationMoved(String who) {
+    return '$who moved your post';
+  }
+
+  @override
+  String get remoteForumBookmarkReminder => 'Bookmark reminder';
+
+  @override
+  String get remoteForumTopicReminder => 'Topic reminder';
+
+  @override
+  String get remoteForumPostApproved => 'Your post was approved';
+
+  @override
+  String get remoteForumAdminProblems => 'Forum has issues to resolve';
+
+  @override
+  String get remoteForumNewNotification => 'New notification';
+
+  @override
+  String get remoteForumUnread => 'Unread';
+
+  @override
+  String get remoteForumErrShareCode => 'Couldn’t open share code';
+
+  @override
+  String get remoteForumPoll => 'Poll';
+
+  @override
+  String get remoteForumVideo => 'Video';
+
+  @override
+  String get remoteForumEmbed => 'Embedded content';
+
+  @override
+  String get remoteForumVoteOnWeb => 'Vote on Web';
+
+  @override
+  String get remoteForumErrSearch => 'Couldn’t search';
+
+  @override
+  String remoteForumNoSearchResults(String term) {
+    return 'No results for “$term”';
+  }
+
+  @override
+  String get remoteForumBookmarkRemoved => 'Bookmark removed';
+
+  @override
+  String get remoteForumBookmarkAdded => 'Bookmarked';
+
+  @override
+  String get remoteLinkCopied => 'Link copied';
+
+  @override
+  String get remoteForumErrTopic => 'Couldn’t open this topic';
+
+  @override
+  String get remoteForumTopicClosed => 'Topic is closed';
+
+  @override
+  String get remoteForumReplyHint => 'Write a reply…';
+
+  @override
+  String get remoteForumSignInToReply => 'Sign in to reply';
+
+  @override
+  String remoteForumReplyTo(String username) {
+    return 'Reply to @$username';
+  }
+
+  @override
+  String get remoteForumPostDeleted => 'Post deleted';
+
+  @override
+  String get remoteForumPostHidden => 'Post hidden';
+
+  @override
+  String get remoteForumUnlike => 'Unlike';
+
+  @override
+  String get remoteForumLike => 'Like';
+
+  @override
+  String get remoteForumRemoveBookmark => 'Remove bookmark';
+
+  @override
+  String get remoteForumBookmark => 'Bookmark';
+
+  @override
+  String get remoteForumActionPinned => 'Pinned the topic';
+
+  @override
+  String get remoteForumActionUnpinned => 'Unpinned the topic';
+
+  @override
+  String get remoteForumActionClosed => 'Closed the topic';
+
+  @override
+  String get remoteForumActionReopened => 'Reopened the topic';
+
+  @override
+  String get remoteForumActionAutoClosed => 'Topic closed automatically';
+
+  @override
+  String get remoteForumActionAutoOpened => 'Topic opened automatically';
+
+  @override
+  String get remoteForumActionArchived => 'Archived the topic';
+
+  @override
+  String get remoteForumActionUnarchived => 'Unarchived the topic';
+
+  @override
+  String get remoteForumActionListed => 'Made the topic public';
+
+  @override
+  String get remoteForumActionUnlisted => 'Unlisted the topic';
+
+  @override
+  String get remoteForumActionSplit => 'Split the topic';
+
+  @override
+  String get remoteForumActionBanner => 'Made the topic a banner';
+
+  @override
+  String get remoteForumActionRemoveBanner => 'Removed the banner';
+
+  @override
+  String get remoteForumActionUpdated => 'Updated the topic';
+
+  @override
+  String get remoteLoading => 'Loading';
+
+  @override
+  String get remoteForumJustNow => 'Just now';
+
+  @override
+  String remoteForumMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count min ago', one: '1 min ago');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count h ago', one: '1 h ago');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days ago', one: '1 day ago');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumReplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count replies', one: '1 reply');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumNewReplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count new replies', one: '1 new reply');
+    return '$_temp0';
+  }
+
+  @override
+  String get remoteForumNew => 'New';
+
+  @override
+  String remoteForumErrorRetry(String error) {
+    return '$error · Retry';
+  }
+
+  @override
+  String get remoteForumNoMore => 'No more';
+
+  @override
+  String remoteForumCompactReplies(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label replies', one: '$label reply');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumCompactViews(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label views', one: '$label view');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumYearDate(int year, String month, int day) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Jan',
+      '2': 'Feb',
+      '3': 'Mar',
+      '4': 'Apr',
+      '5': 'May',
+      '6': 'Jun',
+      '7': 'Jul',
+      '8': 'Aug',
+      '9': 'Sep',
+      '10': 'Oct',
+      '11': 'Nov',
+      '12': 'Dec',
+      'other': '$month',
+    });
+    return '$_temp0 $day, $year';
+  }
+
+  @override
+  String remoteForumTenThousands(String value) {
+    return '$value × 10,000';
+  }
+
+  @override
+  String get remoteForumSemanticsSeparator => ', ';
+
+  @override
   String get harmonyUnknownResults =>
       'Some tool calls were interrupted with unknown outcomes (they may have run). Review them before using tools again.';
 
@@ -15427,19 +15594,10 @@ class L10nEn extends L10n {
       'Active chats pause shortly after leaving the screen (timing is up to the system) and try to resume when you return';
 
   @override
-  String get harmonyBackgroundRemoteTitle => 'Connected remote host';
-
-  @override
-  String get harmonyBackgroundRemote => 'Replies there keep running';
-
-  @override
   String get harmonyBackgroundLong => 'Long tasks';
 
   @override
   String get harmonyBackgroundStay => 'Keep the app on screen';
-
-  @override
-  String get harmonyBackgroundUseRemote => 'Or run them on a connected remote host';
 
   @override
   String get harmonyEngineBackgroundHint => 'The on-device engine pauses soon after the app leaves the screen';
@@ -15483,10 +15641,6 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyCredentialsClear => 'Clear saved keys';
-
-  @override
-  String get harmonyCredentialsClearBody =>
-      'Retrying won\'t fix this—you\'ll need to clear and start fresh.\n\nRemoves saved API keys, DSH Remote and forum sign-ins, and SSH passwords/keys (you\'ll need to re-enter them). Existing shared links stay up, but this phone can\'t delete them anymore. Chats and hosts stay. Can\'t be undone.';
 
   @override
   String get harmonyCredentialsClearAction => 'Clear keys';
@@ -15757,6 +15911,10 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyPluginVoiceUnavailable => 'This device can\'t listen for you';
+
+  @override
+  String get harmonyCredentialsClearBody =>
+      'Clears saved API keys, the forum sign-in, and companion social credentials on this device. You’ll need to enter the keys or sign in again. Chats are kept. This can’t be undone.';
 
   @override
   String get hiveDesktopChat => 'Open the chat in DSH Desktop or send a message in the hive room.';
@@ -17396,10 +17554,6 @@ class L10nEn extends L10n {
       'Couldn’t open system settings. Turn on notifications in Settings → DSH Go → Notifications.';
 
   @override
-  String get iosRemoteAlertsRequirement =>
-      'Remote host alerts need the app open — iOS suspends remote connections shortly after leaving; local tasks keep running with background protection';
-
-  @override
   String get iosVoiceSystemHint => 'Use the system’s speech recognition';
 
   @override
@@ -17520,24 +17674,6 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkUnavailable => 'Needs iOS 17 or later.';
-
-  @override
-  String get iosPhoneLinkStepPairing => 'Import a pairing record';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'A remote pairing file (.plist) made on a Mac or Windows computer';
-
-  @override
-  String get iosPhoneLinkPairingDevice => 'Kept on this phone';
-
-  @override
-  String get iosPhoneLinkPairingSession => 'This time only, cleared when the app quits';
-
-  @override
-  String get iosPhoneLinkPairingLocked => 'The saved record can be read once the phone is unlocked';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => 'The saved record can\'t be read. Import it again.';
 
   @override
   String get iosPhoneLinkImport => 'Import';
@@ -17666,13 +17802,7 @@ class L10nEn extends L10n {
   String get iosPhoneLinkErrorForeground => 'Do this with the app open and the phone unlocked.';
 
   @override
-  String get iosPhoneLinkErrorPairingInvalid => 'This file isn\'t a usable remote pairing record.';
-
-  @override
   String get iosPhoneLinkErrorStorage => 'Save failed: “Kept on this phone” requires a device passcode.';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => 'Import a pairing record first.';
 
   @override
   String get iosPhoneLinkErrorTunnel =>
@@ -17681,14 +17811,6 @@ class L10nEn extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizer =>
       'No speech recognizer available: sign in to DeepSeek, add an API key, or set up another cloud recognizer.\n\nLocal voice model downloads aren\'t available on iOS yet.';
-
-  @override
-  String get iosSpeechCallEndNoRecognizerSignedIn =>
-      'This connection can\'t use your signed-in account for call audio (e.g., via DSH Remote).\n\nAdd a DeepSeek API key or another cloud recognizer (local voice models aren\'t available on iOS yet).';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected =>
-      'The phone didn\'t accept this pairing record. Make a new one and import it.';
 
   @override
   String get iosPhoneLinkErrorDdiNeeded => 'The developer disk image needs preparing first.';
@@ -17788,6 +17910,34 @@ class L10nEn extends L10n {
 
   @override
   String get iosPetPipReopen => 'Get picture-in-picture ready again';
+
+  @override
+  String get iosPhoneLinkStepPairing => 'Import a pairing record';
+
+  @override
+  String get iosPhoneLinkPairingHint => 'A remote pairing file (.plist) made on a Mac or Windows computer';
+
+  @override
+  String get iosPhoneLinkPairingDevice => 'Kept on this phone';
+
+  @override
+  String get iosPhoneLinkPairingSession => 'This time only, cleared when the app quits';
+
+  @override
+  String get iosPhoneLinkPairingLocked => 'The saved record can be read once the phone is unlocked';
+
+  @override
+  String get iosPhoneLinkPairingUnreadable => 'The saved record can\'t be read. Import it again.';
+
+  @override
+  String get iosPhoneLinkErrorPairingInvalid => 'This file isn\'t a usable remote pairing record.';
+
+  @override
+  String get iosPhoneLinkErrorPairingRequired => 'Import a pairing record first.';
+
+  @override
+  String get iosPhoneLinkErrorPairingRejected =>
+      'The phone didn\'t accept this pairing record. Make a new one and import it.';
 
   @override
   String get launchScreenTitle => 'Launch screen';
@@ -18293,9 +18443,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => 'Use DSH on your computer or server';
-
-  @override
   String get localEnvUnavailable => 'DSH can\'t run on this device yet';
 
   @override
@@ -18319,9 +18466,6 @@ class L10nEn extends L10n {
   String localEnvFactMemory(int memory) {
     return 'About $memory MB of memory while running';
   }
-
-  @override
-  String get localEnvUseRemote => 'Use a remote host instead';
 
   @override
   String get localEnvNotInstalled => 'Not installed on this phone';
@@ -20075,9 +20219,6 @@ class L10nEn extends L10n {
   String get performanceFollowMode => 'Follow the performance mode';
 
   @override
-  String get performanceRemoteHint => 'Connect to a computer or server to reduce work on this phone';
-
-  @override
   String get performanceRefresh => 'Refresh rate';
 
   @override
@@ -20675,22 +20816,6 @@ class L10nEn extends L10n {
       'On Wi-Fi, turn on “Wireless debugging” in Developer options (usually under “System” or “Additional settings”).';
 
   @override
-  String get phoneDndStartPairingStep => 'Return here and tap “Start pairing”. DSH sends a notification.';
-
-  @override
-  String get phoneDndGetPairingCodeStep =>
-      'In “Wireless debugging”, tap “Pair device with pairing code” to get the 6-digit code.';
-
-  @override
-  String get phoneDndEnterPairingCodeStep => 'Enter the code in DSH’s notification, then tap “Connect” once paired.';
-
-  @override
-  String get phoneDndStartPairing => 'Start pairing';
-
-  @override
-  String get phoneDndPairingNotificationSent => 'Notification sent. Get the code in “Wireless debugging”.';
-
-  @override
   String get phoneDndManualEntry => 'Enter manually';
 
   @override
@@ -20795,9 +20920,6 @@ class L10nEn extends L10n {
   String get phoneDndChangeChannel => 'Change connection';
 
   @override
-  String get phoneDndPairingHelp => 'Pairing help / manual entry';
-
-  @override
   String get phoneDndConnectHelp => 'Cannot connect?';
 
   @override
@@ -20866,9 +20988,6 @@ class L10nEn extends L10n {
   String get phoneControlNotifications => 'Notifications';
 
   @override
-  String get phoneControlNotificationsPairingHint => 'Used for approvals, stopping and pairing codes';
-
-  @override
   String get phoneControlNotificationsHint => 'Needed for approvals and the “Stop” button';
 
   @override
@@ -20909,9 +21028,6 @@ class L10nEn extends L10n {
 
   @override
   String get phoneControlSafeModeHint => 'Safe mode skips plugins. Switch to normal mode to use this.';
-
-  @override
-  String get phoneControlRemoteHost => 'Connected to a remote host';
 
   @override
   String get phoneControlCapabilities => 'What you can do';
@@ -21478,11 +21594,6 @@ class L10nEn extends L10n {
       one: '1 app confirms each step',
     );
     return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String phoneControlRemoteHint(String host) {
-    return 'DSH on “$host” can’t control this phone. Switch to “This phone” to use it.';
   }
 
   @override
@@ -22091,10 +22202,6 @@ class L10nEn extends L10n {
       'Runs on-device—screenshots and text never go to Google. Google’s SDK collects usage stats like device model, app version, and latency.';
 
   @override
-  String get phoneLocalOcrDetails =>
-      'On by default. When off, OCR won’t load or initialize the SDK or start new runs (in-flight work may still finish). Remote QR pairing initializes the shared SDK independently without turning OCR on.\n\nScreenshots and recognized text may go to your configured model. Turning this off doesn’t uninstall the SDK or guarantee clearing or halting previously collected SDK stats.';
-
-  @override
   String get phoneBackgroundParallelTitle => 'Background task limit';
 
   @override
@@ -22191,6 +22298,29 @@ class L10nEn extends L10n {
 
   @override
   String get phoneIosNeedsSetup => 'Runner not ready. Verify the local engine and developer setup.';
+
+  @override
+  String get phoneDndStartPairingStep => 'Return here and tap “Start pairing”. DSH sends a notification.';
+
+  @override
+  String get phoneDndGetPairingCodeStep =>
+      'In “Wireless debugging”, tap “Pair device with pairing code” to get the 6-digit code.';
+
+  @override
+  String get phoneDndEnterPairingCodeStep => 'Enter the code in DSH’s notification, then tap “Connect” once paired.';
+
+  @override
+  String get phoneDndStartPairing => 'Start pairing';
+
+  @override
+  String get phoneDndPairingNotificationSent => 'Notification sent. Get the code in “Wireless debugging”.';
+
+  @override
+  String get phoneDndPairingHelp => 'Pairing help / manual entry';
+
+  @override
+  String get phoneLocalOcrDetails =>
+      'On by default. When off, OCR won’t load or initialize the SDK or start new runs (in-flight work may still finish).\n\nScreenshots and recognized text may go to your configured model. Turning this off doesn’t uninstall the SDK or guarantee clearing or halting previously collected SDK stats.';
 
   @override
   String get phoneTaskResultReady => 'Task complete · View result';
@@ -23618,11 +23748,6 @@ class L10nEn extends L10n {
   String get pluginsFeatured => 'Recommended';
 
   @override
-  String pluginsInstalledRemoteRestart(String name, String host) {
-    return 'Installed “$name”. Restart DSH on $host to apply.';
-  }
-
-  @override
   String pluginsInstalledNamed(String name) {
     return 'Installed “$name”';
   }
@@ -24163,9 +24288,6 @@ class L10nEn extends L10n {
   String get pluginsAlerts => 'Alerts';
 
   @override
-  String get pluginsRemoteAlertsRequirement => 'Remote host alerts need the app running and connected';
-
-  @override
   String get pluginsTurnComplete => 'Turn complete';
 
   @override
@@ -24322,11 +24444,6 @@ class L10nEn extends L10n {
   String get pluginsEngineRestartToApply => 'Restart the engine to apply';
 
   @override
-  String pluginsRemoteRestartToApply(String host) {
-    return 'Restart DSH on $host to apply';
-  }
-
-  @override
   String pluginsImportedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -24455,11 +24572,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String pluginsUninstalledRestartRemote(String title, String host) {
-    return 'Uninstalled “$title”. Restart DSH on $host to finish removing it.';
-  }
-
-  @override
   String get pluginsEnableFailed => 'Couldn’t enable';
 
   @override
@@ -24469,22 +24581,7 @@ class L10nEn extends L10n {
   String get pluginsEnabledRestartLocal => 'Enabled. Restart the engine to apply.';
 
   @override
-  String pluginsEnabledRestartRemote(String host) {
-    return 'Enabled. Restart DSH on $host to apply.';
-  }
-
-  @override
   String get pluginsDisabledRestartLocal => 'Disabled. Restart the engine to apply.';
-
-  @override
-  String pluginsDisabledRestartRemote(String host) {
-    return 'Disabled. Restart DSH on $host to apply.';
-  }
-
-  @override
-  String pluginsRelayCommandInstruction(String host) {
-    return 'Over DSH Remote relay, plugins can only be toggled. Run this in a terminal on $host:';
-  }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
@@ -24493,14 +24590,6 @@ class L10nEn extends L10n {
   @override
   String get pluginsPermissionLocalTrusted =>
       'Runs with DSH’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nOnly install plugins you trust.';
-
-  @override
-  String get pluginsPermissionRemoteThirdParty =>
-      'Runs with DSH’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nThird-party plugin — not reviewed by DSH.';
-
-  @override
-  String get pluginsPermissionRemoteTrusted =>
-      'Runs with DSH’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nOnly install plugins you trust.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -24568,9 +24657,6 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsLoadNoRuntimeDetail => 'The host did not return the runtime error details. Check its engine logs.';
-
-  @override
-  String get pluginsLoadRemoteLogs => 'Check the engine logs on this host.';
 
   @override
   String get pluginsWorkshopSection => 'Workshop items';
@@ -25355,2197 +25441,6 @@ class L10nEn extends L10n {
   String get readListFailed => 'Not updated · previous results';
 
   @override
-  String get remoteDshMode => 'Instance management';
-
-  @override
-  String get remoteManaged => 'Managed DSH';
-
-  @override
-  String get remoteAttachOnly => 'Existing DSH';
-
-  @override
-  String get remoteAgentsOnly => 'Agents only';
-
-  @override
-  String get remoteManagedHelp =>
-      'Starts or reuses app-managed DSH. Never auto-replaces a live instance that can’t be reused.';
-
-  @override
-  String get remoteAttachOnlyHelp =>
-      'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts DSH.';
-
-  @override
-  String get remoteAgentsOnlyConnected => 'Connected over SSH (agents only)';
-
-  @override
-  String get remoteDshPort => 'Remote DSH port';
-
-  @override
-  String get remoteDshToken => 'DSH launch token';
-
-  @override
-  String get remoteDshTokenHelp =>
-      'Paste the token from the existing instance’s launch URL. Stored securely on this phone only.';
-
-  @override
-  String get remoteAttachWorkingDirectoryHelp =>
-      'Existing instances aren’t probed for a home folder. Enter a remote absolute path, or leave blank for DSH’s default.';
-
-  @override
-  String get remoteSshCompression => 'SSH compression';
-
-  @override
-  String get remoteSshCompressionHelp =>
-      'On by default. Enables compression after auth, falling back to uncompressed if unsupported.';
-
-  @override
-  String get remoteRestartManaged => 'Restart managed DSH';
-
-  @override
-  String get remoteRestartManagedWarning =>
-      'Stops and restarts the remote DSH tracked by the app, which may interrupt other clients and active chats.\n\nMake sure no one else is using it first. Regular connection tests never do this.';
-
-  @override
-  String get remoteErrSharedInstance =>
-      'Managed DSH is running on the host, but its start command differs or its launch log is missing.\n\nIt wasn’t auto-restarted to protect shared use. Check settings, switch to “Attach only”, or choose “Restart managed DSH” in Edit host.';
-
-  @override
-  String get remoteErrAttachSettings => 'Enter a valid remote DSH port and launch token';
-
-  @override
-  String get remoteDshAttached => 'Connected to existing DSH';
-
-  @override
-  String get remoteConnectionSettings => 'Connection settings';
-
-  @override
-  String get remoteAutoConnectOnStartup => 'Connect to the last host';
-
-  @override
-  String get remoteAutoConnectOnStartupHint => 'When off, start on this phone';
-
-  @override
-  String get remoteStepConnect => 'Connect to server';
-
-  @override
-  String get remoteStepVerifyHostKey => 'Verify host fingerprint';
-
-  @override
-  String get remoteStepStartDsh => 'Start DSH';
-
-  @override
-  String get remoteStepTunnel => 'Create tunnel';
-
-  @override
-  String get remoteConnecting => 'Connecting';
-
-  @override
-  String get remoteConnected => 'Connected';
-
-  @override
-  String get remoteReconnecting => 'Reconnecting';
-
-  @override
-  String remoteReconnectAttempt(int count) {
-    return 'Reconnecting · Attempt $count';
-  }
-
-  @override
-  String get remoteErrInvalidServer => 'Invalid server address';
-
-  @override
-  String get remoteErrEmailPassword => 'Incorrect email or password';
-
-  @override
-  String get remoteErrHostNotInAccount => 'This host isn’t in your account';
-
-  @override
-  String get remoteHostFallback => 'This host';
-
-  @override
-  String get remoteErrHostOffline => 'Host is offline';
-
-  @override
-  String remoteErrHostRemoved(String name) {
-    return '$name is no longer in your DSH Remote account';
-  }
-
-  @override
-  String get remoteErrRelaySignInExpired => 'DSH Remote sign-in expired';
-
-  @override
-  String get remoteErrIdentityKeyChanged => 'Host identity key has changed';
-
-  @override
-  String get remoteErrIdentityUnconfirmed => 'Host identity fingerprint hasn’t been confirmed';
-
-  @override
-  String get remoteErrConnectionReplaced => 'Remote connection was replaced';
-
-  @override
-  String get remoteErrHostRejected => 'Host declined the connection';
-
-  @override
-  String get remoteErrHostNotOwned => 'Host isn’t in your DSH Remote account';
-
-  @override
-  String get remoteErrUpdateNeeded => 'Version mismatch. Update DSH Go and the host’s remote plugin';
-
-  @override
-  String get remoteErrVersionIncompatible => 'Update DSH or the remote plugin on the host';
-
-  @override
-  String get remoteErrSignInTimeout => 'Sign-in timed out';
-
-  @override
-  String get remoteSignInCancelled => 'Sign-in cancelled';
-
-  @override
-  String get remoteErrBrowserSignInUnsupported => 'Server doesn’t support browser sign-in';
-
-  @override
-  String get remoteErrTooManyRequests => 'Too many requests';
-
-  @override
-  String get remoteErrHostUnreachable => 'Can’t reach the remote host';
-
-  @override
-  String get remoteErrRemoteConnection => 'Couldn’t connect remotely';
-
-  @override
-  String get remoteOnline => 'Online';
-
-  @override
-  String get remoteOffline => 'Offline';
-
-  @override
-  String get remoteUnavailable => 'Unavailable';
-
-  @override
-  String get remoteErrHostNotFound => 'Host not found';
-
-  @override
-  String get remoteConnectionStopped => 'Remote connection stopped';
-
-  @override
-  String remoteBootstrapReusePort(int port) {
-    return 'Using running DSH (port $port)';
-  }
-
-  @override
-  String get remoteBootstrapStarting => 'Starting remote DSH…';
-
-  @override
-  String remoteErrCommandNotFound(String command) {
-    return '“$command” not found on the host';
-  }
-
-  @override
-  String get remoteErrDshMissing =>
-      'dsh isn’t installed on this host. Install it first, or enter its full path as the start command.';
-
-  @override
-  String get remoteStartCommandExample => 'Example start command: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
-
-  @override
-  String get remoteErrDshStartTimeout => 'Remote DSH took too long to start';
-
-  @override
-  String get remoteErrDshExited => 'Remote DSH exited right after starting';
-
-  @override
-  String get remoteErrDshStart => 'Couldn’t start remote DSH';
-
-  @override
-  String remoteExitCode(int code) {
-    return 'Exit code $code';
-  }
-
-  @override
-  String get remoteErrNoShell => 'Host has no usable sh. A Windows host needs Git for Windows.';
-
-  @override
-  String get remoteErrFingerprintChanged => 'Host fingerprint changed. Disconnected.';
-
-  @override
-  String get remoteErrFingerprintUnconfirmed => 'Host fingerprint hasn’t been confirmed';
-
-  @override
-  String get remoteHostTrustCancelled => 'Host trust cancelled';
-
-  @override
-  String get remoteCheckingDsh => 'Checking remote DSH…';
-
-  @override
-  String get remoteErrDshPort => 'Can’t reach the remote DSH port';
-
-  @override
-  String get remoteDshReused => 'Using DSH already running on the host';
-
-  @override
-  String get remoteDshStarted => 'Started DSH on the host';
-
-  @override
-  String get remoteErrDshTokenRejected =>
-      'Remote DSH rejected the token and wasn’t auto-restarted. Check the token, or manually restart the managed instance in Edit host.';
-
-  @override
-  String get remoteErrDshSignIn => 'Couldn’t sign in to remote DSH';
-
-  @override
-  String get remoteErrDshTunnel => 'Couldn’t connect to DSH through the tunnel';
-
-  @override
-  String get remoteErrDshSignInExpired => 'Remote DSH sign-in expired';
-
-  @override
-  String get remoteErrDshStopped => 'Remote DSH stopped running';
-
-  @override
-  String get remoteErrSshDisconnected => 'SSH disconnected';
-
-  @override
-  String get remoteErrSshUnresponsive => 'SSH isn’t responding';
-
-  @override
-  String remoteRetryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Retried $count times',
-      one: 'Retried once',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteErrSshNetworkChanged => 'SSH disconnected after a network change';
-
-  @override
-  String get remoteErrReadFingerprint => 'Couldn’t read the host fingerprint';
-
-  @override
-  String get remoteErrNoFingerprint => 'Server didn’t provide a host fingerprint';
-
-  @override
-  String get remoteErrPasswordMissing => 'Enter a password';
-
-  @override
-  String remoteErrAddressUnresponsive(String host, int port) {
-    return '$host:$port isn’t responding';
-  }
-
-  @override
-  String get remoteErrPrivateKeyMissing => 'Enter a private key';
-
-  @override
-  String get remoteErrKeyNeedsPassword => 'This private key needs a passphrase';
-
-  @override
-  String get remoteErrKeyPassword => 'Incorrect private key passphrase';
-
-  @override
-  String get remoteErrKeyUnreadable => 'Couldn’t read the private key';
-
-  @override
-  String remotePrivateKeyFormats(String error) {
-    return 'Supports Ed25519, RSA and ECDSA private keys in OpenSSH and PEM formats.\n$error';
-  }
-
-  @override
-  String remoteErrAddressRejected(String address) {
-    return '$address refused the connection';
-  }
-
-  @override
-  String remoteErrSshHostNotFound(String host) {
-    return 'Host $host not found';
-  }
-
-  @override
-  String remoteErrSshAddressUnresponsive(String address) {
-    return '$address isn’t responding';
-  }
-
-  @override
-  String get remoteErrUsernamePassword => 'Incorrect username or password';
-
-  @override
-  String get remoteErrPrivateKeyRejected => 'Server doesn’t accept this private key';
-
-  @override
-  String remoteAuthorizedKeysHelp(String username, String error) {
-    return 'Check that the public key is in $username’s ~/.ssh/authorized_keys.\n$error';
-  }
-
-  @override
-  String get remoteErrFingerprintUntrusted => 'Host fingerprint isn’t trusted';
-
-  @override
-  String get remoteErrSshHandshakeTimeout => 'SSH handshake timed out';
-
-  @override
-  String get remoteErrSshInterrupted => 'SSH connection interrupted';
-
-  @override
-  String get remoteErrSshConnection => 'Couldn’t connect over SSH';
-
-  @override
-  String get remoteErrCommandTimeout => 'Remote command timed out';
-
-  @override
-  String get remoteHostedErrNetwork => 'Can’t reach the sharing service. Check your connection and try again.';
-
-  @override
-  String get remoteHostedErrTooLarge => 'Chat is too large to create a link';
-
-  @override
-  String get remoteHostedErrRateLimited => 'Sharing too often. Try again later.';
-
-  @override
-  String get remoteHostedErrCreate => 'Couldn’t create link';
-
-  @override
-  String get remoteHostedErrUnavailable => 'Sharing service is unavailable. Try again later.';
-
-  @override
-  String get remoteHostedErrGone => 'Link expired or was deleted';
-
-  @override
-  String get remoteHostedErrForbidden => 'You don’t have permission to delete this link';
-
-  @override
-  String get remoteHostedErrBroken => 'Link is incomplete or damaged';
-
-  @override
-  String get remoteChat => 'Chat';
-
-  @override
-  String get remoteHostedTtlWeek => '7 days';
-
-  @override
-  String get remoteHostedTtlMonth => '30 days';
-
-  @override
-  String get remoteHostedTtlForever => 'Forever';
-
-  @override
-  String get remoteForumSignIn => 'Sign in to Forum';
-
-  @override
-  String get remoteForumSignInBenefits => 'Post, reply and like';
-
-  @override
-  String get remoteForumFinishSignIn => 'Finish signing in in your browser';
-
-  @override
-  String get remoteReopenBrowser => 'Reopen browser';
-
-  @override
-  String get remoteForumSettings => 'Forum settings';
-
-  @override
-  String get remoteForumAccount => 'Forum account';
-
-  @override
-  String get remoteForumTopic => 'Topic';
-
-  @override
-  String get remoteForumLikesReceived => 'Likes received';
-
-  @override
-  String get remoteForumDaysVisited => 'Days visited';
-
-  @override
-  String get remoteForumNotifications => 'Notifications';
-
-  @override
-  String remoteForumUnreadCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count unread', one: '1 unread');
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumErrAddress => 'Invalid address';
-
-  @override
-  String get remoteForumAddress => 'Forum address';
-
-  @override
-  String remoteForumDefaultAddress(String host) {
-    return 'Default: $host';
-  }
-
-  @override
-  String get remoteRestoreDefault => 'Restore default';
-
-  @override
-  String get remoteForumUploadingImage => 'Uploading image…';
-
-  @override
-  String get remoteForumErrUploadImage => 'Couldn’t upload image';
-
-  @override
-  String get remoteForumTitleRequired => 'Add a title first';
-
-  @override
-  String get remoteForumCategoryRequired => 'Choose a category';
-
-  @override
-  String get remoteForumBodyRequired => 'Write something before sending';
-
-  @override
-  String remoteForumReplyCaption(String username, String title) {
-    return 'Reply to @$username · $title';
-  }
-
-  @override
-  String get remoteForumNewTopic => 'New topic';
-
-  @override
-  String get remoteForumTitle => 'Title';
-
-  @override
-  String get remoteForumComposerHint => 'Write something. Markdown supported.';
-
-  @override
-  String get remoteForumPublish => 'Publish';
-
-  @override
-  String get remoteForumImage => 'Image';
-
-  @override
-  String get remoteForumAttachShareCode => 'Attach share code';
-
-  @override
-  String get remoteForumPendingApproval => 'Submitted. Visible after approval.';
-
-  @override
-  String get remoteForumLatest => 'Latest';
-
-  @override
-  String get remoteForumTop => 'Top';
-
-  @override
-  String get remoteForumErrOpen => 'Couldn’t open Forum';
-
-  @override
-  String get remoteForumNoTopics => 'No topics yet';
-
-  @override
-  String get remoteForumPost => 'Post';
-
-  @override
-  String get remoteForum => 'Forum';
-
-  @override
-  String remoteForumNotificationsUnread(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Notifications, $count unread',
-      one: 'Notifications, 1 unread',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumSearch => 'Search';
-
-  @override
-  String get remoteForumSearchHint => 'Search topics and posts';
-
-  @override
-  String get remoteForumSignedIn => 'Signed in to Forum';
-
-  @override
-  String get remoteForumSignInForNotifications => 'Sign in to see notifications';
-
-  @override
-  String get remoteForumErrNotifications => 'Couldn’t load notifications';
-
-  @override
-  String get remoteForumNoNotifications => 'No notifications yet';
-
-  @override
-  String get remoteForumMarkAllRead => 'Mark all read';
-
-  @override
-  String get remoteForumSomeone => 'Someone';
-
-  @override
-  String remoteForumNotificationMention(String who) {
-    return '$who mentioned you';
-  }
-
-  @override
-  String remoteForumNotificationGroupMention(String who) {
-    return '$who mentioned your group';
-  }
-
-  @override
-  String remoteForumNotificationReply(String who) {
-    return '$who replied to you';
-  }
-
-  @override
-  String remoteForumNotificationQuote(String who) {
-    return '$who quoted you';
-  }
-
-  @override
-  String remoteForumNotificationEdit(String who) {
-    return '$who edited your post';
-  }
-
-  @override
-  String remoteForumNotificationLikes(String who, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$who and others ($count people) liked your post',
-      one: '$who liked your post',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNotificationLike(String who) {
-    return '$who liked your post';
-  }
-
-  @override
-  String remoteForumNotificationLikedPosts(String who, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$who liked $count of your posts',
-      one: '$who liked 1 of your posts',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNotificationReaction(String who) {
-    return '$who reacted to your post';
-  }
-
-  @override
-  String remoteForumNotificationMessage(String who) {
-    return '$who sent you a private message';
-  }
-
-  @override
-  String remoteForumNotificationMessageInvite(String who) {
-    return '$who invited you to a private message';
-  }
-
-  @override
-  String remoteForumNotificationTopicInvite(String who) {
-    return '$who invited you to a topic';
-  }
-
-  @override
-  String remoteForumNotificationNewReply(String who) {
-    return '$who posted a new reply';
-  }
-
-  @override
-  String remoteForumNotificationNewTopic(String who) {
-    return '$who posted a new topic';
-  }
-
-  @override
-  String remoteForumNotificationLink(String who) {
-    return '$who linked to your post';
-  }
-
-  @override
-  String remoteForumNotificationBadge(String badge) {
-    return 'Earned the “$badge” badge';
-  }
-
-  @override
-  String remoteForumNotificationMoved(String who) {
-    return '$who moved your post';
-  }
-
-  @override
-  String get remoteForumBookmarkReminder => 'Bookmark reminder';
-
-  @override
-  String get remoteForumTopicReminder => 'Topic reminder';
-
-  @override
-  String get remoteForumPostApproved => 'Your post was approved';
-
-  @override
-  String get remoteForumAdminProblems => 'Forum has issues to resolve';
-
-  @override
-  String get remoteForumNewNotification => 'New notification';
-
-  @override
-  String get remoteForumUnread => 'Unread';
-
-  @override
-  String get remoteForumErrShareCode => 'Couldn’t open share code';
-
-  @override
-  String get remoteForumPoll => 'Poll';
-
-  @override
-  String get remoteForumVideo => 'Video';
-
-  @override
-  String get remoteForumEmbed => 'Embedded content';
-
-  @override
-  String get remoteForumVoteOnWeb => 'Vote on Web';
-
-  @override
-  String get remoteForumErrSearch => 'Couldn’t search';
-
-  @override
-  String remoteForumNoSearchResults(String term) {
-    return 'No results for “$term”';
-  }
-
-  @override
-  String get remoteForumBookmarkRemoved => 'Bookmark removed';
-
-  @override
-  String get remoteForumBookmarkAdded => 'Bookmarked';
-
-  @override
-  String get remoteLinkCopied => 'Link copied';
-
-  @override
-  String get remoteForumErrTopic => 'Couldn’t open this topic';
-
-  @override
-  String get remoteForumTopicClosed => 'Topic is closed';
-
-  @override
-  String get remoteForumReplyHint => 'Write a reply…';
-
-  @override
-  String get remoteForumSignInToReply => 'Sign in to reply';
-
-  @override
-  String remoteForumReplyTo(String username) {
-    return 'Reply to @$username';
-  }
-
-  @override
-  String get remoteForumPostDeleted => 'Post deleted';
-
-  @override
-  String get remoteForumPostHidden => 'Post hidden';
-
-  @override
-  String get remoteForumUnlike => 'Unlike';
-
-  @override
-  String get remoteForumLike => 'Like';
-
-  @override
-  String get remoteForumRemoveBookmark => 'Remove bookmark';
-
-  @override
-  String get remoteForumBookmark => 'Bookmark';
-
-  @override
-  String get remoteForumActionPinned => 'Pinned the topic';
-
-  @override
-  String get remoteForumActionUnpinned => 'Unpinned the topic';
-
-  @override
-  String get remoteForumActionClosed => 'Closed the topic';
-
-  @override
-  String get remoteForumActionReopened => 'Reopened the topic';
-
-  @override
-  String get remoteForumActionAutoClosed => 'Topic closed automatically';
-
-  @override
-  String get remoteForumActionAutoOpened => 'Topic opened automatically';
-
-  @override
-  String get remoteForumActionArchived => 'Archived the topic';
-
-  @override
-  String get remoteForumActionUnarchived => 'Unarchived the topic';
-
-  @override
-  String get remoteForumActionListed => 'Made the topic public';
-
-  @override
-  String get remoteForumActionUnlisted => 'Unlisted the topic';
-
-  @override
-  String get remoteForumActionSplit => 'Split the topic';
-
-  @override
-  String get remoteForumActionBanner => 'Made the topic a banner';
-
-  @override
-  String get remoteForumActionRemoveBanner => 'Removed the banner';
-
-  @override
-  String get remoteForumActionUpdated => 'Updated the topic';
-
-  @override
-  String get remoteLoading => 'Loading';
-
-  @override
-  String get remoteForumJustNow => 'Just now';
-
-  @override
-  String remoteForumMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count min ago', one: '1 min ago');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count h ago', one: '1 h ago');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days ago', one: '1 day ago');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count replies', one: '1 reply');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNewReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count new replies', one: '1 new reply');
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumNew => 'New';
-
-  @override
-  String remoteForumErrorRetry(String error) {
-    return '$error · Retry';
-  }
-
-  @override
-  String get remoteForumNoMore => 'No more';
-
-  @override
-  String get remoteHostKeyTrustTitle => 'Trust this host?';
-
-  @override
-  String remoteHostKeyFirstConnection(String name, String address) {
-    return 'First time connecting to “$name” ($address). Verify the fingerprint to confirm it’s your host.';
-  }
-
-  @override
-  String get remoteHostKeyTrustConnect => 'Trust and connect';
-
-  @override
-  String get remoteHostKeyChangedTitle => 'Identity fingerprint changed';
-
-  @override
-  String remoteRelayKeyChangedBody(String name) {
-    return 'The identity key for “$name” has changed.\n\nContinue only if you reinstalled its remote plugin—otherwise someone may be impersonating this host.';
-  }
-
-  @override
-  String remoteRelayKeyFirstBody(String name) {
-    return 'First connection to “$name”. Make sure the fingerprint matches the host’s remote plugin before continuing.';
-  }
-
-  @override
-  String get remoteHostKeyChangeWarning => 'DSH will refuse to connect if the fingerprint changes.';
-
-  @override
-  String get remoteHostKeyTrustAgain => 'Trust again';
-
-  @override
-  String get remoteHostKeyReading => 'Reading host fingerprint…';
-
-  @override
-  String remoteHostSwitcherSemantics(String name, String status) {
-    return 'Current host: $name, $status. Switch host';
-  }
-
-  @override
-  String get remoteSwitchHost => 'Switch host';
-
-  @override
-  String get remoteThisPhoneDsh => 'DSH on this phone';
-
-  @override
-  String get remoteRemoteLabel => 'Remote';
-
-  @override
-  String remoteRemotePlatform(String platform) {
-    return 'Remote · $platform';
-  }
-
-  @override
-  String get remoteConnectComputer => 'Connect a computer or server';
-
-  @override
-  String get remoteManageHosts => 'Manage remote hosts';
-
-  @override
-  String get remoteConnectionMethods => 'Via SSH or DSH Remote';
-
-  @override
-  String get remoteRelayLoginRequired => 'Enter the server address, email and password';
-
-  @override
-  String get remoteErrSignIn => 'Couldn’t sign in';
-
-  @override
-  String get remoteSelfHostedServer => 'Self-hosted server';
-
-  @override
-  String get remoteSelfHostedSignInHelp =>
-      'Enter your server URL to sign in with email and password, or switch to it first for other sign-in options.';
-
-  @override
-  String get remoteUseServer => 'Use this server';
-
-  @override
-  String get remoteServerAddress => 'Server address';
-
-  @override
-  String get remoteEmail => 'Email';
-
-  @override
-  String get remotePassword => 'Password';
-
-  @override
-  String get remoteRestoreServer => 'Restore default server dsh.r2049.cn';
-
-  @override
-  String get remoteConsole => 'Remote console';
-
-  @override
-  String get remoteHostsIntro => 'Keep using DSH from your computer or server on your phone';
-
-  @override
-  String get remoteSshHosts => 'SSH hosts';
-
-  @override
-  String get remoteSshRequirements => 'Requires SSH on the host — supports Agent-only (no DSH) or full DSH';
-
-  @override
-  String get remoteAddSshHost => 'Add SSH host';
-
-  @override
-  String get remoteSshDirect => 'No third-party server';
-
-  @override
-  String remoteActiveHost(String name) {
-    return 'Using “$name”';
-  }
-
-  @override
-  String get remoteSwitchToPhone => 'Use this phone';
-
-  @override
-  String get remoteSignInAgain => 'Sign in again';
-
-  @override
-  String get remoteHostSettings => 'Host settings';
-
-  @override
-  String get remoteReconnect => 'Reconnect';
-
-  @override
-  String get remoteReconnectingEllipsis => 'Reconnecting…';
-
-  @override
-  String remoteReconnectReason(String reason) {
-    return 'Reconnecting · $reason';
-  }
-
-  @override
-  String get remoteConnectedEncrypted => 'Connected · End-to-end encrypted';
-
-  @override
-  String remoteConnectedVia(String path) {
-    return 'Connected · $path · End-to-end encrypted';
-  }
-
-  @override
-  String get remotePathDirect => 'Direct';
-
-  @override
-  String get remotePathTurn => 'TURN';
-
-  @override
-  String get remotePathRelay => 'Relay';
-
-  @override
-  String remoteConnectedSsh(String address) {
-    return 'Connected · SSH $address';
-  }
-
-  @override
-  String get remoteErrRefreshHosts => 'Couldn’t refresh host list';
-
-  @override
-  String remoteHostOfflineHint(String name) {
-    return '“$name” is offline. Start DSH on that computer and try again.';
-  }
-
-  @override
-  String get remoteRefreshHosts => 'Refresh hosts';
-
-  @override
-  String get remoteSignOut => 'Sign out';
-
-  @override
-  String get remoteErrHostsRetry => 'Couldn’t load hosts · Tap to retry';
-
-  @override
-  String get remoteNoHosts => 'No hosts yet';
-
-  @override
-  String get remoteRelaySetupHelp => 'Install the remote plugin in the host’s DSH and sign in';
-
-  @override
-  String get remoteRelaySignOutTitle => 'Sign out of DSH Remote?';
-
-  @override
-  String get remoteRelaySignOutBody =>
-      'Removes this phone from your account. DSH and chats on your hosts stay intact, and you can sign in again anytime.';
-
-  @override
-  String get remoteRelaySignInTitle => 'Sign in to DSH Remote';
-
-  @override
-  String get remoteRelaySignInHelp => 'Sync multiple computers across networks with a DSH Remote account (optional)';
-
-  @override
-  String get remoteBrowserSignIn => 'Sign in in browser';
-
-  @override
-  String remoteSignInWithProvider(String provider) {
-    return 'Continue with $provider';
-  }
-
-  @override
-  String get remoteComingSoon => 'Coming soon';
-
-  @override
-  String get remoteSelfHostedEmailSignIn => 'Self-hosted server · Email sign-in';
-
-  @override
-  String get remoteBrowserSignInPending => 'Finish signing in in your browser…';
-
-  @override
-  String get remoteCopySignInLink => 'Copy sign-in link';
-
-  @override
-  String get remoteSshAddressRequired => 'Enter a host address (IP or domain)';
-
-  @override
-  String get remoteSshUsernameRequired => 'Enter a username';
-
-  @override
-  String get remoteSshPasswordRequired => 'Enter an SSH password, or use a private key';
-
-  @override
-  String get remoteSshKeyRequired => 'Paste the full private key (starting with -----BEGIN)';
-
-  @override
-  String get remoteHostKeyResetTitle => 'Reset host fingerprint?';
-
-  @override
-  String get remoteHostKeyResetBody =>
-      'Only reset if the host was reinstalled or replaced. You’ll verify its fingerprint again on next connect.';
-
-  @override
-  String get remoteReset => 'Reset';
-
-  @override
-  String remoteDeleteHostTitle(String name) {
-    return 'Delete “$name”?';
-  }
-
-  @override
-  String get remoteDeleteHostBody =>
-      'Deletes this host’s settings, saved password, and private key from this phone. DSH and chats on the host stay intact.';
-
-  @override
-  String remoteErrReadKey(String error) {
-    return 'Couldn’t read: $error';
-  }
-
-  @override
-  String get remoteErrPublicKeyFile => 'This isn’t a private key. Choose the file without .pub (such as id_ed25519).';
-
-  @override
-  String get remotePrivateKeyImported => 'Private key imported. You can delete the original file.';
-
-  @override
-  String get remoteEditHost => 'Edit host';
-
-  @override
-  String get remoteSshHostIntro => 'Connect to DSH on your computer or server';
-
-  @override
-  String get remoteHostBasicInfo => 'Basic information';
-
-  @override
-  String get remoteHostNameHint => 'For example: computer, home Mac';
-
-  @override
-  String get remoteHost => 'Host';
-
-  @override
-  String get remoteHostAddressHint => '192.168.1.20 or example.com';
-
-  @override
-  String get remoteUsername => 'Username';
-
-  @override
-  String get remotePort => 'Port';
-
-  @override
-  String get remoteAuthentication => 'Sign-in method';
-
-  @override
-  String get remotePasswordStorageHelp => 'Saved only on this phone, encrypted by Android Keystore';
-
-  @override
-  String get remoteKeyStorageHelp =>
-      'Saved only on this phone, encrypted by Android Keystore. Supports Ed25519, RSA and ECDSA.';
-
-  @override
-  String get remotePasswordStorageHelpIos => 'Saved only on this phone, encrypted by the system keychain';
-
-  @override
-  String get remoteKeyStorageHelpIos =>
-      'Saved only on this phone, encrypted by the system keychain. Supports Ed25519, RSA and ECDSA.';
-
-  @override
-  String get remotePrivateKey => 'Private key';
-
-  @override
-  String get remotePrivateKeySavedKeep => 'Private key saved (leave empty to keep)';
-
-  @override
-  String get remotePasswordSavedKeep => 'Password saved (leave empty to keep)';
-
-  @override
-  String get remotePassphraseSavedKeep => 'Passphrase saved (leave empty to keep)';
-
-  @override
-  String get remoteAttachTokenSavedKeep => 'Launch token saved (leave empty to keep)';
-
-  @override
-  String get remoteShow => 'Show';
-
-  @override
-  String get remoteImportKeyFile => 'Import from file';
-
-  @override
-  String get remotePrivateKeyPassword => 'Private key passphrase (optional)';
-
-  @override
-  String get remoteStartCommand => 'Start command';
-
-  @override
-  String get remoteStartCommandHelp => 'If installed with nvm, you can enter the full path';
-
-  @override
-  String get remoteWorkingDirectory => 'Working directory (optional)';
-
-  @override
-  String get remoteWorkingDirectoryHelp => 'Default folder for new chats. Supports ~/.';
-
-  @override
-  String get remoteHostFingerprint => 'Host fingerprint';
-
-  @override
-  String get remoteHostKeyNotConfirmed => 'Not confirmed yet';
-
-  @override
-  String get remoteHostKeyFirstCheck => 'You’ll be asked to check the fingerprint on first connection';
-
-  @override
-  String get remoteDeleteHost => 'Delete this host';
-
-  @override
-  String get remoteTesting => 'Testing';
-
-  @override
-  String get remoteTestConnection => 'Test';
-
-  @override
-  String get remoteHostedUpdateRequired => 'Update DSH to open this link';
-
-  @override
-  String get remoteHostedCannotOpen => 'Can’t open this link';
-
-  @override
-  String get remoteOpening => 'Opening…';
-
-  @override
-  String get remoteHostedNeverExpires => 'Never expires';
-
-  @override
-  String get remoteHostedExpired => 'Expired';
-
-  @override
-  String get remoteHostedExpiresToday => 'Expires today';
-
-  @override
-  String get remoteHostedExpiresTomorrow => 'Expires tomorrow';
-
-  @override
-  String remoteHostedExpiresOn(String date) {
-    return 'Expires $date';
-  }
-
-  @override
-  String get remoteHostedDeleteTitle => 'Delete this link?';
-
-  @override
-  String remoteHostedDeleteBody(String title) {
-    return 'The link for “$title” will stop working immediately';
-  }
-
-  @override
-  String get remoteHostedLinkDeleted => 'Link deleted';
-
-  @override
-  String get remoteUndo => 'Undo';
-
-  @override
-  String get remoteHostedMyLinks => 'My shared links';
-
-  @override
-  String get remoteHostedNoLinks => 'No shared links yet';
-
-  @override
-  String get remoteHostedErrDeleteNetwork => 'Couldn’t delete. Check your connection and try again.';
-
-  @override
-  String get remoteHostedErrDelete => 'Couldn’t delete. Try again later.';
-
-  @override
-  String get remoteDirectoryPickerTitle => 'Choose folder';
-
-  @override
-  String get remoteDirectoryChoose => 'Choose';
-
-  @override
-  String get remoteDirectoryDefault => 'Default working directory';
-
-  @override
-  String get remoteDirectoryHome => 'Home';
-
-  @override
-  String get remoteDirectoryPhoneStorage => 'Phone storage';
-
-  @override
-  String get remoteDirectoryDownloads => 'Downloads';
-
-  @override
-  String get remoteDirectoryDownloadsPath => 'Phone storage/Download';
-
-  @override
-  String get remoteDirectoryDocuments => 'Documents';
-
-  @override
-  String get remoteDirectoryDocumentsPath => 'Phone storage/Documents';
-
-  @override
-  String get remoteDirectoryLocations => 'Locations';
-
-  @override
-  String get remoteDirectoryRecent => 'Recent';
-
-  @override
-  String get remoteDirectoryEnterPath => 'Enter path';
-
-  @override
-  String get remoteDirectoryGo => 'Go';
-
-  @override
-  String get remoteDirectoryAbsolutePath => 'Enter the full path, like /root/workspace or C:/Users/me';
-
-  @override
-  String get remoteDirectoryNewFolder => 'New folder';
-
-  @override
-  String remoteDirectoryParentCaption(String name) {
-    return 'In “$name”';
-  }
-
-  @override
-  String get remoteDirectoryFolderName => 'Folder name';
-
-  @override
-  String get remoteDirectoryRoot => 'Root';
-
-  @override
-  String get remoteDirectoryErrCreate => 'Couldn’t create folder';
-
-  @override
-  String get remoteDirectoryNoSubfolders => 'No subfolders here';
-
-  @override
-  String get remoteDirectoryHideHidden => 'Hide hidden folders';
-
-  @override
-  String remoteDirectoryShowHidden(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Show $count hidden folders',
-      one: 'Show 1 hidden folder',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteDirectoryTruncated => 'Too many folders. Only the first ones are listed.';
-
-  @override
-  String get remoteWorkspaceAdd => 'Add workspace';
-
-  @override
-  String remoteWorkspaceAdded(String name) {
-    return 'Added “$name”';
-  }
-
-  @override
-  String get remoteWorkspaceErrAdd => 'Couldn’t add workspace';
-
-  @override
-  String get remoteWorkspaceNoChats => 'No chats';
-
-  @override
-  String remoteWorkspaceChatCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count chats', one: '1 chat');
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteWorkspaceErrRename => 'Couldn’t rename';
-
-  @override
-  String remoteWorkspaceRemoved(String name) {
-    return 'Removed “$name”';
-  }
-
-  @override
-  String get remoteWorkspaceErrRemove => 'Couldn’t remove workspace';
-
-  @override
-  String get remoteWorkspaceRename => 'Rename workspace';
-
-  @override
-  String get remoteWorkspaceName => 'Workspace name';
-
-  @override
-  String get remoteWorkspaceNameRequired => 'Give it a name';
-
-  @override
-  String remoteWorkspaceRemoveTitle(String name) {
-    return 'Remove “$name”?';
-  }
-
-  @override
-  String get remoteWorkspaceRemoveBody => 'Folder and chats stay';
-
-  @override
-  String get remoteWorkspaceRemove => 'Remove';
-
-  @override
-  String get remoteWorkspace => 'Workspace';
-
-  @override
-  String get remoteWorkspaceNewChatHere => 'New chat here';
-
-  @override
-  String get remoteWorkspaceUnpin => 'Unpin';
-
-  @override
-  String get remoteWorkspaceGroup => 'Group';
-
-  @override
-  String get remoteWorkspaceUngrouped => 'Ungrouped';
-
-  @override
-  String get remoteWorkspaceRemoveAction => 'Remove workspace';
-
-  @override
-  String get remoteWorkspaceNewGroup => 'New group';
-
-  @override
-  String get remoteWorkspaceGroupName => 'Group name';
-
-  @override
-  String remoteDirectoryPhonePath(String path) {
-    return 'Phone storage/$path';
-  }
-
-  @override
-  String get remoteDirectoryInvalidName => 'Name can’t contain “/”';
-
-  @override
-  String get remoteWorkspaceErrNameConflict => 'A workspace with this name already exists';
-
-  @override
-  String get remoteWorkspaceErrInvalidPath => 'This folder can’t be used as a workspace';
-
-  @override
-  String get remoteWorkspaceErrNotFound => 'This workspace no longer exists';
-
-  @override
-  String get remoteDirectoryErrUnreadable => 'Couldn’t open this folder';
-
-  @override
-  String get remoteDirectoryErrExists => 'A folder with this name already exists';
-
-  @override
-  String get remoteDirectoryErrUnavailable => 'This host can’t browse folders here';
-
-  @override
-  String get remoteDirectorySystemPicker => 'Choose in a system window';
-
-  @override
-  String get remoteWorkspaceErrUnsupported => 'This host doesn’t support this action';
-
-  @override
-  String get remoteWorkspaceAllChats => 'All chats';
-
-  @override
-  String remoteWorkspaceSwitcherSemantics(String name) {
-    return 'Workspace: $name. Switch workspace';
-  }
-
-  @override
-  String get remoteWorkspaceManage => 'Manage workspaces';
-
-  @override
-  String get remoteWorkspaceErrLoad => 'Couldn’t load workspaces';
-
-  @override
-  String get remoteWorkspaceEmpty => 'No workspaces yet';
-
-  @override
-  String get remoteWorkspaceEmptyHint => 'Add the folders you use most';
-
-  @override
-  String remoteWorkspaceCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count workspaces', one: '1 workspace');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteDirectoryConfirmFolder(String action, String name) {
-    return '$action “$name”';
-  }
-
-  @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return 'If the host was reinstalled or replaced, reset its fingerprint in host settings.\nSaved: $saved\nReceived: $received ($type)';
-  }
-
-  @override
-  String remoteForumCompactReplies(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label replies', one: '$label reply');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumCompactViews(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label views', one: '$label view');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumYearDate(int year, String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      '12': 'Dec',
-      'other': '$month',
-    });
-    return '$_temp0 $day, $year';
-  }
-
-  @override
-  String remoteHostedMonthDate(String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      '12': 'Dec',
-      'other': '$month',
-    });
-    return '$_temp0 $day';
-  }
-
-  @override
-  String remoteHostedYearDate(int year, String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      '12': 'Dec',
-      'other': '$month',
-    });
-    return '$_temp0 $day, $year';
-  }
-
-  @override
-  String remoteForumTenThousands(String value) {
-    return '$value × 10,000';
-  }
-
-  @override
-  String get remoteForumSemanticsSeparator => ', ';
-
-  @override
-  String remoteHostKeyVerifyCommand(String command) {
-    return 'Run $command on the host to verify this fingerprint. DSH will block connections if it ever changes.';
-  }
-
-  @override
-  String remoteSshInstallCommand(String command) {
-    return 'DSH not installed? Run $command on the host.';
-  }
-
-  @override
-  String remoteRelayProvider(String project) {
-    return 'Service by $project';
-  }
-
-  @override
-  String remoteRelayProviderServer(String project, String server) {
-    return 'Service by $project · Current server: $server';
-  }
-
-  @override
-  String remoteQuotedHostName(String name) {
-    return '“$name”';
-  }
-
-  @override
-  String remoteErrorDetail(String message, String detail) {
-    return '$message ($detail)';
-  }
-
-  @override
-  String get remotePathLan => 'LAN';
-
-  @override
-  String get remotePathP2p => 'P2P';
-
-  @override
-  String get remoteNetworkDetails => 'Network details';
-
-  @override
-  String get remoteNetworkAutomatic =>
-      'Automatically tries LAN → P2P → TURN → Relay, with end-to-end encryption throughout.';
-
-  @override
-  String get remoteNetworkCurrentPath => 'Current path';
-
-  @override
-  String get remoteNetworkConnectDuration => 'Connection time';
-
-  @override
-  String get remoteNetworkRoundTripTime => 'Round-trip time (RTT)';
-
-  @override
-  String get remoteNetworkUnmeasured => 'Not measured';
-
-  @override
-  String get remoteNetworkUnknownPath => 'Not confirmed';
-
-  @override
-  String remoteNetworkMilliseconds(int value) {
-    return '$value ms';
-  }
-
-  @override
-  String get remoteNetworkMeasure => 'Refresh network / measure latency';
-
-  @override
-  String get remoteNetworkMeasuring => 'Measuring…';
-
-  @override
-  String get remoteNetworkMeasureFailed => 'Couldn’t measure latency. Try again later.';
-
-  @override
-  String get remoteNetworkDisconnected => 'Disconnected. Reconnect to measure latency.';
-
-  @override
-  String get remoteNetworkFallback => 'Fallback reason';
-
-  @override
-  String get remoteNetworkFallbackUnknown => 'Direct connection failed; switched to an available route.';
-
-  @override
-  String get remoteNetworkFallbackWebrtcUnavailable => 'WebRTC is unavailable on this device; using Relay.';
-
-  @override
-  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P failed; tried fallback route.';
-
-  @override
-  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P timed out; tried fallback route.';
-
-  @override
-  String get remoteNetworkFallbackDirectRecentlyFailed => 'Recent direct attempt failed; using relay for now.';
-
-  @override
-  String get remoteNetworkFallbackTurnUnavailable => 'TURN is unavailable; using Relay.';
-
-  @override
-  String get remoteNetworkFallbackTurnFailed => 'TURN couldn’t connect; using Relay.';
-
-  @override
-  String get remoteNetworkFallbackTurnTimeout => 'TURN timed out; using Relay.';
-
-  @override
-  String get remoteNetworkFallbackPathUnverified => 'The WebRTC route type hasn’t been confirmed.';
-
-  @override
-  String get remoteNetworkSnapshotHint => 'Shows the last measured route and latency. Refresh to retest.';
-
-  @override
-  String get remoteNetworkObservedAt => 'Last checked';
-
-  @override
-  String get remoteHostedLoadFailed => 'Couldn’t load saved links. Please retry.';
-
-  @override
-  String get remoteHostedSaveFailed => 'Couldn’t save link changes. Please retry.';
-
-  @override
-  String get remoteHostedDeleteSaveFailed => 'Deletion didn’t save—the link is still active. Please retry.';
-
-  @override
-  String get remoteHostedUndoUnsaved =>
-      'Deletion cancelled for now, but the undo wasn’t saved and may resume after restart. Retry saving in “My shared links”.';
-
-  @override
-  String get remoteHostedUndoFailed => 'Couldn’t restore sharing—deletion may have started. Check “My shared links”.';
-
-  @override
-  String get remoteHostedCreatedUnsaved =>
-      'Link created and ready to share, but not saved locally. Keep a copy and retry saving in “My shared links”.';
-
-  @override
-  String get remoteHostedStopFailed => 'Couldn’t stop sharing—the link is still active. Please retry.';
-
-  @override
-  String get remoteNetworkLocalIpVersion => 'Phone ICE IP version';
-
-  @override
-  String get remoteNetworkRemoteIpVersion => 'Host ICE IP version';
-
-  @override
-  String get remoteNetworkIceProtocol => 'ICE protocol';
-
-  @override
-  String get remoteCompactHistory => 'Compact history';
-
-  @override
-  String get remoteErrHistoryModeChanged =>
-      'This host no longer supports compact history. Switch hosts and back, or restart the app to reload.';
-
-  @override
-  String get remoteCompactHistoryHint =>
-      'Trims tool details in older messages while keeping live replies and approvals intact.\n\nApplies after switching hosts or restarting the app; older hosts still send full history.';
-
-  @override
-  String get searchKwRemoteCompactHistory => 'compact slim lite history tools transfer bandwidth remote';
-
-  @override
-  String get devicesTitle => 'Signed-in devices';
-
-  @override
-  String get devicesHint => 'Phones, computers and browsers signed in to this host. Sign out any you don’t recognize.';
-
-  @override
-  String get devicesEntryHint => 'See which devices are connected to this host';
-
-  @override
-  String get devicesLoadFailed => 'Couldn’t load the device list';
-
-  @override
-  String get devicesUnavailable => 'This host doesn’t provide a device list';
-
-  @override
-  String get devicesThisDevice => 'This device';
-
-  @override
-  String get devicesOnline => 'Online';
-
-  @override
-  String devicesLastSignIn(String when) {
-    return 'Signed in $when';
-  }
-
-  @override
-  String get devicesInsecure => 'Not encrypted';
-
-  @override
-  String get devicesKindPhone => 'Phone';
-
-  @override
-  String get devicesKindDesktop => 'Desktop app';
-
-  @override
-  String get devicesKindBrowser => 'Browser';
-
-  @override
-  String get devicesKindOther => 'Other device';
-
-  @override
-  String get devicesSignOut => 'Sign out';
-
-  @override
-  String devicesSignOutTitle(String name) {
-    return 'Sign out “$name”?';
-  }
-
-  @override
-  String get devicesSignOutBody => 'It will have to sign in again to connect to this host.';
-
-  @override
-  String devicesSignedOut(String name) {
-    return '“$name” has been signed out';
-  }
-
-  @override
-  String devicesSignOutUnconfirmed(String name) {
-    return 'Couldn’t confirm “$name” is fully signed out. Some sign-ins may already be revoked; check again shortly.';
-  }
-
-  @override
-  String get devicesSignOutNotFound => 'That device couldn’t be found. It may have signed out already.';
-
-  @override
-  String get devicesSignOutInProgress => 'Signing out. Check again in a moment.';
-
-  @override
-  String get devicesSignOutUnsupported => 'This device’s sign-in can’t be revoked remotely';
-
-  @override
-  String get devicesSignOutFailed => 'Couldn’t sign out. Try again.';
-
-  @override
-  String get dsImportTitle => 'Import DeepSeek chats';
-
-  @override
-  String dsImportHint(int max) {
-    return 'Your DeepSeek chat history comes into this workspace, one session per chat, up to $max at a time.';
-  }
-
-  @override
-  String get dsImportUnavailable => 'This host can’t import DeepSeek chats';
-
-  @override
-  String get dsImportFromAccount => 'From the host’s DeepSeek account';
-
-  @override
-  String get dsImportFromAccountHint =>
-      'The host asks DeepSeek for an export, then downloads and imports it. This can take a few minutes.';
-
-  @override
-  String get dsImportFromArchive => 'Choose an export ZIP';
-
-  @override
-  String get dsImportFromArchiveHint => 'The file from “Export all chats” in DeepSeek’s settings';
-
-  @override
-  String get dsImportStarting => 'Starting…';
-
-  @override
-  String get dsImportExporting => 'DeepSeek is preparing the export…';
-
-  @override
-  String dsImportDownloading(String received, String total) {
-    return 'Downloading the export $received / $total MB';
-  }
-
-  @override
-  String dsImportProgress(int done, int total) {
-    return 'Importing $done / $total';
-  }
-
-  @override
-  String get dsImportKeepsWritten => 'If you cancel or the connection drops, chats already imported are kept';
-
-  @override
-  String dsImportDone(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count chats', one: '1 chat');
-    return 'Imported $_temp0';
-  }
-
-  @override
-  String dsImportSkipped(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count chats couldn’t be imported',
-      one: '1 chat couldn’t be imported',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dsImportOmitted(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count more chats are over the limit and weren’t imported',
-      one: '1 more chat is over the limit and wasn’t imported',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dsImportOpen => 'Open the first one';
-
-  @override
-  String get dsImportCancelled => 'Cancelled. Chats already imported are kept.';
-
-  @override
-  String get dsImportInterrupted => 'The connection dropped. Chats already imported are kept; you can import again.';
-
-  @override
-  String get dsImportFailed => 'Import failed. Try again.';
-
-  @override
-  String get dsImportBusy => 'Another import is running on the host. Try again later.';
-
-  @override
-  String get dsImportSignedOut => 'The host isn’t signed in to DeepSeek, or the account has no chats';
-
-  @override
-  String get dsImportExportTimeout => 'DeepSeek took too long to export. Try again later.';
-
-  @override
-  String get dsImportExportFailed => 'Couldn’t get the export from DeepSeek. Try again later.';
-
-  @override
-  String get dsImportTooLarge => 'The file is larger than the host allows';
-
-  @override
-  String get dsImportNotExport => 'This isn’t a DeepSeek export ZIP, or it’s damaged';
-
-  @override
-  String get dsImportEmpty => 'The export has no chats';
-
-  @override
-  String get dsImportNoWorkspace => 'This workspace no longer exists';
-
-  @override
-  String get dsImportPhaseExport => 'Export';
-
-  @override
-  String get dsImportPhaseDownload => 'Download';
-
-  @override
-  String get dsImportPhaseWrite => 'Write';
-
-  @override
-  String get dsImportWriting => 'Writing sessions';
-
-  @override
-  String get devicesSignOutShort => 'Sign out';
-
-  @override
-  String get execHostTitle => 'Runs on';
-
-  @override
-  String get execHostLocal => 'This host';
-
-  @override
-  String get execHostLocalHint => 'Commands and files stay on the machine DSH runs on';
-
-  @override
-  String get execHostHint =>
-      'Where this session’s commands and file reads and writes happen. Other computers connect over SSH: pick one, then a folder.';
-
-  @override
-  String get execHostPickFolder => 'Pick a folder';
-
-  @override
-  String get execHostFailed => 'That didn’t change. Try again';
-
-  @override
-  String get execHostListFailed => 'Couldn’t read this computer’s folders';
-
-  @override
-  String get execHostNoFolders => 'No folders in here';
-
-  @override
-  String get execHostTruncated => 'Too many folders; only some are listed';
-
-  @override
-  String execHostRunHere(String folder) {
-    return 'Run in “$folder”';
-  }
-
-  @override
-  String get execHostRunHereEmpty => 'Run here';
-
-  @override
-  String get execHostLocalPhone => 'This phone';
-
-  @override
-  String get execHostLocalPhoneHint => 'Commands and files stay on this phone';
-
-  @override
-  String get execHostEmptyTitle => 'No computers to run on yet';
-
-  @override
-  String get execHostEmptyRemote => 'Add a Host to ~/.ssh/config on the computer DSH runs on, and it shows up here.';
-
-  @override
-  String get execHostEmptyLocal =>
-      'Computers you add under Remote show up here. Pick one and commands run there while the conversation stays on your phone.';
-
-  @override
-  String get execHostAdd => 'Add a computer';
-
-  @override
-  String execHostConnecting(String host) {
-    return 'Connecting to $host…';
-  }
-
-  @override
-  String get execHostPreparing =>
-      'The first connection sets up a place to run on this computer. It can take half a minute';
-
-  @override
-  String get execHostHome => 'Home';
-
-  @override
-  String get execHostEnterPath => 'Enter a path';
-
-  @override
-  String get execHostPathHint => 'Full path';
-
-  @override
-  String execHostHiddenCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count more hidden folders',
-      one: '1 more hidden folder',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get execHostShowHidden => 'Show';
-
-  @override
-  String get execHostErrNoFolder => 'That folder isn’t on this computer';
-
-  @override
-  String get execHostErrUnknownHost => 'This computer is no longer on the list';
-
-  @override
-  String get execHostErrRefused => 'This session can’t change where it runs right now';
-
-  @override
-  String get execHostErrHostKey => 'This computer’s host key doesn’t match the one on record, so it wasn’t connected';
-
-  @override
-  String get execHostErrAuth => 'Sign-in was refused. Check the user name and key';
-
-  @override
-  String get execHostErrNoHost => 'Couldn’t find this computer. Check the address';
-
-  @override
-  String get execHostErrConnRefused => 'This computer refused the connection. Make sure SSH is on';
-
-  @override
-  String get execHostErrNetwork => 'Couldn’t reach this computer. Check the network';
-
-  @override
-  String get execHostErrPrepare => 'Couldn’t set up a place to run on this computer';
-
-  @override
-  String get execHostErrUnavailable => 'Couldn’t reach this computer';
-
-  @override
-  String get remoteSshConnectionMode => 'Connection mode';
-
-  @override
-  String get remoteSshModeAgentHostHelp =>
-      'No DSH needed — requires Node 22+ on the host; manages agents automatically and can join Hive';
-
-  @override
-  String get remoteSshAgentHostFooter =>
-      'Only requires Node 22+ on the host — installs the lightweight agent host on first connect.';
-
-  @override
-  String get remoteSshJoinHive => 'Join Hive automatically';
-
-  @override
-  String get remoteSshJoinHiveHelp => 'Schedule this host’s agents in Hive directly without switching hosts';
-
-  @override
-  String get remoteRemoveHost => 'Remove host';
-
-  @override
-  String remoteRemoveHostTitle(String name) {
-    return 'Remove “$name”?';
-  }
-
-  @override
-  String get remoteRemoveHostBody =>
-      'This revokes authorization between this device and the host without affecting other devices on your account. You can re-pair or sign in again later.';
-
-  @override
-  String remoteHostRemoved(String name) {
-    return 'Removed “$name”';
-  }
-
-  @override
-  String get remoteErrRemoveHostUnsupported =>
-      'This server does not support removing hosts directly yet. Manage it in the web console.';
-
-  @override
-  String get remotePairEntry => 'Pair a computer by scanning';
-
-  @override
-  String get remotePairTitle => 'Pair a computer';
-
-  @override
-  String get remotePairSubtitle => 'No Remote account needed; your DeepSeek password and tokens are never sent.';
-
-  @override
-  String get remotePairNeedsDeepSeek => 'Sign in to DeepSeek first';
-
-  @override
-  String get remotePairNeedsDeepSeekBody =>
-      'Sign in to DeepSeek in DSH Go first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.';
-
-  @override
-  String get remotePairScanHint => 'Scan the pairing QR code in your computer’s Remote plugin';
-
-  @override
-  String get remotePairPasteLink => 'Paste pairing link';
-
-  @override
-  String get remotePairPasteEmpty => 'No pairing link on the clipboard';
-
-  @override
-  String get remotePairScannerFailed => 'QR scanner unavailable. Paste the pairing link instead.';
-
-  @override
-  String get remotePairFromImage => 'From photos';
-
-  @override
-  String get remotePairImageNoCode => 'No QR code found in that image';
-
-  @override
-  String get remotePairCameraDenied =>
-      'Camera access denied. Enable it in Settings, or use “From photos” or “Paste pairing link”.';
-
-  @override
-  String get remotePairCameraFailed => 'Couldn’t open camera. Try “From photos” or “Paste pairing link”.';
-
-  @override
-  String get remotePairSystemScan => 'Scan';
-
-  @override
-  String get remotePairSystemScanHint => 'Uses the system scanner; also supports picking a screenshot';
-
-  @override
-  String get remotePairReading => 'Reading the pairing code…';
-
-  @override
-  String get remotePairConfirmTitle => 'Connect to this computer?';
-
-  @override
-  String get remotePairComputer => 'Computer';
-
-  @override
-  String get remotePairServer => 'Server';
-
-  @override
-  String get remotePairFingerprint => 'Computer fingerprint';
-
-  @override
-  String get remotePairFingerprintHint => 'Make sure this matches the fingerprint in your computer’s Remote plugin.';
-
-  @override
-  String get remotePairConfirm => 'Yes, pair this computer';
-
-  @override
-  String get remotePairNotThis => 'Not this one, scan again';
-
-  @override
-  String get remotePairClaiming => 'Getting a verification code…';
-
-  @override
-  String get remotePairCodeTitle => 'Enter this 8-digit code on the computer';
-
-  @override
-  String remotePairCodeSemantics(String digits) {
-    return 'Verification code $digits';
-  }
-
-  @override
-  String get remotePairCodeHint =>
-      'Enter it in your computer’s Remote plugin and click “Confirm binding”. Nothing else needed here.';
-
-  @override
-  String get remotePairOneAttempt => 'One shot only: a wrong code voids this pairing, and you’ll need a new QR code.';
-
-  @override
-  String remotePairWaiting(String countdown) {
-    return 'Waiting for the computer · $countdown left';
-  }
-
-  @override
-  String get remotePairApproved => 'The computer confirmed. Finishing…';
-
-  @override
-  String get remotePairCodeExpired => 'The code expired. Show a new pairing code on the computer.';
-
-  @override
-  String remotePairConnecting(String name) {
-    return 'Paired. Connecting to $name…';
-  }
-
-  @override
-  String get remotePairFailedTitle => 'Couldn’t pair';
-
-  @override
-  String remotePairOtherServerBody(String server) {
-    return 'This QR code is from $server, not your current Remote server.\n\nSwitch and continue? Both sign-ins stay saved.';
-  }
-
-  @override
-  String get remotePairSwitchServer => 'Switch server and continue';
-
-  @override
-  String get remotePairScanAgain => 'Scan again';
-
-  @override
-  String get remotePairErrInvalidCode => 'That isn’t a DSH Go pairing code';
-
-  @override
-  String get remotePairErrOtherServer => 'This code is from another Remote server';
-
-  @override
-  String get remotePairErrUnsupported => 'This Remote server doesn’t support pairing by scanning yet';
-
-  @override
-  String get remotePairErrExpired => 'QR code expired or already used. Generate a new one on your computer.';
-
-  @override
-  String get remotePairErrCodeRejected =>
-      'Wrong code entered, so this pairing is void. Generate a new QR code on your computer.';
-
-  @override
-  String get remotePairErrCancelled => 'Pairing cancelled';
-
-  @override
-  String get remotePairErrAccountConflict =>
-      'This phone is signed in to a different Remote account than your computer.\n\nYour current sign-in is unchanged. Sign out of Remote first to switch.';
-
-  @override
-  String get remotePairErrIdentity => 'Device mismatch—pairing stopped. Generate a new QR code on your computer.';
-
-  @override
-  String get remotePairErrHostLimit => 'This account has reached its computer limit';
-
-  @override
-  String get remotePairErrNetwork => 'Can’t reach the Remote server. Check your network and try again.';
-
-  @override
-  String get remotePairErrFailed => 'Pairing didn’t finish. Scan again.';
-
-  @override
-  String remotePairSwitchFailedTitle(String name) {
-    return 'Paired with $name';
-  }
-
-  @override
-  String get remotePairSwitchFailedBody => 'Couldn’t switch to it yet. Retry or select it under “Remote hosts”.';
-
-  @override
-  String get remotePairDone => 'Done';
-
-  @override
-  String get remotePairErrPinSave =>
-      'Paired, but couldn’t save the computer’s fingerprint. Generate a new QR code and scan again.';
-
-  @override
-  String get stateWorkspaceFilesHint => 'Files uploaded to the current workspace:';
-
-  @override
-  String get stateRemoteUploadNameInvalid =>
-      'The host rejected the filename. Shorten it or remove special characters and try again.';
-
-  @override
-  String get stateRemoteUploadWorkspaceUnavailable => 'This chat has no writable working directory';
-
-  @override
-  String get stateRemoteUploadWorkspaceChanged => 'The working directory changed. Check it before uploading again.';
-
-  @override
-  String get stateRemoteUploadLimit => 'The host refused the upload. Check the file size or try again later.';
-
-  @override
-  String get stateRemoteUploadUnsupported =>
-      'This host does not support file uploads. Update its Remote plugin and reconnect.';
-
-  @override
-  String get stateRemoteUploadTooLarge => 'The file exceeds the remote upload protocol\'s size limit';
-
-  @override
   String get riskDontShowAgain => 'Don’t show again';
 
   @override
@@ -27643,10 +25538,6 @@ class L10nEn extends L10n {
 
   @override
   String get askAiQuestionPlugins => 'What can plugins do, and what should I watch for with third-party ones?';
-
-  @override
-  String get askAiQuestionRemote =>
-      'How do I connect my own computer or server, and how is that different from this phone?';
 
   @override
   String get rootTerminalTitle => 'Root terminal';
@@ -27951,9 +25842,6 @@ class L10nEn extends L10n {
   String get searchKwAccount => 'account,balance,top up,sign in,sign out,api key,usage,DeepSeek';
 
   @override
-  String get searchKwRemote => 'remote,ssh,computer,server,DSH Remote,connect';
-
-  @override
   String get searchKwPermission => 'permissions,approval,don\'t ask,read only,full access,auto-run commands';
 
   @override
@@ -28141,12 +26029,6 @@ class L10nEn extends L10n {
   String get searchKwPairComputer => 'computer,desktop,scan,pair,qr,lan';
 
   @override
-  String get searchKwAddSshHost => 'ssh,add host,connect computer';
-
-  @override
-  String get searchKwRemoteAutoConnect => 'auto connect,on launch';
-
-  @override
   String get searchKwPermissionCurrent => 'allow for this chat,this chat';
 
   @override
@@ -28269,9 +26151,6 @@ class L10nEn extends L10n {
       'Uses this phone’s wireless-debugging pairing and connects only on Install—no need to enable Phone control or AI Shell. Pairing codes and ports are never saved or logged.';
 
   @override
-  String get selfUpdatePairing => 'Open Android Shell pairing guidance';
-
-  @override
   String get selfUpdateAdbPaired => 'Local ADB paired';
 
   @override
@@ -28320,113 +26199,6 @@ class L10nEn extends L10n {
   @override
   String get selfUpdateEndWaitingNote =>
       'Only end waiting once the system is done. This clears our wait state without cancelling the system install or auto-retrying; reinstalling still needs confirmation.';
-
-  @override
-  String get backupRecordFailed =>
-      'Couldn’t save the restore record locally. Note the conversation ID above and check the target host—don’t import again.';
-
-  @override
-  String get backupSearchKeywords => 'backup,restore,migrate,copy conversations,sync';
-
-  @override
-  String get backupTitle => 'Conversation backups';
-
-  @override
-  String get backupHint =>
-      'Save chats to this phone and restore them to any host’s workspace. Restoring creates a new chat without attachments, source files, or cross-chat links.';
-
-  @override
-  String get backupCancelled => 'Cancelled. Previously saved backups are still ready to use.';
-
-  @override
-  String get backupUnknown =>
-      'Restore outcome unknown (won’t auto-retry). Reconnect to the target host to check, or verify there directly.';
-
-  @override
-  String backupPartial(String id) {
-    return 'The host created a chat (ID: $id), but its history may be incomplete. Check it before importing again.';
-  }
-
-  @override
-  String backupFailed(String code) {
-    return 'Failed ($code). Check your connection or storage and try again.';
-  }
-
-  @override
-  String backupSaved(int count) {
-    return 'Saved $count backups.';
-  }
-
-  @override
-  String backupSavedCloseFailed(int count) {
-    return 'Saved $count backups. The source export session didn’t close cleanly and will release on disconnect or idle.';
-  }
-
-  @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return 'Restore “$title” into “$workspace”? Creates a new chat without overwriting existing history.';
-  }
-
-  @override
-  String backupRestored(String id) {
-    return 'Restored. New conversation: $id';
-  }
-
-  @override
-  String backupRestoredDetached(String id) {
-    return 'Restored, but not linked to the workspace (ID: $id). Find it on the target host—don’t import again.';
-  }
-
-  @override
-  String get backupOriginalDevice => 'Reconnect with the original Remote device identity to check the result.';
-
-  @override
-  String get backupStorageFailed =>
-      'Can’t read backups. Check app storage and system keys; existing backups are untouched.';
-
-  @override
-  String get backupConnectHost => 'Connect a paired Remote host to back up or restore.';
-
-  @override
-  String get backupNoWorkspace => 'Loading host workspaces… Create one on the host if none exist.';
-
-  @override
-  String get backupWorkspace => 'Entire workspace';
-
-  @override
-  String get backupToPhone => 'Back up to phone';
-
-  @override
-  String get backupExportUnsupported => 'This host doesn’t support export yet. Update its Remote plugin.';
-
-  @override
-  String get backupImportUnsupported => 'This host doesn’t support restore yet. Update its Remote plugin.';
-
-  @override
-  String get backupPending => 'Restores to check';
-
-  @override
-  String get backupCheck => 'Check';
-
-  @override
-  String get backupAcknowledge => 'Checked on the target';
-
-  @override
-  String get backupAcknowledgeConfirm =>
-      'Already verified on the target? Clearing this lets you import again manually, which may create a duplicate chat.';
-
-  @override
-  String get backupOnPhone => 'Backups on this phone';
-
-  @override
-  String get backupEmpty => 'No backups yet. They live only on this phone and are removed if you uninstall the app.';
-
-  @override
-  String get backupRestore => 'Restore to current workspace';
-
-  @override
-  String get backupDeleteConfirm =>
-      'Delete this local backup and its restore records? The chat on your host stays safe.';
 
   @override
   String get shellDeletePermanently => 'Delete permanently';
@@ -30884,10 +28656,6 @@ class L10nEn extends L10n {
   String get speechCallEndMicrophone => 'The microphone is busy or can\'t be opened';
 
   @override
-  String get speechCallEndNoRecognizerSignedIn =>
-      'Can\'t recognize call audio: your signed-in account can\'t pay for DeepSeek speech on this connection (older DSH or via DSH Remote).\n\nAdd a DeepSeek API key in Settings, or download the voice model in Settings › Voice.';
-
-  @override
   String get speechCallEndNoRecognizer =>
       'Calls need speech recognition: sign in to DeepSeek, add an API key, or download the voice model.';
 
@@ -31722,9 +29490,6 @@ class L10nEn extends L10n {
   String get stateGoalStateChanged => 'Goal status changed';
 
   @override
-  String get stateSshHost => 'SSH host';
-
-  @override
   String get stateHostBrowserFailed => 'Couldn’t open browser. Copy the sign-in link and open it manually.';
 
   @override
@@ -31864,9 +29629,6 @@ class L10nEn extends L10n {
 
   @override
   String get statePluginOperationIncomplete => 'Operation didn’t finish';
-
-  @override
-  String get statePluginRemoteForbidden => 'This host doesn’t allow remote installation';
 
   @override
   String get statePluginRelayToggleOnly => 'Relay connections can only turn plugins on or off';
@@ -32297,11 +30059,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String stateHostRemoteLabel(String name) {
-    return '$name · Remote';
-  }
-
-  @override
   String stateMarketHttpError(int status) {
     return 'Can’t open the plugin catalog (HTTP $status)';
   }
@@ -32429,6 +30186,9 @@ class L10nEn extends L10n {
   String get statePasteFailed => 'Couldn’t read clipboard. Retry or type it in.';
 
   @override
+  String get stateWorkspaceFilesHint => 'Files uploaded to the current workspace:';
+
+  @override
   String get systemActionsTitle => 'System actions';
 
   @override
@@ -32454,12 +30214,6 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsToggleFailed => 'Couldn\'t save. Try again';
-
-  @override
-  String get systemActionsRemoteTitle => 'You\'re connected to a remote host';
-
-  @override
-  String get systemActionsRemoteHint => 'System actions only work in the local engine\'s chats';
 
   @override
   String get systemActionsOnScreenTitle => 'Only works with DSH Go on screen';
@@ -36945,6 +34699,9 @@ class L10nEn extends L10n {
   String get updateDesktopOpenInstaller => 'Open installer manually';
 
   @override
+  String get selfUpdatePairing => 'Open Android Shell pairing guidance';
+
+  @override
   String get usageStatsTitle => 'Send anonymous usage stats';
 
   @override
@@ -39347,27 +37104,6 @@ class L10nEn extends L10n {
   String get voiceModeEngineHint => 'Recognizes speech with the engine’s voice model';
 
   @override
-  String get voiceRemoteHint =>
-      'Send recordings to the current remote host for recognition by its model or cloud service';
-
-  @override
-  String get voiceRemoteNotReady =>
-      'Speech recognition isn’t ready on this host. Check voice settings or choose another method.';
-
-  @override
-  String get voiceRemoteUnavailable => 'Speech recognition isn’t supported or enabled on this host';
-
-  @override
-  String get voiceRemoteFooter =>
-      'Downloading a model or changing the host’s default service won’t change the recognition method above.';
-
-  @override
-  String get voiceRemoteCloud => 'Cloud service';
-
-  @override
-  String get voiceRemoteUse => 'Set default';
-
-  @override
   String get voiceFallbackStarted => 'Switched to the voice model. Please speak again.';
 
   @override
@@ -39766,9 +37502,6 @@ class L10nEn extends L10n {
   @override
   String get searchKwWallpaper =>
       'background,background image,chat background,custom background,backdrop,blur,photo,animated,gif,live wallpaper,video wallpaper,mp4,wallpaper sound';
-
-  @override
-  String get webRelayUnavailable => 'Voice transcription settings are unavailable over DSH Remote.';
 
   @override
   String get webPageClosed => 'Page closed';
@@ -40942,6 +38675,342 @@ class L10nEn extends L10n {
 
   @override
   String get workshopPublishLetGoUnsupported => 'This version can\'t let go of the record here.';
+
+  @override
+  String get directoryPickerTitle => 'Choose folder';
+
+  @override
+  String get directoryChoose => 'Choose';
+
+  @override
+  String get directoryDefault => 'Default working directory';
+
+  @override
+  String get directoryHome => 'Home';
+
+  @override
+  String get directoryPhoneStorage => 'Phone storage';
+
+  @override
+  String get directoryDownloads => 'Downloads';
+
+  @override
+  String get directoryDownloadsPath => 'Phone storage/Download';
+
+  @override
+  String get directoryDocuments => 'Documents';
+
+  @override
+  String get directoryDocumentsPath => 'Phone storage/Documents';
+
+  @override
+  String get directoryLocations => 'Locations';
+
+  @override
+  String get directoryRecent => 'Recent';
+
+  @override
+  String get directoryEnterPath => 'Enter path';
+
+  @override
+  String get directoryGo => 'Go';
+
+  @override
+  String get directoryAbsolutePath => 'Enter the full path, like /root/workspace or C:/Users/me';
+
+  @override
+  String get directoryNewFolder => 'New folder';
+
+  @override
+  String directoryParentCaption(String name) {
+    return 'In “$name”';
+  }
+
+  @override
+  String get directoryFolderName => 'Folder name';
+
+  @override
+  String get directoryRoot => 'Root';
+
+  @override
+  String get directoryErrCreate => 'Couldn’t create folder';
+
+  @override
+  String get directoryNoSubfolders => 'No subfolders here';
+
+  @override
+  String get directoryHideHidden => 'Hide hidden folders';
+
+  @override
+  String directoryShowHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count hidden folders',
+      one: 'Show 1 hidden folder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get directoryTruncated => 'Too many folders. Only the first ones are listed.';
+
+  @override
+  String get workspaceAdd => 'Add workspace';
+
+  @override
+  String workspaceAdded(String name) {
+    return 'Added “$name”';
+  }
+
+  @override
+  String get workspaceErrAdd => 'Couldn’t add workspace';
+
+  @override
+  String get workspaceNoChats => 'No chats';
+
+  @override
+  String workspaceChatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count chats', one: '1 chat');
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceErrRename => 'Couldn’t rename';
+
+  @override
+  String workspaceRemoved(String name) {
+    return 'Removed “$name”';
+  }
+
+  @override
+  String get workspaceErrRemove => 'Couldn’t remove workspace';
+
+  @override
+  String get workspaceRename => 'Rename workspace';
+
+  @override
+  String get workspaceName => 'Workspace name';
+
+  @override
+  String get workspaceNameRequired => 'Give it a name';
+
+  @override
+  String workspaceRemoveTitle(String name) {
+    return 'Remove “$name”?';
+  }
+
+  @override
+  String get workspaceRemoveBody => 'Folder and chats stay';
+
+  @override
+  String get workspaceRemove => 'Remove';
+
+  @override
+  String get workspace => 'Workspace';
+
+  @override
+  String get workspaceNewChatHere => 'New chat here';
+
+  @override
+  String get workspaceUnpin => 'Unpin';
+
+  @override
+  String get workspaceGroup => 'Group';
+
+  @override
+  String get workspaceUngrouped => 'Ungrouped';
+
+  @override
+  String get workspaceRemoveAction => 'Remove workspace';
+
+  @override
+  String get workspaceNewGroup => 'New group';
+
+  @override
+  String get workspaceGroupName => 'Group name';
+
+  @override
+  String directoryPhonePath(String path) {
+    return 'Phone storage/$path';
+  }
+
+  @override
+  String get directoryInvalidName => 'Name can’t contain “/”';
+
+  @override
+  String get workspaceErrNameConflict => 'A workspace with this name already exists';
+
+  @override
+  String get workspaceErrInvalidPath => 'This folder can’t be used as a workspace';
+
+  @override
+  String get workspaceErrNotFound => 'This workspace no longer exists';
+
+  @override
+  String get directoryErrUnreadable => 'Couldn’t open this folder';
+
+  @override
+  String get directoryErrExists => 'A folder with this name already exists';
+
+  @override
+  String get directoryErrUnavailable => 'This host can’t browse folders here';
+
+  @override
+  String get directorySystemPicker => 'Choose in a system window';
+
+  @override
+  String get workspaceErrUnsupported => 'This host doesn’t support this action';
+
+  @override
+  String get workspaceAllChats => 'All chats';
+
+  @override
+  String workspaceSwitcherSemantics(String name) {
+    return 'Workspace: $name. Switch workspace';
+  }
+
+  @override
+  String get workspaceManage => 'Manage workspaces';
+
+  @override
+  String get workspaceErrLoad => 'Couldn’t load workspaces';
+
+  @override
+  String get workspaceEmpty => 'No workspaces yet';
+
+  @override
+  String get workspaceEmptyHint => 'Add the folders you use most';
+
+  @override
+  String workspaceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count workspaces', one: '1 workspace');
+    return '$_temp0';
+  }
+
+  @override
+  String directoryConfirmFolder(String action, String name) {
+    return '$action “$name”';
+  }
+
+  @override
+  String get dsImportTitle => 'Import DeepSeek chats';
+
+  @override
+  String dsImportHint(int max) {
+    return 'Your DeepSeek chat history comes into this workspace, one session per chat, up to $max at a time.';
+  }
+
+  @override
+  String get dsImportUnavailable => 'This host can’t import DeepSeek chats';
+
+  @override
+  String get dsImportFromAccount => 'From the host’s DeepSeek account';
+
+  @override
+  String get dsImportFromAccountHint =>
+      'The host asks DeepSeek for an export, then downloads and imports it. This can take a few minutes.';
+
+  @override
+  String get dsImportFromArchive => 'Choose an export ZIP';
+
+  @override
+  String get dsImportFromArchiveHint => 'The file from “Export all chats” in DeepSeek’s settings';
+
+  @override
+  String get dsImportStarting => 'Starting…';
+
+  @override
+  String get dsImportExporting => 'DeepSeek is preparing the export…';
+
+  @override
+  String dsImportDownloading(String received, String total) {
+    return 'Downloading the export $received / $total MB';
+  }
+
+  @override
+  String dsImportProgress(int done, int total) {
+    return 'Importing $done / $total';
+  }
+
+  @override
+  String get dsImportKeepsWritten => 'If you cancel or the connection drops, chats already imported are kept';
+
+  @override
+  String dsImportDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count chats', one: '1 chat');
+    return 'Imported $_temp0';
+  }
+
+  @override
+  String dsImportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chats couldn’t be imported',
+      one: '1 chat couldn’t be imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dsImportOmitted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more chats are over the limit and weren’t imported',
+      one: '1 more chat is over the limit and wasn’t imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dsImportOpen => 'Open the first one';
+
+  @override
+  String get dsImportCancelled => 'Cancelled. Chats already imported are kept.';
+
+  @override
+  String get dsImportInterrupted => 'The connection dropped. Chats already imported are kept; you can import again.';
+
+  @override
+  String get dsImportFailed => 'Import failed. Try again.';
+
+  @override
+  String get dsImportBusy => 'Another import is running on the host. Try again later.';
+
+  @override
+  String get dsImportSignedOut => 'The host isn’t signed in to DeepSeek, or the account has no chats';
+
+  @override
+  String get dsImportExportTimeout => 'DeepSeek took too long to export. Try again later.';
+
+  @override
+  String get dsImportExportFailed => 'Couldn’t get the export from DeepSeek. Try again later.';
+
+  @override
+  String get dsImportTooLarge => 'The file is larger than the host allows';
+
+  @override
+  String get dsImportNotExport => 'This isn’t a DeepSeek export ZIP, or it’s damaged';
+
+  @override
+  String get dsImportEmpty => 'The export has no chats';
+
+  @override
+  String get dsImportNoWorkspace => 'This workspace no longer exists';
+
+  @override
+  String get dsImportPhaseExport => 'Export';
+
+  @override
+  String get dsImportPhaseDownload => 'Download';
+
+  @override
+  String get dsImportPhaseWrite => 'Write';
+
+  @override
+  String get dsImportWriting => 'Writing sessions';
 
   @override
   String get workspaceRecoveryTitle => 'Workspace index recovery';

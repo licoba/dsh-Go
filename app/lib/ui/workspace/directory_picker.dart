@@ -16,7 +16,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/local_paths.dart';
 import '../../state/connection_state.dart';
-import '../../state/hosts_state.dart' show HostKind;
 import '../../state/sessions_state.dart' show localWorkspaceDir;
 import '../../state/settings_state.dart';
 import '../../state/workspaces_state.dart';
@@ -48,8 +47,8 @@ Future<String?> showDirectoryPicker(
     isScrollControlled: true,
     onRouteChanged: onRouteChanged,
     builder: (_) => DirectoryLocationsSheet(
-      title: title ?? l10n.remoteDirectoryPickerTitle,
-      confirmLabel: confirmLabel ?? l10n.remoteDirectoryChoose,
+      title: title ?? l10n.directoryPickerTitle,
+      confirmLabel: confirmLabel ?? l10n.directoryChoose,
       onRouteChanged: onRouteChanged,
     ),
   );
@@ -74,33 +73,33 @@ List<DirectoryShortcut> directoryShortcuts({required bool local, required bool p
     return [
       DirectoryShortcut(
         AppIcons.defaultFolder,
-        appL10n.remoteDirectoryDefault,
+        appL10n.directoryDefault,
         localWorkspaceDir,
         subtitle: displayPath(localWorkspaceDir, local: true),
       ),
       // HarmonyOS: the sandbox lets the engine at its default folder and no further.
-      if (!LocalPaths.noGuest) DirectoryShortcut(AppIcons.home, appL10n.remoteDirectoryHome, localHome, subtitle: '~'),
+      if (!LocalPaths.noGuest) DirectoryShortcut(AppIcons.home, appL10n.directoryHome, localHome, subtitle: '~'),
       if (phoneStorage) ...[
-        DirectoryShortcut(AppIcons.phoneStorage, appL10n.remoteDirectoryPhoneStorage, phoneStorageRoot),
+        DirectoryShortcut(AppIcons.phoneStorage, appL10n.directoryPhoneStorage, phoneStorageRoot),
         DirectoryShortcut(
           AppIcons.downloads,
-          appL10n.remoteDirectoryDownloads,
+          appL10n.directoryDownloads,
           '$phoneStorageRoot/Download',
-          subtitle: appL10n.remoteDirectoryDownloadsPath,
+          subtitle: appL10n.directoryDownloadsPath,
         ),
         DirectoryShortcut(
           AppIcons.document,
-          appL10n.remoteDirectoryDocuments,
+          appL10n.directoryDocuments,
           '$phoneStorageRoot/Documents',
-          subtitle: appL10n.remoteDirectoryDocumentsPath,
+          subtitle: appL10n.directoryDocumentsPath,
         ),
       ],
     ];
   }
   return [
-    DirectoryShortcut(AppIcons.home, appL10n.remoteDirectoryHome, null, subtitle: '~'),
+    DirectoryShortcut(AppIcons.home, appL10n.directoryHome, null, subtitle: '~'),
     if (workingDir != null && workingDir.isNotEmpty)
-      DirectoryShortcut(AppIcons.defaultFolder, appL10n.remoteDirectoryDefault, workingDir, subtitle: workingDir),
+      DirectoryShortcut(AppIcons.defaultFolder, appL10n.directoryDefault, workingDir, subtitle: workingDir),
   ];
 }
 
@@ -218,7 +217,7 @@ class _DirectoryLocationsSheetState extends ConsumerState<DirectoryLocationsShee
               else ...[
                 if (canBrowse)
                   SheetGroup(
-                    title: l10n.remoteDirectoryLocations,
+                    title: l10n.directoryLocations,
                     margin: margin,
                     children: [
                       for (final s in shortcuts)
@@ -227,7 +226,7 @@ class _DirectoryLocationsSheetState extends ConsumerState<DirectoryLocationsShee
                   ),
                 if (canBrowse && places.isNotEmpty)
                   SheetGroup(
-                    title: l10n.remoteDirectoryRecent,
+                    title: l10n.directoryRecent,
                     margin: margin,
                     children: [
                       for (final p in places)
@@ -244,7 +243,7 @@ class _DirectoryLocationsSheetState extends ConsumerState<DirectoryLocationsShee
                   children: [
                     ListPageRow(
                       icon: AppIcons.enterPath,
-                      title: l10n.remoteDirectoryEnterPath,
+                      title: l10n.directoryEnterPath,
                       chevron: false,
                       onTap: _typePath,
                     ),
@@ -286,13 +285,13 @@ Future<String?> askFolderPath(
   final l10n = context.l10n;
   final path = await showTextPrompt(
     context,
-    title: l10n.remoteDirectoryEnterPath,
+    title: l10n.directoryEnterPath,
     hint: localWorkspaceDir,
-    confirm: confirm ?? l10n.remoteDirectoryGo,
+    confirm: confirm ?? l10n.directoryGo,
     mono: true,
     onRouteChanged: onRouteChanged,
     keyboardType: TextInputType.url,
-    validate: (v) => v.startsWith('/') || _drivePath.hasMatch(v) ? null : l10n.remoteDirectoryAbsolutePath,
+    validate: (v) => v.startsWith('/') || _drivePath.hasMatch(v) ? null : l10n.directoryAbsolutePath,
   );
   if (path == null || _driveRoot.hasMatch(path)) return path;
   return path.length > 1 && (path.endsWith('/') || path.endsWith(r'\')) ? path.substring(0, path.length - 1) : path;
@@ -305,9 +304,9 @@ Future<String?> askFolderName(
   void Function(ModalRoute<Object?> route, Route<dynamic>? nextRoute)? onRouteChanged,
 }) => showTextPrompt(
   context,
-  title: context.l10n.remoteDirectoryNewFolder,
-  caption: context.l10n.remoteDirectoryParentCaption(parentName),
-  hint: context.l10n.remoteDirectoryFolderName,
+  title: context.l10n.directoryNewFolder,
+  caption: context.l10n.directoryParentCaption(parentName),
+  hint: context.l10n.directoryFolderName,
   confirm: context.l10n.commonCreate,
   maxLength: 120,
   onRouteChanged: onRouteChanged,
@@ -324,8 +323,8 @@ List<Crumb> displayCrumbs(DirectoryLevel level, {required bool local}) {
   final storage = local ? crumbs.indexWhere((c) => c.path == phoneStorageRoot) : -1;
   final home = crumbs.indexWhere((c) => c.path == level.home);
   final (start, label) = storage >= 0
-      ? (storage, appL10n.remoteDirectoryPhoneStorage)
-      : (home >= 0 ? (home, appL10n.remoteDirectoryHome) : (0, appL10n.remoteDirectoryRoot));
+      ? (storage, appL10n.directoryPhoneStorage)
+      : (home >= 0 ? (home, appL10n.directoryHome) : (0, appL10n.directoryRoot));
   return [
     for (final (i, c) in crumbs.indexed)
       if (i == start) (label: label, path: c.path) else if (i > start) (label: c.name, path: c.path),
@@ -428,7 +427,7 @@ class _DirectoryBrowserPageState extends ConsumerState<DirectoryBrowserPage> {
     final conn = ref.read(activeConnectionProvider).value;
     if (conn == null || !conn.isThisComputer) return;
     final client = conn.client;
-    final title = context.l10n.remoteDirectoryPickerTitle;
+    final title = context.l10n.directoryPickerTitle;
     setState(() => _pickingSystem = true);
     String? path;
     try {
@@ -480,8 +479,8 @@ class _DirectoryBrowserPageState extends ConsumerState<DirectoryBrowserPage> {
       final unsupported = client.isOptionalEndpointAbsent(e, 'directoryPicker/createDirectory');
       _toast(
         unsupported
-            ? context.l10n.remoteWorkspaceErrUnsupported
-            : workspaceErrorText(e, fallback: context.l10n.remoteDirectoryErrCreate),
+            ? context.l10n.workspaceErrUnsupported
+            : workspaceErrorText(e, fallback: context.l10n.directoryErrCreate),
       );
       return;
     } finally {
@@ -496,14 +495,14 @@ class _DirectoryBrowserPageState extends ConsumerState<DirectoryBrowserPage> {
     final conn = ref.watch(activeConnectionProvider).value;
     final local = conn?.isLocal ?? true;
     final level = _level;
-    final title = level == null ? l10n.remoteDirectoryPickerTitle : levelTitle(level, local: local);
-    final confirmLabel = widget.confirmLabel ?? l10n.remoteDirectoryChoose;
+    final title = level == null ? l10n.directoryPickerTitle : levelTitle(level, local: local);
+    final confirmLabel = widget.confirmLabel ?? l10n.directoryChoose;
     final canCreate =
         conn != null &&
         level != null &&
         conn.client == _levelOwner &&
         conn.client.canCreateDirectories &&
-        (conn.kind != HostKind.relay || level.canCreateDirectory);
+        level.canCreateDirectory;
 
     final Widget body;
     if (level == null && _error != null) {
@@ -513,9 +512,9 @@ class _DirectoryBrowserPageState extends ConsumerState<DirectoryBrowserPage> {
         icon: AppIcons.noFolder,
         title: workspaceErrorText(_error!),
         action: systemPicker
-            ? (l10n.remoteDirectorySystemPicker, () => unawaited(_pickWithSystem()))
+            ? (l10n.directorySystemPicker, () => unawaited(_pickWithSystem()))
             : unavailable
-            ? (l10n.remoteDirectoryEnterPath, () => unawaited(_enterPath()))
+            ? (l10n.directoryEnterPath, () => unawaited(_enterPath()))
             : (l10n.commonRetry, () => _open(widget.start, record: false)),
       );
     } else if (level == null) {
@@ -538,7 +537,7 @@ class _DirectoryBrowserPageState extends ConsumerState<DirectoryBrowserPage> {
         if (canCreate)
           GlassIconButton(
             icon: AppIcons.newFolder,
-            tooltip: l10n.remoteDirectoryNewFolder,
+            tooltip: l10n.directoryNewFolder,
             onPressed: _busy ? null : _newFolder,
           ),
       ],
@@ -575,7 +574,7 @@ class _DirectoryBrowserPageState extends ConsumerState<DirectoryBrowserPage> {
               child: FilledButton(
                 onPressed: level == null || _busy ? null : () => Navigator.of(context).pop(level.path),
                 child: Text(
-                  level == null ? confirmLabel : l10n.remoteDirectoryConfirmFolder(confirmLabel, title),
+                  level == null ? confirmLabel : l10n.directoryConfirmFolder(confirmLabel, title),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -617,7 +616,7 @@ class _LevelList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (shown.isEmpty)
-          FeatureMessage(icon: AppIcons.folderOpen, title: l10n.remoteDirectoryNoSubfolders)
+          FeatureMessage(icon: AppIcons.folderOpen, title: l10n.directoryNoSubfolders)
         else
           ListPageCard(
             children: [
@@ -645,11 +644,11 @@ class _LevelList extends StatelessWidget {
                   textStyle: theme.textTheme.bodySmall,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
-                child: Text(showHidden ? l10n.remoteDirectoryHideHidden : l10n.remoteDirectoryShowHidden(hidden)),
+                child: Text(showHidden ? l10n.directoryHideHidden : l10n.directoryShowHidden(hidden)),
               ),
             ),
           ),
-        if (level.truncated) FeatureNote(l10n.remoteDirectoryTruncated),
+        if (level.truncated) FeatureNote(l10n.directoryTruncated),
       ],
     );
   }

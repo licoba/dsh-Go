@@ -177,7 +177,7 @@ void main() {
         overrides: [
           activeHostProvider.overrideWith(_FixedThisHost.new),
           thisComputerProvider.overrideWith(
-            () => FakeComputer(ThisComputer(phase: ThisComputerPhase.ready, gateway: sampleGateway(devices: const []))),
+            () => FakeComputer(const ThisComputer(phase: ThisComputerPhase.ready)),
           ),
           dshPresenceProvider.overrideWith(() => FakeDsh(const DshPresence(installed: true, running: true))),
           activeConnectionProvider.overrideWith((ref) {
@@ -230,7 +230,7 @@ void main() {
         overrides: [
           activeHostProvider.overrideWith(_FixedThisHost.new),
           thisComputerProvider.overrideWith(
-            () => FakeComputer(ThisComputer(phase: ThisComputerPhase.ready, gateway: sampleGateway(devices: const []))),
+            () => FakeComputer(const ThisComputer(phase: ThisComputerPhase.ready)),
           ),
           dshPresenceProvider.overrideWith(() => FakeDsh(const DshPresence(installed: true, running: true))),
           activeConnectionProvider.overrideWith(
@@ -282,7 +282,7 @@ void main() {
           defaultHostProvider.overrideWithValue(HostRef.thisComputer),
           thisHostAgentsConnectionProvider.overrideWithValue(directHost),
           thisComputerProvider.overrideWith(
-            () => FakeComputer(ThisComputer(phase: ThisComputerPhase.ready, gateway: sampleGateway(devices: const []))),
+            () => FakeComputer(const ThisComputer(phase: ThisComputerPhase.ready)),
           ),
           dshPresenceProvider.overrideWith(() => FakeDsh(const DshPresence(installed: true, running: true))),
           // Simulate slow `dsh web` that has not finished booting yet.
@@ -328,7 +328,7 @@ void main() {
         overrides: [
           activeHostProvider.overrideWith(_FixedThisHost.new),
           thisComputerProvider.overrideWith(
-            () => FakeComputer(ThisComputer(phase: ThisComputerPhase.ready, gateway: sampleGateway(devices: const []))),
+            () => FakeComputer(const ThisComputer(phase: ThisComputerPhase.ready)),
           ),
           dshPresenceProvider.overrideWith(() => FakeDsh(const DshPresence(installed: true, running: true))),
           activeConnectionProvider.overrideWith((ref) => ref.watch(retryable)),

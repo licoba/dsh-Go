@@ -100,12 +100,6 @@ class PhoneOperatorModelPicker extends ConsumerWidget {
                                         if (context.mounted) ref.invalidate(_localModels);
                                       }
                                     : null,
-                              )
-                            else
-                              ListPageRow(
-                                title: l10n.remoteSwitchToPhone,
-                                subtitle: l10n.viewModelManageProviders,
-                                onTap: () => ref.read(activeHostProvider.notifier).select(HostRef.local),
                               ),
                           ],
                           for (final item in items)

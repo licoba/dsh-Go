@@ -17,6 +17,7 @@
 //     2 台设备在线                   ⚙
 // ```
 
+import '../../ui/agents/channels/agent_route_chip.dart';
 import 'dart:async';
 import 'dart:ui' show lerpDouble;
 
@@ -163,7 +164,6 @@ class DesktopSidebar extends ConsumerWidget {
         if (onUpdate != null) _UpdatePill(fold: foldAnim, onTap: onUpdate!),
         _Foot(
           fold: foldAnim,
-          onDevices: () => onSection(DesktopSection.devices),
           onFeatures: onFeatures,
           onSettings: onSettings,
         ),
@@ -187,11 +187,9 @@ class _Nav extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final waiting = ref.watch(hiveProvider.select((h) => h.rooms.where((room) => room.question != null).length));
-    final online = ref.watch(thisComputerProvider.select((c) => c.gateway?.devices.where((d) => d.online).length)) ?? 0;
     final items = [
       (DesktopSection.chat, AppIcons.conversations, l10n.desktopChats, null),
       (DesktopSection.hive, AppIcons.hive, l10n.hiveTitle, waiting > 0 ? '$waiting' : null),
-      (DesktopSection.devices, AppIcons.computer, l10n.desktopDevices, online > 0 ? '$online' : null),
       (DesktopSection.agents, AppIcons.subagents, l10n.desktopAgents, null),
     ];
     final index = items.indexWhere((item) => item.$1 == section);
@@ -730,30 +728,22 @@ class _UpdatePill extends ConsumerWidget {
 
 /// This computer: whether its host runs and who is connected; opens 设备.
 class _Foot extends ConsumerWidget {
-  const _Foot({required this.fold, required this.onDevices, required this.onFeatures, required this.onSettings});
+  const _Foot({required this.fold, required this.onFeatures, required this.onSettings});
 
   final Animation<double> fold;
-  final VoidCallback onDevices;
   final VoidCallback onFeatures;
   final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, theme = Theme.of(context), colors = DshColors.of(context);
-    final (phase, hostName, online) = ref.watch(
-      thisComputerProvider.select(
-        (c) => (c.phase, c.gateway?.name ?? '', c.gateway?.devices.where((d) => d.online).length ?? 0),
-      ),
-    );
+    final phase = ref.watch(thisComputerProvider.select((computer) => computer.phase));
     final (tone, line) = switch (phase) {
       ThisComputerPhase.starting => (StatusTone.busy, l10n.desktopStarting),
       ThisComputerPhase.failed => (StatusTone.error, l10n.desktopFailed),
-      ThisComputerPhase.ready => (
-        online > 0 ? StatusTone.ok : StatusTone.idle,
-        online > 0 ? l10n.desktopDevicesOnline(online) : l10n.desktopNoDeviceOnline,
-      ),
+      ThisComputerPhase.ready => (StatusTone.ok, l10n.commonRunning),
     };
-    final name = hostName.isNotEmpty ? hostName : l10n.desktopThisComputer;
+    final name = l10n.desktopThisComputer;
     final dotLeft = DesktopSidebar.iconCentre - DesktopSidebar.edge - 4;
     final dot = StatusDot(tone: tone);
     final labels = Column(
@@ -807,7 +797,7 @@ class _Foot extends ConsumerWidget {
                   child: Tooltip(
                     message: open ? '' : '$name · $line',
                     child: DesktopHover(
-                      onTap: onDevices,
+                      onTap: onSettings,
                       semanticLabel: '$name，$line',
                       child: Stack(
                         children: [

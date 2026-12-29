@@ -78,7 +78,7 @@ class _SessionExportPageState extends ConsumerState<SessionExportPage> {
           FeatureMessage(
             icon: AppIcons.offline,
             title: l10n.featuresExportUnavailable,
-            body: l10n.featuresExportRemoteHint,
+            body: l10n.commonEngineUnreachable,
           )
         else ...[
           ListPageCard(

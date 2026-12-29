@@ -208,7 +208,7 @@ class _ConnectorsPageState extends ConsumerState<ConnectorsPage> {
         else if (accounts.value == null && servers.value == null && !manageable)
           EmptyView(
             icon: AppIcons.plugin,
-            title: _client == null ? l10n.commonEngineUnreachable : l10n.remoteWorkspaceErrUnsupported,
+            title: _client == null ? l10n.commonEngineUnreachable : l10n.workspaceErrUnsupported,
           )
         else if (empty && !manageable && !official)
           EmptyView(icon: AppIcons.plugin, title: l10n.connectorsEmpty, message: l10n.connectorsEmptyHint)

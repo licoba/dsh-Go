@@ -19,7 +19,6 @@ import '../../pets/pet_overlay_bridge.dart';
 import '../../state/adaptive_layout_state.dart';
 import '../../state/android_features.dart';
 import '../../state/drawer_view_state.dart' show drawerSelectionProvider;
-import '../../state/hive_state.dart' show hiveAcrossBridgeProvider;
 import '../../state/quick_panel_state.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
@@ -241,7 +240,6 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
 
   void _openDestination(DrawerDestination destination) {
     final page = switch (destination) {
-      DrawerDestination.remote => const RemoteScreen(),
       DrawerDestination.plugins => const PluginsScreen(),
       DrawerDestination.engine => const EngineScreen(),
       DrawerDestination.settings => const SettingsScreen(),
@@ -358,7 +356,6 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
     // The floating pet outside the app hears every pet state.
     ref.listen<void>(petOverlayBridgeProvider, (_, _) {});
     // Keep the phone's cross-device HiveNode mesh link alive while connected to a paired computer.
-    if (!desktop) ref.listen<void>(hiveAcrossBridgeProvider, (_, _) {});
 
     // A computer has its own window frame (no drawer or quick panel to pull):
     // skip mobile-only MediaQuery / adaptive-layout / drawer watches so resizing
@@ -485,8 +482,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                               onMenu: _onMenu,
                               menuTooltip: AdaptiveChrome.menuTooltipFor(layout),
                               onSearch: _search,
-                              onHost: () =>
-                                  showHostSheet(context, onManage: () => _openDestination(DrawerDestination.remote)),
+                              onHost: () => _openDestination(DrawerDestination.engine),
                               onSettings: () => _openDestination(DrawerDestination.settings),
                             ),
                             panel: !layout.panelAvailable

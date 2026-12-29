@@ -527,7 +527,6 @@ enum PhoneBlocker {
   safeMode,
 
   /// The chat is on a remote host; phone tools exist only in the local engine.
-  remoteHost,
 }
 
 final phoneBlockerProvider = Provider<PhoneBlocker?>((ref) {
@@ -536,7 +535,6 @@ final phoneBlockerProvider = Provider<PhoneBlocker?>((ref) {
   if (ref.watch(localRuntimeProvider.select((s) => s.status.inSafeMode))) {
     return PhoneBlocker.safeMode;
   }
-  if (!ref.watch(activeHostProvider).isLocal) return PhoneBlocker.remoteHost;
   return null;
 });
 

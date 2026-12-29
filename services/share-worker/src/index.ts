@@ -1,9 +1,9 @@
-// Cloudflare Worker entry for dshgo-share: hosted conversation links, market,
+// Cloudflare Worker entry for dshgo-share: market,
 // workshop, downloads, telemetry, and companion social APIs.
 // Route table is defined directly in route() below; static site assets are
 // served via wrangler.jsonc before hitting this Worker.
 
-import { fetchBlob, json, remove, upload } from './api';
+import { json } from './api';
 import type { Env } from './env';
 import { beta, isBetaPath } from './beta';
 export { BetaGuard } from './beta-guard';
@@ -23,11 +23,9 @@ export { MarketStats } from './market-stats';
 import { isPetMarketPath, petMarket, publishPetMarket } from './pet-market';
 import type { Ctx } from './files';
 import { isWorkshopPath, workshop } from './workshop';
-import { notFound, redirect, viewer } from './site';
+import { notFound, redirect } from './site';
 import { fishPairPage } from './fish-pair-page';
 
-const VIEWER_PATH = /^\/c\/([0-9A-Za-z]{6,32})\/?$/;
-const BLOB_PATH = /^\/api\/v1\/c\/([^/]+)$/;
 /** Paths of the retired public download mirror; 404 (/download is the
  *  public page once DOWNLOAD_ACCESS=public). */
 const RETIRED = /^\/(?:update\.json|download(?:\/.*)?)$/;
@@ -45,16 +43,6 @@ async function route(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     if (path === '/api/usage/v1') return usage(request, env);
     if (path === '/api/usage/v4') return usageV4(request, env);
     if (path === '/api/github/stars') return githubStars(request, env, ctx);
-    if (path === '/api/v1/c') {
-      return method === 'POST' ? upload(request, env) : json(405, { error: 'method_not_allowed' }, { Allow: 'POST' });
-    }
-    const blob = BLOB_PATH.exec(path);
-    if (blob) {
-      const id = blob[1]!;
-      if (method === 'GET') return fetchBlob(request, env, id);
-      if (method === 'DELETE') return remove(request, env, id);
-      return json(405, { error: 'method_not_allowed' }, { Allow: 'GET, DELETE' });
-    }
     return json(404, { error: 'not_found' });
   }
 
@@ -65,7 +53,6 @@ async function route(request: Request, env: Env, ctx: Ctx): Promise<Response> {
   if (RETIRED.test(path) || path.startsWith('/__edge/')) return notFound();
   if (method !== 'GET' && method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   if (path === '/f') return fishPairPage(request);
-  if (VIEWER_PATH.test(path)) return viewer(request, env);
   if (path === '/share') return redirect('/share/', 301);
   // The site's files never get here (wrangler.jsonc assets): no such file, or a hidden one.
   return notFound();

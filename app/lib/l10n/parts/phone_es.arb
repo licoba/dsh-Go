@@ -573,5 +573,12 @@
   "phoneIosServiceHint": "Se inicia bajo demanda tras tu autorización y se detiene al terminar, eliminando el aviso del sistema \"Automation Running\".",
   "phoneIosSetupHint": "Mantén conectado LocalDevVPN; la primera vez permite el control durante 30 minutos.",
   "phoneIosReturnHint": "Vuelve a esta conversación al finalizar la tarea y detén el servicio de Control del teléfono.",
-  "phoneIosNeedsSetup": "El ejecutor no está listo; revisa el motor local y la configuración de desarrollador."
+  "phoneIosNeedsSetup": "El ejecutor no está listo; revisa el motor local y la configuración de desarrollador.",
+  "phoneDndStartPairingStep": "Vuelve aquí y toca \"Iniciar emparejamiento\"; DSH enviará una notificación.",
+  "phoneDndGetPairingCodeStep": "En \"Depuración inalámbrica\", toca \"Emparejar dispositivo con código de emparejamiento\" y anota el código de 6 dígitos.",
+  "phoneDndEnterPairingCodeStep": "Despliega la barra de notificaciones, escribe el código en la notificación de DSH y toca \"Conectar\" al completarse el emparejamiento.",
+  "phoneDndStartPairing": "Iniciar emparejamiento",
+  "phoneDndPairingNotificationSent": "Notificación enviada; obtén el código en \"Depuración inalámbrica\"",
+  "phoneDndPairingHelp": "Ayuda de emparejamiento / entrada manual",
+  "phoneLocalOcrDetails": "Activado de forma predeterminada. Al desactivarlo, el OCR no carga ni inicializa el SDK ni inicia nuevos análisis. Los que ya estén en curso pueden terminar.\n\nLas capturas y el texto reconocido pueden enviarse al modelo configurado. Desactivarlo no desinstala el SDK ni garantiza borrar o detener el envío de estadísticas recopiladas anteriormente."
 }

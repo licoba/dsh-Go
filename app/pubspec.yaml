@@ -62,9 +62,6 @@ dependencies:
   dsh_agent_host:
     path: ../runtime/agent-host
   share_plus: ^13.3.1
-  # dartssh2 4.1.0 with post-auth SSH compression; provenance is in the package.
-  dartssh2:
-    path: ../packages/dartssh2
   connectivity_plus: ^7.3.2
   image_picker: ^1.2.4
   file_picker: ^13.1.0
@@ -86,8 +83,7 @@ dependencies:
   # terminal page. MIT.
   xterm: ^4.0.0
   # Forum (lib/forum): Discourse API calls (already a dependency of others),
-  # the post HTML reader (dart-lang, BSD-3) and RSA for User API Keys
-  # (already pulled in by dartssh2, MIT).
+  # the post HTML reader (dart-lang, BSD-3) and RSA for User API Keys.
   http: ^1.6.0
   html: ^0.15.6
   pointycastle: ^4.0.0

@@ -52,7 +52,7 @@ class WorkspaceSwitcher extends ConsumerWidget {
               ? defaultWorkspaceTitle
               : retainedLabel
         : selected == null
-        ? l10n.remoteWorkspaceAllChats
+        ? l10n.workspaceAllChats
         : workspaceTitle(selected);
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
@@ -61,7 +61,7 @@ class WorkspaceSwitcher extends ConsumerWidget {
         child: Semantics(
           button: true,
           enabled: ready,
-          label: l10n.remoteWorkspaceSwitcherSemantics(label),
+          label: l10n.workspaceSwitcherSemantics(label),
           excludeSemantics: true,
           child: InkWell(
             onTap: ready ? () => showWorkspaceSheet(context, onManage: onManage) : null,
@@ -187,7 +187,7 @@ class _WorkspaceSheetState extends ConsumerState<WorkspaceSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SheetTitleBar(l10n.remoteWorkspace),
+              SheetTitleBar(l10n.workspace),
               if (searchable)
                 Padding(
                   padding: margin,
@@ -204,7 +204,7 @@ class _WorkspaceSheetState extends ConsumerState<WorkspaceSheet> {
                   children: [
                     _ChoiceRow(
                       icon: AppIcons.conversations,
-                      title: l10n.remoteWorkspaceAllChats,
+                      title: l10n.workspaceAllChats,
                       count: total,
                       selected: selected == null,
                       onTap: () => pick(null),
@@ -240,14 +240,14 @@ class _WorkspaceSheetState extends ConsumerState<WorkspaceSheet> {
                 children: [
                   ListPageRow(
                     icon: AppIcons.newFolder,
-                    title: l10n.remoteWorkspaceAdd,
+                    title: l10n.workspaceAdd,
                     chevron: false,
                     onTap: () => Navigator.of(context).pop(_SheetAction.add),
                   ),
                   if (workspaces.isNotEmpty)
                     ListPageRow(
                       icon: AppIcons.configure,
-                      title: l10n.remoteWorkspaceManage,
+                      title: l10n.workspaceManage,
                       onTap: () => Navigator.of(context).pop(_SheetAction.manage),
                     ),
                 ],

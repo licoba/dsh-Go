@@ -23,7 +23,7 @@ import 'package:dsh_app/companion/social/social_pulse_cadence.dart';
 import 'package:dsh_app/companion/social/social_store.dart';
 import 'package:dsh_app/companion/social/social_visit.dart';
 import 'package:dsh_app/companion/social/social_visit_memory.dart';
-import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/secrets/secret_store.dart';
 import 'package:dsh_app/state/slim_mode_state.dart';
 import 'package:dsh_app/state/workshop_account_state.dart';
 import 'package:dsh_app/state/workshop_dependencies.dart';

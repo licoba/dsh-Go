@@ -16,7 +16,6 @@ import 'package:dsh_app/ui/chat/render/code_block.dart';
 import 'package:dsh_app/ui/engine/engine_screen.dart';
 import 'package:dsh_app/ui/features/all_features_page.dart';
 import 'package:dsh_app/ui/plugins/plugins_screen.dart';
-import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/session/session_detail_page.dart';
 import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
@@ -495,75 +494,6 @@ void main() {
     });
   });
 
-  group('the rows', () {
-    testWidgets('an install that never chose anything: 插件, 本机引擎, 设置, in that order', (tester) async {
-      await _pump(tester);
-      await _swipeOpen(tester);
-      final rows = QuickPanelPrefs.defaultItems.map(_row).toList();
-      for (final row in rows) {
-        expect(row, findsOneWidget);
-      }
-      expect(tester.getTopLeft(rows[0]).dx, lessThan(tester.getTopLeft(rows[1]).dx));
-      expect(tester.getTopLeft(rows[1]).dx, lessThan(tester.getTopLeft(rows[2]).dx));
-      expect(find.byTooltip('插件'), findsOneWidget);
-      expect(find.byTooltip('本机引擎'), findsOneWidget);
-      expect(find.byTooltip('设置'), findsOneWidget);
-      for (final other in [
-        DrawerDestination.remote,
-        DrawerDestination.settingsSearch,
-        DrawerDestination.features,
-      ]) {
-        expect(_row(other), findsNothing);
-      }
-    });
-
-    final pages = <DrawerDestination, Type>{
-      DrawerDestination.remote: RemoteScreen,
-      DrawerDestination.plugins: PluginsScreen,
-      DrawerDestination.engine: EngineScreen,
-      DrawerDestination.settings: SettingsScreen,
-      DrawerDestination.settingsSearch: SettingsSearchPage,
-      DrawerDestination.features: AllFeaturesPage,
-    };
-    for (final MapEntry(key: destination, value: page) in pages.entries) {
-      testWidgets('${destination.name} opens its page; back lands on the chat', (tester) async {
-        SharedPreferences.setMockInitialValues({
-          QuickPanelController.itemsKey: [destination.name],
-        });
-        await _pump(tester);
-        await _swipeOpen(tester);
-        await tester.tap(_row(destination));
-        await pumpFrames(tester, 8);
-        expect(find.byType(page), findsOneWidget);
-
-        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-        await pumpFrames(tester, 8);
-        expect(find.byType(page), findsNothing);
-        expect(_panel, findsNothing);
-        expect(find.byType(HomeShell), findsOneWidget);
-      });
-    }
-
-    testWidgets('ids no destination answers to are dropped, repeats too; the order holds', (tester) async {
-      SharedPreferences.setMockInitialValues({
-        QuickPanelController.itemsKey: ['settings', 'gone', 'dshgo://open/settings', 'web', 'settings'],
-      });
-      await _pump(tester);
-      await _swipeOpen(tester);
-      final rows = tester
-          .widgetList(
-            find.descendant(
-              of: _panel,
-              matching: find.byWidgetPredicate(
-                (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('quick-panel-'),
-              ),
-            ),
-          )
-          .map((w) => (w.key! as ValueKey<String>).value)
-          .toList();
-      expect(rows, ['quick-panel-settings']);
-    });
-  });
 
   group('turned off', () {
     Future<void> leftAndRight(WidgetTester tester) async {

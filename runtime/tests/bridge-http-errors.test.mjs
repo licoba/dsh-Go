@@ -223,7 +223,7 @@ test('capabilities advertise implemented families independently of service avail
     'inventory', 'occupancy', 'native-ui', 'native-stream', 'native-media', 'native-files',
     'native-mentions', 'native-fences', 'native-hooks', 'native-storage', 'native-canvas', 'native-attachments',
     'plugin-config', 'session-deletion', 'companion', 'companion-prompt-context', 'companion-recall', 'companion-signals',
-    'speech', 'exec-hosts', 'agent-backends',
+    'speech', 'agent-backends',
   ]});
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff');

@@ -363,7 +363,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
     final picked = await showDirectoryPicker(
       context,
       title: context.l10n.roomSideFolder,
-      confirmLabel: context.l10n.remoteDirectoryChoose,
+      confirmLabel: context.l10n.directoryChoose,
     );
     if (picked == null || !mounted) return;
     Feel.tick();

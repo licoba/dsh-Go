@@ -4,7 +4,7 @@
 import 'dart:convert';
 
 import 'package:dsh_app/l10n/l10n.dart';
-import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/secrets/secret_store.dart';
 import 'package:dsh_app/state/account_state.dart';
 import 'package:dsh_app/state/pull_request/pull_request_state.dart';
 import 'package:dsh_app/state/workshop_account_state.dart';

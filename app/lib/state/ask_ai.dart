@@ -52,7 +52,7 @@ enum AskAiTopic {
   plugins,
 
   /// 远程主机's page.
-  remote;
+  ;
 
   String get question => switch (this) {
     overview => appL10n.askAiQuestionOverview,
@@ -63,7 +63,6 @@ enum AskAiTopic {
     phoneFiles => appL10n.askAiQuestionPhoneFiles,
     allowForChat => appL10n.askAiQuestionAllowForChat,
     plugins => appL10n.askAiQuestionPlugins,
-    remote => appL10n.askAiQuestionRemote,
   };
 
   /// The page of `docs/guide/<lang>/` that answers [question].
@@ -72,7 +71,6 @@ enum AskAiTopic {
     phoneControl || phoneAlways || appRules => '04-phone-control',
     allowForChat => '01-chat',
     plugins => '08-plugins',
-    remote => '03-engine-hosts',
   };
 }
 

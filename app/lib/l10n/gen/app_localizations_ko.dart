@@ -1685,9 +1685,6 @@ class L10nKo extends L10n {
   String get activityTipArchiveRestore => '보관한 채팅도 검색에서 다시 찾을 수 있어요';
 
   @override
-  String get activityTipRemoteHosts => 'DSH Remote나 SSH로 내 컴퓨터에 연결할 수 있어요';
-
-  @override
   String get activityTipAllFeatures => '채팅 목록 하단 둥근 버튼으로 모든 기능에 바로 가요';
 
   @override
@@ -4301,20 +4298,6 @@ class L10nKo extends L10n {
   String get backgroundProtectionUpdateFailed => '백그라운드 보호를 업데이트하지 못했어요. 상태를 확인한 뒤 다시 시도해 주세요.';
 
   @override
-  String get remoteBackgroundProtectionTitle => '원격 연결 유지 보호';
-
-  @override
-  String get remoteBackgroundAudioHint =>
-      '백그라운드로 전환될 때 무음을 재생해 연결을 유지해요. 배터리가 약간 더 소모될 수 있으며 시스템이 여전히 연결을 일시 중지할 수 있어요.';
-
-  @override
-  String get remoteBackgroundLocationHint =>
-      '대략적인 위치 정보만 사용해 백그라운드에서 유지해요. 백그라운드 권한이 필요하고 배터리가 약간 더 소모될 수 있으며 좌표는 저장하거나 전송하지 않아요.';
-
-  @override
-  String get remoteBackgroundLocationPermission => '먼저 백그라운드 위치 권한을 허용한 뒤 켜주세요.';
-
-  @override
   String get botsFolderGone => '이 폴더는 더 이상 존재하지 않아요';
 
   @override
@@ -6062,9 +6045,6 @@ class L10nKo extends L10n {
 
   @override
   String get catalogAccountSummary => '로그인, 잔액 및 충전';
-
-  @override
-  String get catalogRemoteSummary => '컴퓨터 또는 서버 연결';
 
   @override
   String get catalogPhoneControl => '휴대폰 제어';
@@ -7848,9 +7828,6 @@ class L10nKo extends L10n {
   String get commonThisPhone => '이 기기';
 
   @override
-  String get commonRemoteHost => '원격 호스트';
-
-  @override
   String get commonWeb => '웹';
 
   @override
@@ -7934,6 +7911,9 @@ class L10nKo extends L10n {
   String commonMonthDay(String month, int day) {
     return '$month월 $day일';
   }
+
+  @override
+  String get remoteUnavailable => '사용 불가';
 
   @override
   String get companionPhoneConnectionReplaced => '다른 휴대폰 연결이 이 세션을 이어받았어요. 현재 컴패니언 세션으로 돌아가 다시 시도해 주세요.';
@@ -8402,9 +8382,6 @@ class L10nKo extends L10n {
 
   @override
   String get companionMemoryUnsupported => '이 호스트는 아직 그녀의 기억을 저장할 수 없어요';
-
-  @override
-  String get companionMemoryUnsupportedHint => 'DSH Remote 중계에서는 지원되지 않거나, 이 호스트의 dsh-go 브리지가 오래되었어요.';
 
   @override
   String get companionMemoryLoadFailed => '불러오지 못했어요';
@@ -11075,162 +11052,6 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get computerThisComputer => '이 컴퓨터';
-
-  @override
-  String computerErrUnknown(String name) {
-    return '\'$name\'에서 이 기기를 더 이상 인식하지 못해요. 컴퓨터에서 제거되었을 수 있어요. QR 코드를 다시 스캔해 페어링해 주세요.';
-  }
-
-  @override
-  String computerErrVersion(String name) {
-    return '\'$name\'의 버전이 이 앱과 호환되지 않아요. 양쪽 모두 최신 버전으로 업데이트해 주세요.';
-  }
-
-  @override
-  String computerErrUnreachable(String name) {
-    return '\'$name\'에 연결할 수 없어요. 전원이 켜져 있고 이 기기와 같은 네트워크에 있는지 확인해 주세요.';
-  }
-
-  @override
-  String get computerNoDshTitle => '이 컴퓨터에 DSH가 없어요. 다른 에이전트와 하이브는 정상적으로 쓸 수 있지만 채팅과 파일은 DSH가 필요해요.';
-
-  @override
-  String get computerDshIdleTitle => 'DSH가 아직 시작되지 않았어요. 다른 에이전트와 하이브는 정상적으로 쓸 수 있지만 채팅과 파일은 먼저 시작해야 해요.';
-
-  @override
-  String get computerNoChatsYet => 'DSH를 시작하면 채팅이 여기에 표시돼요';
-
-  @override
-  String get computerStartDsh => 'DSH 시작';
-
-  @override
-  String get computerInstallDsh => 'DSH 설치';
-
-  @override
-  String computerDshFailed(String error) {
-    return 'DSH를 시작하지 못했어요: $error';
-  }
-
-  @override
-  String get computerSectionTitle => '컴퓨터';
-
-  @override
-  String get computerSectionFooter => '데스크톱용 DSH Go가 설치된 컴퓨터는 표시되는 페어링 QR 코드를 스캔하면 돼요. 계정이나 SSH는 필요하지 않아요.';
-
-  @override
-  String get computerPairEntry => 'QR 스캔으로 컴퓨터 연결';
-
-  @override
-  String get computerPairSubtitle => '컴퓨터의 DSH Go에 표시된 QR 코드를 스캔하거나 페어링 링크를 붙여넣으세요';
-
-  @override
-  String get computerPairAddress => '주소';
-
-  @override
-  String get computerPairHint => '본인의 컴퓨터만 페어링하세요. 이 링크로 이 기기가 해당 컴퓨터의 모든 에이전트에 접근할 수 있어요.';
-
-  @override
-  String get computerPairErrNotLink => '컴퓨터 페어링 링크가 아니에요.';
-
-  @override
-  String get computerPairErrExpired => '페어링 코드가 만료되었거나 이미 사용되었어요. 컴퓨터에서 새로 생성해 주세요.';
-
-  @override
-  String get computerPairErrUnreachable => '이 컴퓨터에 연결할 수 없어요. 전원이 켜져 있고 이 기기와 같은 네트워크에 있는지 확인해 주세요.';
-
-  @override
-  String get computerPairErrRefused => '컴퓨터가 페어링을 거부했어요(버전이 호환되지 않거나 알 수 없는 코드예요).';
-
-  @override
-  String computerRemoveTitle(String name) {
-    return '\'$name\' 제거할까요?';
-  }
-
-  @override
-  String get computerRemoveBody => '제거하면 이 기기에서 더 이상 연결하지 않아요. 다시 연결하려면 재페어링해야 해요. 컴퓨터 쪽 기록은 자동으로 삭제되지 않아요.';
-
-  @override
-  String get computerRemove => '제거';
-
-  @override
-  String get computerRename => '이름';
-
-  @override
-  String get computerScanConnectSubtitle => '데스크톱 페어링 코드와 DSH Remote QR 코드를 자동으로 인식해요';
-
-  @override
-  String computerErrRelayAuth(String name) {
-    return '$name의 릴레이 액세스 토큰이 유효하지 않거나 누락되었어요. 토큰을 확인하고 다시 페어링해 주세요.';
-  }
-
-  @override
-  String computerErrRelayBusy(String name) {
-    return '$name의 릴레이가 혼잡해요. 잠시 후 다시 시도해 주세요.';
-  }
-
-  @override
-  String get computerPairRelay => '릴레이';
-
-  @override
-  String get computerPairRelayTokenTitle => '릴레이 액세스 토큰 필요';
-
-  @override
-  String get computerPairRelayTokenBody => '이 자체 호스팅 릴레이는 액세스 토큰이 필요해요. 페어링을 계속하려면 입력하세요. 토큰은 이 기기의 보안 저장소에만 저장돼요.';
-
-  @override
-  String get computerPairRelayTokenHint => '릴레이 액세스 토큰 입력';
-
-  @override
-  String get computerPairRelayTokenSubmit => '페어링 계속';
-
-  @override
-  String get computerPairErrRelayAuthInvalid => '릴레이 액세스 토큰이 올바르지 않아요. 확인 후 다시 시도해 주세요.';
-
-  @override
-  String get computerPairErrRelayBusy => '릴레이 연결 수가 한도에 도달했어요. 잠시 후 다시 시도해 주세요.';
-
-  @override
-  String get computerPairErrRelayUnreachable => '이 컴퓨터에 연결할 수 없어요. 온라인 상태이고 릴레이 서비스에 연결 가능한지 확인해 주세요.';
-
-  @override
-  String get computerRelayUrlLabel => '자체 릴레이 URL (선택)';
-
-  @override
-  String get computerRelayUrlHelp => '비워 두면 LAN만 사용해요 — 로그인 불필요, DSH Remote와 무관해요';
-
-  @override
-  String get computerRelayTokenLabel => '릴레이 액세스 토큰 (선택)';
-
-  @override
-  String get computerScopeLanOnly => 'LAN 전용';
-
-  @override
-  String get computerScopeCrossNetwork => '원격 지원';
-
-  @override
-  String get computerScopeRelay => '자체 릴레이';
-
-  @override
-  String get computerPairScope => '연결 범위';
-
-  @override
-  String get computerPairLanOnlyHint =>
-      '이 QR 코드는 같은 LAN에서만 연결됩니다. 모바일 네트워크 등 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)를 켜거나 DSH Remote에 로그인하세요.';
-
-  @override
-  String get computerPairRelayCrossNetHint => '같은 LAN에서는 직접 연결되고, 외부 네트워크에서는 암호화된 자체 릴레이로 자동 전환됩니다.';
-
-  @override
-  String get computerSectionLanOnlyFooter =>
-      '‘LAN 전용’ 컴퓨터는 휴대폰과 같은 Wi-Fi가 필요합니다. 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)나 DSH Remote를 켜거나 오른쪽 설정에서 릴레이 주소를 입력하세요.';
-
-  @override
-  String computerPairedLanOnlyNotice(String name) {
-    return '‘$name’ 연결됨(LAN 전용) · 외부 접속은 PC에서 자체 릴레이 또는 DSH Remote를 켜세요';
-  }
-
-  @override
   String get desktopChats => '채팅';
 
   @override
@@ -11645,9 +11466,6 @@ class L10nKo extends L10n {
   String get desktopPhoneStep2 => '스캔을 눌러 왼쪽 QR 코드를 비추세요';
 
   @override
-  String get desktopPhoneStep3 => '같은 LAN에서는 바로 연결되며, 외부 접속은 ‘기기’에서 자체 릴레이나 DSH Remote를 켜면 됩니다';
-
-  @override
   String get desktopFirewallAllowed => 'LAN 인바운드 규칙이 허용되었습니다';
 
   @override
@@ -11686,9 +11504,6 @@ class L10nKo extends L10n {
 
   @override
   String get desktopRelayHint => '계정 없이 자체 릴레이 URL만 입력하면 다른 네트워크에서도 암호화 연결돼요';
-
-  @override
-  String get desktopRelayDeployNote => 'Docker 또는 Cloudflare Workers로 단독 배포할 수 있으며 DSH Remote에 의존하지 않아요';
 
   @override
   String get desktopRelayStatusOff => '꺼짐';
@@ -11745,83 +11560,6 @@ class L10nKo extends L10n {
   String get desktopJoinRelayAuthFailed => '릴레이 액세스 토큰이 거부되어 참여하지 못했어요';
 
   @override
-  String get desktopRemoteAccountTitle => 'DSH Remote';
-
-  @override
-  String get desktopRemoteOptionalBadge => '선택';
-
-  @override
-  String get desktopRemoteAccountHint => '같은 계정으로 여러 컴퓨터에 다른 네트워크에서 연결하고 자체 서버도 지원해요';
-
-  @override
-  String get desktopRemoteHostOnline => '호스트 온라인';
-
-  @override
-  String get desktopRemoteHostOnlyBadge => '페어링 호스트 모드';
-
-  @override
-  String get desktopRemoteHostOnlyHint => '모바일 QR 페어링으로 온라인 상태예요. 다른 호스트 하이브에 참여하려면 계정으로 로그인하세요.';
-
-  @override
-  String get desktopRemoteServerLabel => '서버 URL';
-
-  @override
-  String get desktopRemoteServerApply => '적용';
-
-  @override
-  String get desktopRemoteInvalidServer => '올바른 https:// 서버 URL을 입력하세요 (http://는 로컬/사설 네트워크에서만 허용)';
-
-  @override
-  String get desktopRemoteOAuthWaiting => '브라우저에서 로그인을 완료해 주세요…';
-
-  @override
-  String get desktopRemotePairStart => '모바일 QR로 페어링';
-
-  @override
-  String get desktopRemotePairQrHint => '모바일 DSH Go로 스캔한 뒤 휴대폰에 표시된 8자리 코드를 입력하세요';
-
-  @override
-  String desktopRemotePairClaimedBy(String name) {
-    return '‘$name’에서 스캔함';
-  }
-
-  @override
-  String get desktopRemotePairCodeHint => '8자리 코드 입력';
-
-  @override
-  String get desktopRemotePairConfirm => '페어링 확인';
-
-  @override
-  String get desktopRemotePasswordLogin => '이메일 및 비밀번호';
-
-  @override
-  String get desktopRemote2faHint => '2단계 인증 코드를 입력하세요';
-
-  @override
-  String get desktopRemote2faSubmit => '인증 후 로그인';
-
-  @override
-  String get desktopRemoteSiblingHosts => '같은 계정의 다른 호스트';
-
-  @override
-  String get desktopRemoteNoSiblingHosts => '아직 다른 호스트가 없어요. 새로고침해서 확인하세요';
-
-  @override
-  String get desktopRemoteJoinHive => '하이브 합류';
-
-  @override
-  String get desktopRemoteDisconnectHive => '연결 해제';
-
-  @override
-  String get desktopRemoteInHive => '하이브 연결됨';
-
-  @override
-  String get desktopRemoteActionFailed => '작업을 완료하지 못했어요. 다시 시도해 주세요.';
-
-  @override
-  String get desktopRemoteCollapse => '접기';
-
-  @override
   String get desktopSshTitle => 'SSH 호스트';
 
   @override
@@ -11837,13 +11575,10 @@ class L10nKo extends L10n {
   String get desktopSshHiveUnverified => '지문 미확인';
 
   @override
-  String get desktopPairScopeLanOnly => 'LAN 전용 QR · 오른쪽에서 자체 릴레이 또는 DSH Remote를 켜면 원격 연결 가능';
-
-  @override
   String get desktopPairScopeRelay => '자체 릴레이 포함 · 원격 연결 지원';
 
   @override
-  String get desktopPairScopeLanWithRemote => 'LAN QR · DSH Remote로 원격 연결 활성화됨';
+  String get computerNoChatsYet => 'DSH를 시작하면 채팅이 여기에 표시돼요';
 
   @override
   String get macAutoStartHint => '로그인할 때 윈도우를 열지 않고 시작해 이 호스트를 항상 준비된 상태로 유지해요';
@@ -13336,9 +13071,6 @@ class L10nKo extends L10n {
   String get featuresCordisUnavailable => '이 연결에서는 Cordis를 볼 수 없어요';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'DSH Remote 릴레이 연결에서는 사용할 수 없어요';
-
-  @override
   String get featuresCordisReadFailed => '플러그인을 불러오지 못했어요';
 
   @override
@@ -14411,9 +14143,6 @@ class L10nKo extends L10n {
   String get featuresExportUnavailable => '이 연결에서는 내보낼 수 없어요';
 
   @override
-  String get featuresExportRemoteHint => 'DSH Remote 릴레이 연결에서는 로그를 가져올 수 없어요. 컴퓨터의 DSH Web에서 내보내 주세요.';
-
-  @override
   String get featuresExportShareHint => '문제 제보에 첨부하거나 나에게 보낼 수 있어요';
 
   @override
@@ -14746,6 +14475,428 @@ class L10nKo extends L10n {
   String get fileSharingErrorFailed => '작업을 완료하지 못했어요. 엔진 상태와 로그를 확인해 주세요.';
 
   @override
+  String get remoteForumSignIn => '포럼 로그인';
+
+  @override
+  String get remoteForumSignInBenefits => '글쓰기, 답글, 좋아요';
+
+  @override
+  String get remoteForumFinishSignIn => '브라우저에서 로그인을 완료하세요';
+
+  @override
+  String get remoteReopenBrowser => '브라우저 다시 열기';
+
+  @override
+  String get remoteForumSettings => '포럼 설정';
+
+  @override
+  String get remoteForumAccount => '포럼 계정';
+
+  @override
+  String get remoteForumTopic => '토픽';
+
+  @override
+  String get remoteForumLikesReceived => '받은 좋아요';
+
+  @override
+  String get remoteForumDaysVisited => '방문 일수';
+
+  @override
+  String get remoteForumNotifications => '알림';
+
+  @override
+  String remoteForumUnreadCount(int count) {
+    return '읽지 않음 $count개';
+  }
+
+  @override
+  String get remoteForumErrAddress => '주소가 올바르지 않아요';
+
+  @override
+  String get remoteForumAddress => '포럼 주소';
+
+  @override
+  String remoteForumDefaultAddress(String host) {
+    return '기본값: $host';
+  }
+
+  @override
+  String get remoteRestoreDefault => '기본값 복원';
+
+  @override
+  String get remoteForumUploadingImage => '이미지 업로드 중…';
+
+  @override
+  String get remoteForumErrUploadImage => '이미지를 업로드하지 못했어요';
+
+  @override
+  String get remoteForumTitleRequired => '먼저 제목을 입력하세요';
+
+  @override
+  String get remoteForumCategoryRequired => '카테고리를 선택하세요';
+
+  @override
+  String get remoteForumBodyRequired => '내용을 입력한 뒤 게시하세요';
+
+  @override
+  String remoteForumReplyCaption(String username, String title) {
+    return '@$username에게 답글 · $title';
+  }
+
+  @override
+  String get remoteForumNewTopic => '새 토픽';
+
+  @override
+  String get remoteForumTitle => '제목';
+
+  @override
+  String get remoteForumComposerHint => '내용을 입력하세요. Markdown을 지원해요.';
+
+  @override
+  String get remoteForumPublish => '게시';
+
+  @override
+  String get remoteForumImage => '이미지';
+
+  @override
+  String get remoteForumAttachShareCode => '공유 코드 첨부';
+
+  @override
+  String get remoteForumPendingApproval => '제출되었어요. 승인 후 표시돼요.';
+
+  @override
+  String get remoteForumLatest => '최신';
+
+  @override
+  String get remoteForumTop => '인기';
+
+  @override
+  String get remoteForumErrOpen => '포럼을 열지 못했어요';
+
+  @override
+  String get remoteForumNoTopics => '아직 토픽이 없어요';
+
+  @override
+  String get remoteForumPost => '글쓰기';
+
+  @override
+  String get remoteForum => '포럼';
+
+  @override
+  String remoteForumNotificationsUnread(int count) {
+    return '알림, 읽지 않음 $count개';
+  }
+
+  @override
+  String get remoteForumSearch => '검색';
+
+  @override
+  String get remoteForumSearchHint => '토픽 및 게시글 검색';
+
+  @override
+  String get remoteForumSignedIn => '포럼에 로그인됨';
+
+  @override
+  String get remoteForumSignInForNotifications => '로그인 후 알림을 확인하세요';
+
+  @override
+  String get remoteForumErrNotifications => '알림을 불러오지 못했어요';
+
+  @override
+  String get remoteForumNoNotifications => '아직 알림이 없어요';
+
+  @override
+  String get remoteForumMarkAllRead => '모두 읽음';
+
+  @override
+  String get remoteForumSomeone => '다른 사용자';
+
+  @override
+  String remoteForumNotificationMention(String who) {
+    return '$who님이 회원님을 언급했어요';
+  }
+
+  @override
+  String remoteForumNotificationGroupMention(String who) {
+    return '$who님이 회원님의 그룹을 언급했어요';
+  }
+
+  @override
+  String remoteForumNotificationReply(String who) {
+    return '$who님이 답글을 남겼어요';
+  }
+
+  @override
+  String remoteForumNotificationQuote(String who) {
+    return '$who님이 회원님의 글을 인용했어요';
+  }
+
+  @override
+  String remoteForumNotificationEdit(String who) {
+    return '$who님이 내 게시글을 수정했어요';
+  }
+
+  @override
+  String remoteForumNotificationLikes(String who, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$who님 등 $count명이 내 게시글에 좋아요를 눌렀어요',
+      one: '$who님이 내 게시글에 좋아요를 눌렀어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumNotificationLike(String who) {
+    return '$who님이 내 게시글에 좋아요를 눌렀어요';
+  }
+
+  @override
+  String remoteForumNotificationLikedPosts(String who, int count) {
+    return '$who님이 내 게시글 $count개에 좋아요를 눌렀어요';
+  }
+
+  @override
+  String remoteForumNotificationReaction(String who) {
+    return '$who님이 내 게시글에 반응했어요';
+  }
+
+  @override
+  String remoteForumNotificationMessage(String who) {
+    return '$who님이 개인 메시지를 보냈어요';
+  }
+
+  @override
+  String remoteForumNotificationMessageInvite(String who) {
+    return '$who님이 개인 메시지에 초대했어요';
+  }
+
+  @override
+  String remoteForumNotificationTopicInvite(String who) {
+    return '$who님이 토픽에 초대했어요';
+  }
+
+  @override
+  String remoteForumNotificationNewReply(String who) {
+    return '$who님이 새 답글을 작성했어요';
+  }
+
+  @override
+  String remoteForumNotificationNewTopic(String who) {
+    return '$who님이 새 토픽을 작성했어요';
+  }
+
+  @override
+  String remoteForumNotificationLink(String who) {
+    return '$who님이 내 게시글을 링크했어요';
+  }
+
+  @override
+  String remoteForumNotificationBadge(String badge) {
+    return '\'$badge\' 배지를 획득했어요';
+  }
+
+  @override
+  String remoteForumNotificationMoved(String who) {
+    return '$who님이 내 게시글을 이동했어요';
+  }
+
+  @override
+  String get remoteForumBookmarkReminder => '북마크 알림';
+
+  @override
+  String get remoteForumTopicReminder => '토픽 알림';
+
+  @override
+  String get remoteForumPostApproved => '게시글이 승인되었어요';
+
+  @override
+  String get remoteForumAdminProblems => '포럼에 처리해야 할 문제가 있어요';
+
+  @override
+  String get remoteForumNewNotification => '새 알림';
+
+  @override
+  String get remoteForumUnread => '읽지 않음';
+
+  @override
+  String get remoteForumErrShareCode => '공유 코드를 열지 못했어요';
+
+  @override
+  String get remoteForumPoll => '투표';
+
+  @override
+  String get remoteForumVideo => '동영상';
+
+  @override
+  String get remoteForumEmbed => '임베드 콘텐츠';
+
+  @override
+  String get remoteForumVoteOnWeb => '웹에서 투표하기';
+
+  @override
+  String get remoteForumErrSearch => '검색하지 못했어요';
+
+  @override
+  String remoteForumNoSearchResults(String term) {
+    return '\'$term\'에 대한 검색 결과가 없어요';
+  }
+
+  @override
+  String get remoteForumBookmarkRemoved => '북마크를 해제했어요';
+
+  @override
+  String get remoteForumBookmarkAdded => '북마크에 추가했어요';
+
+  @override
+  String get remoteLinkCopied => '링크를 복사했어요';
+
+  @override
+  String get remoteForumErrTopic => '이 토픽을 열지 못했어요';
+
+  @override
+  String get remoteForumTopicClosed => '토픽이 닫혔어요';
+
+  @override
+  String get remoteForumReplyHint => '답글 작성…';
+
+  @override
+  String get remoteForumSignInToReply => '로그인 후 답글 작성';
+
+  @override
+  String remoteForumReplyTo(String username) {
+    return '@$username에게 답글';
+  }
+
+  @override
+  String get remoteForumPostDeleted => '게시글이 삭제되었어요';
+
+  @override
+  String get remoteForumPostHidden => '게시글이 숨겨졌어요';
+
+  @override
+  String get remoteForumUnlike => '좋아요 취소';
+
+  @override
+  String get remoteForumLike => '좋아요';
+
+  @override
+  String get remoteForumRemoveBookmark => '북마크 해제';
+
+  @override
+  String get remoteForumBookmark => '북마크';
+
+  @override
+  String get remoteForumActionPinned => '토픽을 고정했어요';
+
+  @override
+  String get remoteForumActionUnpinned => '고정을 해제했어요';
+
+  @override
+  String get remoteForumActionClosed => '토픽을 닫았어요';
+
+  @override
+  String get remoteForumActionReopened => '토픽을 다시 열었어요';
+
+  @override
+  String get remoteForumActionAutoClosed => '토픽이 자동으로 닫혔어요';
+
+  @override
+  String get remoteForumActionAutoOpened => '토픽이 자동으로 열렸어요';
+
+  @override
+  String get remoteForumActionArchived => '토픽을 보관했어요';
+
+  @override
+  String get remoteForumActionUnarchived => '보관을 해제했어요';
+
+  @override
+  String get remoteForumActionListed => '토픽을 공개했어요';
+
+  @override
+  String get remoteForumActionUnlisted => '토픽을 비공개로 전환했어요';
+
+  @override
+  String get remoteForumActionSplit => '토픽을 분리했어요';
+
+  @override
+  String get remoteForumActionBanner => '배너로 설정했어요';
+
+  @override
+  String get remoteForumActionRemoveBanner => '배너를 해제했어요';
+
+  @override
+  String get remoteForumActionUpdated => '토픽을 업데이트했어요';
+
+  @override
+  String get remoteLoading => '불러오는 중';
+
+  @override
+  String get remoteForumJustNow => '방금';
+
+  @override
+  String remoteForumMinutesAgo(int count) {
+    return '$count분 전';
+  }
+
+  @override
+  String remoteForumHoursAgo(int count) {
+    return '$count시간 전';
+  }
+
+  @override
+  String remoteForumDaysAgo(int count) {
+    return '$count일 전';
+  }
+
+  @override
+  String remoteForumReplyCount(int count) {
+    return '답글 $count개';
+  }
+
+  @override
+  String remoteForumNewReplyCount(int count) {
+    return '새 답글 $count개';
+  }
+
+  @override
+  String get remoteForumNew => '새 글';
+
+  @override
+  String remoteForumErrorRetry(String error) {
+    return '$error · 다시 시도';
+  }
+
+  @override
+  String get remoteForumNoMore => '더 이상 없어요';
+
+  @override
+  String remoteForumCompactReplies(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '답글 $label');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumCompactViews(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '조회 $label');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumYearDate(int year, String month, int day) {
+    return '$year년 $month월 $day일';
+  }
+
+  @override
+  String remoteForumTenThousands(String value) {
+    return '$value만';
+  }
+
+  @override
+  String get remoteForumSemanticsSeparator => ', ';
+
+  @override
   String get harmonyUnknownResults => '도구 호출이 중단되어 결과를 알 수 없어요(이미 실행되었을 수 있어요). 먼저 이를 확인해야 이 대화에서 도구를 계속 호출할 수 있어요.';
 
   @override
@@ -14790,19 +14941,10 @@ class L10nKo extends L10n {
   String get harmonyBackgroundLocal => '진행 중인 채팅은 잠시 실행된 뒤 앱과 함께 일시 중지되며(시간은 시스템에 따라 다름), 앱으로 돌아오면 가능한 한 이어서 실행해요';
 
   @override
-  String get harmonyBackgroundRemoteTitle => '연결된 원격 호스트';
-
-  @override
-  String get harmonyBackgroundRemote => '원격 호스트의 답변은 영향받지 않고 계속 실행돼요';
-
-  @override
   String get harmonyBackgroundLong => '긴 작업';
 
   @override
   String get harmonyBackgroundStay => '앱을 화면에 열어두기';
-
-  @override
-  String get harmonyBackgroundUseRemote => '또는 연결된 원격 호스트에서 실행하기';
 
   @override
   String get harmonyEngineBackgroundHint => '화면에서 벗어나면 로컬 엔진이 곧 일시 중지돼요';
@@ -14842,10 +14984,6 @@ class L10nKo extends L10n {
 
   @override
   String get harmonyCredentialsClear => '저장된 키 지우기';
-
-  @override
-  String get harmonyCredentialsClearBody =>
-      '다시 시도해도 복구할 수 없어 초기화해야 해요.\n\n이 기기에 저장된 API 키, DSH Remote 로그인, SSH 비밀번호/개인 키, 포럼 로그인 정보가 삭제돼요(다시 입력하거나 로그인해야 해요). 이미 공유한 링크는 유지되지만 이 기기에서는 더 이상 삭제할 수 없어요. 채팅과 호스트 목록은 유지되며, 이 작업은 되돌릴 수 없어요.';
 
   @override
   String get harmonyCredentialsClearAction => '키 지우기';
@@ -15099,6 +15237,10 @@ class L10nKo extends L10n {
 
   @override
   String get harmonyPluginVoiceUnavailable => '이 기기에서는 음성 입력을 들을 수 없어요';
+
+  @override
+  String get harmonyCredentialsClearBody =>
+      '이 기기에 저장된 API 키, 포럼 로그인 및 동반자 소셜 인증 정보를 지웁니다. 키를 다시 입력하거나 로그인해야 합니다. 대화는 유지됩니다. 이 작업은 되돌릴 수 없습니다.';
 
   @override
   String get hiveDesktopChat => 'DSH Desktop에서 대화를 열거나 하이브 그룹에 메시지를 보내세요.';
@@ -16636,43 +16778,6 @@ class L10nKo extends L10n {
   String get stargazerBadgeHint => '힌트: 정보 페이지에서 GitHub Star를 인증해 나만의 금빛 명판을 주조해 보세요';
 
   @override
-  String get stargazerInviteEyebrow => 'STARGAZER · 기념 별 배지';
-
-  @override
-  String get stargazerInviteTitle => '별바다 동행자 · 픽셀 명판';
-
-  @override
-  String get stargazerInviteBody => 'GitHub Star를 남기면 금별을 박고 뒷면에 각인을 새겨 드려요';
-
-  @override
-  String get stargazerInviteAction => '살펴보기 / 인증';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
-
-  @override
-  String get stargazerPlaqueTitle => '탭하여 3D로 자세히 보기';
-
-  @override
-  String get stargazerTiltHint => '드래그해 360° 회전 감상 · 버튼으로 앞뒷면 뒤집기';
-
-  @override
-  String get stargazerSheetTitle => '명판 자세히 보기';
-
-  @override
-  String get stargazerInspectFront => '앞면 양각';
-
-  @override
-  String get stargazerInspectBack => '뒷면 각인';
-
-  @override
-  String get stargazerInspectZoom => '확대 보기';
-
-  @override
-  String get stargazerSheetLead =>
-      '모든 Star 하나하나가 이 작은 날치가 더 먼 바다로 나아가는 등대가 돼요. 쓰기 권한 없는 GitHub 읽기 전용 인증을 마치면 이 에나멜 금빛 배지에 당신의 이름이 영구 각인돼요.';
-
-  @override
   String get stargazerSignInTitle => 'GitHub 연결 후 Star 인증';
 
   @override
@@ -16687,9 +16792,6 @@ class L10nKo extends L10n {
   String get stargazerConnectAndVerify => 'GitHub 연결하고 인증하기';
 
   @override
-  String get stargazerOpenRepo => 'GitHub 저장소에서 Star 남기기';
-
-  @override
   String stargazerChecking(String login) {
     return '@$login 계정의 Star 기록을 확인하고 있어요…';
   }
@@ -16700,74 +16802,10 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get stargazerVerifyAgain => 'Star 눌렀어요, 다시 확인하기';
-
-  @override
   String get stargazerNetworkError => '지금은 GitHub에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
   String get stargazerUnconfigured => '이 빌드에는 GitHub 로그인 설정이 포함되어 있지 않아 정식 릴리스에서 인증할 수 있어요.';
-
-  @override
-  String get stargazerForgedTitle => '금빛 별 배지가 완성됐어요';
-
-  @override
-  String get stargazerForgedBody => '이 배지는 정보 페이지와 심해 소장품함에 영구 전시돼요. 다음에 컴패니언 하우스에 들르면 전해 줄 감사 인사도 기다리고 있어요.';
-
-  @override
-  String get stargazerEngravedAccount => '각인된 계정';
-
-  @override
-  String get stargazerEngravedDate => 'Star 인증일';
-
-  @override
-  String get stargazerSwitchAccount => 'GitHub 계정 전환';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   @override
   String get iosSaveToFiles => '\'파일\'에 저장';
@@ -16786,10 +16824,6 @@ class L10nKo extends L10n {
 
   @override
   String get iosNotificationSettingsFailed => '시스템 설정을 열지 못했어요. \'설정 → DSH Go → 알림\'에서 켜주세요.';
-
-  @override
-  String get iosRemoteAlertsRequirement =>
-      '원격 호스트 알림을 받으려면 앱이 포그라운드에 있어야 하며, 백그라운드로 전환되면 잠시 후 시스템이 연결을 일시 중지해요. 로컬 작업은 백그라운드 보호로 계속 실행할 수 있어요.';
 
   @override
   String get iosVoiceSystemHint => '시스템 음성 인식을 사용해요';
@@ -16909,24 +16943,6 @@ class L10nKo extends L10n {
 
   @override
   String get iosPhoneLinkUnavailable => 'iOS 17 이상이 필요해요.';
-
-  @override
-  String get iosPhoneLinkStepPairing => '페어링 자격 증명 가져오기';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'Mac 또는 Windows 컴퓨터에서 생성한 원격 페어링 파일(.plist)';
-
-  @override
-  String get iosPhoneLinkPairingDevice => '이 기기에 저장';
-
-  @override
-  String get iosPhoneLinkPairingSession => '이번 한 번만 사용(앱 종료 시 삭제)';
-
-  @override
-  String get iosPhoneLinkPairingLocked => '저장된 자격 증명은 기기 잠금을 해제해야 읽을 수 있어요';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => '저장된 자격 증명을 읽을 수 없어요. 다시 가져와 주세요.';
 
   @override
   String get iosPhoneLinkImport => '가져오기';
@@ -17050,13 +17066,7 @@ class L10nKo extends L10n {
   String get iosPhoneLinkErrorForeground => '앱이 열려 있고 기기 잠금이 해제된 상태에서 진행해 주세요.';
 
   @override
-  String get iosPhoneLinkErrorPairingInvalid => '사용할 수 있는 원격 페어링 자격 증명 파일이 아니에요.';
-
-  @override
   String get iosPhoneLinkErrorStorage => '저장 실패: \'이 기기에 저장\'을 사용하려면 기기 암호를 설정해야 해요.';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => '먼저 페어링 자격 증명을 가져와 주세요.';
 
   @override
   String get iosPhoneLinkErrorTunnel => '온디바이스 서비스에 연결할 수 없어요. LocalDevVPN이 연결되어 있고 개발자 모드가 켜져 있는지 확인한 뒤 다시 확인해 주세요.';
@@ -17064,13 +17074,6 @@ class L10nKo extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizer =>
       '사용 가능한 음성 인식 방식이 없어요. DeepSeek 계정에 로그인하거나 API 키를 입력하거나 다른 클라우드 음성 인식을 설정해 주세요.\n\niOS에서는 아직 로컬 음성 모델 다운로드를 지원하지 않아요.';
-
-  @override
-  String get iosSpeechCallEndNoRecognizerSignedIn =>
-      '현재 연결에서는 로그인한 계정으로 통화 녹음을 인식할 수 없어요(예: DSH Remote 중계 사용 시).\n\nDeepSeek API 키를 입력하거나 다른 클라우드 음성 인식을 설정해 주세요(iOS에서는 로컬 음성 모델을 지원하지 않아요).';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected => '기기에서 이 페어링 자격 증명을 수락하지 않았어요. 새로 생성해 다시 가져와 주세요.';
 
   @override
   String get iosPhoneLinkErrorDdiNeeded => '먼저 개발자 디스크 이미지를 준비해야 해요.';
@@ -17169,6 +17172,33 @@ class L10nKo extends L10n {
 
   @override
   String get iosPetPipReopen => '화면 속 화면 다시 준비';
+
+  @override
+  String get iosPhoneLinkStepPairing => '페어링 자격 증명 가져오기';
+
+  @override
+  String get iosPhoneLinkPairingHint => 'Mac 또는 Windows 컴퓨터에서 생성한 원격 페어링 파일(.plist)';
+
+  @override
+  String get iosPhoneLinkPairingDevice => '이 기기에 저장';
+
+  @override
+  String get iosPhoneLinkPairingSession => '이번 한 번만 사용(앱 종료 시 삭제)';
+
+  @override
+  String get iosPhoneLinkPairingLocked => '저장된 자격 증명은 기기 잠금을 해제해야 읽을 수 있어요';
+
+  @override
+  String get iosPhoneLinkPairingUnreadable => '저장된 자격 증명을 읽을 수 없어요. 다시 가져와 주세요.';
+
+  @override
+  String get iosPhoneLinkErrorPairingInvalid => '사용할 수 있는 원격 페어링 자격 증명 파일이 아니에요.';
+
+  @override
+  String get iosPhoneLinkErrorPairingRequired => '먼저 페어링 자격 증명을 가져와 주세요.';
+
+  @override
+  String get iosPhoneLinkErrorPairingRejected => '기기에서 이 페어링 자격 증명을 수락하지 않았어요. 새로 생성해 다시 가져와 주세요.';
 
   @override
   String get launchScreenTitle => '시작 화면';
@@ -17656,9 +17686,6 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => '컴퓨터나 서버의 DSH에 연결해요';
-
-  @override
   String get localEnvUnavailable => '이 기기에서는 아직 DSH를 로컬로 실행할 수 없어요';
 
   @override
@@ -17682,9 +17709,6 @@ class L10nKo extends L10n {
   String localEnvFactMemory(int memory) {
     return '실행 시 메모리 약 $memory MB';
   }
-
-  @override
-  String get localEnvUseRemote => '원격 호스트 대신 사용';
 
   @override
   String get localEnvNotInstalled => '이 기기에 런타임이 설치되지 않았어요';
@@ -19391,9 +19415,6 @@ class L10nKo extends L10n {
   String get performanceFollowMode => '성능 모드에 따라 효과 자동 조절';
 
   @override
-  String get performanceRemoteHint => '컴퓨터나 서버에 연결하면 이 기기의 부담을 줄일 수 있어요';
-
-  @override
   String get performanceRefresh => '화면 주사율';
 
   @override
@@ -19982,21 +20003,6 @@ class L10nKo extends L10n {
   String get phoneDndWirelessDebuggingStep => 'Wi-Fi에 연결한 뒤 개발자 옵션(보통 \'시스템\' 또는 \'추가 설정\' 안)에서 \'무선 디버깅\'을 켜세요.';
 
   @override
-  String get phoneDndStartPairingStep => '여기로 돌아와 \'페어링 시작\'을 탭하면 DSH가 알림을 보내요.';
-
-  @override
-  String get phoneDndGetPairingCodeStep => '\'무선 디버깅\'에서 \'페어링 코드로 기기 페어링\'을 탭하고 6자리 페어링 코드를 확인하세요.';
-
-  @override
-  String get phoneDndEnterPairingCodeStep => '알림창을 내려 DSH 알림에 페어링 코드를 입력한 뒤, 페어링이 완료되면 \'연결\'을 탭하세요.';
-
-  @override
-  String get phoneDndStartPairing => '페어링 시작';
-
-  @override
-  String get phoneDndPairingNotificationSent => '알림을 보냈어요. \'무선 디버깅\'에서 페어링 코드를 확인하세요.';
-
-  @override
   String get phoneDndManualEntry => '직접 입력';
 
   @override
@@ -20099,9 +20105,6 @@ class L10nKo extends L10n {
   String get phoneDndChangeChannel => '연결 방식 변경';
 
   @override
-  String get phoneDndPairingHelp => '페어링 도움말 / 직접 입력';
-
-  @override
   String get phoneDndConnectHelp => '연결되지 않나요?';
 
   @override
@@ -20168,9 +20171,6 @@ class L10nKo extends L10n {
   String get phoneControlNotifications => '알림';
 
   @override
-  String get phoneControlNotificationsPairingHint => '확인, 중지 및 페어링 코드에 알림이 필요해요';
-
-  @override
   String get phoneControlNotificationsHint => '확인과 \'중지\' 버튼에 필요해요';
 
   @override
@@ -20211,9 +20211,6 @@ class L10nKo extends L10n {
 
   @override
   String get phoneControlSafeModeHint => '안전 모드에서는 플러그인을 로드하지 않아요. 일반 모드로 돌아오면 사용할 수 있어요.';
-
-  @override
-  String get phoneControlRemoteHost => '현재 원격 호스트에 연결되어 있어요';
 
   @override
   String get phoneControlCapabilities => '켜면 할 수 있는 일';
@@ -20732,11 +20729,6 @@ class L10nKo extends L10n {
   @override
   String phoneControlPolicySummary(int denied, int confirmed) {
     return '접근 금지 $denied개 · 매 단계 확인 $confirmed개';
-  }
-
-  @override
-  String phoneControlRemoteHint(String host) {
-    return '\'$host\'의 DSH는 이 휴대폰을 제어할 수 없어요. \'이 휴대폰\'으로 전환하면 사용할 수 있어요.';
   }
 
   @override
@@ -21328,10 +21320,6 @@ class L10nKo extends L10n {
       '인식은 기기 내에서 완료되며 스크린샷과 텍스트는 Google로 전송되지 않아요. Google SDK는 기기 모델, 앱 버전, 소요 시간 같은 통계를 수집해요.';
 
   @override
-  String get phoneLocalOcrDetails =>
-      '기본값은 켜짐이에요. 끄면 텍스트 인식 SDK를 로드하거나 초기화하지 않으며 새 인식을 시작하지 않아요(진행 중인 작업은 마무리될 수 있어요). 원격 QR 페어링은 필요할 때 공용 SDK를 독립적으로 초기화할 뿐 텍스트 인식을 켜지 않아요.\n\n스크린샷과 인식된 텍스트는 설정한 모델로 전송될 수 있어요. 꺼도 SDK가 삭제되지는 않으며 이전에 수집된 SDK 통계가 지워지거나 전송이 중단된다고 보장하지 않아요.';
-
-  @override
   String get phoneBackgroundParallelTitle => '백그라운드 작업 한도';
 
   @override
@@ -21419,6 +21407,28 @@ class L10nKo extends L10n {
 
   @override
   String get phoneIosNeedsSetup => '러너가 준비되지 않았어요. 로컬 엔진과 개발자 환경 설정을 확인해 주세요.';
+
+  @override
+  String get phoneDndStartPairingStep => '여기로 돌아와 \'페어링 시작\'을 탭하면 DSH가 알림을 보내요.';
+
+  @override
+  String get phoneDndGetPairingCodeStep => '\'무선 디버깅\'에서 \'페어링 코드로 기기 페어링\'을 탭하고 6자리 페어링 코드를 확인하세요.';
+
+  @override
+  String get phoneDndEnterPairingCodeStep => '알림창을 내려 DSH 알림에 페어링 코드를 입력한 뒤, 페어링이 완료되면 \'연결\'을 탭하세요.';
+
+  @override
+  String get phoneDndStartPairing => '페어링 시작';
+
+  @override
+  String get phoneDndPairingNotificationSent => '알림을 보냈어요. \'무선 디버깅\'에서 페어링 코드를 확인하세요.';
+
+  @override
+  String get phoneDndPairingHelp => '페어링 도움말 / 직접 입력';
+
+  @override
+  String get phoneLocalOcrDetails =>
+      '기본으로 켜져 있습니다. 끄면 OCR SDK를 로드하거나 초기화하지 않고 새 인식을 시작하지 않습니다. 진행 중인 인식은 완료될 수 있습니다.\n\n스크린샷과 인식된 텍스트는 설정한 모델로 전송될 수 있어요. 꺼도 SDK가 삭제되지는 않으며 이전에 수집된 SDK 통계가 지워지거나 전송이 중단된다고 보장하지 않아요.';
 
   @override
   String get phoneTaskResultReady => '작업 완료 · 결과 보기';
@@ -22798,11 +22808,6 @@ class L10nKo extends L10n {
   String get pluginsFeatured => '추천';
 
   @override
-  String pluginsInstalledRemoteRestart(String name, String host) {
-    return '\'$name\' 플러그인을 설치했어요. $host에서 DSH를 재시작하면 적용돼요.';
-  }
-
-  @override
   String pluginsInstalledNamed(String name) {
     return '\'$name\' 플러그인을 설치했어요';
   }
@@ -23337,9 +23342,6 @@ class L10nKo extends L10n {
   String get pluginsAlerts => '알림 유형';
 
   @override
-  String get pluginsRemoteAlertsRequirement => '원격 호스트 알림을 받으려면 앱이 실행되고 연결된 상태여야 해요';
-
-  @override
   String get pluginsTurnComplete => '턴 완료';
 
   @override
@@ -23484,11 +23486,6 @@ class L10nKo extends L10n {
   String get pluginsEngineRestartToApply => '엔진을 재시작하면 적용돼요';
 
   @override
-  String pluginsRemoteRestartToApply(String host) {
-    return '$host에서 DSH를 재시작하면 적용돼요';
-  }
-
-  @override
   String pluginsImportedCount(int count) {
     return '$count개 항목을 가져왔어요';
   }
@@ -23606,11 +23603,6 @@ class L10nKo extends L10n {
   }
 
   @override
-  String pluginsUninstalledRestartRemote(String title, String host) {
-    return '\'$title\' 플러그인을 제거했어요. $host에서 DSH를 재시작하면 완전히 삭제돼요.';
-  }
-
-  @override
   String get pluginsEnableFailed => '활성화하지 못했어요';
 
   @override
@@ -23620,22 +23612,7 @@ class L10nKo extends L10n {
   String get pluginsEnabledRestartLocal => '활성화했어요. 엔진을 재시작하면 적용돼요.';
 
   @override
-  String pluginsEnabledRestartRemote(String host) {
-    return '활성화했어요. $host에서 DSH를 재시작하면 적용돼요.';
-  }
-
-  @override
   String get pluginsDisabledRestartLocal => '비활성화했어요. 엔진을 재시작하면 적용돼요.';
-
-  @override
-  String pluginsDisabledRestartRemote(String host) {
-    return '비활성화했어요. $host에서 DSH를 재시작하면 적용돼요.';
-  }
-
-  @override
-  String pluginsRelayCommandInstruction(String host) {
-    return 'DSH Remote 릴레이 연결에서는 플러그인 켜고 끄기만 지원해요. $host 터미널에서 다음 명령어를 실행해 주세요:';
-  }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
@@ -23644,14 +23621,6 @@ class L10nKo extends L10n {
   @override
   String get pluginsPermissionLocalTrusted =>
       '플러그인은 워크스페이스 샌드박스 제한 없이 DSH 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행, API 키 및 허용된 휴대폰 저장공간 접근이 가능해요.\n신뢰하는 플러그인만 설치해 주세요.';
-
-  @override
-  String get pluginsPermissionRemoteThirdParty =>
-      '플러그인은 워크스페이스 샌드박스 제한 없이 DSH 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행 및 API 키 접근이 가능해요.\n서드파티 제공 플러그인으로 DSH 공식 검토를 거치지 않았어요.';
-
-  @override
-  String get pluginsPermissionRemoteTrusted =>
-      '플러그인은 워크스페이스 샌드박스 제한 없이 DSH 권한으로 실행되며 파일 읽기/쓰기, 명령어 실행 및 API 키 접근이 가능해요.\n신뢰하는 플러그인만 설치해 주세요.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -23706,9 +23675,6 @@ class L10nKo extends L10n {
 
   @override
   String get pluginsLoadNoRuntimeDetail => '호스트가 런타임 오류 상세 정보를 반환하지 않았어요. 엔진 로그를 확인해 주세요.';
-
-  @override
-  String get pluginsLoadRemoteLogs => '이 호스트에서 엔진 로그를 확인해 주세요.';
 
   @override
   String get pluginsWorkshopSection => '워크숍 작품';
@@ -24467,2072 +24433,6 @@ class L10nKo extends L10n {
   String get readListFailed => '업데이트되지 않음 · 이전 결과';
 
   @override
-  String get remoteDshMode => '인스턴스 관리';
-
-  @override
-  String get remoteManaged => '관리형 DSH';
-
-  @override
-  String get remoteAttachOnly => '기존 DSH';
-
-  @override
-  String get remoteAgentsOnly => 'Agent 전용';
-
-  @override
-  String get remoteManagedHelp => '앱에서 관리하는 DSH를 자동으로 시작하거나 재사용해요. 재사용할 수 없는 기존 인스턴스는 자동으로 교체하지 않아요.';
-
-  @override
-  String get remoteAttachOnlyHelp => '원격 127.0.0.1의 지정 포트에만 포워딩하며, DSH를 시작·중지·재시작하지 않아요.';
-
-  @override
-  String get remoteAgentsOnlyConnected => 'SSH 연결됨(Agent 전용)';
-
-  @override
-  String get remoteDshPort => '원격 DSH 포트';
-
-  @override
-  String get remoteDshToken => 'DSH 로그인 토큰';
-
-  @override
-  String get remoteDshTokenHelp => '기존 인스턴스의 실행 URL에 포함된 토큰을 입력하세요. 이 휴대폰의 보안 저장소에만 저장돼요.';
-
-  @override
-  String get remoteAttachWorkingDirectoryHelp =>
-      '기존 인스턴스에서는 디렉터리를 자동으로 탐색하지 않아요. 원격 절대 경로를 입력하거나, 비워 두면 DSH 기본 디렉터리를 사용해요.';
-
-  @override
-  String get remoteSshCompression => 'SSH 압축';
-
-  @override
-  String get remoteSshCompressionHelp => '기본으로 켜져 있어요. 인증 후 압축을 협상하며, 서버가 지원하지 않으면 자동으로 비압축으로 전환해요.';
-
-  @override
-  String get remoteRestartManaged => '관리형 DSH 재시작';
-
-  @override
-  String get remoteRestartManagedWarning =>
-      '앱에 기록된 원격 DSH를 중지하고 다시 시작해요. 다른 클라이언트와 진행 중인 대화가 중단될 수 있어요.\n\n다른 사용자가 사용 중이 아닌지 확인한 뒤 계속하세요. 일반 연결 테스트에서는 이 작업이 실행되지 않아요.';
-
-  @override
-  String get remoteErrSharedInstance =>
-      '원격 관리형 DSH가 아직 실행 중이지만 시작 명령이 다르거나 시작 로그가 없어요.\n\n공유 인스턴스를 보호하기 위해 자동으로 재시작하지 않았어요. 설정을 확인하거나 \'연결만\'으로 전환하거나, \'호스트 편집\'에서 \'관리형 DSH 재시작\'을 직접 선택하세요.';
-
-  @override
-  String get remoteErrAttachSettings => '유효한 원격 DSH 포트와 로그인 토큰을 입력하세요';
-
-  @override
-  String get remoteDshAttached => '기존 DSH에 연결됨';
-
-  @override
-  String get remoteConnectionSettings => '연결 설정';
-
-  @override
-  String get remoteAutoConnectOnStartup => '마지막으로 사용한 호스트에 연결';
-
-  @override
-  String get remoteAutoConnectOnStartupHint => '끄면 이 휴대폰에서 시작해요';
-
-  @override
-  String get remoteStepConnect => '서버 연결';
-
-  @override
-  String get remoteStepVerifyHostKey => '호스트 지문 확인';
-
-  @override
-  String get remoteStepStartDsh => 'DSH 시작';
-
-  @override
-  String get remoteStepTunnel => '터널 생성';
-
-  @override
-  String get remoteConnecting => '연결 중';
-
-  @override
-  String get remoteConnected => '연결됨';
-
-  @override
-  String get remoteReconnecting => '다시 연결 중';
-
-  @override
-  String remoteReconnectAttempt(int count) {
-    return '다시 연결 중 · $count번째 시도';
-  }
-
-  @override
-  String get remoteErrInvalidServer => '서버 주소가 올바르지 않아요';
-
-  @override
-  String get remoteErrEmailPassword => '이메일 또는 비밀번호가 올바르지 않아요';
-
-  @override
-  String get remoteErrHostNotInAccount => '계정에서 이 호스트를 찾을 수 없어요';
-
-  @override
-  String get remoteHostFallback => '이 호스트';
-
-  @override
-  String get remoteErrHostOffline => '호스트가 현재 오프라인이에요';
-
-  @override
-  String remoteErrHostRemoved(String name) {
-    return '\'$name\' 호스트가 더 이상 DSH Remote 계정에 없어요';
-  }
-
-  @override
-  String get remoteErrRelaySignInExpired => 'DSH Remote 로그인이 만료되었어요';
-
-  @override
-  String get remoteErrIdentityKeyChanged => '호스트 신원 키가 이전과 달라요';
-
-  @override
-  String get remoteErrIdentityUnconfirmed => '호스트 신원 지문이 아직 확인되지 않았어요';
-
-  @override
-  String get remoteErrConnectionReplaced => '원격 연결이 다른 연결로 대체되었어요';
-
-  @override
-  String get remoteErrHostRejected => '호스트가 연결을 거부했어요';
-
-  @override
-  String get remoteErrHostNotOwned => '이 호스트는 DSH Remote 계정에 속해 있지 않아요';
-
-  @override
-  String get remoteErrUpdateNeeded => '버전이 일치하지 않아요. DSH Go와 호스트의 원격 플러그인을 업데이트하세요';
-
-  @override
-  String get remoteErrVersionIncompatible => '호스트의 DSH 또는 원격 플러그인을 업데이트해야 해요';
-
-  @override
-  String get remoteErrSignInTimeout => '로그인 시간이 초과되었어요';
-
-  @override
-  String get remoteSignInCancelled => '로그인이 취소되었어요';
-
-  @override
-  String get remoteErrBrowserSignInUnsupported => '서버가 브라우저 로그인을 지원하지 않아요';
-
-  @override
-  String get remoteErrTooManyRequests => '요청이 너무 많아요';
-
-  @override
-  String get remoteErrHostUnreachable => '원격 호스트에 연결할 수 없어요';
-
-  @override
-  String get remoteErrRemoteConnection => '원격 연결에 실패했어요';
-
-  @override
-  String get remoteOnline => '온라인';
-
-  @override
-  String get remoteOffline => '오프라인';
-
-  @override
-  String get remoteUnavailable => '사용 불가';
-
-  @override
-  String get remoteErrHostNotFound => '이 호스트를 찾을 수 없어요';
-
-  @override
-  String get remoteConnectionStopped => '원격 연결이 중지되었어요';
-
-  @override
-  String remoteBootstrapReusePort(int port) {
-    return '이미 실행 중인 DSH 재사용 (포트 $port)';
-  }
-
-  @override
-  String get remoteBootstrapStarting => '원격 DSH 시작 중…';
-
-  @override
-  String remoteErrCommandNotFound(String command) {
-    return '원격 호스트에서 \'$command\' 명령을 찾을 수 없어요';
-  }
-
-  @override
-  String get remoteErrDshMissing => '이 호스트에 dsh가 설치되어 있지 않아요. 먼저 설치하거나 시작 명령에 전체 경로를 입력하세요.';
-
-  @override
-  String get remoteStartCommandExample => '시작 명령 예시: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
-
-  @override
-  String get remoteErrDshStartTimeout => '원격 DSH 시작 시간이 초과되었어요';
-
-  @override
-  String get remoteErrDshExited => '원격 DSH가 시작 직후 종료되었어요';
-
-  @override
-  String get remoteErrDshStart => '원격에서 DSH를 시작하지 못했어요';
-
-  @override
-  String remoteExitCode(int code) {
-    return '종료 코드 $code';
-  }
-
-  @override
-  String get remoteErrNoShell => '호스트에 사용 가능한 sh가 없어요. Windows 호스트에는 먼저 Git for Windows를 설치해야 해요.';
-
-  @override
-  String get remoteErrFingerprintChanged => '호스트 지문이 이전과 달라 연결을 끊었어요';
-
-  @override
-  String get remoteErrFingerprintUnconfirmed => '호스트 지문이 아직 확인되지 않았어요';
-
-  @override
-  String get remoteHostTrustCancelled => '호스트 신뢰가 취소되었어요';
-
-  @override
-  String get remoteCheckingDsh => '원격 DSH 확인 중…';
-
-  @override
-  String get remoteErrDshPort => '원격 DSH 포트에 연결할 수 없어요';
-
-  @override
-  String get remoteDshReused => '원격에서 이미 실행 중인 DSH를 재사용했어요';
-
-  @override
-  String get remoteDshStarted => '원격에서 DSH를 시작했어요';
-
-  @override
-  String get remoteErrDshTokenRejected =>
-      '원격 DSH가 로그인 토큰을 거부해 자동 재시작하지 않았어요. 토큰을 확인하거나 \'호스트 편집\'에서 관리형 인스턴스를 직접 재시작하세요.';
-
-  @override
-  String get remoteErrDshSignIn => '원격 DSH에 로그인하지 못했어요';
-
-  @override
-  String get remoteErrDshTunnel => '터널을 통해 DSH에 연결하지 못했어요';
-
-  @override
-  String get remoteErrDshSignInExpired => '원격 DSH 로그인이 만료되었어요';
-
-  @override
-  String get remoteErrDshStopped => '원격 DSH 실행이 중지되었어요';
-
-  @override
-  String get remoteErrSshDisconnected => 'SSH 연결이 끊어졌어요';
-
-  @override
-  String get remoteErrSshUnresponsive => 'SSH 연결에서 응답이 없어요';
-
-  @override
-  String remoteRetryCount(int count) {
-    return '$count회 재시도함';
-  }
-
-  @override
-  String get remoteErrSshNetworkChanged => '네트워크 변경으로 SSH 연결이 끊어졌어요';
-
-  @override
-  String get remoteErrReadFingerprint => '호스트 지문을 읽지 못했어요';
-
-  @override
-  String get remoteErrNoFingerprint => '서버가 호스트 지문을 제공하지 않았어요';
-
-  @override
-  String get remoteErrPasswordMissing => '비밀번호를 입력하세요';
-
-  @override
-  String remoteErrAddressUnresponsive(String host, int port) {
-    return '$host:$port에서 응답이 없어요';
-  }
-
-  @override
-  String get remoteErrPrivateKeyMissing => '개인 키를 입력하세요';
-
-  @override
-  String get remoteErrKeyNeedsPassword => '이 개인 키에는 암호가 필요해요';
-
-  @override
-  String get remoteErrKeyPassword => '개인 키 암호가 올바르지 않아요';
-
-  @override
-  String get remoteErrKeyUnreadable => '개인 키를 읽을 수 없어요';
-
-  @override
-  String remotePrivateKeyFormats(String error) {
-    return 'OpenSSH 및 PEM 형식의 Ed25519, RSA, ECDSA 개인 키를 지원해요.\n$error';
-  }
-
-  @override
-  String remoteErrAddressRejected(String address) {
-    return '$address에서 연결을 거부했어요';
-  }
-
-  @override
-  String remoteErrSshHostNotFound(String host) {
-    return '\'$host\' 호스트를 찾을 수 없어요';
-  }
-
-  @override
-  String remoteErrSshAddressUnresponsive(String address) {
-    return '$address에서 응답이 없어요';
-  }
-
-  @override
-  String get remoteErrUsernamePassword => '사용자 이름 또는 비밀번호가 올바르지 않아요';
-
-  @override
-  String get remoteErrPrivateKeyRejected => '서버가 이 개인 키를 허용하지 않아요';
-
-  @override
-  String remoteAuthorizedKeysHelp(String username, String error) {
-    return '공개 키가 $username 계정의 ~/.ssh/authorized_keys에 추가되어 있는지 확인하세요.\n$error';
-  }
-
-  @override
-  String get remoteErrFingerprintUntrusted => '호스트 지문이 신뢰되지 않았어요';
-
-  @override
-  String get remoteErrSshHandshakeTimeout => 'SSH 핸드셰이크 시간이 초과되었어요';
-
-  @override
-  String get remoteErrSshInterrupted => 'SSH 연결이 중단되었어요';
-
-  @override
-  String get remoteErrSshConnection => 'SSH 연결에 실패했어요';
-
-  @override
-  String get remoteErrCommandTimeout => '원격 명령 시간이 초과되었어요';
-
-  @override
-  String get remoteHostedErrNetwork => '공유 서비스에 연결할 수 없어요. 네트워크를 확인한 뒤 다시 시도하세요.';
-
-  @override
-  String get remoteHostedErrTooLarge => '대화가 너무 커서 링크를 생성할 수 없어요';
-
-  @override
-  String get remoteHostedErrRateLimited => '공유 요청이 너무 잦아요. 잠시 후 다시 시도하세요.';
-
-  @override
-  String get remoteHostedErrCreate => '링크를 생성하지 못했어요';
-
-  @override
-  String get remoteHostedErrUnavailable => '공유 서비스를 일시적으로 사용할 수 없어요. 잠시 후 다시 시도하세요.';
-
-  @override
-  String get remoteHostedErrGone => '링크가 만료되었거나 삭제되었어요';
-
-  @override
-  String get remoteHostedErrForbidden => '이 링크를 삭제할 권한이 없어요';
-
-  @override
-  String get remoteHostedErrBroken => '링크가 불완전하거나 손상되었어요';
-
-  @override
-  String get remoteChat => '채팅';
-
-  @override
-  String get remoteHostedTtlWeek => '7일';
-
-  @override
-  String get remoteHostedTtlMonth => '30일';
-
-  @override
-  String get remoteHostedTtlForever => '영구';
-
-  @override
-  String get remoteForumSignIn => '포럼 로그인';
-
-  @override
-  String get remoteForumSignInBenefits => '글쓰기, 답글, 좋아요';
-
-  @override
-  String get remoteForumFinishSignIn => '브라우저에서 로그인을 완료하세요';
-
-  @override
-  String get remoteReopenBrowser => '브라우저 다시 열기';
-
-  @override
-  String get remoteForumSettings => '포럼 설정';
-
-  @override
-  String get remoteForumAccount => '포럼 계정';
-
-  @override
-  String get remoteForumTopic => '토픽';
-
-  @override
-  String get remoteForumLikesReceived => '받은 좋아요';
-
-  @override
-  String get remoteForumDaysVisited => '방문 일수';
-
-  @override
-  String get remoteForumNotifications => '알림';
-
-  @override
-  String remoteForumUnreadCount(int count) {
-    return '읽지 않음 $count개';
-  }
-
-  @override
-  String get remoteForumErrAddress => '주소가 올바르지 않아요';
-
-  @override
-  String get remoteForumAddress => '포럼 주소';
-
-  @override
-  String remoteForumDefaultAddress(String host) {
-    return '기본값: $host';
-  }
-
-  @override
-  String get remoteRestoreDefault => '기본값 복원';
-
-  @override
-  String get remoteForumUploadingImage => '이미지 업로드 중…';
-
-  @override
-  String get remoteForumErrUploadImage => '이미지를 업로드하지 못했어요';
-
-  @override
-  String get remoteForumTitleRequired => '먼저 제목을 입력하세요';
-
-  @override
-  String get remoteForumCategoryRequired => '카테고리를 선택하세요';
-
-  @override
-  String get remoteForumBodyRequired => '내용을 입력한 뒤 게시하세요';
-
-  @override
-  String remoteForumReplyCaption(String username, String title) {
-    return '@$username에게 답글 · $title';
-  }
-
-  @override
-  String get remoteForumNewTopic => '새 토픽';
-
-  @override
-  String get remoteForumTitle => '제목';
-
-  @override
-  String get remoteForumComposerHint => '내용을 입력하세요. Markdown을 지원해요.';
-
-  @override
-  String get remoteForumPublish => '게시';
-
-  @override
-  String get remoteForumImage => '이미지';
-
-  @override
-  String get remoteForumAttachShareCode => '공유 코드 첨부';
-
-  @override
-  String get remoteForumPendingApproval => '제출되었어요. 승인 후 표시돼요.';
-
-  @override
-  String get remoteForumLatest => '최신';
-
-  @override
-  String get remoteForumTop => '인기';
-
-  @override
-  String get remoteForumErrOpen => '포럼을 열지 못했어요';
-
-  @override
-  String get remoteForumNoTopics => '아직 토픽이 없어요';
-
-  @override
-  String get remoteForumPost => '글쓰기';
-
-  @override
-  String get remoteForum => '포럼';
-
-  @override
-  String remoteForumNotificationsUnread(int count) {
-    return '알림, 읽지 않음 $count개';
-  }
-
-  @override
-  String get remoteForumSearch => '검색';
-
-  @override
-  String get remoteForumSearchHint => '토픽 및 게시글 검색';
-
-  @override
-  String get remoteForumSignedIn => '포럼에 로그인됨';
-
-  @override
-  String get remoteForumSignInForNotifications => '로그인 후 알림을 확인하세요';
-
-  @override
-  String get remoteForumErrNotifications => '알림을 불러오지 못했어요';
-
-  @override
-  String get remoteForumNoNotifications => '아직 알림이 없어요';
-
-  @override
-  String get remoteForumMarkAllRead => '모두 읽음';
-
-  @override
-  String get remoteForumSomeone => '다른 사용자';
-
-  @override
-  String remoteForumNotificationMention(String who) {
-    return '$who님이 회원님을 언급했어요';
-  }
-
-  @override
-  String remoteForumNotificationGroupMention(String who) {
-    return '$who님이 회원님의 그룹을 언급했어요';
-  }
-
-  @override
-  String remoteForumNotificationReply(String who) {
-    return '$who님이 답글을 남겼어요';
-  }
-
-  @override
-  String remoteForumNotificationQuote(String who) {
-    return '$who님이 회원님의 글을 인용했어요';
-  }
-
-  @override
-  String remoteForumNotificationEdit(String who) {
-    return '$who님이 내 게시글을 수정했어요';
-  }
-
-  @override
-  String remoteForumNotificationLikes(String who, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$who님 등 $count명이 내 게시글에 좋아요를 눌렀어요',
-      one: '$who님이 내 게시글에 좋아요를 눌렀어요',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNotificationLike(String who) {
-    return '$who님이 내 게시글에 좋아요를 눌렀어요';
-  }
-
-  @override
-  String remoteForumNotificationLikedPosts(String who, int count) {
-    return '$who님이 내 게시글 $count개에 좋아요를 눌렀어요';
-  }
-
-  @override
-  String remoteForumNotificationReaction(String who) {
-    return '$who님이 내 게시글에 반응했어요';
-  }
-
-  @override
-  String remoteForumNotificationMessage(String who) {
-    return '$who님이 개인 메시지를 보냈어요';
-  }
-
-  @override
-  String remoteForumNotificationMessageInvite(String who) {
-    return '$who님이 개인 메시지에 초대했어요';
-  }
-
-  @override
-  String remoteForumNotificationTopicInvite(String who) {
-    return '$who님이 토픽에 초대했어요';
-  }
-
-  @override
-  String remoteForumNotificationNewReply(String who) {
-    return '$who님이 새 답글을 작성했어요';
-  }
-
-  @override
-  String remoteForumNotificationNewTopic(String who) {
-    return '$who님이 새 토픽을 작성했어요';
-  }
-
-  @override
-  String remoteForumNotificationLink(String who) {
-    return '$who님이 내 게시글을 링크했어요';
-  }
-
-  @override
-  String remoteForumNotificationBadge(String badge) {
-    return '\'$badge\' 배지를 획득했어요';
-  }
-
-  @override
-  String remoteForumNotificationMoved(String who) {
-    return '$who님이 내 게시글을 이동했어요';
-  }
-
-  @override
-  String get remoteForumBookmarkReminder => '북마크 알림';
-
-  @override
-  String get remoteForumTopicReminder => '토픽 알림';
-
-  @override
-  String get remoteForumPostApproved => '게시글이 승인되었어요';
-
-  @override
-  String get remoteForumAdminProblems => '포럼에 처리해야 할 문제가 있어요';
-
-  @override
-  String get remoteForumNewNotification => '새 알림';
-
-  @override
-  String get remoteForumUnread => '읽지 않음';
-
-  @override
-  String get remoteForumErrShareCode => '공유 코드를 열지 못했어요';
-
-  @override
-  String get remoteForumPoll => '투표';
-
-  @override
-  String get remoteForumVideo => '동영상';
-
-  @override
-  String get remoteForumEmbed => '임베드 콘텐츠';
-
-  @override
-  String get remoteForumVoteOnWeb => '웹에서 투표하기';
-
-  @override
-  String get remoteForumErrSearch => '검색하지 못했어요';
-
-  @override
-  String remoteForumNoSearchResults(String term) {
-    return '\'$term\'에 대한 검색 결과가 없어요';
-  }
-
-  @override
-  String get remoteForumBookmarkRemoved => '북마크를 해제했어요';
-
-  @override
-  String get remoteForumBookmarkAdded => '북마크에 추가했어요';
-
-  @override
-  String get remoteLinkCopied => '링크를 복사했어요';
-
-  @override
-  String get remoteForumErrTopic => '이 토픽을 열지 못했어요';
-
-  @override
-  String get remoteForumTopicClosed => '토픽이 닫혔어요';
-
-  @override
-  String get remoteForumReplyHint => '답글 작성…';
-
-  @override
-  String get remoteForumSignInToReply => '로그인 후 답글 작성';
-
-  @override
-  String remoteForumReplyTo(String username) {
-    return '@$username에게 답글';
-  }
-
-  @override
-  String get remoteForumPostDeleted => '게시글이 삭제되었어요';
-
-  @override
-  String get remoteForumPostHidden => '게시글이 숨겨졌어요';
-
-  @override
-  String get remoteForumUnlike => '좋아요 취소';
-
-  @override
-  String get remoteForumLike => '좋아요';
-
-  @override
-  String get remoteForumRemoveBookmark => '북마크 해제';
-
-  @override
-  String get remoteForumBookmark => '북마크';
-
-  @override
-  String get remoteForumActionPinned => '토픽을 고정했어요';
-
-  @override
-  String get remoteForumActionUnpinned => '고정을 해제했어요';
-
-  @override
-  String get remoteForumActionClosed => '토픽을 닫았어요';
-
-  @override
-  String get remoteForumActionReopened => '토픽을 다시 열었어요';
-
-  @override
-  String get remoteForumActionAutoClosed => '토픽이 자동으로 닫혔어요';
-
-  @override
-  String get remoteForumActionAutoOpened => '토픽이 자동으로 열렸어요';
-
-  @override
-  String get remoteForumActionArchived => '토픽을 보관했어요';
-
-  @override
-  String get remoteForumActionUnarchived => '보관을 해제했어요';
-
-  @override
-  String get remoteForumActionListed => '토픽을 공개했어요';
-
-  @override
-  String get remoteForumActionUnlisted => '토픽을 비공개로 전환했어요';
-
-  @override
-  String get remoteForumActionSplit => '토픽을 분리했어요';
-
-  @override
-  String get remoteForumActionBanner => '배너로 설정했어요';
-
-  @override
-  String get remoteForumActionRemoveBanner => '배너를 해제했어요';
-
-  @override
-  String get remoteForumActionUpdated => '토픽을 업데이트했어요';
-
-  @override
-  String get remoteLoading => '불러오는 중';
-
-  @override
-  String get remoteForumJustNow => '방금';
-
-  @override
-  String remoteForumMinutesAgo(int count) {
-    return '$count분 전';
-  }
-
-  @override
-  String remoteForumHoursAgo(int count) {
-    return '$count시간 전';
-  }
-
-  @override
-  String remoteForumDaysAgo(int count) {
-    return '$count일 전';
-  }
-
-  @override
-  String remoteForumReplyCount(int count) {
-    return '답글 $count개';
-  }
-
-  @override
-  String remoteForumNewReplyCount(int count) {
-    return '새 답글 $count개';
-  }
-
-  @override
-  String get remoteForumNew => '새 글';
-
-  @override
-  String remoteForumErrorRetry(String error) {
-    return '$error · 다시 시도';
-  }
-
-  @override
-  String get remoteForumNoMore => '더 이상 없어요';
-
-  @override
-  String get remoteHostKeyTrustTitle => '이 호스트를 신뢰할까요?';
-
-  @override
-  String remoteHostKeyFirstConnection(String name, String address) {
-    return '\'$name\' ($address)에 처음 연결해요. 본인 호스트가 맞는지 지문을 확인하세요.';
-  }
-
-  @override
-  String get remoteHostKeyTrustConnect => '신뢰하고 연결';
-
-  @override
-  String get remoteHostKeyChangedTitle => '신원 지문이 변경되었어요';
-
-  @override
-  String remoteRelayKeyChangedBody(String name) {
-    return '\'$name\' 호스트의 신원 키가 변경되었어요.\n\n호스트의 원격 플러그인을 재설치한 경우에만 계속하세요. 그렇지 않다면 사칭 위험이 있어요.';
-  }
-
-  @override
-  String remoteRelayKeyFirstBody(String name) {
-    return '\'$name\'에 처음 연결해요. 호스트의 원격 플러그인에 표시된 지문과 일치하는지 확인한 뒤 계속하세요.';
-  }
-
-  @override
-  String get remoteHostKeyChangeWarning => '이후 지문이 바뀌면 앱에서 연결을 거부해요.';
-
-  @override
-  String get remoteHostKeyTrustAgain => '다시 신뢰';
-
-  @override
-  String get remoteHostKeyReading => '호스트 지문 읽는 중…';
-
-  @override
-  String remoteHostSwitcherSemantics(String name, String status) {
-    return '현재 호스트: $name, $status. 호스트 전환';
-  }
-
-  @override
-  String get remoteSwitchHost => '호스트 전환';
-
-  @override
-  String get remoteThisPhoneDsh => '이 휴대폰의 DSH';
-
-  @override
-  String get remoteRemoteLabel => '원격';
-
-  @override
-  String remoteRemotePlatform(String platform) {
-    return '원격 · $platform';
-  }
-
-  @override
-  String get remoteConnectComputer => '컴퓨터 또는 서버 연결';
-
-  @override
-  String get remoteManageHosts => '원격 호스트 관리';
-
-  @override
-  String get remoteConnectionMethods => 'SSH 또는 DSH Remote로 연결';
-
-  @override
-  String get remoteRelayLoginRequired => '서버 주소, 이메일, 비밀번호를 입력하세요';
-
-  @override
-  String get remoteErrSignIn => '로그인하지 못했어요';
-
-  @override
-  String get remoteSelfHostedServer => '자체 호스팅 서버';
-
-  @override
-  String get remoteSelfHostedSignInHelp => '서버 주소를 입력하면 이메일과 비밀번호로 바로 로그인하거나, 해당 서버로 먼저 전환한 뒤 다른 로그인 방식을 선택할 수 있어요.';
-
-  @override
-  String get remoteUseServer => '이 서버 사용';
-
-  @override
-  String get remoteServerAddress => '서버 주소';
-
-  @override
-  String get remoteEmail => '이메일';
-
-  @override
-  String get remotePassword => '비밀번호';
-
-  @override
-  String get remoteRestoreServer => '기본 서버 dsh.r2049.cn 복원';
-
-  @override
-  String get remoteConsole => '원격 콘솔';
-
-  @override
-  String get remoteHostsIntro => '컴퓨터나 서버의 DSH를 휴대폰에서 이어서 사용하세요';
-
-  @override
-  String get remoteSshHosts => 'SSH 호스트';
-
-  @override
-  String get remoteSshRequirements => '호스트에 SSH만 켜져 있으면 돼요 — 에이전트 전용(DSH 불필요) 또는 전체 DSH 지원';
-
-  @override
-  String get remoteAddSshHost => 'SSH 호스트 추가';
-
-  @override
-  String get remoteSshDirect => '타사 서버를 거치지 않아요';
-
-  @override
-  String remoteActiveHost(String name) {
-    return '\'$name\' 사용 중';
-  }
-
-  @override
-  String get remoteSwitchToPhone => '이 휴대폰으로 전환';
-
-  @override
-  String get remoteSignInAgain => '다시 로그인';
-
-  @override
-  String get remoteHostSettings => '호스트 설정';
-
-  @override
-  String get remoteReconnect => '다시 연결';
-
-  @override
-  String get remoteReconnectingEllipsis => '다시 연결 중…';
-
-  @override
-  String remoteReconnectReason(String reason) {
-    return '다시 연결 중 · $reason';
-  }
-
-  @override
-  String get remoteConnectedEncrypted => '연결됨 · 종단간 암호화';
-
-  @override
-  String remoteConnectedVia(String path) {
-    return '연결됨 · $path · 종단간 암호화';
-  }
-
-  @override
-  String get remotePathDirect => '직접 연결';
-
-  @override
-  String get remotePathTurn => 'TURN';
-
-  @override
-  String get remotePathRelay => '릴레이';
-
-  @override
-  String remoteConnectedSsh(String address) {
-    return '연결됨 · SSH $address';
-  }
-
-  @override
-  String get remoteErrRefreshHosts => '호스트 목록을 새로고침하지 못했어요';
-
-  @override
-  String remoteHostOfflineHint(String name) {
-    return '\'$name\' 호스트가 오프라인이에요. 컴퓨터에서 DSH를 시작한 뒤 다시 시도하세요.';
-  }
-
-  @override
-  String get remoteRefreshHosts => '호스트 목록 새로고침';
-
-  @override
-  String get remoteSignOut => '로그아웃';
-
-  @override
-  String get remoteErrHostsRetry => '호스트 목록을 불러오지 못했어요 · 탭하여 다시 시도';
-
-  @override
-  String get remoteNoHosts => '아직 호스트가 없어요';
-
-  @override
-  String get remoteRelaySetupHelp => '호스트의 DSH에 원격 플러그인을 설치하고 로그인하세요';
-
-  @override
-  String get remoteRelaySignOutTitle => 'DSH Remote에서 로그아웃할까요?';
-
-  @override
-  String get remoteRelaySignOutBody => '계정에서 이 휴대폰이 제거돼요. 호스트의 DSH와 대화에는 영향이 없으며 언제든 다시 로그인할 수 있어요.';
-
-  @override
-  String get remoteRelaySignInTitle => 'DSH Remote 로그인';
-
-  @override
-  String get remoteRelaySignInHelp => 'DSH Remote 계정으로 여러 컴퓨터를 다른 네트워크에서 동기화해요 (선택)';
-
-  @override
-  String get remoteBrowserSignIn => '브라우저에서 로그인';
-
-  @override
-  String remoteSignInWithProvider(String provider) {
-    return '$provider 계정으로 로그인';
-  }
-
-  @override
-  String get remoteComingSoon => '지원 예정';
-
-  @override
-  String get remoteSelfHostedEmailSignIn => '자체 호스팅 서버 · 이메일 로그인';
-
-  @override
-  String get remoteBrowserSignInPending => '브라우저에서 로그인을 완료하세요…';
-
-  @override
-  String get remoteCopySignInLink => '로그인 링크 복사';
-
-  @override
-  String get remoteSshAddressRequired => '호스트 주소(IP 또는 도메인)를 입력하세요';
-
-  @override
-  String get remoteSshUsernameRequired => '로그인 사용자 이름을 입력하세요';
-
-  @override
-  String get remoteSshPasswordRequired => 'SSH 비밀번호를 입력하거나 개인 키를 사용하세요';
-
-  @override
-  String get remoteSshKeyRequired => '개인 키 전체(-----BEGIN으로 시작)를 붙여넣으세요';
-
-  @override
-  String get remoteHostKeyResetTitle => '호스트 지문을 초기화할까요?';
-
-  @override
-  String get remoteHostKeyResetBody => '호스트를 재설치하거나 교체한 경우에만 사용하세요. 다음 연결 시 지문을 다시 확인해요.';
-
-  @override
-  String get remoteReset => '초기화';
-
-  @override
-  String remoteDeleteHostTitle(String name) {
-    return '\'$name\' 호스트를 삭제할까요?';
-  }
-
-  @override
-  String get remoteDeleteHostBody => '이 휴대폰에 저장된 호스트 설정, 비밀번호, 개인 키가 삭제돼요. 호스트의 DSH와 대화에는 영향이 없어요.';
-
-  @override
-  String remoteErrReadKey(String error) {
-    return '읽지 못했어요: $error';
-  }
-
-  @override
-  String get remoteErrPublicKeyFile => '개인 키 파일이 아니에요. .pub가 없는 파일(예: id_ed25519)을 선택하세요.';
-
-  @override
-  String get remotePrivateKeyImported => '개인 키를 가져왔어요. 원본 파일은 삭제해도 돼요.';
-
-  @override
-  String get remoteEditHost => '호스트 편집';
-
-  @override
-  String get remoteSshHostIntro => '컴퓨터나 서버의 DSH에 연결하세요';
-
-  @override
-  String get remoteHostBasicInfo => '기본 정보';
-
-  @override
-  String get remoteHostNameHint => '예: 내 컴퓨터, 집 Mac';
-
-  @override
-  String get remoteHost => '호스트';
-
-  @override
-  String get remoteHostAddressHint => '192.168.1.20 또는 example.com';
-
-  @override
-  String get remoteUsername => '사용자 이름';
-
-  @override
-  String get remotePort => '포트';
-
-  @override
-  String get remoteAuthentication => '로그인 방식';
-
-  @override
-  String get remotePasswordStorageHelp => '이 휴대폰에만 저장되며 Android Keystore로 암호화돼요';
-
-  @override
-  String get remoteKeyStorageHelp => '이 휴대폰에만 저장되며 Android Keystore로 암호화돼요. Ed25519, RSA, ECDSA를 지원해요.';
-
-  @override
-  String get remotePasswordStorageHelpIos => '이 휴대폰에만 저장되며 시스템 키체인으로 암호화돼요';
-
-  @override
-  String get remoteKeyStorageHelpIos => '이 휴대폰에만 저장되며 시스템 키체인으로 암호화돼요. Ed25519, RSA, ECDSA를 지원해요.';
-
-  @override
-  String get remotePrivateKey => '개인 키';
-
-  @override
-  String get remotePrivateKeySavedKeep => '개인 키가 저장되어 있어요 (비워 두면 유지)';
-
-  @override
-  String get remotePasswordSavedKeep => '비밀번호가 저장되어 있어요 (비워 두면 유지)';
-
-  @override
-  String get remotePassphraseSavedKeep => '개인 키 암호가 저장되어 있어요 (비워 두면 유지)';
-
-  @override
-  String get remoteAttachTokenSavedKeep => '로그인 토큰이 저장되어 있어요 (비워 두면 유지)';
-
-  @override
-  String get remoteShow => '표시';
-
-  @override
-  String get remoteImportKeyFile => '파일에서 가져오기';
-
-  @override
-  String get remotePrivateKeyPassword => '개인 키 암호 (선택)';
-
-  @override
-  String get remoteStartCommand => '시작 명령';
-
-  @override
-  String get remoteStartCommandHelp => 'nvm으로 설치한 경우 전체 경로를 입력할 수 있어요';
-
-  @override
-  String get remoteWorkingDirectory => '작업 디렉터리 (선택)';
-
-  @override
-  String get remoteWorkingDirectoryHelp => '새 채팅의 기본 폴더예요. ~/를 지원해요.';
-
-  @override
-  String get remoteHostFingerprint => '호스트 지문';
-
-  @override
-  String get remoteHostKeyNotConfirmed => '아직 확인되지 않음';
-
-  @override
-  String get remoteHostKeyFirstCheck => '처음 연결할 때 지문 확인을 요청해요';
-
-  @override
-  String get remoteDeleteHost => '이 호스트 삭제';
-
-  @override
-  String get remoteTesting => '테스트 중';
-
-  @override
-  String get remoteTestConnection => '연결 테스트';
-
-  @override
-  String get remoteHostedUpdateRequired => '이 링크를 열려면 앱을 업데이트하세요';
-
-  @override
-  String get remoteHostedCannotOpen => '이 링크를 열 수 없어요';
-
-  @override
-  String get remoteOpening => '여는 중…';
-
-  @override
-  String get remoteHostedNeverExpires => '영구 유효';
-
-  @override
-  String get remoteHostedExpired => '만료됨';
-
-  @override
-  String get remoteHostedExpiresToday => '오늘 만료';
-
-  @override
-  String get remoteHostedExpiresTomorrow => '내일 만료';
-
-  @override
-  String remoteHostedExpiresOn(String date) {
-    return '$date 만료';
-  }
-
-  @override
-  String get remoteHostedDeleteTitle => '이 링크를 삭제할까요?';
-
-  @override
-  String remoteHostedDeleteBody(String title) {
-    return '\'$title\'의 공유 링크가 즉시 만료돼요';
-  }
-
-  @override
-  String get remoteHostedLinkDeleted => '링크를 삭제했어요';
-
-  @override
-  String get remoteUndo => '실행 취소';
-
-  @override
-  String get remoteHostedMyLinks => '내 공유 링크';
-
-  @override
-  String get remoteHostedNoLinks => '아직 공유 링크가 없어요';
-
-  @override
-  String get remoteHostedErrDeleteNetwork => '삭제하지 못했어요. 네트워크를 확인한 뒤 다시 시도하세요.';
-
-  @override
-  String get remoteHostedErrDelete => '삭제하지 못했어요. 잠시 후 다시 시도하세요.';
-
-  @override
-  String get remoteDirectoryPickerTitle => '폴더 선택';
-
-  @override
-  String get remoteDirectoryChoose => '선택';
-
-  @override
-  String get remoteDirectoryDefault => '기본 작업 디렉터리';
-
-  @override
-  String get remoteDirectoryHome => '홈';
-
-  @override
-  String get remoteDirectoryPhoneStorage => '휴대폰 저장소';
-
-  @override
-  String get remoteDirectoryDownloads => '다운로드';
-
-  @override
-  String get remoteDirectoryDownloadsPath => '휴대폰 저장소/Download';
-
-  @override
-  String get remoteDirectoryDocuments => '문서';
-
-  @override
-  String get remoteDirectoryDocumentsPath => '휴대폰 저장소/Documents';
-
-  @override
-  String get remoteDirectoryLocations => '위치';
-
-  @override
-  String get remoteDirectoryRecent => '최근';
-
-  @override
-  String get remoteDirectoryEnterPath => '경로 입력';
-
-  @override
-  String get remoteDirectoryGo => '이동';
-
-  @override
-  String get remoteDirectoryAbsolutePath => '/root/workspace 또는 C:/Users/me 같은 전체 경로를 입력하세요';
-
-  @override
-  String get remoteDirectoryNewFolder => '새 폴더';
-
-  @override
-  String remoteDirectoryParentCaption(String name) {
-    return '위치: \'$name\'';
-  }
-
-  @override
-  String get remoteDirectoryFolderName => '폴더 이름';
-
-  @override
-  String get remoteDirectoryRoot => '루트';
-
-  @override
-  String get remoteDirectoryErrCreate => '폴더를 만들지 못했어요';
-
-  @override
-  String get remoteDirectoryNoSubfolders => '하위 폴더가 없어요';
-
-  @override
-  String get remoteDirectoryHideHidden => '숨김 폴더 접기';
-
-  @override
-  String remoteDirectoryShowHidden(int count) {
-    return '숨김 폴더 $count개 표시';
-  }
-
-  @override
-  String get remoteDirectoryTruncated => '폴더가 너무 많아 앞부분만 표시해요';
-
-  @override
-  String get remoteWorkspaceAdd => '워크스페이스 추가';
-
-  @override
-  String remoteWorkspaceAdded(String name) {
-    return '\'$name\' 워크스페이스를 추가했어요';
-  }
-
-  @override
-  String get remoteWorkspaceErrAdd => '워크스페이스를 추가하지 못했어요';
-
-  @override
-  String get remoteWorkspaceNoChats => '채팅 없음';
-
-  @override
-  String remoteWorkspaceChatCount(int count) {
-    return '채팅 $count개';
-  }
-
-  @override
-  String get remoteWorkspaceErrRename => '이름을 변경하지 못했어요';
-
-  @override
-  String remoteWorkspaceRemoved(String name) {
-    return '\'$name\' 워크스페이스를 제거했어요';
-  }
-
-  @override
-  String get remoteWorkspaceErrRemove => '워크스페이스를 제거하지 못했어요';
-
-  @override
-  String get remoteWorkspaceRename => '워크스페이스 이름 변경';
-
-  @override
-  String get remoteWorkspaceName => '워크스페이스 이름';
-
-  @override
-  String get remoteWorkspaceNameRequired => '이름을 입력하세요';
-
-  @override
-  String remoteWorkspaceRemoveTitle(String name) {
-    return '\'$name\' 워크스페이스를 제거할까요?';
-  }
-
-  @override
-  String get remoteWorkspaceRemoveBody => '폴더와 채팅은 그대로 유지돼요';
-
-  @override
-  String get remoteWorkspaceRemove => '제거';
-
-  @override
-  String get remoteWorkspace => '워크스페이스';
-
-  @override
-  String get remoteWorkspaceNewChatHere => '여기서 새 채팅';
-
-  @override
-  String get remoteWorkspaceUnpin => '고정 해제';
-
-  @override
-  String get remoteWorkspaceGroup => '그룹';
-
-  @override
-  String get remoteWorkspaceUngrouped => '미분류';
-
-  @override
-  String get remoteWorkspaceRemoveAction => '워크스페이스 제거';
-
-  @override
-  String get remoteWorkspaceNewGroup => '새 그룹';
-
-  @override
-  String get remoteWorkspaceGroupName => '그룹 이름';
-
-  @override
-  String remoteDirectoryPhonePath(String path) {
-    return '휴대폰 저장소/$path';
-  }
-
-  @override
-  String get remoteDirectoryInvalidName => '이름에는 \'/\'를 넣을 수 없어요';
-
-  @override
-  String get remoteWorkspaceErrNameConflict => '같은 이름의 워크스페이스가 이미 있어요';
-
-  @override
-  String get remoteWorkspaceErrInvalidPath => '이 폴더는 워크스페이스로 사용할 수 없어요';
-
-  @override
-  String get remoteWorkspaceErrNotFound => '이 워크스페이스는 더 이상 존재하지 않아요';
-
-  @override
-  String get remoteDirectoryErrUnreadable => '이 폴더를 열 수 없어요';
-
-  @override
-  String get remoteDirectoryErrExists => '같은 이름의 폴더가 이미 있어요';
-
-  @override
-  String get remoteDirectoryErrUnavailable => '이 호스트에서는 여기서 폴더를 탐색할 수 없어요';
-
-  @override
-  String get remoteDirectorySystemPicker => '시스템 창에서 선택';
-
-  @override
-  String get remoteWorkspaceErrUnsupported => '이 호스트는 이 작업을 지원하지 않아요';
-
-  @override
-  String get remoteWorkspaceAllChats => '모든 채팅';
-
-  @override
-  String remoteWorkspaceSwitcherSemantics(String name) {
-    return '워크스페이스: $name. 워크스페이스 전환';
-  }
-
-  @override
-  String get remoteWorkspaceManage => '워크스페이스 관리';
-
-  @override
-  String get remoteWorkspaceErrLoad => '워크스페이스를 불러오지 못했어요';
-
-  @override
-  String get remoteWorkspaceEmpty => '아직 워크스페이스가 없어요';
-
-  @override
-  String get remoteWorkspaceEmptyHint => '자주 쓰는 폴더를 추가해 보세요';
-
-  @override
-  String remoteWorkspaceCount(int count) {
-    return '워크스페이스 $count개';
-  }
-
-  @override
-  String remoteDirectoryConfirmFolder(String action, String name) {
-    return '\'$name\' $action';
-  }
-
-  @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return '호스트를 재설치하거나 교체했다면 호스트 설정에서 지문을 초기화하세요.\n저장된 값: $saved\n수신된 값: $received ($type)';
-  }
-
-  @override
-  String remoteForumCompactReplies(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '답글 $label');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumCompactViews(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '조회 $label');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumYearDate(int year, String month, int day) {
-    return '$year년 $month월 $day일';
-  }
-
-  @override
-  String remoteHostedMonthDate(String month, int day) {
-    return '$month월 $day일';
-  }
-
-  @override
-  String remoteHostedYearDate(int year, String month, int day) {
-    return '$year년 $month월 $day일';
-  }
-
-  @override
-  String remoteForumTenThousands(String value) {
-    return '$value만';
-  }
-
-  @override
-  String get remoteForumSemanticsSeparator => ', ';
-
-  @override
-  String remoteHostKeyVerifyCommand(String command) {
-    return '호스트에서 $command 명령을 실행하면 동일한 지문을 확인할 수 있어요. 이후 지문이 바뀌면 앱에서 연결을 거부해요.';
-  }
-
-  @override
-  String remoteSshInstallCommand(String command) {
-    return '아직 DSH가 설치되어 있지 않나요? 호스트에서 $command 명령을 실행하세요.';
-  }
-
-  @override
-  String remoteRelayProvider(String project) {
-    return '서비스 제공: $project';
-  }
-
-  @override
-  String remoteRelayProviderServer(String project, String server) {
-    return '서비스 제공: $project · 현재 서버: $server';
-  }
-
-  @override
-  String remoteQuotedHostName(String name) {
-    return '\'$name\'';
-  }
-
-  @override
-  String remoteErrorDetail(String message, String detail) {
-    return '$message ($detail)';
-  }
-
-  @override
-  String get remotePathLan => 'LAN';
-
-  @override
-  String get remotePathP2p => 'P2P';
-
-  @override
-  String get remoteNetworkDetails => '네트워크 상세';
-
-  @override
-  String get remoteNetworkAutomatic => 'LAN → P2P → TURN → 릴레이 순서로 자동 시도하며, 모든 연결은 종단간 암호화돼요.';
-
-  @override
-  String get remoteNetworkCurrentPath => '현재 경로';
-
-  @override
-  String get remoteNetworkConnectDuration => '연결 소요 시간';
-
-  @override
-  String get remoteNetworkRoundTripTime => '왕복 지연 시간 (RTT)';
-
-  @override
-  String get remoteNetworkUnmeasured => '미측정';
-
-  @override
-  String get remoteNetworkUnknownPath => '아직 확인되지 않음';
-
-  @override
-  String remoteNetworkMilliseconds(int value) {
-    return '$value ms';
-  }
-
-  @override
-  String get remoteNetworkMeasure => '네트워크 새로고침 / 지연 시간 측정';
-
-  @override
-  String get remoteNetworkMeasuring => '측정 중…';
-
-  @override
-  String get remoteNetworkMeasureFailed => '지연 시간을 측정할 수 없어요. 잠시 후 다시 시도하세요.';
-
-  @override
-  String get remoteNetworkDisconnected => '연결이 끊어졌어요. 다시 연결한 뒤 측정하세요.';
-
-  @override
-  String get remoteNetworkFallback => '대체 경로 사유';
-
-  @override
-  String get remoteNetworkFallbackUnknown => '직접 연결에 실패해 사용 가능한 경로로 전환했어요.';
-
-  @override
-  String get remoteNetworkFallbackWebrtcUnavailable => '이 기기에서는 WebRTC를 사용할 수 없어 릴레이를 사용해요.';
-
-  @override
-  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P 직접 연결에 실패해 대체 경로를 시도했어요.';
-
-  @override
-  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P 직접 연결 시간이 초과되어 대체 경로를 시도했어요.';
-
-  @override
-  String get remoteNetworkFallbackDirectRecentlyFailed => '최근 직접 연결에 실패해 우선 릴레이를 사용해요.';
-
-  @override
-  String get remoteNetworkFallbackTurnUnavailable => 'TURN을 사용할 수 없어 릴레이를 사용해요.';
-
-  @override
-  String get remoteNetworkFallbackTurnFailed => 'TURN 연결에 실패해 릴레이를 사용해요.';
-
-  @override
-  String get remoteNetworkFallbackTurnTimeout => 'TURN 연결 시간이 초과되어 릴레이를 사용해요.';
-
-  @override
-  String get remoteNetworkFallbackPathUnverified => 'WebRTC 경로 유형이 아직 확인되지 않았어요.';
-
-  @override
-  String get remoteNetworkSnapshotHint => '마지막으로 측정한 경로와 지연 시간을 표시해요. 새로고침하면 다시 측정해요.';
-
-  @override
-  String get remoteNetworkObservedAt => '마지막 측정';
-
-  @override
-  String get remoteHostedLoadFailed => '저장된 공유 링크를 불러오지 못했어요. 다시 시도하세요.';
-
-  @override
-  String get remoteHostedSaveFailed => '공유 링크 변경 사항을 저장하지 못했어요. 다시 시도하세요.';
-
-  @override
-  String get remoteHostedDeleteSaveFailed => '삭제가 저장되지 않아 링크가 아직 유효해요. 다시 시도하세요.';
-
-  @override
-  String get remoteHostedUndoUnsaved => '일단 삭제가 취소되었지만 실행 취소가 저장되지 않아 재시작 후 다시 삭제될 수 있어요. \'내 공유 링크\'에서 저장을 다시 시도하세요.';
-
-  @override
-  String get remoteHostedUndoFailed => '공유를 복구하지 못했어요. 삭제가 이미 시작되었을 수 있으니 \'내 공유 링크\'를 확인하세요.';
-
-  @override
-  String get remoteHostedCreatedUnsaved => '링크가 생성되어 공유할 수 있지만 기기에 저장되지 않았어요. 링크를 따로 보관한 뒤 \'내 공유 링크\'에서 저장을 다시 시도하세요.';
-
-  @override
-  String get remoteHostedStopFailed => '공유를 중단하지 못했어요. 링크가 아직 유효하니 다시 시도하세요.';
-
-  @override
-  String get remoteNetworkLocalIpVersion => '휴대폰 ICE IP 버전';
-
-  @override
-  String get remoteNetworkRemoteIpVersion => '호스트 ICE IP 버전';
-
-  @override
-  String get remoteNetworkIceProtocol => 'ICE 프로토콜';
-
-  @override
-  String get remoteCompactHistory => '기록 간소화';
-
-  @override
-  String get remoteErrHistoryModeChanged => '이 호스트는 더 이상 기록 간소화를 지원하지 않아요. 다른 호스트로 전환했다가 돌아오거나 앱을 재시작해 다시 불러오세요.';
-
-  @override
-  String get remoteCompactHistoryHint =>
-      '이전 메시지의 도구 세부 정보를 줄이고, 실시간 응답과 승인은 그대로 유지해요.\n\n호스트를 전환하거나 앱을 재시작하면 적용되며, 구버전 호스트는 전체 기록을 계속 전송해요.';
-
-  @override
-  String get searchKwRemoteCompactHistory => '기록 간소화 히스토리 압축 경량 도구 전송 트래픽 대역폭 원격 compact slim lite';
-
-  @override
-  String get devicesTitle => '로그인된 기기';
-
-  @override
-  String get devicesHint => '이 호스트에 로그인한 휴대폰, 컴퓨터, 브라우저 목록이에요. 모르는 기기는 로그아웃할 수 있어요.';
-
-  @override
-  String get devicesEntryHint => '이 호스트에 연결된 기기를 확인하세요';
-
-  @override
-  String get devicesLoadFailed => '기기 목록을 불러오지 못했어요';
-
-  @override
-  String get devicesUnavailable => '이 호스트는 기기 목록을 제공하지 않아요';
-
-  @override
-  String get devicesThisDevice => '현재 기기';
-
-  @override
-  String get devicesOnline => '온라인';
-
-  @override
-  String devicesLastSignIn(String when) {
-    return '$when 로그인';
-  }
-
-  @override
-  String get devicesInsecure => '암호화 안 됨';
-
-  @override
-  String get devicesKindPhone => '휴대폰';
-
-  @override
-  String get devicesKindDesktop => '데스크톱 앱';
-
-  @override
-  String get devicesKindBrowser => '브라우저';
-
-  @override
-  String get devicesKindOther => '기타 기기';
-
-  @override
-  String get devicesSignOut => '로그아웃';
-
-  @override
-  String devicesSignOutTitle(String name) {
-    return '\'$name\' 기기를 로그아웃할까요?';
-  }
-
-  @override
-  String get devicesSignOutBody => '이 호스트에 다시 연결하려면 다시 로그인해야 해요.';
-
-  @override
-  String devicesSignedOut(String name) {
-    return '\'$name\' 기기가 로그아웃되었어요';
-  }
-
-  @override
-  String devicesSignOutUnconfirmed(String name) {
-    return '\'$name\' 기기의 완전한 로그아웃을 확인하지 못했어요. 일부 로그인은 이미 해제되었을 수 있으니 잠시 후 다시 확인하세요.';
-  }
-
-  @override
-  String get devicesSignOutNotFound => '해당 기기를 찾을 수 없어요. 이미 로그아웃되었을 수 있어요.';
-
-  @override
-  String get devicesSignOutInProgress => '로그아웃 중이에요. 잠시 후 다시 확인하세요.';
-
-  @override
-  String get devicesSignOutUnsupported => '이 기기의 로그인 방식은 원격으로 로그아웃할 수 없어요';
-
-  @override
-  String get devicesSignOutFailed => '로그아웃하지 못했어요. 다시 시도하세요.';
-
-  @override
-  String get dsImportTitle => 'DeepSeek 채팅 가져오기';
-
-  @override
-  String dsImportHint(int max) {
-    return 'DeepSeek의 이전 대화를 이 워크스페이스로 가져와요. 대화 하나당 세션 하나로 저장되며 한 번에 최대 $max개까지 가져올 수 있어요.';
-  }
-
-  @override
-  String get dsImportUnavailable => '이 호스트에서는 DeepSeek 채팅을 가져올 수 없어요';
-
-  @override
-  String get dsImportFromAccount => '호스트의 DeepSeek 계정에서 가져오기';
-
-  @override
-  String get dsImportFromAccountHint => '호스트가 DeepSeek에 내보내기를 요청한 뒤 다운로드해 가져와요. 몇 분 정도 걸릴 수 있어요.';
-
-  @override
-  String get dsImportFromArchive => '내보낸 ZIP 파일 선택';
-
-  @override
-  String get dsImportFromArchiveHint => 'DeepSeek 설정의 \'모든 채팅 내보내기\'에서 받은 파일이에요';
-
-  @override
-  String get dsImportStarting => '시작하는 중…';
-
-  @override
-  String get dsImportExporting => 'DeepSeek에서 내보내기를 준비하는 중…';
-
-  @override
-  String dsImportDownloading(String received, String total) {
-    return '내보내기 파일 다운로드 중 $received / $total MB';
-  }
-
-  @override
-  String dsImportProgress(int done, int total) {
-    return '가져오는 중 $done / $total';
-  }
-
-  @override
-  String get dsImportKeepsWritten => '중간에 취소하거나 연결이 끊어져도 이미 가져온 대화는 유지돼요';
-
-  @override
-  String dsImportDone(int count) {
-    return '대화 $count개를 가져왔어요';
-  }
-
-  @override
-  String dsImportSkipped(int count) {
-    return '대화 $count개는 가져오지 못했어요';
-  }
-
-  @override
-  String dsImportOmitted(int count) {
-    return '한 번에 가져올 수 있는 한도를 초과해 $count개는 가져오지 못했어요';
-  }
-
-  @override
-  String get dsImportOpen => '첫 번째 대화 열기';
-
-  @override
-  String get dsImportCancelled => '취소되었어요. 이미 가져온 대화는 유지돼요.';
-
-  @override
-  String get dsImportInterrupted => '연결이 끊어졌어요. 이미 가져온 대화는 유지되며 다시 가져올 수 있어요.';
-
-  @override
-  String get dsImportFailed => '가져오기에 실패했어요. 다시 시도하세요.';
-
-  @override
-  String get dsImportBusy => '호스트에서 다른 가져오기가 진행 중이에요. 잠시 후 다시 시도하세요.';
-
-  @override
-  String get dsImportSignedOut => '호스트에 DeepSeek 계정이 로그인되어 있지 않거나 가져올 대화가 없어요';
-
-  @override
-  String get dsImportExportTimeout => 'DeepSeek 내보내기 시간이 초과되었어요. 잠시 후 다시 시도하세요.';
-
-  @override
-  String get dsImportExportFailed => 'DeepSeek에서 내보내기 파일을 가져오지 못했어요. 잠시 후 다시 시도하세요.';
-
-  @override
-  String get dsImportTooLarge => '파일이 호스트에서 허용하는 크기 한도를 초과해요';
-
-  @override
-  String get dsImportNotExport => 'DeepSeek에서 내보낸 ZIP 파일이 아니거나 파일이 손상되었어요';
-
-  @override
-  String get dsImportEmpty => '내보내기 파일에 대화가 없어요';
-
-  @override
-  String get dsImportNoWorkspace => '이 워크스페이스는 더 이상 존재하지 않아요';
-
-  @override
-  String get dsImportPhaseExport => '내보내기';
-
-  @override
-  String get dsImportPhaseDownload => '다운로드';
-
-  @override
-  String get dsImportPhaseWrite => '저장';
-
-  @override
-  String get dsImportWriting => '세션 저장 중';
-
-  @override
-  String get devicesSignOutShort => '로그아웃';
-
-  @override
-  String get execHostTitle => '실행 위치';
-
-  @override
-  String get execHostLocal => '이 호스트';
-
-  @override
-  String get execHostLocalHint => '명령과 파일이 DSH가 실행 중인 기기에 유지돼요';
-
-  @override
-  String get execHostHint => '이 세션의 명령 실행과 파일 읽고 쓰기가 이루어지는 기기예요. 다른 컴퓨터는 SSH로 연결하며, 컴퓨터를 고른 뒤 폴더를 선택해요.';
-
-  @override
-  String get execHostPickFolder => '폴더 선택';
-
-  @override
-  String get execHostFailed => '변경하지 못했어요. 다시 시도하세요';
-
-  @override
-  String get execHostListFailed => '이 컴퓨터의 폴더를 불러오지 못했어요';
-
-  @override
-  String get execHostNoFolders => '여기에 폴더가 없어요';
-
-  @override
-  String get execHostTruncated => '폴더가 너무 많아 일부만 표시해요';
-
-  @override
-  String execHostRunHere(String folder) {
-    return '\'$folder\'에서 실행';
-  }
-
-  @override
-  String get execHostRunHereEmpty => '여기서 실행';
-
-  @override
-  String get execHostLocalPhone => '이 휴대폰';
-
-  @override
-  String get execHostLocalPhoneHint => '명령과 파일이 이 휴대폰에 유지돼요';
-
-  @override
-  String get execHostEmptyTitle => '실행할 수 있는 컴퓨터가 아직 없어요';
-
-  @override
-  String get execHostEmptyRemote => 'DSH가 실행 중인 컴퓨터의 ~/.ssh/config에 Host를 추가하면 여기에 표시돼요.';
-
-  @override
-  String get execHostEmptyLocal => '\'원격\'에서 추가한 컴퓨터가 여기에 표시돼요. 선택하면 대화는 휴대폰에 유지되면서 명령은 해당 컴퓨터에서 실행돼요.';
-
-  @override
-  String get execHostAdd => '컴퓨터 추가';
-
-  @override
-  String execHostConnecting(String host) {
-    return '$host 연결 중…';
-  }
-
-  @override
-  String get execHostPreparing => '처음 연결할 때는 이 컴퓨터에 실행 환경을 준비하므로 30초 정도 걸릴 수 있어요';
-
-  @override
-  String get execHostHome => '홈';
-
-  @override
-  String get execHostEnterPath => '경로 입력';
-
-  @override
-  String get execHostPathHint => '전체 경로';
-
-  @override
-  String execHostHiddenCount(int count) {
-    return '숨김 폴더 $count개 더 있음';
-  }
-
-  @override
-  String get execHostShowHidden => '표시';
-
-  @override
-  String get execHostErrNoFolder => '이 컴퓨터에 해당 폴더가 없어요';
-
-  @override
-  String get execHostErrUnknownHost => '이 컴퓨터는 더 이상 목록에 없어요';
-
-  @override
-  String get execHostErrRefused => '지금은 이 세션의 실행 위치를 변경할 수 없어요';
-
-  @override
-  String get execHostErrHostKey => '이 컴퓨터의 호스트 지문이 기록된 값과 달라 연결하지 않았어요';
-
-  @override
-  String get execHostErrAuth => '로그인이 거부되었어요. 사용자 이름과 키를 확인하세요';
-
-  @override
-  String get execHostErrNoHost => '이 컴퓨터를 찾을 수 없어요. 주소를 확인하세요';
-
-  @override
-  String get execHostErrConnRefused => '이 컴퓨터가 연결을 거부했어요. SSH가 켜져 있는지 확인하세요';
-
-  @override
-  String get execHostErrNetwork => '이 컴퓨터에 연결할 수 없어요. 네트워크를 확인하세요';
-
-  @override
-  String get execHostErrPrepare => '이 컴퓨터에 실행 환경을 준비하지 못했어요';
-
-  @override
-  String get execHostErrUnavailable => '이 컴퓨터에 연결할 수 없어요';
-
-  @override
-  String get remoteSshConnectionMode => '연결 방식';
-
-  @override
-  String get remoteSshModeAgentHostHelp => 'DSH 설치 없이 호스트에 Node 22+만 있으면 에이전트를 자동 관리하고 하이브에도 합류해요';
-
-  @override
-  String get remoteSshAgentHostFooter => '호스트에 Node 22+만 있으면 첫 연결 시 경량 에이전트 호스트를 자동으로 배치해요.';
-
-  @override
-  String get remoteSshJoinHive => '하이브 자동 합류';
-
-  @override
-  String get remoteSshJoinHiveHelp => '호스트를 전환하지 않고도 하이브에서 이 호스트의 에이전트를 바로 호출할 수 있어요';
-
-  @override
-  String get remoteRemoveHost => '호스트 제거';
-
-  @override
-  String remoteRemoveHostTitle(String name) {
-    return '‘$name’을(를) 제거할까요?';
-  }
-
-  @override
-  String get remoteRemoveHostBody => '이 기기와 호스트 간의 연결 권한을 해제합니다. 계정의 다른 기기에는 영향을 주지 않습니다. 다시 연결하려면 재페어링하거나 로그인하세요.';
-
-  @override
-  String remoteHostRemoved(String name) {
-    return '‘$name’을(를) 제거했습니다';
-  }
-
-  @override
-  String get remoteErrRemoveHostUnsupported => '이 서버는 아직 호스트 직접 제거를 지원하지 않습니다. 웹 콘솔에서 관리해 주세요.';
-
-  @override
-  String get remotePairEntry => 'QR 코드로 컴퓨터 페어링';
-
-  @override
-  String get remotePairTitle => '컴퓨터 페어링';
-
-  @override
-  String get remotePairSubtitle => 'Remote 계정 없이 바로 연결하며, DeepSeek 비밀번호나 로그인 자격 증명은 전송되지 않아요';
-
-  @override
-  String get remotePairNeedsDeepSeek => '먼저 DeepSeek에 로그인하세요';
-
-  @override
-  String get remotePairNeedsDeepSeekBody =>
-      '먼저 DSH Go에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.';
-
-  @override
-  String get remotePairScanHint => '컴퓨터 Remote 플러그인의 페어링 QR 코드를 비춰 주세요';
-
-  @override
-  String get remotePairPasteLink => '페어링 링크 붙여넣기';
-
-  @override
-  String get remotePairPasteEmpty => '클립보드에 페어링 링크가 없어요';
-
-  @override
-  String get remotePairScannerFailed => 'QR 스캐너를 사용할 수 없어요. 페어링 링크를 붙여넣어 계속하세요.';
-
-  @override
-  String get remotePairFromImage => '사진에서 인식';
-
-  @override
-  String get remotePairImageNoCode => '이 이미지에서 QR 코드를 찾지 못했어요';
-
-  @override
-  String get remotePairCameraDenied => '카메라 권한이 없어요. 시스템 설정에서 허용하거나 \'사진에서 인식\' 또는 \'페어링 링크 붙여넣기\'를 사용하세요.';
-
-  @override
-  String get remotePairCameraFailed => '카메라를 열 수 없어요. \'사진에서 인식\' 또는 \'페어링 링크 붙여넣기\'를 사용해 보세요.';
-
-  @override
-  String get remotePairSystemScan => '스캔';
-
-  @override
-  String get remotePairSystemScanHint => '시스템 스캐너를 사용하며, 앨범에서 스크린샷을 선택할 수도 있어요';
-
-  @override
-  String get remotePairReading => '페어링 정보를 읽는 중…';
-
-  @override
-  String get remotePairConfirmTitle => '이 컴퓨터에 연결할까요?';
-
-  @override
-  String get remotePairComputer => '컴퓨터';
-
-  @override
-  String get remotePairServer => '서버';
-
-  @override
-  String get remotePairFingerprint => '컴퓨터 지문';
-
-  @override
-  String get remotePairFingerprintHint => '컴퓨터의 Remote 플러그인에 표시된 지문과 일치하는지 확인한 뒤 계속하세요.';
-
-  @override
-  String get remotePairConfirm => '맞아요, 이 컴퓨터와 페어링';
-
-  @override
-  String get remotePairNotThis => '아니에요, 다시 스캔';
-
-  @override
-  String get remotePairClaiming => '인증 코드를 생성하는 중…';
-
-  @override
-  String get remotePairCodeTitle => '컴퓨터에 이 8자리 인증 코드를 입력하세요';
-
-  @override
-  String remotePairCodeSemantics(String digits) {
-    return '인증 코드 $digits';
-  }
-
-  @override
-  String get remotePairCodeHint => '컴퓨터의 Remote 플러그인에 입력한 뒤 \'연결 확인\'을 누르세요. 휴대폰에서는 기다리기만 하면 돼요.';
-
-  @override
-  String get remotePairOneAttempt => '기회는 한 번뿐이에요. 잘못 입력하면 페어링이 무효화되며, 컴퓨터에서 QR 코드를 새로 생성해 다시 스캔해야 해요.';
-
-  @override
-  String remotePairWaiting(String countdown) {
-    return '컴퓨터 확인 대기 중 · $countdown 남음';
-  }
-
-  @override
-  String get remotePairApproved => '컴퓨터에서 확인되었어요. 연결을 마무리하는 중…';
-
-  @override
-  String get remotePairCodeExpired => '인증 코드가 만료되었어요. 컴퓨터에서 QR 코드를 새로 생성해 주세요.';
-
-  @override
-  String remotePairConnecting(String name) {
-    return '페어링 완료. $name 연결 중…';
-  }
-
-  @override
-  String get remotePairFailedTitle => '페어링하지 못했어요';
-
-  @override
-  String remotePairOtherServerBody(String server) {
-    return '이 QR 코드는 현재 Remote 서버와 다른 $server 서버에서 생성되었어요.\n\n해당 서버로 전환해 페어링을 계속할까요? 양쪽 로그인은 각각 유지돼요.';
-  }
-
-  @override
-  String get remotePairSwitchServer => '서버 전환 후 계속';
-
-  @override
-  String get remotePairScanAgain => '다시 스캔';
-
-  @override
-  String get remotePairErrInvalidCode => 'DSH Go 페어링 QR 코드가 아니에요';
-
-  @override
-  String get remotePairErrOtherServer => '다른 Remote 서버의 QR 코드예요';
-
-  @override
-  String get remotePairErrUnsupported => '이 Remote 서버는 아직 QR 코드 페어링을 지원하지 않아요';
-
-  @override
-  String get remotePairErrExpired => 'QR 코드가 만료되었거나 이미 사용되었어요. 컴퓨터에서 새로 생성하세요.';
-
-  @override
-  String get remotePairErrCodeRejected => '인증 코드를 잘못 입력해 이번 페어링이 무효화되었어요. 컴퓨터에서 QR 코드를 새로 생성해 다시 스캔하세요.';
-
-  @override
-  String get remotePairErrCancelled => '페어링이 취소되었어요';
-
-  @override
-  String get remotePairErrAccountConflict =>
-      '이 휴대폰에 컴퓨터와 다른 Remote 계정이 로그인되어 있어요.\n\n기존 로그인은 그대로 유지돼요. 변경하려면 먼저 현재 Remote 계정에서 로그아웃하세요.';
-
-  @override
-  String get remotePairErrIdentity => '기기 확인이 일치하지 않아 페어링을 중단했어요. 컴퓨터에서 QR 코드를 새로 생성하세요.';
-
-  @override
-  String get remotePairErrHostLimit => '이 계정에 연결할 수 있는 컴퓨터 수 한도에 도달했어요';
-
-  @override
-  String get remotePairErrNetwork => 'Remote 서버에 연결할 수 없어요. 네트워크를 확인한 뒤 다시 시도하세요.';
-
-  @override
-  String get remotePairErrFailed => '페어링을 완료하지 못했어요. 다시 스캔하세요.';
-
-  @override
-  String remotePairSwitchFailedTitle(String name) {
-    return '\'$name\' 페어링 완료';
-  }
-
-  @override
-  String get remotePairSwitchFailedBody => '하지만 아직 전환하지 못했어요. 다시 시도하거나 \'원격 호스트\'에서 직접 선택하세요.';
-
-  @override
-  String get remotePairDone => '완료';
-
-  @override
-  String get remotePairErrPinSave => '페어링은 완료되었지만 컴퓨터 지문을 저장하지 못했어요. 컴퓨터에서 QR 코드를 새로 생성해 다시 스캔하세요.';
-
-  @override
-  String get stateWorkspaceFilesHint => '현재 워크스페이스에 업로드된 파일:';
-
-  @override
-  String get stateRemoteUploadNameInvalid => '호스트에서 지원하지 않는 파일 이름이에요. 특수 문자를 빼거나 이름을 줄인 뒤 다시 시도하세요.';
-
-  @override
-  String get stateRemoteUploadWorkspaceUnavailable => '현재 채팅에 쓰기 가능한 작업 디렉터리가 없어요';
-
-  @override
-  String get stateRemoteUploadWorkspaceChanged => '작업 디렉터리가 변경되었어요. 확인한 뒤 다시 업로드하세요.';
-
-  @override
-  String get stateRemoteUploadLimit => '호스트가 업로드를 거부했어요. 파일 크기를 확인하거나 잠시 후 다시 시도하세요.';
-
-  @override
-  String get stateRemoteUploadUnsupported => '이 호스트는 파일 업로드를 지원하지 않아요. 호스트의 Remote 플러그인을 업데이트한 뒤 다시 연결하세요.';
-
-  @override
-  String get stateRemoteUploadTooLarge => '파일이 원격 업로드 프로토콜의 크기 제한을 초과해요';
-
-  @override
   String get riskDontShowAgain => '다시 보지 않기';
 
   @override
@@ -26625,9 +24525,6 @@ class L10nKo extends L10n {
 
   @override
   String get askAiQuestionPlugins => '플러그인으로 무엇을 할 수 있고, 서드파티 플러그인을 설치할 때 무엇을 주의해야 하나요?';
-
-  @override
-  String get askAiQuestionRemote => '내 컴퓨터나 서버는 어떻게 연결하고, 이 기기에서 직접 실행하는 것과 무엇이 다른가요?';
 
   @override
   String get rootTerminalTitle => 'Root 터미널';
@@ -26925,9 +24822,6 @@ class L10nKo extends L10n {
   String get searchKwAccount => '계정,잔액,충전,로그인,로그아웃,API 키,사용량,DeepSeek,account';
 
   @override
-  String get searchKwRemote => '원격,SSH,컴퓨터,서버,DSH Remote,컴퓨터 연결,remote';
-
-  @override
   String get searchKwPermission => '권한,묻지 않기,확인,승인,자동 허용,읽기 전용,전체 권한,명령 자동 실행,permissions';
 
   @override
@@ -27115,12 +25009,6 @@ class L10nKo extends L10n {
   String get searchKwPairComputer => '컴퓨터,QR 스캔,페어링,데스크톱,LAN,pair';
 
   @override
-  String get searchKwAddSshHost => 'SSH,호스트 추가,컴퓨터 연결,ssh';
-
-  @override
-  String get searchKwRemoteAutoConnect => '자동 연결,시작 시 연결,auto connect';
-
-  @override
   String get searchKwPermissionCurrent => '이 채팅에서 모두 허용,이 채팅,현재 권한,allow for chat';
 
   @override
@@ -27239,9 +25127,6 @@ class L10nKo extends L10n {
       '이 기기의 무선 디버깅 페어링을 재사용하며 설치를 누를 때만 연결해요. 휴대폰 제어나 AI Shell을 켤 필요는 없어요. 페어링 코드와 포트는 저장하거나 로그에 남기지 않아요.';
 
   @override
-  String get selfUpdatePairing => 'Android Shell 페어링 안내 열기';
-
-  @override
   String get selfUpdateAdbPaired => '로컬 ADB 페어링됨';
 
   @override
@@ -27288,108 +25173,6 @@ class L10nKo extends L10n {
   @override
   String get selfUpdateEndWaitingNote =>
       '시스템 설치가 끝난 것을 확인한 뒤 종료해 주세요. 대기 상태만 지우며 시스템 설치를 취소하거나 자동 재시도하지 않아요. 다시 설치하려면 시스템 확인이 필요해요.';
-
-  @override
-  String get backupRecordFailed => '복구 기록을 기기에 저장하지 못했어요. 위의 대화 ID를 메모해 두고 대상 호스트에서 확인한 뒤 중복 가져오기 하지 마세요.';
-
-  @override
-  String get backupSearchKeywords => '백업,복구,마이그레이션,대화 복사,동기화,backup,restore';
-
-  @override
-  String get backupTitle => '대화 백업';
-
-  @override
-  String get backupHint =>
-      '대화를 휴대폰에 저장해 두면 다른 호스트의 워크스페이스에도 복구할 수 있어요. 복구 시 새 대화가 생성되며 첨부 파일, 소스 파일, 대화 간 연결은 포함되지 않아요.';
-
-  @override
-  String get backupCancelled => '취소했어요. 이전에 저장한 백업은 그대로 사용할 수 있어요.';
-
-  @override
-  String get backupUnknown => '복구 결과를 알 수 없어 자동으로 다시 가져오지 않아요. 대상 호스트에 다시 연결해 조회하거나 대상 기기에서 직접 확인해 주세요.';
-
-  @override
-  String backupPartial(String id) {
-    return '대상 호스트에 대화가 생성되었지만(ID: $id) 기록이 일부 누락되었을 수 있어요. 먼저 확인하고 중복 가져오기 하지 마세요.';
-  }
-
-  @override
-  String backupFailed(String code) {
-    return '작업에 실패했어요($code). 네트워크와 저장 공간을 확인한 뒤 다시 시도해 주세요.';
-  }
-
-  @override
-  String backupSaved(int count) {
-    return '백업 $count개를 저장했어요.';
-  }
-
-  @override
-  String backupSavedCloseFailed(int count) {
-    return '백업 $count개를 저장했어요. 원본 호스트의 내보내기 세션이 즉시 닫히지 않았지만 연결이 끊기거나 유휴 상태가 되면 자동으로 해제돼요.';
-  }
-
-  @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return '\'$title\' 대화를 \'$workspace\' 워크스페이스로 복구할까요? 기존 기록을 덮어쓰지 않고 새 대화를 만들어요.';
-  }
-
-  @override
-  String backupRestored(String id) {
-    return '복구 완료, 새 대화: $id';
-  }
-
-  @override
-  String backupRestoredDetached(String id) {
-    return '기록은 복구되었지만 워크스페이스에 연결되지 않았어요(ID: $id). 대상 호스트에서 직접 찾아보시고 중복 가져오기 하지 마세요.';
-  }
-
-  @override
-  String get backupOriginalDevice => '원래 Remote 기기 신원으로 대상 호스트에 다시 연결한 뒤 조회해 주세요.';
-
-  @override
-  String get backupStorageFailed => '백업을 읽지 못했어요. 앱 저장 공간과 시스템 키를 확인해 주세요. 기존 백업은 지워지지 않고 안전해요.';
-
-  @override
-  String get backupConnectHost => '페어링된 Remote 호스트에 연결하면 백업하거나 복구할 수 있어요.';
-
-  @override
-  String get backupNoWorkspace => '호스트 워크스페이스를 불러오는 중… 아직 없다면 호스트에서 먼저 만들어 주세요.';
-
-  @override
-  String get backupWorkspace => '전체 워크스페이스';
-
-  @override
-  String get backupToPhone => '휴대폰에 백업';
-
-  @override
-  String get backupExportUnsupported => '이 호스트는 아직 내보내기를 지원하지 않아요. Remote 플러그인을 먼저 업데이트해 주세요.';
-
-  @override
-  String get backupImportUnsupported => '이 호스트는 아직 복구를 지원하지 않아요. Remote 플러그인을 먼저 업데이트해 주세요.';
-
-  @override
-  String get backupPending => '확인이 필요한 복구';
-
-  @override
-  String get backupCheck => '조회';
-
-  @override
-  String get backupAcknowledge => '대상 호스트에서 확인 완료';
-
-  @override
-  String get backupAcknowledgeConfirm => '대상 호스트에서 확인을 마치셨나요? 이 확인 대기 기록을 지우면 다시 수동으로 가져올 수 있지만 중복 대화가 생길 수 있어요.';
-
-  @override
-  String get backupOnPhone => '휴대폰의 백업';
-
-  @override
-  String get backupEmpty => '아직 저장된 백업이 없어요. 백업은 이 휴대폰에만 저장되며 앱을 삭제하면 함께 사라져요.';
-
-  @override
-  String get backupRestore => '현재 워크스페이스로 복구';
-
-  @override
-  String get backupDeleteConfirm => '이 휴대폰의 백업과 복구 기록을 삭제할까요? 호스트의 원본 대화는 영향을 받지 않아요.';
 
   @override
   String get shellDeletePermanently => '영구 삭제';
@@ -29072,11 +26855,6 @@ class L10nKo extends L10n {
   String get porchStampVisitor => 'VISITOR';
 
   @override
-  String porchStampSerial(String serial) {
-    return 'NO. $serial';
-  }
-
-  @override
   String get porchEditName => '그녀의 이름';
 
   @override
@@ -29150,9 +26928,6 @@ class L10nKo extends L10n {
 
   @override
   String get porchPostcardTranscriptHide => '대화 접기';
-
-  @override
-  String get porchPostcardIsland => '고래섬 구경하기';
 
   @override
   String get porchPostcardKeep => '다이어리에 보관';
@@ -29711,10 +27486,6 @@ class L10nKo extends L10n {
 
   @override
   String get speechCallEndMicrophone => '마이크가 다른 앱에서 사용 중이거나 열 수 없어요';
-
-  @override
-  String get speechCallEndNoRecognizerSignedIn =>
-      '통화 녹음을 인식할 수 없어요. 현재 연결에서는 로그인한 계정으로 DeepSeek 음성을 결제할 수 없어요(DSH 버전이 오래되었거나 DSH Remote 경유 중).\n\nDeepSeek API 키를 입력하거나 \'설정 › 음성\'에서 음성 모델을 다운로드해 주세요.';
 
   @override
   String get speechCallEndNoRecognizer => '통화에는 음성 인식이 필요해요. DeepSeek 계정에 로그인하거나 API 키를 입력하거나 음성 모델을 다운로드해 주세요.';
@@ -30540,9 +28311,6 @@ class L10nKo extends L10n {
   String get stateGoalStateChanged => '목표 상태가 변경되었어요';
 
   @override
-  String get stateSshHost => 'SSH 호스트';
-
-  @override
   String get stateHostBrowserFailed => '브라우저를 열지 못했어요. 로그인 링크를 복사해 직접 열어 주세요.';
 
   @override
@@ -30682,9 +28450,6 @@ class L10nKo extends L10n {
 
   @override
   String get statePluginOperationIncomplete => '작업이 완료되지 않았어요';
-
-  @override
-  String get statePluginRemoteForbidden => '이 호스트는 원격 설치를 허용하지 않아요';
 
   @override
   String get statePluginRelayToggleOnly => '릴레이 연결에서는 플러그인 켜기/끄기만 가능해요';
@@ -31051,11 +28816,6 @@ class L10nKo extends L10n {
   }
 
   @override
-  String stateHostRemoteLabel(String name) {
-    return '$name · 원격';
-  }
-
-  @override
   String stateMarketHttpError(int status) {
     return '플러그인 카탈로그를 열 수 없어요 (HTTP $status)';
   }
@@ -31183,6 +28943,9 @@ class L10nKo extends L10n {
   String get statePasteFailed => '클립보드를 읽지 못했어요. 다시 시도하거나 직접 입력해 주세요';
 
   @override
+  String get stateWorkspaceFilesHint => '현재 워크스페이스에 업로드된 파일:';
+
+  @override
   String get systemActionsTitle => '시스템 작업';
 
   @override
@@ -31208,12 +28971,6 @@ class L10nKo extends L10n {
 
   @override
   String get systemActionsToggleFailed => '저장하지 못했어요. 다시 시도해 주세요';
-
-  @override
-  String get systemActionsRemoteTitle => '현재 원격 호스트에 연결되어 있어요';
-
-  @override
-  String get systemActionsRemoteHint => '시스템 작업은 로컬 엔진 채팅에서만 작동해요';
 
   @override
   String get systemActionsOnScreenTitle => 'DSH Go가 화면에 있을 때만 작동해요';
@@ -35542,6 +33299,9 @@ class L10nKo extends L10n {
   String get updateDesktopOpenInstaller => '설치 프로그램 직접 열기';
 
   @override
+  String get selfUpdatePairing => 'Android Shell 페어링 안내 열기';
+
+  @override
   String get usageStatsTitle => '익명 사용 통계 보내기';
 
   @override
@@ -37796,24 +35556,6 @@ class L10nKo extends L10n {
   String get voiceModeEngineHint => '엔진에 내장된 음성 모델로 인식해요';
 
   @override
-  String get voiceRemoteHint => '녹음을 현재 원격 호스트로 보내 호스트의 모델이나 클라우드 서비스로 인식해요';
-
-  @override
-  String get voiceRemoteNotReady => '원격 호스트의 음성 인식이 아직 준비되지 않았어요. 음성 설정을 확인하거나 다른 인식 방식을 선택해 주세요';
-
-  @override
-  String get voiceRemoteUnavailable => '이 호스트는 음성 인식을 지원하지 않거나 아직 활성화되지 않았어요';
-
-  @override
-  String get voiceRemoteFooter => '호스트에서 모델을 다운로드하거나 기본 인식 서비스를 변경해도 위 인식 방식은 바뀌지 않아요.';
-
-  @override
-  String get voiceRemoteCloud => '클라우드 서비스';
-
-  @override
-  String get voiceRemoteUse => '기본으로 설정';
-
-  @override
   String get voiceFallbackStarted => '음성 모델로 전환했어요. 다시 말씀해 주세요';
 
   @override
@@ -38204,9 +35946,6 @@ class L10nKo extends L10n {
 
   @override
   String get searchKwWallpaper => '배경,배경화면,채팅 배경,사용자 지정 배경,배경 변경,블러,배경 이미지,움짤,동적 배경,GIF,동영상 배경,MP4,배경 소리,wallpaper';
-
-  @override
-  String get webRelayUnavailable => 'DSH Remote에서는 음성 텍스트 변환 설정을 사용할 수 없습니다.';
 
   @override
   String get webPageClosed => '페이지가 닫혔어요';
@@ -39344,6 +37083,320 @@ class L10nKo extends L10n {
 
   @override
   String get workshopPublishLetGoUnsupported => '이 버전에서는 여기에서 기록을 지울 수 없어요.';
+
+  @override
+  String get directoryPickerTitle => '폴더 선택';
+
+  @override
+  String get directoryChoose => '선택';
+
+  @override
+  String get directoryDefault => '기본 작업 디렉터리';
+
+  @override
+  String get directoryHome => '홈';
+
+  @override
+  String get directoryPhoneStorage => '휴대폰 저장소';
+
+  @override
+  String get directoryDownloads => '다운로드';
+
+  @override
+  String get directoryDownloadsPath => '휴대폰 저장소/Download';
+
+  @override
+  String get directoryDocuments => '문서';
+
+  @override
+  String get directoryDocumentsPath => '휴대폰 저장소/Documents';
+
+  @override
+  String get directoryLocations => '위치';
+
+  @override
+  String get directoryRecent => '최근';
+
+  @override
+  String get directoryEnterPath => '경로 입력';
+
+  @override
+  String get directoryGo => '이동';
+
+  @override
+  String get directoryAbsolutePath => '/root/workspace 또는 C:/Users/me 같은 전체 경로를 입력하세요';
+
+  @override
+  String get directoryNewFolder => '새 폴더';
+
+  @override
+  String directoryParentCaption(String name) {
+    return '위치: \'$name\'';
+  }
+
+  @override
+  String get directoryFolderName => '폴더 이름';
+
+  @override
+  String get directoryRoot => '루트';
+
+  @override
+  String get directoryErrCreate => '폴더를 만들지 못했어요';
+
+  @override
+  String get directoryNoSubfolders => '하위 폴더가 없어요';
+
+  @override
+  String get directoryHideHidden => '숨김 폴더 접기';
+
+  @override
+  String directoryShowHidden(int count) {
+    return '숨김 폴더 $count개 표시';
+  }
+
+  @override
+  String get directoryTruncated => '폴더가 너무 많아 앞부분만 표시해요';
+
+  @override
+  String get workspaceAdd => '워크스페이스 추가';
+
+  @override
+  String workspaceAdded(String name) {
+    return '\'$name\' 워크스페이스를 추가했어요';
+  }
+
+  @override
+  String get workspaceErrAdd => '워크스페이스를 추가하지 못했어요';
+
+  @override
+  String get workspaceNoChats => '채팅 없음';
+
+  @override
+  String workspaceChatCount(int count) {
+    return '채팅 $count개';
+  }
+
+  @override
+  String get workspaceErrRename => '이름을 변경하지 못했어요';
+
+  @override
+  String workspaceRemoved(String name) {
+    return '\'$name\' 워크스페이스를 제거했어요';
+  }
+
+  @override
+  String get workspaceErrRemove => '워크스페이스를 제거하지 못했어요';
+
+  @override
+  String get workspaceRename => '워크스페이스 이름 변경';
+
+  @override
+  String get workspaceName => '워크스페이스 이름';
+
+  @override
+  String get workspaceNameRequired => '이름을 입력하세요';
+
+  @override
+  String workspaceRemoveTitle(String name) {
+    return '\'$name\' 워크스페이스를 제거할까요?';
+  }
+
+  @override
+  String get workspaceRemoveBody => '폴더와 채팅은 그대로 유지돼요';
+
+  @override
+  String get workspaceRemove => '제거';
+
+  @override
+  String get workspace => '워크스페이스';
+
+  @override
+  String get workspaceNewChatHere => '여기서 새 채팅';
+
+  @override
+  String get workspaceUnpin => '고정 해제';
+
+  @override
+  String get workspaceGroup => '그룹';
+
+  @override
+  String get workspaceUngrouped => '미분류';
+
+  @override
+  String get workspaceRemoveAction => '워크스페이스 제거';
+
+  @override
+  String get workspaceNewGroup => '새 그룹';
+
+  @override
+  String get workspaceGroupName => '그룹 이름';
+
+  @override
+  String directoryPhonePath(String path) {
+    return '휴대폰 저장소/$path';
+  }
+
+  @override
+  String get directoryInvalidName => '이름에는 \'/\'를 넣을 수 없어요';
+
+  @override
+  String get workspaceErrNameConflict => '같은 이름의 워크스페이스가 이미 있어요';
+
+  @override
+  String get workspaceErrInvalidPath => '이 폴더는 워크스페이스로 사용할 수 없어요';
+
+  @override
+  String get workspaceErrNotFound => '이 워크스페이스는 더 이상 존재하지 않아요';
+
+  @override
+  String get directoryErrUnreadable => '이 폴더를 열 수 없어요';
+
+  @override
+  String get directoryErrExists => '같은 이름의 폴더가 이미 있어요';
+
+  @override
+  String get directoryErrUnavailable => '이 호스트에서는 여기서 폴더를 탐색할 수 없어요';
+
+  @override
+  String get directorySystemPicker => '시스템 창에서 선택';
+
+  @override
+  String get workspaceErrUnsupported => '이 호스트는 이 작업을 지원하지 않아요';
+
+  @override
+  String get workspaceAllChats => '모든 채팅';
+
+  @override
+  String workspaceSwitcherSemantics(String name) {
+    return '워크스페이스: $name. 워크스페이스 전환';
+  }
+
+  @override
+  String get workspaceManage => '워크스페이스 관리';
+
+  @override
+  String get workspaceErrLoad => '워크스페이스를 불러오지 못했어요';
+
+  @override
+  String get workspaceEmpty => '아직 워크스페이스가 없어요';
+
+  @override
+  String get workspaceEmptyHint => '자주 쓰는 폴더를 추가해 보세요';
+
+  @override
+  String workspaceCount(int count) {
+    return '워크스페이스 $count개';
+  }
+
+  @override
+  String directoryConfirmFolder(String action, String name) {
+    return '\'$name\' $action';
+  }
+
+  @override
+  String get dsImportTitle => 'DeepSeek 채팅 가져오기';
+
+  @override
+  String dsImportHint(int max) {
+    return 'DeepSeek의 이전 대화를 이 워크스페이스로 가져와요. 대화 하나당 세션 하나로 저장되며 한 번에 최대 $max개까지 가져올 수 있어요.';
+  }
+
+  @override
+  String get dsImportUnavailable => '이 호스트에서는 DeepSeek 채팅을 가져올 수 없어요';
+
+  @override
+  String get dsImportFromAccount => '호스트의 DeepSeek 계정에서 가져오기';
+
+  @override
+  String get dsImportFromAccountHint => '호스트가 DeepSeek에 내보내기를 요청한 뒤 다운로드해 가져와요. 몇 분 정도 걸릴 수 있어요.';
+
+  @override
+  String get dsImportFromArchive => '내보낸 ZIP 파일 선택';
+
+  @override
+  String get dsImportFromArchiveHint => 'DeepSeek 설정의 \'모든 채팅 내보내기\'에서 받은 파일이에요';
+
+  @override
+  String get dsImportStarting => '시작하는 중…';
+
+  @override
+  String get dsImportExporting => 'DeepSeek에서 내보내기를 준비하는 중…';
+
+  @override
+  String dsImportDownloading(String received, String total) {
+    return '내보내기 파일 다운로드 중 $received / $total MB';
+  }
+
+  @override
+  String dsImportProgress(int done, int total) {
+    return '가져오는 중 $done / $total';
+  }
+
+  @override
+  String get dsImportKeepsWritten => '중간에 취소하거나 연결이 끊어져도 이미 가져온 대화는 유지돼요';
+
+  @override
+  String dsImportDone(int count) {
+    return '대화 $count개를 가져왔어요';
+  }
+
+  @override
+  String dsImportSkipped(int count) {
+    return '대화 $count개는 가져오지 못했어요';
+  }
+
+  @override
+  String dsImportOmitted(int count) {
+    return '한 번에 가져올 수 있는 한도를 초과해 $count개는 가져오지 못했어요';
+  }
+
+  @override
+  String get dsImportOpen => '첫 번째 대화 열기';
+
+  @override
+  String get dsImportCancelled => '취소되었어요. 이미 가져온 대화는 유지돼요.';
+
+  @override
+  String get dsImportInterrupted => '연결이 끊어졌어요. 이미 가져온 대화는 유지되며 다시 가져올 수 있어요.';
+
+  @override
+  String get dsImportFailed => '가져오기에 실패했어요. 다시 시도하세요.';
+
+  @override
+  String get dsImportBusy => '호스트에서 다른 가져오기가 진행 중이에요. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get dsImportSignedOut => '호스트에 DeepSeek 계정이 로그인되어 있지 않거나 가져올 대화가 없어요';
+
+  @override
+  String get dsImportExportTimeout => 'DeepSeek 내보내기 시간이 초과되었어요. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get dsImportExportFailed => 'DeepSeek에서 내보내기 파일을 가져오지 못했어요. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get dsImportTooLarge => '파일이 호스트에서 허용하는 크기 한도를 초과해요';
+
+  @override
+  String get dsImportNotExport => 'DeepSeek에서 내보낸 ZIP 파일이 아니거나 파일이 손상되었어요';
+
+  @override
+  String get dsImportEmpty => '내보내기 파일에 대화가 없어요';
+
+  @override
+  String get dsImportNoWorkspace => '이 워크스페이스는 더 이상 존재하지 않아요';
+
+  @override
+  String get dsImportPhaseExport => '내보내기';
+
+  @override
+  String get dsImportPhaseDownload => '다운로드';
+
+  @override
+  String get dsImportPhaseWrite => '저장';
+
+  @override
+  String get dsImportWriting => '세션 저장 중';
 
   @override
   String get workspaceRecoveryTitle => '워크스페이스 인덱스 복구';

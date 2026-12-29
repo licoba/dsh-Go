@@ -22,7 +22,6 @@ import 'package:dsh_app/ui/companion/companion_backdrop.dart';
 import 'package:dsh_app/ui/companion/companion_page.dart';
 import 'package:dsh_app/ui/companion/social/porch_page.dart';
 import 'package:dsh_app/ui/companion/companion_stage.dart';
-import 'package:dsh_app/ui/remote/pairing_page.dart';
 import 'package:dsh_app/ui/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -104,9 +103,6 @@ Future<GlobalKey> _room(
           companionPhoneKeeperProvider.overrideWithValue((_) => FakePhoneKeeper()),
           companionSocialProvider.overrideWith(() => FakeSocialController(social)),
           oceanPulseProvider.overrideWith((ref) => Stream.value(const OceanPulse(online: 128, today: 1024))),
-          pairingScannerProvider.overrideWithValue(
-            (context, onCode) => const ColoredBox(color: Color(0xFF1C2430), child: SizedBox.expand()),
-          ),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -160,9 +156,6 @@ Future<GlobalKey> _porch(
         overrides: [
           companionSocialProvider.overrideWith(() => controller ?? FakeSocialController(social)),
           oceanPulseProvider.overrideWith((ref) => Stream.value(const OceanPulse(online: 128, today: 1024))),
-          pairingScannerProvider.overrideWithValue(
-            (context, onCode) => const ColoredBox(color: Color(0xFF1C2430), child: SizedBox.expand()),
-          ),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

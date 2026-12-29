@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:ui' show SemanticsAction;
 
 import 'package:dsh_app/l10n/l10n.dart';
-import 'package:dsh_app/remote/secret_store.dart' show MemorySecretStore;
+import 'package:dsh_app/secrets/secret_store.dart' show MemorySecretStore;
 import 'package:dsh_app/state/easter_egg_state.dart';
 import 'package:dsh_app/state/star_prompt.dart';
 import 'package:dsh_app/state/stargazer_verify_state.dart';

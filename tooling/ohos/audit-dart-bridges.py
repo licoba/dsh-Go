@@ -597,10 +597,10 @@ def application_overrides(source):
     tokens=values(wrapper)
     secret_guard=(has_sequence(tokens,['_injected','==','null'])
                   and has_sequence(tokens,['Platform','.','operatingSystem',')','==','ohos']))
-    # These are the actual five storage-field initializers/getters. An unrelated
+    # These are the actual storage-field initializers/getters. An unrelated
     # AppSecureStorage() occurrence must not certify the consumer's default.
     consumers=[
-        ('app/lib/remote/secret_store.dart','SecureSecretStore',[
+        ('app/lib/secrets/secret_store.dart','SecureSecretStore',[
             'SecureSecretStore([FlutterSecureStorage? storage]) : _storage = AppSecureStorage(storage);',
             'final AppSecureStorage _storage;']),
         ('app/lib/forum/forum_auth.dart','SecureForumStore',[
@@ -610,10 +610,6 @@ def application_overrides(source):
             'static const _secure = AppSecureStorage();']),
         ('app/lib/state/provider_keys.dart','SecureProviderKeyVault',[
             'const SecureProviderKeyVault([this._injected]);',
-            'final FlutterSecureStorage? _injected;',
-            'AppSecureStorage get _storage => AppSecureStorage(_injected);']),
-        ('app/lib/share_hosted/hosted_links_state.dart','SecureHostedLinkStore',[
-            'const SecureHostedLinkStore([this._injected]);',
             'final FlutterSecureStorage? _injected;',
             'AppSecureStorage get _storage => AppSecureStorage(_injected);'])]
     selected=[]

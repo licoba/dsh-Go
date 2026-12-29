@@ -73,5 +73,6 @@
   "commonUpdate": "업데이트",
   "commonViewLogs": "로그 보기",
   "commonItemCount": "{count}개 항목",
-  "commonMonthDay": "{month}월 {day}일"
+  "commonMonthDay": "{month}월 {day}일",
+  "remoteUnavailable": "사용 불가"
 }

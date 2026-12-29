@@ -1,3 +1,4 @@
+import '../../agents/model_channels_page.dart';
 // The page behind each [SettingsPageId], and what a settings link
 // (`dshgo://open/<id>`) opens: a page by one of its link ids, or the page a
 // row is on.
@@ -25,7 +26,6 @@ import '../../phone/system_actions_page.dart';
 import '../../plugins/plugin_inventory_page.dart';
 import '../../plugins/plugins_screen.dart';
 import '../../providers/providers_page.dart';
-import '../../share_hosted/hosted_links_page.dart';
 import '../about_page.dart';
 import '../appearance/appearance_page.dart';
 import '../background_guide_page.dart';
@@ -50,6 +50,7 @@ export 'spots.dart';
 /// The page for [id]; [sessionId] is the conversation open in the chat (权限
 /// shows its preset).
 Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
+  SettingsPageId.agentChannels => const ModelChannelsPage(),
   SettingsPageId.hub => const SettingsScreen(),
   SettingsPageId.appearance => const AppearancePage(),
   SettingsPageId.pets => const PetSettingsPage(),
@@ -58,7 +59,6 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.voiceReading => const CompanionVoicePage(shared: true),
   SettingsPageId.notifications => const NotificationSettingsPage(),
   SettingsPageId.replyPrefs => const ReplyPrefsPage(),
-  SettingsPageId.sharedLinks => const HostedLinksPage(),
   SettingsPageId.phone => const PhoneControlScreen(),
   SettingsPageId.phoneAppRules => const PhoneAppRulesPage(),
   SettingsPageId.phoneAlwaysAllow => const PhoneAlwaysAllowPage(),

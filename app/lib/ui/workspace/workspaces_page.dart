@@ -39,7 +39,7 @@ class WorkspacesPage extends ConsumerWidget {
         body = [
           FeatureMessage(
             icon: AppIcons.error,
-            title: l10n.remoteWorkspaceErrLoad,
+            title: l10n.workspaceErrLoad,
             action: (l10n.commonRetry, () => ref.invalidate(workspacesProvider)),
           ),
         ];
@@ -49,9 +49,9 @@ class WorkspacesPage extends ConsumerWidget {
         body = [
           FeatureMessage(
             tile: FeatureKind.workspace,
-            title: l10n.remoteWorkspaceEmpty,
-            body: l10n.remoteWorkspaceEmptyHint,
-            action: (l10n.remoteWorkspaceAdd, add),
+            title: l10n.workspaceEmpty,
+            body: l10n.workspaceEmptyHint,
+            action: (l10n.workspaceAdd, add),
           ),
         ];
       case WorkspacesStatus.ready:
@@ -88,14 +88,14 @@ class WorkspacesPage extends ConsumerWidget {
     }
 
     return AppPage.list(
-      title: l10n.remoteWorkspace,
+      title: l10n.workspace,
       subtitle: state.ready && state.workspaces.isNotEmpty
-          ? Text(l10n.remoteWorkspaceCount(state.workspaces.length))
+          ? Text(l10n.workspaceCount(state.workspaces.length))
           : null,
       actions: [
         // The empty state carries its own 「添加工作区」.
         if (state.ready && state.workspaces.isNotEmpty)
-          GlassIconButton(icon: AppIcons.add, tooltip: l10n.remoteWorkspaceAdd, onPressed: add),
+          GlassIconButton(icon: AppIcons.add, tooltip: l10n.workspaceAdd, onPressed: add),
       ],
       children: body,
     );

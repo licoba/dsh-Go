@@ -20,8 +20,8 @@ import 'runtime/local_paths.dart';
 import 'state/agent_backend_state.dart' show AgentBackendChoiceController;
 import 'state/hosts_state.dart' show HostRef;
 import 'state/locale_state.dart';
-import 'ui/common/third_party_licenses.dart';
 import 'ui/settings/font_licenses.dart';
+import 'ui/common/third_party_licenses.dart';
 import 'ui/tavern/tavern_home_page.dart';
 import 'ui/theme/theme.dart';
 

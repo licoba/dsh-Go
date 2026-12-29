@@ -4976,6 +4976,7 @@
       }
     }
   },
+  "remoteUnavailable": "暂不可用",
   "companionPhoneConnectionReplaced": "另一个手机连接接手了这个会话，请回到当前伙伴会话再试。",
   "companionPhoneSessionUnavailable": "主机找不到当前伙伴会话（或预设已变），请重新打开伙伴小屋。",
   "companionPhoneToolsConflict": "这一轮没接上手机工具，请重进当前伙伴会话再试。",
@@ -7059,6 +7060,7 @@
   "desktopSshHiveEnabled": "已启用蜂巢",
   "desktopSshHiveUnverified": "待验证指纹",
   "desktopPairScopeRelay": "已附带自建中继 · 支持跨网连接",
+  "computerNoChatsYet": "启动 DSH 后，对话会列在这里",
   "macAutoStartHint": "登录时自动启动，不弹出窗口，保持本机主机随时在线",
   "macCloseToMenuBar": "关闭窗口后继续运行",
   "macCloseToMenuBarHint": "主机留在后台，点程序坞或菜单栏图标重新打开；关闭此项后，关窗会直接退出",
@@ -8840,6 +8842,374 @@
   "fileSharingSaveFailed": "保存共享开关失败，请稍后重试。",
   "fileSharingErrorLocked": "根目录维护模式已开启，请先关闭维护模式再启动引擎。",
   "fileSharingErrorFailed": "操作未完成，请查看引擎状态和日志。",
+  "remoteForumSignIn": "登录论坛",
+  "remoteForumSignInBenefits": "发帖、回复、点赞",
+  "remoteForumFinishSignIn": "在浏览器里完成登录",
+  "remoteReopenBrowser": "重新打开浏览器",
+  "remoteForumSettings": "论坛设置",
+  "remoteForumAccount": "论坛账号",
+  "remoteForumTopic": "话题",
+  "remoteForumLikesReceived": "获赞",
+  "remoteForumDaysVisited": "访问天数",
+  "remoteForumNotifications": "通知",
+  "remoteForumUnreadCount": "{count} 条未读",
+  "@remoteForumUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumErrAddress": "地址不对",
+  "remoteForumAddress": "论坛地址",
+  "remoteForumDefaultAddress": "默认：{host}",
+  "@remoteForumDefaultAddress": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRestoreDefault": "恢复默认",
+  "remoteForumUploadingImage": "正在上传图片…",
+  "remoteForumErrUploadImage": "图片没传上去",
+  "remoteForumTitleRequired": "先写标题",
+  "remoteForumCategoryRequired": "选一个分类",
+  "remoteForumBodyRequired": "写点内容再发",
+  "remoteForumReplyCaption": "回复 @{username} · {title}",
+  "@remoteForumReplyCaption": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNewTopic": "新话题",
+  "remoteForumTitle": "标题",
+  "remoteForumComposerHint": "写点什么，支持 Markdown",
+  "remoteForumPublish": "发布",
+  "remoteForumImage": "图片",
+  "remoteForumAttachShareCode": "附上分享码",
+  "remoteForumPendingApproval": "已提交，审核后可见",
+  "remoteForumLatest": "最新",
+  "remoteForumTop": "热门",
+  "remoteForumErrOpen": "没能打开论坛",
+  "remoteForumNoTopics": "还没有话题",
+  "remoteForumPost": "发帖",
+  "remoteForum": "论坛",
+  "remoteForumNotificationsUnread": "通知，{count} 条未读",
+  "@remoteForumNotificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumSearch": "搜索",
+  "remoteForumSearchHint": "搜索话题和帖子",
+  "remoteForumSignedIn": "已登录论坛",
+  "remoteForumSignInForNotifications": "登录后查看通知",
+  "remoteForumErrNotifications": "没能读取通知",
+  "remoteForumNoNotifications": "还没有通知",
+  "remoteForumMarkAllRead": "全部已读",
+  "remoteForumSomeone": "有人",
+  "remoteForumNotificationMention": "{who} 提到了你",
+  "@remoteForumNotificationMention": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationGroupMention": "{who} 提到了你所在的群组",
+  "@remoteForumNotificationGroupMention": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationReply": "{who} 回复了你",
+  "@remoteForumNotificationReply": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationQuote": "{who} 引用了你",
+  "@remoteForumNotificationQuote": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationEdit": "{who} 编辑了你的帖子",
+  "@remoteForumNotificationEdit": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationLikes": "{who} 等 {count} 人赞了你",
+  "@remoteForumNotificationLikes": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNotificationLike": "{who} 赞了你",
+  "@remoteForumNotificationLike": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationLikedPosts": "{who} 赞了你的 {count} 个帖子",
+  "@remoteForumNotificationLikedPosts": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNotificationReaction": "{who} 回应了你",
+  "@remoteForumNotificationReaction": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationMessage": "{who} 发来私信",
+  "@remoteForumNotificationMessage": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationMessageInvite": "{who} 邀请你加入私信",
+  "@remoteForumNotificationMessageInvite": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationTopicInvite": "{who} 邀请你参与话题",
+  "@remoteForumNotificationTopicInvite": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationNewReply": "{who} 发了新回复",
+  "@remoteForumNotificationNewReply": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationNewTopic": "{who} 发了新话题",
+  "@remoteForumNotificationNewTopic": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationLink": "{who} 链接了你的帖子",
+  "@remoteForumNotificationLink": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationBadge": "获得徽章「{badge}」",
+  "@remoteForumNotificationBadge": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationMoved": "{who} 移动了你的帖子",
+  "@remoteForumNotificationMoved": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumBookmarkReminder": "书签提醒",
+  "remoteForumTopicReminder": "话题提醒",
+  "remoteForumPostApproved": "你的帖子已通过审核",
+  "remoteForumAdminProblems": "论坛有待处理的问题",
+  "remoteForumNewNotification": "新通知",
+  "remoteForumUnread": "未读",
+  "remoteForumErrShareCode": "没能打开分享码",
+  "remoteForumPoll": "投票",
+  "remoteForumVideo": "视频",
+  "remoteForumEmbed": "嵌入内容",
+  "remoteForumVoteOnWeb": "去网页版投票",
+  "remoteForumErrSearch": "没能搜索",
+  "remoteForumNoSearchResults": "没有找到「{term}」",
+  "@remoteForumNoSearchResults": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumBookmarkRemoved": "已取消书签",
+  "remoteForumBookmarkAdded": "已加入书签",
+  "remoteLinkCopied": "已复制链接",
+  "remoteForumErrTopic": "没能打开这个话题",
+  "remoteForumTopicClosed": "话题已关闭",
+  "remoteForumReplyHint": "写回复…",
+  "remoteForumSignInToReply": "登录后回复",
+  "remoteForumReplyTo": "回复 @{username}",
+  "@remoteForumReplyTo": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumPostDeleted": "帖子已删除",
+  "remoteForumPostHidden": "帖子已被隐藏",
+  "remoteForumUnlike": "取消点赞",
+  "remoteForumLike": "点赞",
+  "remoteForumRemoveBookmark": "取消书签",
+  "remoteForumBookmark": "书签",
+  "remoteForumActionPinned": "置顶了话题",
+  "remoteForumActionUnpinned": "取消了置顶",
+  "remoteForumActionClosed": "关闭了话题",
+  "remoteForumActionReopened": "重新开放了话题",
+  "remoteForumActionAutoClosed": "话题已自动关闭",
+  "remoteForumActionAutoOpened": "话题已自动开放",
+  "remoteForumActionArchived": "归档了话题",
+  "remoteForumActionUnarchived": "取消了归档",
+  "remoteForumActionListed": "公开了话题",
+  "remoteForumActionUnlisted": "隐藏了话题",
+  "remoteForumActionSplit": "拆分了话题",
+  "remoteForumActionBanner": "设为横幅",
+  "remoteForumActionRemoveBanner": "取消了横幅",
+  "remoteForumActionUpdated": "更新了话题",
+  "remoteLoading": "正在加载",
+  "remoteForumJustNow": "刚刚",
+  "remoteForumMinutesAgo": "{count} 分钟前",
+  "@remoteForumMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumHoursAgo": "{count} 小时前",
+  "@remoteForumHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumDaysAgo": "{count} 天前",
+  "@remoteForumDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumReplyCount": "{count} 回复",
+  "@remoteForumReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNewReplyCount": "{count} 条新回复",
+  "@remoteForumNewReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNew": "新",
+  "remoteForumErrorRetry": "{error} · 重试",
+  "@remoteForumErrorRetry": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNoMore": "没有更多了",
+  "remoteForumCompactReplies": "{count, plural, other{{label} 回复}}",
+  "@remoteForumCompactReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumCompactViews": "{count, plural, other{{label} 浏览}}",
+  "@remoteForumCompactViews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumYearDate": "{year}年{month}月{day}日",
+  "@remoteForumYearDate": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumTenThousands": "{value}万",
+  "@remoteForumTenThousands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumSemanticsSeparator": "，",
   "harmonyUnknownResults": "有工具调用中断、结果未知（可能已执行）。先处理它们，才能继续在此对话调用工具。",
   "harmonyUnknownResultsReview": "处理",
   "harmonyUnknownResultsTitle": "这些工具调用的结果未知",
@@ -8966,6 +9336,7 @@
   "harmonyReminderSet": "已设提醒",
   "harmonyReminderRefused": "系统未接受提醒，未设置（可能达上限或本版未开通）。",
   "harmonyPluginVoiceUnavailable": "这台设备不能听你开口",
+  "harmonyCredentialsClearBody": "将清除本机保存的 API Key、论坛登录和伙伴社交凭据。之后需要重新填写或登录。对话会保留。此操作不可撤销。",
   "hiveDesktopChat": "请在官方 DSH Desktop 中查看对话，或在蜂巢群里给它发消息。",
   "hiveUseCurrentDsh": "使用当前 DSH 对话",
   "hiveUseCurrentDshAbout": "沿用这段对话的上下文和设置。加入后，其他成员可以读取后续消息。",
@@ -10424,6 +10795,15 @@
   },
   "iosPetPipChoosePetHint": "在宠物设置里选一只",
   "iosPetPipReopen": "重新准备画中画",
+  "iosPhoneLinkStepPairing": "导入配对凭据",
+  "iosPhoneLinkPairingHint": "用 Mac 或 Windows 电脑生成的远程配对文件（.plist）",
+  "iosPhoneLinkPairingDevice": "已记住在这台手机上",
+  "iosPhoneLinkPairingSession": "只用这一次，退出 App 后清除",
+  "iosPhoneLinkPairingLocked": "手机解锁后才能读取保存的凭据",
+  "iosPhoneLinkPairingUnreadable": "保存的凭据读不出来，重新导入一次",
+  "iosPhoneLinkErrorPairingInvalid": "这个文件不是可用的远程配对凭据。",
+  "iosPhoneLinkErrorPairingRequired": "先导入配对凭据。",
+  "iosPhoneLinkErrorPairingRejected": "手机不认这份配对凭据。重新生成一份再导入。",
   "launchScreenTitle": "启动画面",
   "launchDefault": "默认",
   "launchCustom": "自定义",
@@ -12547,6 +12927,13 @@
   "phoneIosSetupHint": "保持 LocalDevVPN 已连接，首次使用时允许 30 分钟操控。",
   "phoneIosReturnHint": "任务完成后回到当前对话，并停止手机操控服务。",
   "phoneIosNeedsSetup": "运行器未就绪，请检查本机引擎和开发者环境配置。",
+  "phoneDndStartPairingStep": "回到这里点「开始配对」，DSH 会发一条通知。",
+  "phoneDndGetPairingCodeStep": "在「无线调试」点「使用配对码配对设备」，记下 6 位配对码。",
+  "phoneDndEnterPairingCodeStep": "下拉通知栏把配对码填进 DSH 通知，配对后点「连接」。",
+  "phoneDndStartPairing": "开始配对",
+  "phoneDndPairingNotificationSent": "通知已发出，去「无线调试」里拿配对码",
+  "phoneDndPairingHelp": "配对帮助 / 手动填写",
+  "phoneLocalOcrDetails": "默认开启。关闭后不会加载或初始化文字识别 SDK，也不再发起新识别（进行中的可能继续收尾）。\n\n截图和识别文字可能发给你配置的模型。关闭不会卸载 SDK，也不承诺清除或停发此前已积累的 SDK 统计。",
   "phoneTaskResultReady": "任务完成 · 查看结果",
   "phoneTaskEndedResult": "任务已结束 · 查看结果",
   "phoneBackgroundGuideTitle": "后台确认与返回",
@@ -17267,6 +17654,7 @@
   "statePasteDenied": "未获粘贴权限，请再点一次「粘贴」",
   "statePasteBusy": "粘贴弹窗还没关好，请先完成或取消再试",
   "statePasteFailed": "读不到剪贴板，请重试或手动输入",
+  "stateWorkspaceFilesHint": "已上传到当前工作区的文件：",
   "systemActionsTitle": "系统操作",
   "systemActionsSubtitle": "让 AI 帮你打开应用和系统页面，随时可以关",
   "systemActionsReady": "已开启",
@@ -19989,6 +20377,7 @@
   "updateDesktopInstallRestart": "安装并重启",
   "updateDesktopInstallingNote": "正在启动安装程序，应用将自动关闭并在更新完成后重新打开。",
   "updateDesktopOpenInstaller": "手动打开安装程序",
+  "selfUpdatePairing": "打开 Android Shell 配对引导",
   "usageStatsTitle": "发送匿名使用统计",
   "usageStatsSection": "改进 DSH Go",
   "usageStatsFooter": "仅统计功能次数、token 用量和设备/版本信息，不含对话、角色卡、文件和账号。不影响 Google ML Kit SDK 的统计。",
@@ -22993,6 +23382,221 @@
   "workshopPublishLetGoDone": "已放下本机的记录",
   "workshopPublishLetGoStale": "记录刚刚有变化，再点一次重新确认。",
   "workshopPublishLetGoUnsupported": "这个版本没法在这里放下记录。",
+  "directoryPickerTitle": "选择文件夹",
+  "directoryChoose": "选择",
+  "directoryDefault": "默认工作目录",
+  "directoryHome": "主目录",
+  "directoryPhoneStorage": "手机存储",
+  "directoryDownloads": "下载",
+  "directoryDownloadsPath": "手机存储/Download",
+  "directoryDocuments": "文档",
+  "directoryDocumentsPath": "手机存储/Documents",
+  "directoryLocations": "位置",
+  "directoryRecent": "最近",
+  "directoryEnterPath": "输入路径",
+  "directoryGo": "前往",
+  "directoryAbsolutePath": "写完整路径，如 /root/workspace 或 C:/Users/me",
+  "directoryNewFolder": "新建文件夹",
+  "directoryParentCaption": "在「{name}」里",
+  "@directoryParentCaption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryFolderName": "文件夹名称",
+  "directoryRoot": "根目录",
+  "directoryErrCreate": "没能新建文件夹",
+  "directoryNoSubfolders": "这里没有子文件夹",
+  "directoryHideHidden": "收起隐藏文件夹",
+  "directoryShowHidden": "显示 {count} 个隐藏文件夹",
+  "@directoryShowHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "directoryTruncated": "文件夹太多，只列出了前面一部分",
+  "workspaceAdd": "添加工作区",
+  "workspaceAdded": "已添加「{name}」",
+  "@workspaceAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceErrAdd": "没能添加工作区",
+  "workspaceNoChats": "没有对话",
+  "workspaceChatCount": "{count} 个对话",
+  "@workspaceChatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceErrRename": "没能重命名",
+  "workspaceRemoved": "已移除「{name}」",
+  "@workspaceRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceErrRemove": "没能移除工作区",
+  "workspaceRename": "重命名工作区",
+  "workspaceName": "工作区名称",
+  "workspaceNameRequired": "起个名字",
+  "workspaceRemoveTitle": "移除「{name}」？",
+  "@workspaceRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceRemoveBody": "文件夹和对话都会保留",
+  "workspaceRemove": "移除",
+  "workspace": "工作区",
+  "workspaceNewChatHere": "在这里新建对话",
+  "workspaceUnpin": "取消置顶",
+  "workspaceGroup": "分组",
+  "workspaceUngrouped": "未分组",
+  "workspaceRemoveAction": "移除工作区",
+  "workspaceNewGroup": "新建分组",
+  "workspaceGroupName": "分组名称",
+  "directoryPhonePath": "手机存储/{path}",
+  "@directoryPhonePath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryInvalidName": "名字里不能有「/」",
+  "workspaceErrNameConflict": "已有同名的工作区",
+  "workspaceErrInvalidPath": "这个文件夹不能用作工作区",
+  "workspaceErrNotFound": "这个工作区已经不在了",
+  "directoryErrUnreadable": "打不开这个文件夹",
+  "directoryErrExists": "已经有同名的文件夹",
+  "directoryErrUnavailable": "这台主机不能在这里浏览文件夹",
+  "directorySystemPicker": "用系统窗口选择",
+  "workspaceErrUnsupported": "这台主机不支持这个操作",
+  "workspaceAllChats": "全部对话",
+  "workspaceSwitcherSemantics": "工作区：{name}。切换工作区",
+  "@workspaceSwitcherSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceManage": "管理工作区",
+  "workspaceErrLoad": "没能读取工作区",
+  "workspaceEmpty": "还没有工作区",
+  "workspaceEmptyHint": "把常用的文件夹加进来",
+  "workspaceCount": "{count} 个工作区",
+  "@workspaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "directoryConfirmFolder": "{action}「{name}」",
+  "@directoryConfirmFolder": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsImportTitle": "从 DeepSeek 导入对话",
+  "dsImportHint": "DeepSeek 里的历史对话会导进这个工作区，每段成为一个会话，一次最多 {max} 段。",
+  "@dsImportHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportUnavailable": "这台主机不支持导入 DeepSeek 对话",
+  "dsImportFromAccount": "从主机登录的 DeepSeek 账号导入",
+  "dsImportFromAccountHint": "主机会请 DeepSeek 打包导出，再下载导入，可能要等几分钟",
+  "dsImportFromArchive": "选择导出的 ZIP",
+  "dsImportFromArchiveHint": "在 DeepSeek 设置里「导出所有历史对话」得到的文件",
+  "dsImportStarting": "正在开始…",
+  "dsImportExporting": "DeepSeek 正在准备导出…",
+  "dsImportDownloading": "正在下载导出 {received} / {total} MB",
+  "@dsImportDownloading": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dsImportProgress": "正在导入 {done} / {total}",
+  "@dsImportProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportKeepsWritten": "中途取消或断开，已导入的对话会保留",
+  "dsImportDone": "导入了 {count} 段对话",
+  "@dsImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportSkipped": "{count} 段没能导入",
+  "@dsImportSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportOmitted": "超过一次的上限，还有 {count} 段没导入",
+  "@dsImportOmitted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportOpen": "打开第一段",
+  "dsImportCancelled": "已取消，已导入的对话会保留",
+  "dsImportInterrupted": "连接断了，已导入的对话会保留，可以再导一次",
+  "dsImportFailed": "导入失败，请重试",
+  "dsImportBusy": "主机上已经有一个导入在进行，稍后再试",
+  "dsImportSignedOut": "主机上没有登录 DeepSeek 账号，或这个账号没有对话",
+  "dsImportExportTimeout": "DeepSeek 导出太久没完成，请稍后再试",
+  "dsImportExportFailed": "没能从 DeepSeek 拿到导出，请稍后再试",
+  "dsImportTooLarge": "文件太大，超过了主机允许的上限",
+  "dsImportNotExport": "这不是 DeepSeek 导出的 ZIP，或者文件损坏了",
+  "dsImportEmpty": "导出里没有对话",
+  "dsImportNoWorkspace": "这个工作区已经不在了",
+  "dsImportPhaseExport": "导出",
+  "dsImportPhaseDownload": "下载",
+  "dsImportPhaseWrite": "写入",
+  "dsImportWriting": "正在写入会话",
   "workspaceRecoveryTitle": "工作区索引救援",
   "workspaceRecoveryEnable": "启用工作区索引救援",
   "workspaceRecoveryDisable": "恢复使用原索引",

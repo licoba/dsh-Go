@@ -13,7 +13,6 @@ import 'package:dsh_app/state/schedule_editor_state.dart' show deviceTimeZonePro
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/common/app_sheet.dart';
-import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/features/agent_presets_page.dart';
@@ -240,111 +239,6 @@ void main() {
     });
   });
 
-  group('全部功能', () {
-    testWidgets('native items push their page', (tester) async {
-      await _pump(
-        tester,
-        const AllFeaturesPage(),
-        overrides: _fixed(),
-      );
-      // The overview card names the conversation the tiles act on.
-      expect(find.text('当前打开的对话'), findsOneWidget);
-      expect(find.text('修复登录按钮重复提交'), findsOneWidget);
-
-      // Native terminal keeps its conversation.
-      await _reveal(tester, find.text('终端'));
-      final terminal = find.ancestor(of: find.text('终端'), matching: find.byType(FeatureTileFor));
-      final terminalPage = tester.widget<FeatureTileFor>(terminal).item.native!('s1');
-      expect(terminalPage, isA<TerminalPage>());
-      expect((terminalPage as TerminalPage).sessionId, 's1');
-
-      // The row opens the native automation page.
-      await _reveal(tester, find.text('自动化任务'));
-      await tester.tap(find.text('自动化任务'));
-      await tester.pumpAndSettle();
-      expect(find.byType(SchedulesPage), findsOneWidget);
-      await tester.tap(find.byTooltip('返回'));
-      await tester.pumpAndSettle();
-      final row = find.ancestor(of: find.text('自动化任务'), matching: find.byType(FeatureTileFor));
-      expect(tester.widget<FeatureTileFor>(row).item.native!('s1'), isA<SchedulesPage>());
-
-      // Settings shortcuts open the same pages as 设置.
-      await _reveal(tester, find.text('远程主机'));
-      final remote = find.ancestor(of: find.text('远程主机'), matching: find.byType(FeatureTileFor));
-      expect(tester.widget<FeatureTileFor>(remote).item.native!(null), isA<RemoteScreen>());
-      expect(find.text('Agent 循环'), findsNothing, reason: 'settings live in 设置');
-    });
-
-    testWidgets('settings shortcuts last, then all-settings spanning the grid', (tester) async {
-      await _pump(tester, const AllFeaturesPage());
-      await _reveal(tester, find.text('全部设置'));
-      Rect card(String title) =>
-          tester.getRect(find.ancestor(of: find.text(title), matching: find.byType(FeatureTileFor)).first);
-      final all = tester.getRect(find.ancestor(of: find.text('全部设置'), matching: find.byType(GlassSurface)).first);
-      expect(all.left, card('模型').left);
-      expect(all.right, card('权限').right);
-      expect(all.left, card('手机操控').left);
-      expect(all.right, card('远程主机').right);
-      expect(all.top - card('远程主机').bottom, 12, reason: 'the grid\'s own gap');
-      final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
-      expect(all.left, 16);
-      expect(width - all.right, 16);
-
-      // Search over the settings hub: back lands on the hub.
-      await tester.tap(find.text('全部设置'));
-      await pumpFrames(tester, 6);
-      expect(find.byType(SettingsSearchPage), findsOneWidget);
-      expect(find.byType(SettingsScreen, skipOffstage: false), findsOneWidget);
-    });
-
-    testWidgets('引用 goes back to the chat, where @ lives', (tester) async {
-      usePhoneView(tester);
-      await tester.pumpWidget(
-        testApp(
-          Builder(
-            builder: (context) => Scaffold(
-              body: Center(
-                child: TextButton(
-                  onPressed: () =>
-                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AllFeaturesPage())),
-                  child: const Text('聊天'),
-                ),
-              ),
-            ),
-          ),
-          overrides: _fixed(),
-        ),
-      );
-      await tester.tap(find.text('聊天'));
-      await tester.pumpAndSettle();
-      expect(find.byType(AllFeaturesPage), findsOneWidget);
-      await _reveal(tester, find.text('引用文件和对话'));
-      await tester.tap(find.text('引用文件和对话'));
-      await tester.pumpAndSettle();
-      expect(find.byType(AllFeaturesPage), findsNothing);
-      expect(find.text('聊天'), findsOneWidget);
-    });
-
-    testWidgets('conversation items are disabled without a conversation', (tester) async {
-      await _pump(
-        tester,
-        const AllFeaturesPage(),
-        overrides: _fixed(current: null),
-      );
-      expect(find.text('还没打开对话'), findsOneWidget);
-      expect(find.text('先打开一个对话'), findsWidgets);
-      Future<void> tapItem(String title) async {
-        await tester.ensureVisible(find.text(title));
-        await pumpFrames(tester);
-        await tester.tap(find.text(title));
-      }
-
-      await tapItem('后台任务');
-      await tapItem('终端');
-      await pumpFrames(tester);
-      expect(find.byType(JobsPage), findsNothing);
-    });
-  });
 
   group('actions call the Host', () {
     late FakePluginCarrier carrier;

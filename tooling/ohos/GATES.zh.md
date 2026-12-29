@@ -68,7 +68,7 @@ HMR 的 plain/jitless 组调用核心 `runtime/tests/client-hmr-idle.test.mjs` �
 | `publication/lifecycle` | 原生锁与不覆盖发布、熔断、工具边界对账与崩溃/冻结恢复 |
 | 删除/调度/上传 | 组成生成的 core/route、目录同步负控与独立前缀消费者 |
 | ArkTS 通道 | 文件/媒体/PDF/语音/HMS 分享/链接/通知/运行时/剪贴板/WebView/islands 通道与静态 Dart 桥接审计、HAR 修补核验 |
-| Dart/Flutter | `diagnostics`/`performance`、`secrets`/`attachments`、`share_hosted` 测试与相关数据层 `analyze` |
+| Dart/Flutter | `diagnostics`/`performance`、`secrets`/`attachments`、`share` 测试与相关数据层 `analyze` |
 | native 协议 & SDK | Android/OHOS `run-native-tests` 与严格 `check-arkts.sh --hms-stubs`（HMS 恒标 `UNCOMPILED_HMS`） |
 
 门禁仅证明 Linux 控制链、真实 Dart 消费者与公开 SDK 静态编译；真机权限、HUKS、官方 HMS、OHOS AOT 与完整签名 HAP 仍须在真机验收。

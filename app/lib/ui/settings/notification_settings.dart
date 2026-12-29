@@ -349,15 +349,11 @@ class _NotificationSettingsPageState extends ConsumerState<NotificationSettingsP
         ),
         SettingsSection(
           title: l10n.pluginsAlerts,
-          footer: Text(
-            ohos
-                ? (ref.watch(localRuntimeProvider.select((s) => s.status.longTaskEligible))
-                      ? l10n.harmonyAlertsRequirementLong
-                      : l10n.harmonyAlertsRequirement)
-                : ios
-                ? l10n.iosRemoteAlertsRequirement
-                : l10n.pluginsRemoteAlertsRequirement,
-          ),
+          footer: ohos
+              ? Text(ref.watch(localRuntimeProvider.select((s) => s.status.longTaskEligible))
+                  ? l10n.harmonyAlertsRequirementLong
+                  : l10n.harmonyAlertsRequirement)
+              : null,
           children: [
             SettingsSwitchTile(
               spot: Spots.notifyDone,

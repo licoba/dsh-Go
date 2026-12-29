@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:dsh_app/companion/companion_pack.dart';
 import 'package:dsh_app/pets/pet_library.dart';
 import 'package:dsh_app/pets/pet_pack.dart';
-import 'package:dsh_app/share_hosted/hosted_config.dart';
 import 'package:dsh_app/workshop/workshop_client.dart';
 import 'package:dsh_app/workshop/workshop_models.dart';
 import 'package:dsh_app/workshop/workshop_receipt.dart';
@@ -225,8 +224,8 @@ void main() {
   }
 
   test('installed official packs can update across the domain migration', () async {
-    final current = Uri.parse(shareHostOrigin);
-    final legacy = Uri.parse(legacyShareHostOrigin);
+    final current = Uri.https('go.chimneys.ai');
+    final legacy = Uri.https('go.dshtui.com');
     client.close();
     client = WorkshopClient(origin: current, cacheFile: File('${temp.path}/catalog.json'), http: http);
     useLibrary(pets);

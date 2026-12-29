@@ -41,7 +41,6 @@ class _FixedVersion extends AppUpdateController {
 List<Override> _local({bool autoApprove = false}) => [
   appUpdateProvider.overrideWith(_FixedVersion.new),
   activeHostProvider.overrideWith(() => FixedActiveHost(HostRef.local)),
-  hostsProvider.overrideWith(FixedHosts.new),
   localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus))),
   settingsProvider.overrideWith(() => FakeSettings(AppSettings(loaded: true, autoApproveCommands: autoApprove))),
 ];

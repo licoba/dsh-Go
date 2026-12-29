@@ -27,9 +27,10 @@ import 'runtime_setup_page.dart';
 /// without the runtime.
 Future<void> openLocalInstall(BuildContext context, {bool useWhenDone = false}) {
   final available = ProviderScope.containerOf(context, listen: false).read(localRuntimeProvider).available;
+  if (!available) return Future.value();
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => available ? LocalInstallPage(useWhenDone: useWhenDone) : const RemoteScreen(),
+      builder: (_) => LocalInstallPage(useWhenDone: useWhenDone),
     ),
   );
 }
@@ -38,7 +39,7 @@ Future<void> openLocalInstall(BuildContext context, {bool useWhenDone = false}) 
 /// one, use a remote host. Both actions go through [openLocalInstall].
 ({String title, String action}) localMissingCopy(L10n l10n, {required bool available}) => available
     ? (title: l10n.localEnvNotInstalled, action: l10n.phoneEngineInstallRuntime)
-    : (title: l10n.localEnvUnavailable, action: l10n.localEnvUseRemote);
+    : (title: l10n.localEnvUnavailable, action: l10n.commonClose);
 
 /// What installing costs and one 「安装」; then the same progress as first
 /// run. Once installed the engine starts, and a phone with no model yet goes

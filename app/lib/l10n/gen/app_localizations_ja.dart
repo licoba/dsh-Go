@@ -1685,9 +1685,6 @@ class L10nJa extends L10n {
   String get activityTipArchiveRestore => 'アーカイブ済みチャットは検索から見つけられます';
 
   @override
-  String get activityTipRemoteHosts => 'PCのDSH RemoteやSSHホストに接続できます';
-
-  @override
   String get activityTipAllFeatures => 'チャット一覧下の丸ボタンから全機能へすぐアクセス';
 
   @override
@@ -4294,18 +4291,6 @@ class L10nJa extends L10n {
   String get backgroundProtectionUpdateFailed => 'バックグラウンド保護を更新できませんでした。状態を確認して再試行してください。';
 
   @override
-  String get remoteBackgroundProtectionTitle => 'リモート接続の維持';
-
-  @override
-  String get remoteBackgroundAudioHint => 'バックグラウンド移行時に無音再生で接続を維持します（バッテリー消費増）。システムにより接続が一時停止される場合があります。';
-
-  @override
-  String get remoteBackgroundLocationHint => 'おおよそのバックグラウンド位置情報のみで維持します（座標の保存・送信なし）。バッテリー消費がやや増えます。';
-
-  @override
-  String get remoteBackgroundLocationPermission => '先にバックグラウンド位置情報の権限を許可してください。';
-
-  @override
   String get botsFolderGone => 'このフォルダはもう存在しません';
 
   @override
@@ -6052,9 +6037,6 @@ class L10nJa extends L10n {
 
   @override
   String get catalogAccountSummary => 'ログイン・残高・チャージ';
-
-  @override
-  String get catalogRemoteSummary => 'パソコンやサーバーに接続';
 
   @override
   String get catalogPhoneControl => 'スマホ操作';
@@ -7830,9 +7812,6 @@ class L10nJa extends L10n {
   String get commonThisPhone => 'この端末';
 
   @override
-  String get commonRemoteHost => 'リモートホスト';
-
-  @override
   String get commonWeb => 'Web版';
 
   @override
@@ -7916,6 +7895,9 @@ class L10nJa extends L10n {
   String commonMonthDay(String month, int day) {
     return '$month月$day日';
   }
+
+  @override
+  String get remoteUnavailable => '一時利用不可';
 
   @override
   String get companionPhoneConnectionReplaced => '別のスマートフォン接続がこのセッションを引き継ぎました。現在のコンパニオンセッションに戻ってから再試行してください。';
@@ -8383,9 +8365,6 @@ class L10nJa extends L10n {
 
   @override
   String get companionMemoryUnsupported => 'このホストはまだ彼女のメモリ保存に対応していません';
-
-  @override
-  String get companionMemoryUnsupportedHint => 'DSH Remoteリレーでは未対応か、このホストのdsh-goブリッジが古すぎます。';
 
   @override
   String get companionMemoryLoadFailed => '読み込めませんでした';
@@ -11049,162 +11028,6 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get computerThisComputer => 'このパソコン';
-
-  @override
-  String computerErrUnknown(String name) {
-    return '$nameはこの端末を認識できなくなりました。パソコン側で削除された可能性があります。もう一度QRコードをスキャンしてペアリングしてください。';
-  }
-
-  @override
-  String computerErrVersion(String name) {
-    return '$nameのバージョンはこのアプリと互換性がありません。両方を最新バージョンに更新してください。';
-  }
-
-  @override
-  String computerErrUnreachable(String name) {
-    return '$nameに接続できません。電源が入っており、この端末と同じネットワークにあることを確認してください。';
-  }
-
-  @override
-  String get computerNoDshTitle => 'このパソコンにはDSHがありません。ほかのエージェントやハイブは通常どおり使えますが、チャットやファイルにはDSHが必要です。';
-
-  @override
-  String get computerDshIdleTitle => 'DSHが起動していません。ほかのエージェントやハイブは通常どおり使えますが、チャットやファイルを使うには先に起動してください。';
-
-  @override
-  String get computerNoChatsYet => 'DSHを起動するとチャットがここに表示されます';
-
-  @override
-  String get computerStartDsh => 'DSHを起動';
-
-  @override
-  String get computerInstallDsh => 'DSHをインストール';
-
-  @override
-  String computerDshFailed(String error) {
-    return 'DSHを起動できませんでした：$error';
-  }
-
-  @override
-  String get computerSectionTitle => 'パソコン';
-
-  @override
-  String get computerSectionFooter => 'デスクトップ版DSH Goが入ったパソコンは、表示されるペアリング用QRコードをスキャンするだけで接続できます。アカウントもSSHも不要です。';
-
-  @override
-  String get computerPairEntry => 'QRコードでパソコンに接続';
-
-  @override
-  String get computerPairSubtitle => 'パソコンのDSH Goに表示されるQRコードをスキャンするか、ペアリングリンクを貼り付けてください';
-
-  @override
-  String get computerPairAddress => 'アドレス';
-
-  @override
-  String get computerPairHint => '必ずご自身のパソコンのみペアリングしてください。このリンクにより、この端末からそのパソコンの全エージェントにアクセスできるようになります。';
-
-  @override
-  String get computerPairErrNotLink => 'パソコンのペアリングリンクではありません。';
-
-  @override
-  String get computerPairErrExpired => 'ペアリングコードの有効期限が切れているか、すでに使用済みです。パソコン側で新しく生成してください。';
-
-  @override
-  String get computerPairErrUnreachable => 'このパソコンに接続できません。電源が入っており、この端末と同じネットワークにあることを確認してください。';
-
-  @override
-  String get computerPairErrRefused => 'パソコンがペアリングを拒否しました（バージョン非互換、または不明なコードです）。';
-
-  @override
-  String computerRemoveTitle(String name) {
-    return '$nameを削除しますか？';
-  }
-
-  @override
-  String get computerRemoveBody => '削除するとこの端末からは接続されなくなります。再接続するにはもう一度ペアリングが必要です。パソコン側の記録は自動では削除されません。';
-
-  @override
-  String get computerRemove => '削除';
-
-  @override
-  String get computerRename => '名前';
-
-  @override
-  String get computerScanConnectSubtitle => 'デスクトップ版ペアリングコードと DSH Remote の QR コードを自動判別します';
-
-  @override
-  String computerErrRelayAuth(String name) {
-    return '$name のリレーアクセストークンが無効か未設定です。トークンを確認して再ペアリングしてください。';
-  }
-
-  @override
-  String computerErrRelayBusy(String name) {
-    return '$name のリレーが混雑しています。しばらくしてから再試行してください。';
-  }
-
-  @override
-  String get computerPairRelay => 'リレー';
-
-  @override
-  String get computerPairRelayTokenTitle => 'リレーアクセストークンが必要です';
-
-  @override
-  String get computerPairRelayTokenBody => 'このセルフホストリレーにはアクセストークンが必要です。入力してペアリングを続けてください。トークンはこの端末の安全なストレージにのみ保存されます。';
-
-  @override
-  String get computerPairRelayTokenHint => 'リレーアクセストークンを入力';
-
-  @override
-  String get computerPairRelayTokenSubmit => 'ペアリングを続ける';
-
-  @override
-  String get computerPairErrRelayAuthInvalid => 'リレーアクセストークンが無効です。確認して再試行してください。';
-
-  @override
-  String get computerPairErrRelayBusy => 'リレーの接続数が上限に達しています。しばらくしてからお試しください。';
-
-  @override
-  String get computerPairErrRelayUnreachable => 'このパソコンに接続できません。オンラインでリレーサービスが利用可能か確認してください。';
-
-  @override
-  String get computerRelayUrlLabel => 'セルフホストリレーURL（任意）';
-
-  @override
-  String get computerRelayUrlHelp => '空欄時はLANのみ。ログイン不要、DSH Remote に依存しません';
-
-  @override
-  String get computerRelayTokenLabel => 'リレーアクセストークン（任意）';
-
-  @override
-  String get computerScopeLanOnly => 'LAN のみ';
-
-  @override
-  String get computerScopeCrossNetwork => '外出先対応';
-
-  @override
-  String get computerScopeRelay => 'セルフホストリレー';
-
-  @override
-  String get computerPairScope => '接続範囲';
-
-  @override
-  String get computerPairLanOnlyHint =>
-      'この QR コードは同一 LAN 内専用です。モバイル回線など外出先から接続するには、PC の「デバイス」でセルフホストリレー（ログイン不要）を有効にするか、DSH Remote にログインしてください。';
-
-  @override
-  String get computerPairRelayCrossNetHint => '同一 LAN では直接接続し、外出時は自動で暗号化セルフホストリレーに切り替わります。';
-
-  @override
-  String get computerSectionLanOnlyFooter =>
-      '「LAN のみ」のパソコンはスマホと同じ Wi-Fi が必要です。外出先から接続するには PC の「デバイス」でセルフホストリレー（ログイン不要）または DSH Remote を有効にするか、右側の設定からリレー URL を追加してください。';
-
-  @override
-  String computerPairedLanOnlyNotice(String name) {
-    return '「$name」に接続しました（LAN のみ）· 外出先からの接続は PC でセルフホストリレーまたは DSH Remote を有効にしてください';
-  }
-
-  @override
   String get desktopChats => 'チャット';
 
   @override
@@ -11619,9 +11442,6 @@ class L10nJa extends L10n {
   String get desktopPhoneStep2 => 'スキャンをタップして左の QR コードを読み取ります';
 
   @override
-  String get desktopPhoneStep3 => '同一 LAN ならすぐ接続。外出先からの接続は「デバイス」でセルフホストリレーまたは DSH Remote を有効にできます';
-
-  @override
   String get desktopFirewallAllowed => 'LAN 着信ルールを許可しました';
 
   @override
@@ -11660,9 +11480,6 @@ class L10nJa extends L10n {
 
   @override
   String get desktopRelayHint => 'アカウント不要。自分のリレーURLを入力するだけで別ネットワークから暗号化接続できます';
-
-  @override
-  String get desktopRelayDeployNote => 'Docker または Cloudflare Workers で単独デプロイ可能（DSH Remote 不要）';
 
   @override
   String get desktopRelayStatusOff => 'オフ';
@@ -11719,83 +11536,6 @@ class L10nJa extends L10n {
   String get desktopJoinRelayAuthFailed => 'リレーアクセストークンが無効なため参加できませんでした';
 
   @override
-  String get desktopRemoteAccountTitle => 'DSH Remote';
-
-  @override
-  String get desktopRemoteOptionalBadge => '任意';
-
-  @override
-  String get desktopRemoteAccountHint => '同じアカウントで複数パソコンへ別ネットワークから接続。セルフホストにも対応';
-
-  @override
-  String get desktopRemoteHostOnline => 'ホストオンライン';
-
-  @override
-  String get desktopRemoteHostOnlyBadge => 'ペアリングホストモード';
-
-  @override
-  String get desktopRemoteHostOnlyHint => 'スマホQRペアリングでオンライン中です。他のホストのハイブに参加するにはアカウントでログインしてください。';
-
-  @override
-  String get desktopRemoteServerLabel => 'サーバーURL';
-
-  @override
-  String get desktopRemoteServerApply => '適用';
-
-  @override
-  String get desktopRemoteInvalidServer => '有効な https:// サーバーURLを入力してください（http:// はローカル/プライベートのみ許可）';
-
-  @override
-  String get desktopRemoteOAuthWaiting => 'ブラウザでログインを完了してください…';
-
-  @override
-  String get desktopRemotePairStart => 'スマホQRでペアリング';
-
-  @override
-  String get desktopRemotePairQrHint => 'スマホ版 DSH Go でスキャンし、表示された8桁の確認コードを入力してください';
-
-  @override
-  String desktopRemotePairClaimedBy(String name) {
-    return '「$name」がスキャンしました';
-  }
-
-  @override
-  String get desktopRemotePairCodeHint => '8桁の確認コードを入力';
-
-  @override
-  String get desktopRemotePairConfirm => 'バインドを確認';
-
-  @override
-  String get desktopRemotePasswordLogin => 'メールとパスワード';
-
-  @override
-  String get desktopRemote2faHint => '2段階認証コードを入力してください';
-
-  @override
-  String get desktopRemote2faSubmit => '確認してログイン';
-
-  @override
-  String get desktopRemoteSiblingHosts => '同じアカウントの他のホスト';
-
-  @override
-  String get desktopRemoteNoSiblingHosts => '他のホストはまだありません。更新して確認してください';
-
-  @override
-  String get desktopRemoteJoinHive => 'ハイブに参加';
-
-  @override
-  String get desktopRemoteDisconnectHive => '切断';
-
-  @override
-  String get desktopRemoteInHive => 'ハイブ参加中';
-
-  @override
-  String get desktopRemoteActionFailed => '操作を完了できませんでした。もう一度お試しください。';
-
-  @override
-  String get desktopRemoteCollapse => '閉じる';
-
-  @override
   String get desktopSshTitle => 'SSH ホスト';
 
   @override
@@ -11811,13 +11551,10 @@ class L10nJa extends L10n {
   String get desktopSshHiveUnverified => 'フィンガープリント未確認';
 
   @override
-  String get desktopPairScopeLanOnly => 'LAN 専用 QR · 右側で「セルフホストリレー」または「DSH Remote」を有効にすると外出先からも接続可能';
-
-  @override
   String get desktopPairScopeRelay => 'セルフホストリレー付き · 外出先からの接続に対応';
 
   @override
-  String get desktopPairScopeLanWithRemote => 'QR は LAN 専用 · DSH Remote 経由で外出先からも接続可能';
+  String get computerNoChatsYet => 'DSHを起動するとチャットがここに表示されます';
 
   @override
   String get macAutoStartHint => 'ログイン時にウインドウを開かずに起動し、このホストをいつでも使える状態に保ちます';
@@ -13309,9 +13046,6 @@ class L10nJa extends L10n {
   String get featuresCordisUnavailable => 'この接続ではCordisを利用できません';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'DSH Remote経由では利用できません';
-
-  @override
   String get featuresCordisReadFailed => 'プラグインを読み込めませんでした';
 
   @override
@@ -14384,9 +14118,6 @@ class L10nJa extends L10n {
   String get featuresExportUnavailable => 'この接続ではエクスポートできません';
 
   @override
-  String get featuresExportRemoteHint => 'DSH Remote経由ではログを取得できません。PC側のDSH Webからエクスポートしてください';
-
-  @override
   String get featuresExportShareHint => '不具合報告に添付したり自分に送信できます';
 
   @override
@@ -14718,6 +14449,422 @@ class L10nJa extends L10n {
   String get fileSharingErrorFailed => '処理が完了しませんでした。エンジン状態とログを確認してください。';
 
   @override
+  String get remoteForumSignIn => 'フォーラムにログイン';
+
+  @override
+  String get remoteForumSignInBenefits => '投稿・返信・いいね';
+
+  @override
+  String get remoteForumFinishSignIn => 'ブラウザでログインを完了してください';
+
+  @override
+  String get remoteReopenBrowser => 'ブラウザをもう一度開く';
+
+  @override
+  String get remoteForumSettings => 'フォーラム設定';
+
+  @override
+  String get remoteForumAccount => 'フォーラムアカウント';
+
+  @override
+  String get remoteForumTopic => 'トピック';
+
+  @override
+  String get remoteForumLikesReceived => '獲得いいね';
+
+  @override
+  String get remoteForumDaysVisited => '訪問日数';
+
+  @override
+  String get remoteForumNotifications => '通知';
+
+  @override
+  String remoteForumUnreadCount(int count) {
+    return '未読 $count件';
+  }
+
+  @override
+  String get remoteForumErrAddress => 'アドレスが正しくありません';
+
+  @override
+  String get remoteForumAddress => 'フォーラムアドレス';
+
+  @override
+  String remoteForumDefaultAddress(String host) {
+    return 'デフォルト：$host';
+  }
+
+  @override
+  String get remoteRestoreDefault => 'デフォルトに戻す';
+
+  @override
+  String get remoteForumUploadingImage => '画像をアップロード中…';
+
+  @override
+  String get remoteForumErrUploadImage => '画像をアップロードできませんでした';
+
+  @override
+  String get remoteForumTitleRequired => '先にタイトルを入力してください';
+
+  @override
+  String get remoteForumCategoryRequired => 'カテゴリを選択してください';
+
+  @override
+  String get remoteForumBodyRequired => '本文を入力してから投稿してください';
+
+  @override
+  String remoteForumReplyCaption(String username, String title) {
+    return '@$username への返信 · $title';
+  }
+
+  @override
+  String get remoteForumNewTopic => '新しいトピック';
+
+  @override
+  String get remoteForumTitle => 'タイトル';
+
+  @override
+  String get remoteForumComposerHint => '本文を入力（Markdown 対応）';
+
+  @override
+  String get remoteForumPublish => '投稿';
+
+  @override
+  String get remoteForumImage => '画像';
+
+  @override
+  String get remoteForumAttachShareCode => '共有コードを添付';
+
+  @override
+  String get remoteForumPendingApproval => '送信しました。承認後に公開されます';
+
+  @override
+  String get remoteForumLatest => '最新';
+
+  @override
+  String get remoteForumTop => '人気';
+
+  @override
+  String get remoteForumErrOpen => 'フォーラムを開けませんでした';
+
+  @override
+  String get remoteForumNoTopics => 'トピックはまだありません';
+
+  @override
+  String get remoteForumPost => '投稿する';
+
+  @override
+  String get remoteForum => 'フォーラム';
+
+  @override
+  String remoteForumNotificationsUnread(int count) {
+    return '通知、未読 $count件';
+  }
+
+  @override
+  String get remoteForumSearch => '検索';
+
+  @override
+  String get remoteForumSearchHint => 'トピックや投稿を検索';
+
+  @override
+  String get remoteForumSignedIn => 'フォーラムにログインしました';
+
+  @override
+  String get remoteForumSignInForNotifications => 'ログインして通知を確認';
+
+  @override
+  String get remoteForumErrNotifications => '通知を読み込めませんでした';
+
+  @override
+  String get remoteForumNoNotifications => '通知はまだありません';
+
+  @override
+  String get remoteForumMarkAllRead => 'すべて既読にする';
+
+  @override
+  String get remoteForumSomeone => '誰か';
+
+  @override
+  String remoteForumNotificationMention(String who) {
+    return '$who さんがあなたをメンションしました';
+  }
+
+  @override
+  String remoteForumNotificationGroupMention(String who) {
+    return '$who さんがあなたのグループをメンションしました';
+  }
+
+  @override
+  String remoteForumNotificationReply(String who) {
+    return '$who さんが返信しました';
+  }
+
+  @override
+  String remoteForumNotificationQuote(String who) {
+    return '$who さんが引用しました';
+  }
+
+  @override
+  String remoteForumNotificationEdit(String who) {
+    return '$who さんがあなたの投稿を編集しました';
+  }
+
+  @override
+  String remoteForumNotificationLikes(String who, int count) {
+    return '$who さんほか $count人がいいねしました';
+  }
+
+  @override
+  String remoteForumNotificationLike(String who) {
+    return '$who さんがいいねしました';
+  }
+
+  @override
+  String remoteForumNotificationLikedPosts(String who, int count) {
+    return '$who さんがあなたの投稿 $count件にいいねしました';
+  }
+
+  @override
+  String remoteForumNotificationReaction(String who) {
+    return '$who さんがリアクションしました';
+  }
+
+  @override
+  String remoteForumNotificationMessage(String who) {
+    return '$who さんからダイレクトメッセージが届きました';
+  }
+
+  @override
+  String remoteForumNotificationMessageInvite(String who) {
+    return '$who さんがダイレクトメッセージに招待しました';
+  }
+
+  @override
+  String remoteForumNotificationTopicInvite(String who) {
+    return '$who さんがトピックに招待しました';
+  }
+
+  @override
+  String remoteForumNotificationNewReply(String who) {
+    return '$who さんが新しい返信を投稿しました';
+  }
+
+  @override
+  String remoteForumNotificationNewTopic(String who) {
+    return '$who さんが新しいトピックを投稿しました';
+  }
+
+  @override
+  String remoteForumNotificationLink(String who) {
+    return '$who さんがあなたの投稿にリンクしました';
+  }
+
+  @override
+  String remoteForumNotificationBadge(String badge) {
+    return 'バッジ「$badge」を獲得しました';
+  }
+
+  @override
+  String remoteForumNotificationMoved(String who) {
+    return '$who さんがあなたの投稿を移動しました';
+  }
+
+  @override
+  String get remoteForumBookmarkReminder => 'ブックマークリマインダー';
+
+  @override
+  String get remoteForumTopicReminder => 'トピックリマインダー';
+
+  @override
+  String get remoteForumPostApproved => '投稿が承認されました';
+
+  @override
+  String get remoteForumAdminProblems => 'フォーラムに要対応の問題があります';
+
+  @override
+  String get remoteForumNewNotification => '新しい通知';
+
+  @override
+  String get remoteForumUnread => '未読';
+
+  @override
+  String get remoteForumErrShareCode => '共有コードを開けませんでした';
+
+  @override
+  String get remoteForumPoll => '投票';
+
+  @override
+  String get remoteForumVideo => '動画';
+
+  @override
+  String get remoteForumEmbed => '埋め込みコンテンツ';
+
+  @override
+  String get remoteForumVoteOnWeb => 'Web 版で投票';
+
+  @override
+  String get remoteForumErrSearch => '検索できませんでした';
+
+  @override
+  String remoteForumNoSearchResults(String term) {
+    return '「$term」の検索結果はありません';
+  }
+
+  @override
+  String get remoteForumBookmarkRemoved => 'ブックマークを解除しました';
+
+  @override
+  String get remoteForumBookmarkAdded => 'ブックマークに追加しました';
+
+  @override
+  String get remoteLinkCopied => 'リンクをコピーしました';
+
+  @override
+  String get remoteForumErrTopic => 'このトピックを開けませんでした';
+
+  @override
+  String get remoteForumTopicClosed => 'トピックはクローズされました';
+
+  @override
+  String get remoteForumReplyHint => '返信を入力…';
+
+  @override
+  String get remoteForumSignInToReply => 'ログインして返信';
+
+  @override
+  String remoteForumReplyTo(String username) {
+    return '@$username に返信';
+  }
+
+  @override
+  String get remoteForumPostDeleted => '投稿は削除されました';
+
+  @override
+  String get remoteForumPostHidden => '投稿は非表示になりました';
+
+  @override
+  String get remoteForumUnlike => 'いいねを解除';
+
+  @override
+  String get remoteForumLike => 'いいね';
+
+  @override
+  String get remoteForumRemoveBookmark => 'ブックマーク解除';
+
+  @override
+  String get remoteForumBookmark => 'ブックマーク';
+
+  @override
+  String get remoteForumActionPinned => 'トピックを固定しました';
+
+  @override
+  String get remoteForumActionUnpinned => 'トピックの固定を解除しました';
+
+  @override
+  String get remoteForumActionClosed => 'トピックをクローズしました';
+
+  @override
+  String get remoteForumActionReopened => 'トピックを再オープンしました';
+
+  @override
+  String get remoteForumActionAutoClosed => 'トピックが自動クローズされました';
+
+  @override
+  String get remoteForumActionAutoOpened => 'トピックが自動オープンされました';
+
+  @override
+  String get remoteForumActionArchived => 'トピックをアーカイブしました';
+
+  @override
+  String get remoteForumActionUnarchived => 'アーカイブを解除しました';
+
+  @override
+  String get remoteForumActionListed => 'トピックを公開しました';
+
+  @override
+  String get remoteForumActionUnlisted => 'トピックを非公開にしました';
+
+  @override
+  String get remoteForumActionSplit => 'トピックを分割しました';
+
+  @override
+  String get remoteForumActionBanner => 'バナーに設定しました';
+
+  @override
+  String get remoteForumActionRemoveBanner => 'バナーを解除しました';
+
+  @override
+  String get remoteForumActionUpdated => 'トピックを更新しました';
+
+  @override
+  String get remoteLoading => '読み込み中';
+
+  @override
+  String get remoteForumJustNow => 'たった今';
+
+  @override
+  String remoteForumMinutesAgo(int count) {
+    return '$count分前';
+  }
+
+  @override
+  String remoteForumHoursAgo(int count) {
+    return '$count時間前';
+  }
+
+  @override
+  String remoteForumDaysAgo(int count) {
+    return '$count日前';
+  }
+
+  @override
+  String remoteForumReplyCount(int count) {
+    return '$count件の返信';
+  }
+
+  @override
+  String remoteForumNewReplyCount(int count) {
+    return '新着返信 $count件';
+  }
+
+  @override
+  String get remoteForumNew => '新着';
+
+  @override
+  String remoteForumErrorRetry(String error) {
+    return '$error · 再試行';
+  }
+
+  @override
+  String get remoteForumNoMore => 'これ以上ありません';
+
+  @override
+  String remoteForumCompactReplies(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label件の返信');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumCompactViews(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label回閲覧');
+    return '$_temp0';
+  }
+
+  @override
+  String remoteForumYearDate(int year, String month, int day) {
+    return '$year年$month月$day日';
+  }
+
+  @override
+  String remoteForumTenThousands(String value) {
+    return '$value万';
+  }
+
+  @override
+  String get remoteForumSemanticsSeparator => '、';
+
+  @override
   String get harmonyUnknownResults => 'ツール呼び出しが中断され結果が不明です（実行済みの可能性があります）。このチャットでツールを再び使う前に確認してください。';
 
   @override
@@ -14762,19 +14909,10 @@ class L10nJa extends L10n {
   String get harmonyBackgroundLocal => '進行中のチャットはしばらくするとアプリとともに一時停止します（時間はシステム依存）。アプリに戻るとできる限り再開します';
 
   @override
-  String get harmonyBackgroundRemoteTitle => '接続済みのリモートホスト';
-
-  @override
-  String get harmonyBackgroundRemote => 'ホスト上の返信は影響を受けずそのまま継続します';
-
-  @override
   String get harmonyBackgroundLong => '長時間タスク';
 
   @override
   String get harmonyBackgroundStay => 'アプリを画面に表示したままにする';
-
-  @override
-  String get harmonyBackgroundUseRemote => 'または接続済みのリモートホスト上で実行する';
 
   @override
   String get harmonyEngineBackgroundHint => '画面から離れるとローカルエンジンはまもなく一時停止します';
@@ -14814,10 +14952,6 @@ class L10nJa extends L10n {
 
   @override
   String get harmonyCredentialsClear => '保存済みのキーを消去';
-
-  @override
-  String get harmonyCredentialsClearBody =>
-      '再試行では復旧できないため、一度消去してやり直す必要があります。\n\n端末に保存されたAPIキー、DSH Remoteログイン、SSHパスワード／秘密鍵、フォーラムログインを削除します（再入力・再ログインが必要）。既存の共有リンクは残りますが、この端末からは削除できなくなります。チャットとホスト一覧は保持されます。この操作は元に戻せません。';
 
   @override
   String get harmonyCredentialsClearAction => 'キーを消去';
@@ -15071,6 +15205,10 @@ class L10nJa extends L10n {
 
   @override
   String get harmonyPluginVoiceUnavailable => 'この端末では音声の聞き取りを利用できません';
+
+  @override
+  String get harmonyCredentialsClearBody =>
+      'この端末に保存された API キー、フォーラムのログイン、コンパニオン交流の認証情報を消去します。キーの再入力や再ログインが必要です。会話は保持されます。この操作は取り消せません。';
 
   @override
   String get hiveDesktopChat => 'DSH Desktop でチャットを開くか、ハイブのグループでメッセージを送信してください。';
@@ -16607,43 +16745,6 @@ class L10nJa extends L10n {
   String get stargazerBadgeHint => 'ヒント：「このアプリについて」ページで GitHub Star を認証し、特別な金箔メダルを鋳造する';
 
   @override
-  String get stargazerInviteEyebrow => 'STARGAZER · 記念星章';
-
-  @override
-  String get stargazerInviteTitle => '星海の同行者 · ピクセルタグ';
-
-  @override
-  String get stargazerInviteBody => 'GitHub で Star を灯し、金星を埋め込んで裏面に刻印';
-
-  @override
-  String get stargazerInviteAction => '鑑賞 / 認証';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
-
-  @override
-  String get stargazerPlaqueTitle => 'タップして 3D 鑑賞';
-
-  @override
-  String get stargazerTiltHint => 'ドラッグで 360° 回転鑑賞 · ボタンで裏表を反転';
-
-  @override
-  String get stargazerSheetTitle => 'タグを鑑賞';
-
-  @override
-  String get stargazerInspectFront => '表面レリーフ';
-
-  @override
-  String get stargazerInspectBack => '裏面刻印';
-
-  @override
-  String get stargazerInspectZoom => 'マクロ拡大';
-
-  @override
-  String get stargazerSheetLead =>
-      'ひとつひとつの Star が、小さなトビウオをより遠い海へ導く灯台になります。権限不要の読み取り専用 GitHub 認証を行うと、このエナメル金箔星章にあなたの名前が永遠に刻まれます。';
-
-  @override
   String get stargazerSignInTitle => 'GitHub に接続して Star を認証';
 
   @override
@@ -16658,9 +16759,6 @@ class L10nJa extends L10n {
   String get stargazerConnectAndVerify => 'GitHub に接続して認証';
 
   @override
-  String get stargazerOpenRepo => 'GitHub リポジトリで Star をつける';
-
-  @override
   String stargazerChecking(String login) {
     return '@$login の Star 記録を確認中…';
   }
@@ -16671,74 +16769,10 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get stargazerVerifyAgain => 'Star をつけたので再認証';
-
-  @override
   String get stargazerNetworkError => '現在 GitHub に接続できません。しばらくしてからもう一度お試しください。';
 
   @override
   String get stargazerUnconfigured => 'このビルドでは GitHub デバイスフローが設定されていないため、リリース版で認証してください。';
-
-  @override
-  String get stargazerForgedTitle => '金箔星章が鋳造されました';
-
-  @override
-  String get stargazerForgedBody => 'この星章は「このアプリについて」と深海コレクションに飾られます。次にコンパニオンルームを訪れると、彼女からもお礼の一言が届いています。';
-
-  @override
-  String get stargazerEngravedAccount => '刻印アカウント';
-
-  @override
-  String get stargazerEngravedDate => 'Star 記念日';
-
-  @override
-  String get stargazerSwitchAccount => 'GitHub アカウントを切り替え';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   @override
   String get iosSaveToFiles => '「ファイル」に保存';
@@ -16757,10 +16791,6 @@ class L10nJa extends L10n {
 
   @override
   String get iosNotificationSettingsFailed => 'システム設定を開けませんでした。「設定 → DSH Go → 通知」でオンにしてください';
-
-  @override
-  String get iosRemoteAlertsRequirement =>
-      'リモートホストからの通知にはアプリをフォアグラウンドに保つ必要があります（バックグラウンド移行後しばらくするとiOSが接続を一時停止します）。ローカルタスクはバックグラウンド保護で継続できます';
 
   @override
   String get iosVoiceSystemHint => 'システムの音声認識を使用します';
@@ -16880,24 +16910,6 @@ class L10nJa extends L10n {
 
   @override
   String get iosPhoneLinkUnavailable => 'iOS 17以降が必要です。';
-
-  @override
-  String get iosPhoneLinkStepPairing => 'ペアリング認証情報をインポート';
-
-  @override
-  String get iosPhoneLinkPairingHint => 'MacまたはWindows PCで作成したリモートペアリングファイル（.plist）';
-
-  @override
-  String get iosPhoneLinkPairingDevice => 'このiPhoneに保存済み';
-
-  @override
-  String get iosPhoneLinkPairingSession => '今回のみ使用（アプリ終了時に消去）';
-
-  @override
-  String get iosPhoneLinkPairingLocked => '保存済みの認証情報を読み込むにはロックを解除してください';
-
-  @override
-  String get iosPhoneLinkPairingUnreadable => '保存済みの認証情報を読み込めません。もう一度インポートしてください。';
 
   @override
   String get iosPhoneLinkImport => 'インポート';
@@ -17021,13 +17033,7 @@ class L10nJa extends L10n {
   String get iosPhoneLinkErrorForeground => 'アプリを開き、端末のロックを解除した状態で操作してください。';
 
   @override
-  String get iosPhoneLinkErrorPairingInvalid => 'このファイルは利用可能なリモートペアリング認証情報ではありません。';
-
-  @override
   String get iosPhoneLinkErrorStorage => '保存に失敗しました：「このiPhoneに保存」を使うには端末パスコードの設定が必要です。';
-
-  @override
-  String get iosPhoneLinkErrorPairingRequired => '先にペアリング認証情報をインポートしてください。';
 
   @override
   String get iosPhoneLinkErrorTunnel => '端末内サービスに接続できません。LocalDevVPNが接続済みでデベロッパモードがオンになっているか確認してから再確認してください。';
@@ -17035,13 +17041,6 @@ class L10nJa extends L10n {
   @override
   String get iosSpeechCallEndNoRecognizer =>
       '利用可能な音声認識がありません。DeepSeekにログインするか、APIキーまたは他のクラウド音声認識を設定してください。\n\niOSではローカル音声モデルのダウンロードにまだ対応していません。';
-
-  @override
-  String get iosSpeechCallEndNoRecognizerSignedIn =>
-      '現在の接続（DSH Remoteリレー経由など）ではログイン中のアカウントで通話音声を認識できません。\n\nDeepSeek APIキーまたは他のクラウド音声認識を設定してください（iOSはローカル音声モデル非対応）。';
-
-  @override
-  String get iosPhoneLinkErrorPairingRejected => 'このiPhoneがペアリング認証情報を受け入れませんでした。新しく作成してインポートし直してください。';
 
   @override
   String get iosPhoneLinkErrorDdiNeeded => '先にデベロッパディスクイメージの準備が必要です。';
@@ -17140,6 +17139,33 @@ class L10nJa extends L10n {
 
   @override
   String get iosPetPipReopen => 'ピクチャ・イン・ピクチャを再準備';
+
+  @override
+  String get iosPhoneLinkStepPairing => 'ペアリング認証情報をインポート';
+
+  @override
+  String get iosPhoneLinkPairingHint => 'MacまたはWindows PCで作成したリモートペアリングファイル（.plist）';
+
+  @override
+  String get iosPhoneLinkPairingDevice => 'このiPhoneに保存済み';
+
+  @override
+  String get iosPhoneLinkPairingSession => '今回のみ使用（アプリ終了時に消去）';
+
+  @override
+  String get iosPhoneLinkPairingLocked => '保存済みの認証情報を読み込むにはロックを解除してください';
+
+  @override
+  String get iosPhoneLinkPairingUnreadable => '保存済みの認証情報を読み込めません。もう一度インポートしてください。';
+
+  @override
+  String get iosPhoneLinkErrorPairingInvalid => 'このファイルは利用可能なリモートペアリング認証情報ではありません。';
+
+  @override
+  String get iosPhoneLinkErrorPairingRequired => '先にペアリング認証情報をインポートしてください。';
+
+  @override
+  String get iosPhoneLinkErrorPairingRejected => 'このiPhoneがペアリング認証情報を受け入れませんでした。新しく作成してインポートし直してください。';
 
   @override
   String get launchScreenTitle => '起動画面';
@@ -17627,9 +17653,6 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => 'PCやサーバー上のDSHに接続';
-
-  @override
   String get localEnvUnavailable => 'この端末ではまだDSHをローカル実行できません';
 
   @override
@@ -17653,9 +17676,6 @@ class L10nJa extends L10n {
   String localEnvFactMemory(int memory) {
     return '実行時に約 $memory MBのメモリ';
   }
-
-  @override
-  String get localEnvUseRemote => 'リモートホストを使う';
 
   @override
   String get localEnvNotInstalled => 'ローカル実行環境は未インストールです';
@@ -19360,9 +19380,6 @@ class L10nJa extends L10n {
   String get performanceFollowMode => 'エフェクトをパフォーマンスモードに連動';
 
   @override
-  String get performanceRemoteHint => 'PCやサーバーに接続すると、このスマホの負荷を減らせます';
-
-  @override
   String get performanceRefresh => 'リフレッシュレート';
 
   @override
@@ -19949,21 +19966,6 @@ class L10nJa extends L10n {
   String get phoneDndWirelessDebuggingStep => 'Wi‑Fi に接続し、開発者向けオプション（「システム」や「追加設定」内にあります）で「ワイヤレスデバッグ」をオンにします。';
 
   @override
-  String get phoneDndStartPairingStep => 'ここに戻って「ペアリング開始」をタップすると、DSH から通知が届きます。';
-
-  @override
-  String get phoneDndGetPairingCodeStep => '「ワイヤレスデバッグ」で「ペアリングコードによるデバイスのペアリング」をタップし、6桁のコードを控えます。';
-
-  @override
-  String get phoneDndEnterPairingCodeStep => '通知パネルを開いて DSH の通知にペアリングコードを入力し、ペアリング完了後に「接続」をタップします。';
-
-  @override
-  String get phoneDndStartPairing => 'ペアリング開始';
-
-  @override
-  String get phoneDndPairingNotificationSent => '通知を送信しました。「ワイヤレスデバッグ」でペアリングコードを確認してください';
-
-  @override
   String get phoneDndManualEntry => '手動で入力';
 
   @override
@@ -20066,9 +20068,6 @@ class L10nJa extends L10n {
   String get phoneDndChangeChannel => '接続方式を変更';
 
   @override
-  String get phoneDndPairingHelp => 'ペアリングヘルプ / 手動入力';
-
-  @override
   String get phoneDndConnectHelp => '接続できない場合';
 
   @override
@@ -20135,9 +20134,6 @@ class L10nJa extends L10n {
   String get phoneControlNotifications => '通知';
 
   @override
-  String get phoneControlNotificationsPairingHint => '確認・停止・ペアリングコードに使用します';
-
-  @override
   String get phoneControlNotificationsHint => '確認や「停止」ボタンの表示に使用します';
 
   @override
@@ -20178,9 +20174,6 @@ class L10nJa extends L10n {
 
   @override
   String get phoneControlSafeModeHint => 'セーフモードではプラグインを読み込みません。通常モードに戻すと利用できます';
-
-  @override
-  String get phoneControlRemoteHost => '現在リモートホストに接続中';
 
   @override
   String get phoneControlCapabilities => 'オンにするとできること';
@@ -20698,11 +20691,6 @@ class L10nJa extends L10n {
   @override
   String phoneControlPolicySummary(int denied, int confirmed) {
     return '操作しない $denied件 · 毎回確認 $confirmed件';
-  }
-
-  @override
-  String phoneControlRemoteHint(String host) {
-    return '「$host」上の DSH はこのスマホを操作できません。「ローカル」へ切り替えると利用できます';
   }
 
   @override
@@ -21293,10 +21281,6 @@ class L10nJa extends L10n {
       '認識は端末内で完結し、スクリーンショットやテキストは Google へ送信されません。Google SDK は機種・アプリバージョン・処理時間などの統計を収集します。';
 
   @override
-  String get phoneLocalOcrDetails =>
-      'デフォルトでオンです。オフにするとテキスト認識 SDK の読み込み・初期化や新規認識を行わなくなります（実行中の処理は完了まで続く場合があります）。Remote の QR ペアリングは共有 SDK を個別に初期化しますが、テキスト認識は有効化しません。\n\nスクリーンショットと認識テキストは設定したモデルへ送信される場合があります。オフにしても SDK はアンインストールされず、過去に蓄積された SDK 統計の消去や送信停止は保証されません。';
-
-  @override
   String get phoneBackgroundParallelTitle => 'バックグラウンドタスク上限';
 
   @override
@@ -21384,6 +21368,28 @@ class L10nJa extends L10n {
 
   @override
   String get phoneIosNeedsSetup => 'ランナーの準備ができていません。ローカルエンジンと開発者環境の設定を確認してください。';
+
+  @override
+  String get phoneDndStartPairingStep => 'ここに戻って「ペアリング開始」をタップすると、DSH から通知が届きます。';
+
+  @override
+  String get phoneDndGetPairingCodeStep => '「ワイヤレスデバッグ」で「ペアリングコードによるデバイスのペアリング」をタップし、6桁のコードを控えます。';
+
+  @override
+  String get phoneDndEnterPairingCodeStep => '通知パネルを開いて DSH の通知にペアリングコードを入力し、ペアリング完了後に「接続」をタップします。';
+
+  @override
+  String get phoneDndStartPairing => 'ペアリング開始';
+
+  @override
+  String get phoneDndPairingNotificationSent => '通知を送信しました。「ワイヤレスデバッグ」でペアリングコードを確認してください';
+
+  @override
+  String get phoneDndPairingHelp => 'ペアリングヘルプ / 手動入力';
+
+  @override
+  String get phoneLocalOcrDetails =>
+      '既定で有効です。無効にすると、OCR SDK の読み込みや初期化、新しい認識処理を開始しません。実行中の処理は完了する場合があります。\n\nスクリーンショットと認識テキストは設定したモデルへ送信される場合があります。オフにしても SDK はアンインストールされず、過去に蓄積された SDK 統計の消去や送信停止は保証されません。';
 
   @override
   String get phoneTaskResultReady => 'タスク完了 · 結果を見る';
@@ -22758,11 +22764,6 @@ class L10nJa extends L10n {
   String get pluginsFeatured => 'おすすめ';
 
   @override
-  String pluginsInstalledRemoteRestart(String name, String host) {
-    return '「$name」をインストールしました。$host の DSH を再起動すると反映されます';
-  }
-
-  @override
   String pluginsInstalledNamed(String name) {
     return '「$name」をインストールしました';
   }
@@ -23297,9 +23298,6 @@ class L10nJa extends L10n {
   String get pluginsAlerts => '通知項目';
 
   @override
-  String get pluginsRemoteAlertsRequirement => 'リモートホストの通知を受け取るには、アプリが起動し接続中である必要があります';
-
-  @override
   String get pluginsTurnComplete => 'ターン完了';
 
   @override
@@ -23444,11 +23442,6 @@ class L10nJa extends L10n {
   String get pluginsEngineRestartToApply => 'エンジンを再起動すると反映されます';
 
   @override
-  String pluginsRemoteRestartToApply(String host) {
-    return '$host の DSH を再起動すると反映されます';
-  }
-
-  @override
   String pluginsImportedCount(int count) {
     return '$count件をインポートしました';
   }
@@ -23566,11 +23559,6 @@ class L10nJa extends L10n {
   }
 
   @override
-  String pluginsUninstalledRestartRemote(String title, String host) {
-    return '「$title」をアンインストールしました。$host の DSH を再起動すると完全に削除されます';
-  }
-
-  @override
   String get pluginsEnableFailed => '有効にできませんでした';
 
   @override
@@ -23580,22 +23568,7 @@ class L10nJa extends L10n {
   String get pluginsEnabledRestartLocal => '有効にしました。エンジンを再起動すると反映されます';
 
   @override
-  String pluginsEnabledRestartRemote(String host) {
-    return '有効にしました。$host の DSH を再起動すると反映されます';
-  }
-
-  @override
   String get pluginsDisabledRestartLocal => '無効にしました。エンジンを再起動すると反映されます';
-
-  @override
-  String pluginsDisabledRestartRemote(String host) {
-    return '無効にしました。$host の DSH を再起動すると反映されます';
-  }
-
-  @override
-  String pluginsRelayCommandInstruction(String host) {
-    return 'DSH Remote 中継経由ではオン／オフのみ対応しています。$host のターミナルで次を実行してください：';
-  }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
@@ -23604,14 +23577,6 @@ class L10nJa extends L10n {
   @override
   String get pluginsPermissionLocalTrusted =>
       'プラグインはワークスペースのサンドボックス外で DSH と同じ権限で動作し、ファイルの読み書き、コマンド実行、APIキーおよび許可済みスマホストレージへのアクセスが可能です。\n信頼できるプラグインのみインストールしてください。';
-
-  @override
-  String get pluginsPermissionRemoteThirdParty =>
-      'プラグインはワークスペースのサンドボックス外で DSH と同じ権限で動作し、ファイルの読み書き、コマンド実行、APIキーへのアクセスが可能です。\nサードパーティ製であり、DSH 公式による審査は行われていません。';
-
-  @override
-  String get pluginsPermissionRemoteTrusted =>
-      'プラグインはワークスペースのサンドボックス外で DSH と同じ権限で動作し、ファイルの読み書き、コマンド実行、APIキーへのアクセスが可能です。\n信頼できるプラグインのみインストールしてください。';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -23666,9 +23631,6 @@ class L10nJa extends L10n {
 
   @override
   String get pluginsLoadNoRuntimeDetail => 'ホストからランタイムエラーの詳細が返されませんでした。エンジンログをご確認ください。';
-
-  @override
-  String get pluginsLoadRemoteLogs => 'このホストのエンジンログをご確認ください。';
 
   @override
   String get pluginsWorkshopSection => 'ワークショップ作品';
@@ -24427,2066 +24389,6 @@ class L10nJa extends L10n {
   String get readListFailed => '未更新 · 前回の結果';
 
   @override
-  String get remoteDshMode => 'インスタンス管理';
-
-  @override
-  String get remoteManaged => 'マネージド DSH';
-
-  @override
-  String get remoteAttachOnly => '既存 DSH';
-
-  @override
-  String get remoteAgentsOnly => 'Agent のみ';
-
-  @override
-  String get remoteManagedHelp => 'アプリ管理の DSH を自動起動または再利用します。再利用できない既存インスタンスを自動で置き換えることはありません。';
-
-  @override
-  String get remoteAttachOnlyHelp => 'リモートの 127.0.0.1 の指定ポートへ転送のみ行い、DSH の起動・停止・再起動は行いません。';
-
-  @override
-  String get remoteAgentsOnlyConnected => 'SSH 接続済み（Agent のみ）';
-
-  @override
-  String get remoteDshPort => 'リモート DSH ポート';
-
-  @override
-  String get remoteDshToken => 'DSH ログイントークン';
-
-  @override
-  String get remoteDshTokenHelp => '既存インスタンスの起動リンクに含まれる token を入力してください。この端末の安全な領域にのみ保存されます。';
-
-  @override
-  String get remoteAttachWorkingDirectoryHelp => '既存インスタンスではディレクトリを自動検出しません。リモートの絶対パスを入力してください（空欄時は DSH のデフォルト）。';
-
-  @override
-  String get remoteSshCompression => 'SSH 圧縮';
-
-  @override
-  String get remoteSshCompressionHelp => 'デフォルトでオンです。認証後に圧縮をネゴシエーションし、サーバー非対応時は自動で非圧縮にフォールバックします。';
-
-  @override
-  String get remoteRestartManaged => 'マネージド DSH を再起動';
-
-  @override
-  String get remoteRestartManagedWarning =>
-      'アプリが記録しているリモート DSH を停止して再起動します。他のクライアントや進行中のチャットが中断される場合があります。\n\n誰も使用していないことを確認してから続行してください。通常の接続テストでは実行されません。';
-
-  @override
-  String get remoteErrSharedInstance =>
-      'リモートのマネージド DSH が稼働中ですが、起動コマンドが異なるか起動ログが不足しています。\n\n共有利用を保護するため自動再起動しませんでした。設定を確認するか、「接続のみ」に切り替えるか、「ホストを編集」から手動で「マネージド DSH を再起動」を選んでください。';
-
-  @override
-  String get remoteErrAttachSettings => '有効なリモート DSH ポートとログイントークンを入力してください';
-
-  @override
-  String get remoteDshAttached => '既存の DSH に接続しました';
-
-  @override
-  String get remoteConnectionSettings => '接続設定';
-
-  @override
-  String get remoteAutoConnectOnStartup => '前回使用したホストに自動接続';
-
-  @override
-  String get remoteAutoConnectOnStartupHint => 'オフ時はこの端末のローカルから開始します';
-
-  @override
-  String get remoteStepConnect => 'サーバーに接続';
-
-  @override
-  String get remoteStepVerifyHostKey => 'ホストのフィンガープリントを検証';
-
-  @override
-  String get remoteStepStartDsh => 'DSH を起動';
-
-  @override
-  String get remoteStepTunnel => 'トンネルを確立';
-
-  @override
-  String get remoteConnecting => '接続中';
-
-  @override
-  String get remoteConnected => '接続済み';
-
-  @override
-  String get remoteReconnecting => '再接続中';
-
-  @override
-  String remoteReconnectAttempt(int count) {
-    return '再接続中 · $count回目';
-  }
-
-  @override
-  String get remoteErrInvalidServer => 'サーバーアドレスが無効です';
-
-  @override
-  String get remoteErrEmailPassword => 'メールアドレスまたはパスワードが正しくありません';
-
-  @override
-  String get remoteErrHostNotInAccount => 'このアカウントにこのホストが見つかりません';
-
-  @override
-  String get remoteHostFallback => 'このホスト';
-
-  @override
-  String get remoteErrHostOffline => 'ホストは現在オフラインです';
-
-  @override
-  String remoteErrHostRemoved(String name) {
-    return '$name はあなたの DSH Remote アカウントから削除されています';
-  }
-
-  @override
-  String get remoteErrRelaySignInExpired => 'DSH Remote のログインが期限切れです';
-
-  @override
-  String get remoteErrIdentityKeyChanged => 'ホストの身元キーが前回と一致しません';
-
-  @override
-  String get remoteErrIdentityUnconfirmed => 'ホストの身元フィンガープリントが未確認です';
-
-  @override
-  String get remoteErrConnectionReplaced => 'リモート接続が別の接続に置き換わりました';
-
-  @override
-  String get remoteErrHostRejected => 'ホストにより接続が拒否されました';
-
-  @override
-  String get remoteErrHostNotOwned => 'このホストはあなたの DSH Remote アカウントに紐付いていません';
-
-  @override
-  String get remoteErrUpdateNeeded => 'バージョンが一致しません。DSH Go とホストの Remote プラグインを更新してください';
-
-  @override
-  String get remoteErrVersionIncompatible => 'ホスト上の DSH または Remote プラグインの更新が必要です';
-
-  @override
-  String get remoteErrSignInTimeout => 'ログインがタイムアウトしました';
-
-  @override
-  String get remoteSignInCancelled => 'ログインをキャンセルしました';
-
-  @override
-  String get remoteErrBrowserSignInUnsupported => 'サーバーがブラウザログインに対応していません';
-
-  @override
-  String get remoteErrTooManyRequests => 'リクエストが多すぎます';
-
-  @override
-  String get remoteErrHostUnreachable => 'リモートホストに接続できませんでした';
-
-  @override
-  String get remoteErrRemoteConnection => 'リモート接続に失敗しました';
-
-  @override
-  String get remoteOnline => 'オンライン';
-
-  @override
-  String get remoteOffline => 'オフライン';
-
-  @override
-  String get remoteUnavailable => '一時利用不可';
-
-  @override
-  String get remoteErrHostNotFound => 'ホストが見つかりません';
-
-  @override
-  String get remoteConnectionStopped => 'リモート接続を停止しました';
-
-  @override
-  String remoteBootstrapReusePort(int port) {
-    return '稼働中の DSH を再利用します（ポート $port）';
-  }
-
-  @override
-  String get remoteBootstrapStarting => 'リモートで DSH を起動中…';
-
-  @override
-  String remoteErrCommandNotFound(String command) {
-    return 'リモートに「$command」が見つかりません';
-  }
-
-  @override
-  String get remoteErrDshMissing => 'ホストに dsh がインストールされていません。インストールしてから再試行するか、起動コマンドにフルパスを入力してください';
-
-  @override
-  String get remoteStartCommandExample => '起動コマンドの例：~/.nvm/versions/node/v22.0.0/bin/dsh web';
-
-  @override
-  String get remoteErrDshStartTimeout => 'リモート DSH の起動がタイムアウトしました';
-
-  @override
-  String get remoteErrDshExited => 'リモート DSH が起動直後に終了しました';
-
-  @override
-  String get remoteErrDshStart => 'リモートで DSH を起動できませんでした';
-
-  @override
-  String remoteExitCode(int code) {
-    return '終了コード $code';
-  }
-
-  @override
-  String get remoteErrNoShell => 'ホストに利用可能な sh がありません。Windows ホストには先に Git for Windows をインストールしてください';
-
-  @override
-  String get remoteErrFingerprintChanged => 'ホストのフィンガープリントが前回と異なるため切断しました';
-
-  @override
-  String get remoteErrFingerprintUnconfirmed => 'ホストのフィンガープリントが未確認です';
-
-  @override
-  String get remoteHostTrustCancelled => 'ホストの信頼確認をキャンセルしました';
-
-  @override
-  String get remoteCheckingDsh => 'リモートの DSH を確認中…';
-
-  @override
-  String get remoteErrDshPort => 'リモート DSH ポートに接続できません';
-
-  @override
-  String get remoteDshReused => 'リモートで稼働中の DSH を再利用しました';
-
-  @override
-  String get remoteDshStarted => 'リモートで DSH を起動しました';
-
-  @override
-  String get remoteErrDshTokenRejected =>
-      'リモート DSH がログイントークンを拒否したため、自動再起動しませんでした。トークンを確認するか、「ホストを編集」からマネージドインスタンスを手動で再起動してください';
-
-  @override
-  String get remoteErrDshSignIn => 'リモート DSH にログインできませんでした';
-
-  @override
-  String get remoteErrDshTunnel => 'トンネル経由で DSH に接続できませんでした';
-
-  @override
-  String get remoteErrDshSignInExpired => 'リモート DSH のログインが期限切れです';
-
-  @override
-  String get remoteErrDshStopped => 'リモート DSH が停止しました';
-
-  @override
-  String get remoteErrSshDisconnected => 'SSH 接続が切れました';
-
-  @override
-  String get remoteErrSshUnresponsive => 'SSH 接続から応答がありません';
-
-  @override
-  String remoteRetryCount(int count) {
-    return '$count回再試行済み';
-  }
-
-  @override
-  String get remoteErrSshNetworkChanged => 'ネットワーク切り替えにより SSH 接続が切れました';
-
-  @override
-  String get remoteErrReadFingerprint => 'ホストのフィンガープリントを読み取れませんでした';
-
-  @override
-  String get remoteErrNoFingerprint => 'サーバーからホストのフィンガープリントが提供されませんでした';
-
-  @override
-  String get remoteErrPasswordMissing => 'パスワードを入力してください';
-
-  @override
-  String remoteErrAddressUnresponsive(String host, int port) {
-    return '$host:$port から応答がありません';
-  }
-
-  @override
-  String get remoteErrPrivateKeyMissing => '秘密鍵を入力してください';
-
-  @override
-  String get remoteErrKeyNeedsPassword => 'この秘密鍵にはパスフレーズが必要です';
-
-  @override
-  String get remoteErrKeyPassword => '秘密鍵のパスフレーズが正しくありません';
-
-  @override
-  String get remoteErrKeyUnreadable => '秘密鍵を読み込めませんでした';
-
-  @override
-  String remotePrivateKeyFormats(String error) {
-    return 'OpenSSH および PEM 形式の Ed25519・RSA・ECDSA 秘密鍵に対応しています。\n$error';
-  }
-
-  @override
-  String remoteErrAddressRejected(String address) {
-    return '$address に接続を拒否されました';
-  }
-
-  @override
-  String remoteErrSshHostNotFound(String host) {
-    return 'ホスト $host が見つかりません';
-  }
-
-  @override
-  String remoteErrSshAddressUnresponsive(String address) {
-    return '$address から応答がありません';
-  }
-
-  @override
-  String get remoteErrUsernamePassword => 'ユーザー名またはパスワードが正しくありません';
-
-  @override
-  String get remoteErrPrivateKeyRejected => 'サーバーがこの秘密鍵を受け入れませんでした';
-
-  @override
-  String remoteAuthorizedKeysHelp(String username, String error) {
-    return '公開鍵が $username の ~/.ssh/authorized_keys に登録されているか確認してください。\n$error';
-  }
-
-  @override
-  String get remoteErrFingerprintUntrusted => 'ホストのフィンガープリントが信頼されていません';
-
-  @override
-  String get remoteErrSshHandshakeTimeout => 'SSH ハンドシェイクがタイムアウトしました';
-
-  @override
-  String get remoteErrSshInterrupted => 'SSH 接続が中断されました';
-
-  @override
-  String get remoteErrSshConnection => 'SSH 接続に失敗しました';
-
-  @override
-  String get remoteErrCommandTimeout => 'リモートコマンドがタイムアウトしました';
-
-  @override
-  String get remoteHostedErrNetwork => '共有サービスに接続できません。ネットワークを確認して再試行してください';
-
-  @override
-  String get remoteHostedErrTooLarge => 'チャットが大きすぎるためリンクを作成できません';
-
-  @override
-  String get remoteHostedErrRateLimited => '共有の頻度が高すぎます。しばらくしてからお試しください';
-
-  @override
-  String get remoteHostedErrCreate => 'リンクを作成できませんでした';
-
-  @override
-  String get remoteHostedErrUnavailable => '共有サービスは一時的に利用できません。しばらくしてからお試しください';
-
-  @override
-  String get remoteHostedErrGone => 'リンクの有効期限が切れたか、削除されています';
-
-  @override
-  String get remoteHostedErrForbidden => 'このリンクを削除する権限がありません';
-
-  @override
-  String get remoteHostedErrBroken => 'リンクが不完全または破損しています';
-
-  @override
-  String get remoteChat => 'チャット';
-
-  @override
-  String get remoteHostedTtlWeek => '7日間';
-
-  @override
-  String get remoteHostedTtlMonth => '30日間';
-
-  @override
-  String get remoteHostedTtlForever => '無期限';
-
-  @override
-  String get remoteForumSignIn => 'フォーラムにログイン';
-
-  @override
-  String get remoteForumSignInBenefits => '投稿・返信・いいね';
-
-  @override
-  String get remoteForumFinishSignIn => 'ブラウザでログインを完了してください';
-
-  @override
-  String get remoteReopenBrowser => 'ブラウザをもう一度開く';
-
-  @override
-  String get remoteForumSettings => 'フォーラム設定';
-
-  @override
-  String get remoteForumAccount => 'フォーラムアカウント';
-
-  @override
-  String get remoteForumTopic => 'トピック';
-
-  @override
-  String get remoteForumLikesReceived => '獲得いいね';
-
-  @override
-  String get remoteForumDaysVisited => '訪問日数';
-
-  @override
-  String get remoteForumNotifications => '通知';
-
-  @override
-  String remoteForumUnreadCount(int count) {
-    return '未読 $count件';
-  }
-
-  @override
-  String get remoteForumErrAddress => 'アドレスが正しくありません';
-
-  @override
-  String get remoteForumAddress => 'フォーラムアドレス';
-
-  @override
-  String remoteForumDefaultAddress(String host) {
-    return 'デフォルト：$host';
-  }
-
-  @override
-  String get remoteRestoreDefault => 'デフォルトに戻す';
-
-  @override
-  String get remoteForumUploadingImage => '画像をアップロード中…';
-
-  @override
-  String get remoteForumErrUploadImage => '画像をアップロードできませんでした';
-
-  @override
-  String get remoteForumTitleRequired => '先にタイトルを入力してください';
-
-  @override
-  String get remoteForumCategoryRequired => 'カテゴリを選択してください';
-
-  @override
-  String get remoteForumBodyRequired => '本文を入力してから投稿してください';
-
-  @override
-  String remoteForumReplyCaption(String username, String title) {
-    return '@$username への返信 · $title';
-  }
-
-  @override
-  String get remoteForumNewTopic => '新しいトピック';
-
-  @override
-  String get remoteForumTitle => 'タイトル';
-
-  @override
-  String get remoteForumComposerHint => '本文を入力（Markdown 対応）';
-
-  @override
-  String get remoteForumPublish => '投稿';
-
-  @override
-  String get remoteForumImage => '画像';
-
-  @override
-  String get remoteForumAttachShareCode => '共有コードを添付';
-
-  @override
-  String get remoteForumPendingApproval => '送信しました。承認後に公開されます';
-
-  @override
-  String get remoteForumLatest => '最新';
-
-  @override
-  String get remoteForumTop => '人気';
-
-  @override
-  String get remoteForumErrOpen => 'フォーラムを開けませんでした';
-
-  @override
-  String get remoteForumNoTopics => 'トピックはまだありません';
-
-  @override
-  String get remoteForumPost => '投稿する';
-
-  @override
-  String get remoteForum => 'フォーラム';
-
-  @override
-  String remoteForumNotificationsUnread(int count) {
-    return '通知、未読 $count件';
-  }
-
-  @override
-  String get remoteForumSearch => '検索';
-
-  @override
-  String get remoteForumSearchHint => 'トピックや投稿を検索';
-
-  @override
-  String get remoteForumSignedIn => 'フォーラムにログインしました';
-
-  @override
-  String get remoteForumSignInForNotifications => 'ログインして通知を確認';
-
-  @override
-  String get remoteForumErrNotifications => '通知を読み込めませんでした';
-
-  @override
-  String get remoteForumNoNotifications => '通知はまだありません';
-
-  @override
-  String get remoteForumMarkAllRead => 'すべて既読にする';
-
-  @override
-  String get remoteForumSomeone => '誰か';
-
-  @override
-  String remoteForumNotificationMention(String who) {
-    return '$who さんがあなたをメンションしました';
-  }
-
-  @override
-  String remoteForumNotificationGroupMention(String who) {
-    return '$who さんがあなたのグループをメンションしました';
-  }
-
-  @override
-  String remoteForumNotificationReply(String who) {
-    return '$who さんが返信しました';
-  }
-
-  @override
-  String remoteForumNotificationQuote(String who) {
-    return '$who さんが引用しました';
-  }
-
-  @override
-  String remoteForumNotificationEdit(String who) {
-    return '$who さんがあなたの投稿を編集しました';
-  }
-
-  @override
-  String remoteForumNotificationLikes(String who, int count) {
-    return '$who さんほか $count人がいいねしました';
-  }
-
-  @override
-  String remoteForumNotificationLike(String who) {
-    return '$who さんがいいねしました';
-  }
-
-  @override
-  String remoteForumNotificationLikedPosts(String who, int count) {
-    return '$who さんがあなたの投稿 $count件にいいねしました';
-  }
-
-  @override
-  String remoteForumNotificationReaction(String who) {
-    return '$who さんがリアクションしました';
-  }
-
-  @override
-  String remoteForumNotificationMessage(String who) {
-    return '$who さんからダイレクトメッセージが届きました';
-  }
-
-  @override
-  String remoteForumNotificationMessageInvite(String who) {
-    return '$who さんがダイレクトメッセージに招待しました';
-  }
-
-  @override
-  String remoteForumNotificationTopicInvite(String who) {
-    return '$who さんがトピックに招待しました';
-  }
-
-  @override
-  String remoteForumNotificationNewReply(String who) {
-    return '$who さんが新しい返信を投稿しました';
-  }
-
-  @override
-  String remoteForumNotificationNewTopic(String who) {
-    return '$who さんが新しいトピックを投稿しました';
-  }
-
-  @override
-  String remoteForumNotificationLink(String who) {
-    return '$who さんがあなたの投稿にリンクしました';
-  }
-
-  @override
-  String remoteForumNotificationBadge(String badge) {
-    return 'バッジ「$badge」を獲得しました';
-  }
-
-  @override
-  String remoteForumNotificationMoved(String who) {
-    return '$who さんがあなたの投稿を移動しました';
-  }
-
-  @override
-  String get remoteForumBookmarkReminder => 'ブックマークリマインダー';
-
-  @override
-  String get remoteForumTopicReminder => 'トピックリマインダー';
-
-  @override
-  String get remoteForumPostApproved => '投稿が承認されました';
-
-  @override
-  String get remoteForumAdminProblems => 'フォーラムに要対応の問題があります';
-
-  @override
-  String get remoteForumNewNotification => '新しい通知';
-
-  @override
-  String get remoteForumUnread => '未読';
-
-  @override
-  String get remoteForumErrShareCode => '共有コードを開けませんでした';
-
-  @override
-  String get remoteForumPoll => '投票';
-
-  @override
-  String get remoteForumVideo => '動画';
-
-  @override
-  String get remoteForumEmbed => '埋め込みコンテンツ';
-
-  @override
-  String get remoteForumVoteOnWeb => 'Web 版で投票';
-
-  @override
-  String get remoteForumErrSearch => '検索できませんでした';
-
-  @override
-  String remoteForumNoSearchResults(String term) {
-    return '「$term」の検索結果はありません';
-  }
-
-  @override
-  String get remoteForumBookmarkRemoved => 'ブックマークを解除しました';
-
-  @override
-  String get remoteForumBookmarkAdded => 'ブックマークに追加しました';
-
-  @override
-  String get remoteLinkCopied => 'リンクをコピーしました';
-
-  @override
-  String get remoteForumErrTopic => 'このトピックを開けませんでした';
-
-  @override
-  String get remoteForumTopicClosed => 'トピックはクローズされました';
-
-  @override
-  String get remoteForumReplyHint => '返信を入力…';
-
-  @override
-  String get remoteForumSignInToReply => 'ログインして返信';
-
-  @override
-  String remoteForumReplyTo(String username) {
-    return '@$username に返信';
-  }
-
-  @override
-  String get remoteForumPostDeleted => '投稿は削除されました';
-
-  @override
-  String get remoteForumPostHidden => '投稿は非表示になりました';
-
-  @override
-  String get remoteForumUnlike => 'いいねを解除';
-
-  @override
-  String get remoteForumLike => 'いいね';
-
-  @override
-  String get remoteForumRemoveBookmark => 'ブックマーク解除';
-
-  @override
-  String get remoteForumBookmark => 'ブックマーク';
-
-  @override
-  String get remoteForumActionPinned => 'トピックを固定しました';
-
-  @override
-  String get remoteForumActionUnpinned => 'トピックの固定を解除しました';
-
-  @override
-  String get remoteForumActionClosed => 'トピックをクローズしました';
-
-  @override
-  String get remoteForumActionReopened => 'トピックを再オープンしました';
-
-  @override
-  String get remoteForumActionAutoClosed => 'トピックが自動クローズされました';
-
-  @override
-  String get remoteForumActionAutoOpened => 'トピックが自動オープンされました';
-
-  @override
-  String get remoteForumActionArchived => 'トピックをアーカイブしました';
-
-  @override
-  String get remoteForumActionUnarchived => 'アーカイブを解除しました';
-
-  @override
-  String get remoteForumActionListed => 'トピックを公開しました';
-
-  @override
-  String get remoteForumActionUnlisted => 'トピックを非公開にしました';
-
-  @override
-  String get remoteForumActionSplit => 'トピックを分割しました';
-
-  @override
-  String get remoteForumActionBanner => 'バナーに設定しました';
-
-  @override
-  String get remoteForumActionRemoveBanner => 'バナーを解除しました';
-
-  @override
-  String get remoteForumActionUpdated => 'トピックを更新しました';
-
-  @override
-  String get remoteLoading => '読み込み中';
-
-  @override
-  String get remoteForumJustNow => 'たった今';
-
-  @override
-  String remoteForumMinutesAgo(int count) {
-    return '$count分前';
-  }
-
-  @override
-  String remoteForumHoursAgo(int count) {
-    return '$count時間前';
-  }
-
-  @override
-  String remoteForumDaysAgo(int count) {
-    return '$count日前';
-  }
-
-  @override
-  String remoteForumReplyCount(int count) {
-    return '$count件の返信';
-  }
-
-  @override
-  String remoteForumNewReplyCount(int count) {
-    return '新着返信 $count件';
-  }
-
-  @override
-  String get remoteForumNew => '新着';
-
-  @override
-  String remoteForumErrorRetry(String error) {
-    return '$error · 再試行';
-  }
-
-  @override
-  String get remoteForumNoMore => 'これ以上ありません';
-
-  @override
-  String get remoteHostKeyTrustTitle => 'このホストを信頼しますか？';
-
-  @override
-  String remoteHostKeyFirstConnection(String name, String address) {
-    return '「$name」（$address）への初回接続です。フィンガープリントを照合してご自身のホストか確認してください。';
-  }
-
-  @override
-  String get remoteHostKeyTrustConnect => '信頼して接続';
-
-  @override
-  String get remoteHostKeyChangedTitle => '身元フィンガープリントが変更されました';
-
-  @override
-  String remoteRelayKeyChangedBody(String name) {
-    return '「$name」の身元キーが変わっています。\n\nホストで Remote プラグインを再インストールしたことが確実な場合のみ続行してください。そうでなければなりすましの恐れがあります。';
-  }
-
-  @override
-  String remoteRelayKeyFirstBody(String name) {
-    return '「$name」への初回接続です。ホストの Remote プラグインに表示されたフィンガープリントと一致することを確認してから続行してください。';
-  }
-
-  @override
-  String get remoteHostKeyChangeWarning => '今後フィンガープリントが変化した場合、アプリは接続を拒否します。';
-
-  @override
-  String get remoteHostKeyTrustAgain => '再度信頼する';
-
-  @override
-  String get remoteHostKeyReading => 'ホストのフィンガープリントを読み取り中…';
-
-  @override
-  String remoteHostSwitcherSemantics(String name, String status) {
-    return '現在のホスト：$name、$status。ホストを切り替え';
-  }
-
-  @override
-  String get remoteSwitchHost => 'ホストを切り替え';
-
-  @override
-  String get remoteThisPhoneDsh => 'このスマホ上の DSH';
-
-  @override
-  String get remoteRemoteLabel => 'リモート';
-
-  @override
-  String remoteRemotePlatform(String platform) {
-    return 'リモート · $platform';
-  }
-
-  @override
-  String get remoteConnectComputer => 'パソコンやサーバーに接続';
-
-  @override
-  String get remoteManageHosts => 'リモートホストを管理';
-
-  @override
-  String get remoteConnectionMethods => 'SSH または DSH Remote 経由';
-
-  @override
-  String get remoteRelayLoginRequired => 'サーバーアドレス、メールアドレス、パスワードを入力してください';
-
-  @override
-  String get remoteErrSignIn => 'ログインできませんでした';
-
-  @override
-  String get remoteSelfHostedServer => 'セルフホストサーバー';
-
-  @override
-  String get remoteSelfHostedSignInHelp => 'サーバーアドレスを入力してメールアドレスとパスワードでログインするか、先にそのサーバーへ切り替えて他のログイン方法を選べます。';
-
-  @override
-  String get remoteUseServer => 'このサーバーを使用';
-
-  @override
-  String get remoteServerAddress => 'サーバーアドレス';
-
-  @override
-  String get remoteEmail => 'メールアドレス';
-
-  @override
-  String get remotePassword => 'パスワード';
-
-  @override
-  String get remoteRestoreServer => 'デフォルトサーバー dsh.r2049.cn に戻す';
-
-  @override
-  String get remoteConsole => 'リモートコンソール';
-
-  @override
-  String get remoteHostsIntro => 'パソコンやサーバー上の DSH をスマホからそのまま使えます';
-
-  @override
-  String get remoteSshHosts => 'SSH ホスト';
-
-  @override
-  String get remoteSshRequirements => 'ホストで SSH が有効なら利用可能。エージェントのみ（DSH 不要）またはフル DSH に対応';
-
-  @override
-  String get remoteAddSshHost => 'SSH ホストを追加';
-
-  @override
-  String get remoteSshDirect => 'サードパーティサーバーを経由しない';
-
-  @override
-  String remoteActiveHost(String name) {
-    return '「$name」を使用中';
-  }
-
-  @override
-  String get remoteSwitchToPhone => 'ローカルに戻す';
-
-  @override
-  String get remoteSignInAgain => '再ログイン';
-
-  @override
-  String get remoteHostSettings => 'ホスト設定';
-
-  @override
-  String get remoteReconnect => '再接続';
-
-  @override
-  String get remoteReconnectingEllipsis => '再接続中…';
-
-  @override
-  String remoteReconnectReason(String reason) {
-    return '再接続中 · $reason';
-  }
-
-  @override
-  String get remoteConnectedEncrypted => '接続済み · エンドツーエンド暗号化';
-
-  @override
-  String remoteConnectedVia(String path) {
-    return '接続済み · $path · エンドツーエンド暗号化';
-  }
-
-  @override
-  String get remotePathDirect => '直接接続';
-
-  @override
-  String get remotePathTurn => 'TURN';
-
-  @override
-  String get remotePathRelay => 'Relay 中継';
-
-  @override
-  String remoteConnectedSsh(String address) {
-    return '接続済み · SSH $address';
-  }
-
-  @override
-  String get remoteErrRefreshHosts => 'ホスト一覧を更新できませんでした';
-
-  @override
-  String remoteHostOfflineHint(String name) {
-    return '「$name」はオフラインです。パソコンで DSH を起動してから再試行してください';
-  }
-
-  @override
-  String get remoteRefreshHosts => 'ホスト一覧を更新';
-
-  @override
-  String get remoteSignOut => 'ログアウト';
-
-  @override
-  String get remoteErrHostsRetry => 'ホスト一覧を取得できませんでした · タップで再試行';
-
-  @override
-  String get remoteNoHosts => 'ホストはまだありません';
-
-  @override
-  String get remoteRelaySetupHelp => 'ホストの DSH に Remote プラグインをインストールしてログインしてください';
-
-  @override
-  String get remoteRelaySignOutTitle => 'DSH Remote からログアウトしますか？';
-
-  @override
-  String get remoteRelaySignOutBody => 'このスマホをアカウントから解除します。ホスト上の DSH とチャットには影響せず、いつでも再ログインできます。';
-
-  @override
-  String get remoteRelaySignInTitle => 'DSH Remote にログイン';
-
-  @override
-  String get remoteRelaySignInHelp => 'DSH Remote アカウントで複数パソコンをネットワーク越しに同期（任意）';
-
-  @override
-  String get remoteBrowserSignIn => 'ブラウザでログイン';
-
-  @override
-  String remoteSignInWithProvider(String provider) {
-    return '$provider でログイン';
-  }
-
-  @override
-  String get remoteComingSoon => '近日対応';
-
-  @override
-  String get remoteSelfHostedEmailSignIn => 'セルフホストサーバー · メールログイン';
-
-  @override
-  String get remoteBrowserSignInPending => 'ブラウザでログインを完了してください…';
-
-  @override
-  String get remoteCopySignInLink => 'ログインリンクをコピー';
-
-  @override
-  String get remoteSshAddressRequired => 'ホストアドレス（IP またはドメイン）を入力してください';
-
-  @override
-  String get remoteSshUsernameRequired => 'ログインユーザー名を入力してください';
-
-  @override
-  String get remoteSshPasswordRequired => 'SSH パスワードを入力するか、秘密鍵を使用してください';
-
-  @override
-  String get remoteSshKeyRequired => '秘密鍵（-----BEGIN から始まる全文）を貼り付けてください';
-
-  @override
-  String get remoteHostKeyResetTitle => 'ホストのフィンガープリントをリセットしますか？';
-
-  @override
-  String get remoteHostKeyResetBody => 'ホストを再インストールまたは交換した場合のみ使用してください。次回接続時に再度フィンガープリントを確認します。';
-
-  @override
-  String get remoteReset => 'リセット';
-
-  @override
-  String remoteDeleteHostTitle(String name) {
-    return '「$name」を削除しますか？';
-  }
-
-  @override
-  String get remoteDeleteHostBody => 'このホストの設定とスマホに保存されているパスワード・秘密鍵を削除します。ホスト上の DSH とチャットには影響しません。';
-
-  @override
-  String remoteErrReadKey(String error) {
-    return '読み込めませんでした：$error';
-  }
-
-  @override
-  String get remoteErrPublicKeyFile => '秘密鍵ファイルではありません。.pub の付いていないファイル（例：id_ed25519）を選んでください';
-
-  @override
-  String get remotePrivateKeyImported => '秘密鍵をインポートしました。元のファイルは削除して構いません';
-
-  @override
-  String get remoteEditHost => 'ホストを編集';
-
-  @override
-  String get remoteSshHostIntro => 'パソコンやサーバー上の DSH に接続';
-
-  @override
-  String get remoteHostBasicInfo => '基本情報';
-
-  @override
-  String get remoteHostNameHint => '例：パソコン、自宅の Mac';
-
-  @override
-  String get remoteHost => 'ホスト';
-
-  @override
-  String get remoteHostAddressHint => '192.168.1.20 または example.com';
-
-  @override
-  String get remoteUsername => 'ユーザー名';
-
-  @override
-  String get remotePort => 'ポート';
-
-  @override
-  String get remoteAuthentication => '認証方法';
-
-  @override
-  String get remotePasswordStorageHelp => 'この端末にのみ保存され、Android Keystore で暗号化されます';
-
-  @override
-  String get remoteKeyStorageHelp => 'この端末にのみ保存され、Android Keystore で暗号化されます。Ed25519・RSA・ECDSA に対応';
-
-  @override
-  String get remotePasswordStorageHelpIos => 'この端末にのみ保存され、システムのキーチェーンで暗号化されます';
-
-  @override
-  String get remoteKeyStorageHelpIos => 'この端末にのみ保存され、システムのキーチェーンで暗号化されます。Ed25519・RSA・ECDSA に対応';
-
-  @override
-  String get remotePrivateKey => '秘密鍵';
-
-  @override
-  String get remotePrivateKeySavedKeep => '秘密鍵を保存済み（空欄で維持）';
-
-  @override
-  String get remotePasswordSavedKeep => 'パスワードを保存済み（空欄で維持）';
-
-  @override
-  String get remotePassphraseSavedKeep => 'パスフレーズを保存済み（空欄で維持）';
-
-  @override
-  String get remoteAttachTokenSavedKeep => 'ログイントークンを保存済み（空欄で維持）';
-
-  @override
-  String get remoteShow => '表示';
-
-  @override
-  String get remoteImportKeyFile => 'ファイルからインポート';
-
-  @override
-  String get remotePrivateKeyPassword => '秘密鍵のパスフレーズ（任意）';
-
-  @override
-  String get remoteStartCommand => '起動コマンド';
-
-  @override
-  String get remoteStartCommandHelp => 'nvm でインストールした場合はフルパスを指定できます';
-
-  @override
-  String get remoteWorkingDirectory => '作業ディレクトリ（任意）';
-
-  @override
-  String get remoteWorkingDirectoryHelp => '新しいチャットのデフォルトフォルダ（~/ 対応）';
-
-  @override
-  String get remoteHostFingerprint => 'ホストのフィンガープリント';
-
-  @override
-  String get remoteHostKeyNotConfirmed => '未確認';
-
-  @override
-  String get remoteHostKeyFirstCheck => '初回接続時にフィンガープリントの確認を求めます';
-
-  @override
-  String get remoteDeleteHost => 'このホストを削除';
-
-  @override
-  String get remoteTesting => 'テスト中';
-
-  @override
-  String get remoteTestConnection => '接続テスト';
-
-  @override
-  String get remoteHostedUpdateRequired => 'このリンクを開くにはアプリの更新が必要です';
-
-  @override
-  String get remoteHostedCannotOpen => 'このリンクを開けません';
-
-  @override
-  String get remoteOpening => '開いています…';
-
-  @override
-  String get remoteHostedNeverExpires => '無期限';
-
-  @override
-  String get remoteHostedExpired => '期限切れ';
-
-  @override
-  String get remoteHostedExpiresToday => '本日まで有効';
-
-  @override
-  String get remoteHostedExpiresTomorrow => '明日まで有効';
-
-  @override
-  String remoteHostedExpiresOn(String date) {
-    return '$date まで有効';
-  }
-
-  @override
-  String get remoteHostedDeleteTitle => 'このリンクを削除しますか？';
-
-  @override
-  String remoteHostedDeleteBody(String title) {
-    return '「$title」のリンクは直ちに無効になります';
-  }
-
-  @override
-  String get remoteHostedLinkDeleted => 'リンクを削除しました';
-
-  @override
-  String get remoteUndo => '元に戻す';
-
-  @override
-  String get remoteHostedMyLinks => 'マイ共有リンク';
-
-  @override
-  String get remoteHostedNoLinks => '共有リンクはまだありません';
-
-  @override
-  String get remoteHostedErrDeleteNetwork => '削除できませんでした。ネットワークを確認して再試行してください';
-
-  @override
-  String get remoteHostedErrDelete => '削除できませんでした。しばらくしてからお試しください';
-
-  @override
-  String get remoteDirectoryPickerTitle => 'フォルダを選択';
-
-  @override
-  String get remoteDirectoryChoose => '選択';
-
-  @override
-  String get remoteDirectoryDefault => 'デフォルト作業ディレクトリ';
-
-  @override
-  String get remoteDirectoryHome => 'ホーム';
-
-  @override
-  String get remoteDirectoryPhoneStorage => '端末ストレージ';
-
-  @override
-  String get remoteDirectoryDownloads => 'ダウンロード';
-
-  @override
-  String get remoteDirectoryDownloadsPath => '端末ストレージ/Download';
-
-  @override
-  String get remoteDirectoryDocuments => 'ドキュメント';
-
-  @override
-  String get remoteDirectoryDocumentsPath => '端末ストレージ/Documents';
-
-  @override
-  String get remoteDirectoryLocations => '場所';
-
-  @override
-  String get remoteDirectoryRecent => '最近';
-
-  @override
-  String get remoteDirectoryEnterPath => 'パスを入力';
-
-  @override
-  String get remoteDirectoryGo => '移動';
-
-  @override
-  String get remoteDirectoryAbsolutePath => 'フルパスを入力（例：/root/workspace または C:/Users/me）';
-
-  @override
-  String get remoteDirectoryNewFolder => '新規フォルダ';
-
-  @override
-  String remoteDirectoryParentCaption(String name) {
-    return '「$name」内';
-  }
-
-  @override
-  String get remoteDirectoryFolderName => 'フォルダ名';
-
-  @override
-  String get remoteDirectoryRoot => 'ルート';
-
-  @override
-  String get remoteDirectoryErrCreate => 'フォルダを作成できませんでした';
-
-  @override
-  String get remoteDirectoryNoSubfolders => 'サブフォルダがありません';
-
-  @override
-  String get remoteDirectoryHideHidden => '隠しフォルダを非表示';
-
-  @override
-  String remoteDirectoryShowHidden(int count) {
-    return '隠しフォルダ $count個を表示';
-  }
-
-  @override
-  String get remoteDirectoryTruncated => 'フォルダが多すぎるため、先頭の一部のみ表示しています';
-
-  @override
-  String get remoteWorkspaceAdd => 'ワークスペースを追加';
-
-  @override
-  String remoteWorkspaceAdded(String name) {
-    return '「$name」を追加しました';
-  }
-
-  @override
-  String get remoteWorkspaceErrAdd => 'ワークスペースを追加できませんでした';
-
-  @override
-  String get remoteWorkspaceNoChats => 'チャットなし';
-
-  @override
-  String remoteWorkspaceChatCount(int count) {
-    return 'チャット $count件';
-  }
-
-  @override
-  String get remoteWorkspaceErrRename => '名前を変更できませんでした';
-
-  @override
-  String remoteWorkspaceRemoved(String name) {
-    return '「$name」を削除しました';
-  }
-
-  @override
-  String get remoteWorkspaceErrRemove => 'ワークスペースを削除できませんでした';
-
-  @override
-  String get remoteWorkspaceRename => 'ワークスペース名を変更';
-
-  @override
-  String get remoteWorkspaceName => 'ワークスペース名';
-
-  @override
-  String get remoteWorkspaceNameRequired => '名前を入力してください';
-
-  @override
-  String remoteWorkspaceRemoveTitle(String name) {
-    return '「$name」を削除しますか？';
-  }
-
-  @override
-  String get remoteWorkspaceRemoveBody => 'フォルダとチャットはそのまま残ります';
-
-  @override
-  String get remoteWorkspaceRemove => '削除';
-
-  @override
-  String get remoteWorkspace => 'ワークスペース';
-
-  @override
-  String get remoteWorkspaceNewChatHere => 'ここで新しいチャット';
-
-  @override
-  String get remoteWorkspaceUnpin => '固定を解除';
-
-  @override
-  String get remoteWorkspaceGroup => 'グループ';
-
-  @override
-  String get remoteWorkspaceUngrouped => '未分類';
-
-  @override
-  String get remoteWorkspaceRemoveAction => 'ワークスペースを削除';
-
-  @override
-  String get remoteWorkspaceNewGroup => '新規グループ';
-
-  @override
-  String get remoteWorkspaceGroupName => 'グループ名';
-
-  @override
-  String remoteDirectoryPhonePath(String path) {
-    return '端末ストレージ/$path';
-  }
-
-  @override
-  String get remoteDirectoryInvalidName => '名前に「/」は使えません';
-
-  @override
-  String get remoteWorkspaceErrNameConflict => '同名のワークスペースがすでに存在します';
-
-  @override
-  String get remoteWorkspaceErrInvalidPath => 'このフォルダはワークスペースとして使用できません';
-
-  @override
-  String get remoteWorkspaceErrNotFound => 'このワークスペースはもう存在しません';
-
-  @override
-  String get remoteDirectoryErrUnreadable => 'このフォルダを開けませんでした';
-
-  @override
-  String get remoteDirectoryErrExists => '同名のフォルダがすでに存在します';
-
-  @override
-  String get remoteDirectoryErrUnavailable => 'このホストではここからフォルダを閲覧できません';
-
-  @override
-  String get remoteDirectorySystemPicker => 'システムウィンドウで選択';
-
-  @override
-  String get remoteWorkspaceErrUnsupported => 'このホストはこの操作に対応していません';
-
-  @override
-  String get remoteWorkspaceAllChats => 'すべてのチャット';
-
-  @override
-  String remoteWorkspaceSwitcherSemantics(String name) {
-    return 'ワークスペース：$name。ワークスペースを切り替え';
-  }
-
-  @override
-  String get remoteWorkspaceManage => 'ワークスペース管理';
-
-  @override
-  String get remoteWorkspaceErrLoad => 'ワークスペースを読み込めませんでした';
-
-  @override
-  String get remoteWorkspaceEmpty => 'ワークスペースはまだありません';
-
-  @override
-  String get remoteWorkspaceEmptyHint => 'よく使うフォルダを追加してください';
-
-  @override
-  String remoteWorkspaceCount(int count) {
-    return 'ワークスペース $count個';
-  }
-
-  @override
-  String remoteDirectoryConfirmFolder(String action, String name) {
-    return '「$name」を$action';
-  }
-
-  @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return 'ホストの再インストールや交換を確認できた場合は、ホスト設定からフィンガープリントをリセットできます。\n保存済み：$saved\n今回受信：$received（$type）';
-  }
-
-  @override
-  String remoteForumCompactReplies(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label件の返信');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumCompactViews(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label回閲覧');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumYearDate(int year, String month, int day) {
-    return '$year年$month月$day日';
-  }
-
-  @override
-  String remoteHostedMonthDate(String month, int day) {
-    return '$month月$day日';
-  }
-
-  @override
-  String remoteHostedYearDate(int year, String month, int day) {
-    return '$year年$month月$day日';
-  }
-
-  @override
-  String remoteForumTenThousands(String value) {
-    return '$value万';
-  }
-
-  @override
-  String get remoteForumSemanticsSeparator => '、';
-
-  @override
-  String remoteHostKeyVerifyCommand(String command) {
-    return 'ホストで $command を実行すると同じフィンガープリントを確認できます。今後変化した場合は接続が拒否されます。';
-  }
-
-  @override
-  String remoteSshInstallCommand(String command) {
-    return 'DSH が未インストールですか？ホストで $command を実行してください';
-  }
-
-  @override
-  String remoteRelayProvider(String project) {
-    return '$project により提供';
-  }
-
-  @override
-  String remoteRelayProviderServer(String project, String server) {
-    return '$project により提供 · 現在のサーバー：$server';
-  }
-
-  @override
-  String remoteQuotedHostName(String name) {
-    return '「$name」';
-  }
-
-  @override
-  String remoteErrorDetail(String message, String detail) {
-    return '$message（$detail）';
-  }
-
-  @override
-  String get remotePathLan => 'LAN';
-
-  @override
-  String get remotePathP2p => 'P2P';
-
-  @override
-  String get remoteNetworkDetails => 'ネットワーク詳細';
-
-  @override
-  String get remoteNetworkAutomatic => 'LAN → P2P → TURN → Relay の順で自動試行し、通信はすべてエンドツーエンドで暗号化されます。';
-
-  @override
-  String get remoteNetworkCurrentPath => '現在の経路';
-
-  @override
-  String get remoteNetworkConnectDuration => '接続所要時間';
-
-  @override
-  String get remoteNetworkRoundTripTime => '往復遅延（RTT）';
-
-  @override
-  String get remoteNetworkUnmeasured => '未計測';
-
-  @override
-  String get remoteNetworkUnknownPath => '未確認';
-
-  @override
-  String remoteNetworkMilliseconds(int value) {
-    return '$value ms';
-  }
-
-  @override
-  String get remoteNetworkMeasure => 'ネットワーク更新 / 遅延を計測';
-
-  @override
-  String get remoteNetworkMeasuring => '計測中…';
-
-  @override
-  String get remoteNetworkMeasureFailed => '一時的に計測できませんでした。後ほど再試行してください';
-
-  @override
-  String get remoteNetworkDisconnected => '接続が切れています。再接続後に計測できます';
-
-  @override
-  String get remoteNetworkFallback => 'フォールバック理由';
-
-  @override
-  String get remoteNetworkFallbackUnknown => '直接接続に失敗したため、利用可能な経路へ自動切り替えしました';
-
-  @override
-  String get remoteNetworkFallbackWebrtcUnavailable => 'この端末では WebRTC を利用できないため、Relay 中継を使用しています';
-
-  @override
-  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P 直接接続に失敗したため、代替経路を試行しました';
-
-  @override
-  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P 直接接続がタイムアウトしたため、代替経路を試行しました';
-
-  @override
-  String get remoteNetworkFallbackDirectRecentlyFailed => '直近の直接接続が失敗したため、今回は中継経路を使用しています';
-
-  @override
-  String get remoteNetworkFallbackTurnUnavailable => 'TURN サービスを利用できないため、Relay 中継を使用しています';
-
-  @override
-  String get remoteNetworkFallbackTurnFailed => 'TURN へ接続できなかったため、Relay 中継を使用しています';
-
-  @override
-  String get remoteNetworkFallbackTurnTimeout => 'TURN 接続がタイムアウトしたため、Relay 中継を使用しています';
-
-  @override
-  String get remoteNetworkFallbackPathUnverified => 'WebRTC 経路タイプがまだ確認できていません';
-
-  @override
-  String get remoteNetworkSnapshotHint => '前回計測した経路と遅延を表示しています。更新すると再計測します';
-
-  @override
-  String get remoteNetworkObservedAt => '最終確認';
-
-  @override
-  String get remoteHostedLoadFailed => '保存済みの共有リンクを読み込めませんでした。再試行してください';
-
-  @override
-  String get remoteHostedSaveFailed => '共有リンクの変更を保存できませんでした。再試行してください';
-
-  @override
-  String get remoteHostedDeleteSaveFailed => '削除を保存できなかったため、リンクはまだ有効です。再試行してください';
-
-  @override
-  String get remoteHostedUndoUnsaved =>
-      '今回の削除は取り消されましたが、元に戻す操作を保存できなかったため再起動後に削除が再開される可能性があります。「マイ共有リンク」で保存を再試行してください。';
-
-  @override
-  String get remoteHostedUndoFailed => '共有を復元できませんでした。削除が始まっている可能性があります。「マイ共有リンク」をご確認ください。';
-
-  @override
-  String get remoteHostedCreatedUnsaved => 'リンクは作成され利用可能ですが、端末に保存できませんでした。リンクを控えた上で「マイ共有リンク」から保存を再試行してください。';
-
-  @override
-  String get remoteHostedStopFailed => '共有を停止できなかったため、リンクはまだ有効です。再試行してください';
-
-  @override
-  String get remoteNetworkLocalIpVersion => 'スマホ側 ICE IP バージョン';
-
-  @override
-  String get remoteNetworkRemoteIpVersion => 'ホスト側 ICE IP バージョン';
-
-  @override
-  String get remoteNetworkIceProtocol => 'ICE プロトコル';
-
-  @override
-  String get remoteCompactHistory => 'コンパクト履歴';
-
-  @override
-  String get remoteErrHistoryModeChanged => 'このホストはコンパクト履歴に非対応になりました。別ホストへ切り替えて戻すか、アプリを再起動して再読み込みしてください';
-
-  @override
-  String get remoteCompactHistoryHint =>
-      '過去メッセージのツール詳細を簡略化します（リアルタイムの応答や承認には影響しません）。\n\nホスト切り替えまたはアプリ再起動後に反映されます。旧バージョンのホストでは引き続き完全な履歴が送信されます。';
-
-  @override
-  String get searchKwRemoteCompactHistory => 'コンパクト 軽量 スリム 履歴 ツール 通信量 リモート compact slim lite';
-
-  @override
-  String get devicesTitle => 'ログイン中の端末';
-
-  @override
-  String get devicesHint => 'このホストにログインしたスマホ・パソコン・ブラウザの一覧です。心当たりのない端末はログアウトさせられます。';
-
-  @override
-  String get devicesEntryHint => 'このホストに接続している端末を確認';
-
-  @override
-  String get devicesLoadFailed => '端末一覧を読み込めませんでした';
-
-  @override
-  String get devicesUnavailable => 'このホストは端末一覧を提供していません';
-
-  @override
-  String get devicesThisDevice => 'この端末';
-
-  @override
-  String get devicesOnline => 'オンライン';
-
-  @override
-  String devicesLastSignIn(String when) {
-    return '$when にログイン';
-  }
-
-  @override
-  String get devicesInsecure => '暗号化なし';
-
-  @override
-  String get devicesKindPhone => 'スマホ';
-
-  @override
-  String get devicesKindDesktop => 'デスクトップ版';
-
-  @override
-  String get devicesKindBrowser => 'ブラウザ';
-
-  @override
-  String get devicesKindOther => 'その他の端末';
-
-  @override
-  String get devicesSignOut => 'ログアウト';
-
-  @override
-  String devicesSignOutTitle(String name) {
-    return '「$name」をログアウトさせますか？';
-  }
-
-  @override
-  String get devicesSignOutBody => 'このホストへ再接続するにはもう一度ログインが必要になります。';
-
-  @override
-  String devicesSignedOut(String name) {
-    return '「$name」をログアウトさせました';
-  }
-
-  @override
-  String devicesSignOutUnconfirmed(String name) {
-    return '「$name」が完全にログアウトされたか確認できませんでした。一部セッションは無効化されている可能性があります。しばらくしてから再確認してください';
-  }
-
-  @override
-  String get devicesSignOutNotFound => 'この端末が見つかりません。すでにログアウト済みの可能性があります';
-
-  @override
-  String get devicesSignOutInProgress => 'ログアウト処理中です。少し経ってからご確認ください';
-
-  @override
-  String get devicesSignOutUnsupported => 'この端末のログイン方式はリモートログアウトに対応していません';
-
-  @override
-  String get devicesSignOutFailed => 'ログアウトできませんでした。再試行してください';
-
-  @override
-  String get dsImportTitle => 'DeepSeek からチャットをインポート';
-
-  @override
-  String dsImportHint(int max) {
-    return 'DeepSeek のチャット履歴をこのワークスペースに1会話1セッションとしてインポートします（1回あたり最大 $max件）。';
-  }
-
-  @override
-  String get dsImportUnavailable => 'このホストは DeepSeek チャットのインポートに対応していません';
-
-  @override
-  String get dsImportFromAccount => 'ホストでログイン中の DeepSeek アカウントからインポート';
-
-  @override
-  String get dsImportFromAccountHint => 'ホストが DeepSeek へエクスポートを依頼し、ダウンロードして取り込みます（数分かかる場合があります）';
-
-  @override
-  String get dsImportFromArchive => 'エクスポート ZIP を選択';
-
-  @override
-  String get dsImportFromArchiveHint => 'DeepSeek の設定で「すべてのチャット履歴をエクスポート」して得られたファイル';
-
-  @override
-  String get dsImportStarting => '開始中…';
-
-  @override
-  String get dsImportExporting => 'DeepSeek でエクスポートを準備中…';
-
-  @override
-  String dsImportDownloading(String received, String total) {
-    return 'エクスポートをダウンロード中 $received / $total MB';
-  }
-
-  @override
-  String dsImportProgress(int done, int total) {
-    return 'インポート中 $done / $total';
-  }
-
-  @override
-  String get dsImportKeepsWritten => '途中でキャンセルまたは切断されても、インポート済みのチャットは残ります';
-
-  @override
-  String dsImportDone(int count) {
-    return '$count件のチャットをインポートしました';
-  }
-
-  @override
-  String dsImportSkipped(int count) {
-    return '$count件はインポートできませんでした';
-  }
-
-  @override
-  String dsImportOmitted(int count) {
-    return '1回の上限を超えたため、残り $count件は未インポートです';
-  }
-
-  @override
-  String get dsImportOpen => '最初の1件を開く';
-
-  @override
-  String get dsImportCancelled => 'キャンセルしました。インポート済みのチャットは保持されます';
-
-  @override
-  String get dsImportInterrupted => '接続が切れました。インポート済みのチャットは残っているため、再度インポートできます';
-
-  @override
-  String get dsImportFailed => 'インポートに失敗しました。再試行してください';
-
-  @override
-  String get dsImportBusy => 'ホスト上で別のインポートが進行中です。しばらくしてからお試しください';
-
-  @override
-  String get dsImportSignedOut => 'ホストで DeepSeek アカウントにログインしていないか、チャットがありません';
-
-  @override
-  String get dsImportExportTimeout => 'DeepSeek のエクスポートがタイムアウトしました。しばらくしてからお試しください';
-
-  @override
-  String get dsImportExportFailed => 'DeepSeek からエクスポートを取得できませんでした。しばらくしてからお試しください';
-
-  @override
-  String get dsImportTooLarge => 'ファイルがホストの許容上限を超えています';
-
-  @override
-  String get dsImportNotExport => 'DeepSeek のエクスポート ZIP ではないか、ファイルが破損しています';
-
-  @override
-  String get dsImportEmpty => 'エクスポート内にチャットがありません';
-
-  @override
-  String get dsImportNoWorkspace => 'このワークスペースはもう存在しません';
-
-  @override
-  String get dsImportPhaseExport => 'エクスポート';
-
-  @override
-  String get dsImportPhaseDownload => 'ダウンロード';
-
-  @override
-  String get dsImportPhaseWrite => '書き込み';
-
-  @override
-  String get dsImportWriting => 'セッションを書き込み中';
-
-  @override
-  String get devicesSignOutShort => 'ログアウト';
-
-  @override
-  String get execHostTitle => '実行先';
-
-  @override
-  String get execHostLocal => 'このホスト';
-
-  @override
-  String get execHostLocalHint => 'コマンド実行やファイル読み書きは DSH が動作するマシン上で行われます';
-
-  @override
-  String get execHostHint => 'このセッションのコマンドやファイル読み書きを行うマシンを選びます。他のパソコンには SSH で接続し、フォルダを選択します。';
-
-  @override
-  String get execHostPickFolder => 'フォルダを選択';
-
-  @override
-  String get execHostFailed => '変更できませんでした。再試行してください';
-
-  @override
-  String get execHostListFailed => 'このパソコンのフォルダを読み込めませんでした';
-
-  @override
-  String get execHostNoFolders => 'サブフォルダがありません';
-
-  @override
-  String get execHostTruncated => 'フォルダが多すぎるため一部のみ表示しています';
-
-  @override
-  String execHostRunHere(String folder) {
-    return '「$folder」で実行';
-  }
-
-  @override
-  String get execHostRunHereEmpty => 'ここで実行';
-
-  @override
-  String get execHostLocalPhone => 'このスマホ';
-
-  @override
-  String get execHostLocalPhoneHint => 'コマンド実行やファイル読み書きはこのスマホ上で行われます';
-
-  @override
-  String get execHostEmptyTitle => '実行に使えるパソコンがまだありません';
-
-  @override
-  String get execHostEmptyRemote => 'DSH が動作しているパソコンの ~/.ssh/config に Host を追加すると、ここに表示されます。';
-
-  @override
-  String get execHostEmptyLocal => '「リモート」で追加したパソコンがここに表示されます。選択するとコマンドはそのパソコンで実行され、チャットはこのスマホに残ります。';
-
-  @override
-  String get execHostAdd => 'パソコンを追加';
-
-  @override
-  String execHostConnecting(String host) {
-    return '$host に接続中…';
-  }
-
-  @override
-  String get execHostPreparing => '初回接続時はこのパソコンに実行環境を準備するため、30秒ほどかかる場合があります';
-
-  @override
-  String get execHostHome => 'ホーム';
-
-  @override
-  String get execHostEnterPath => 'パスを入力';
-
-  @override
-  String get execHostPathHint => 'フルパス';
-
-  @override
-  String execHostHiddenCount(int count) {
-    return 'ほか隠しフォルダ $count個';
-  }
-
-  @override
-  String get execHostShowHidden => '表示';
-
-  @override
-  String get execHostErrNoFolder => 'このパソコンにこのフォルダはありません';
-
-  @override
-  String get execHostErrUnknownHost => 'このパソコンは選択一覧から外れています';
-
-  @override
-  String get execHostErrRefused => 'このセッションは現在実行先を変更できません';
-
-  @override
-  String get execHostErrHostKey => 'このパソコンのホストフィンガープリントが記録と一致しないため接続しませんでした';
-
-  @override
-  String get execHostErrAuth => 'ログインが拒否されました。ユーザー名と鍵を確認してください';
-
-  @override
-  String get execHostErrNoHost => 'このパソコンが見つかりません。アドレスを確認してください';
-
-  @override
-  String get execHostErrConnRefused => 'このパソコンに接続を拒否されました。SSH サービスが起動しているか確認してください';
-
-  @override
-  String get execHostErrNetwork => 'このパソコンに接続できません。ネットワークを確認してください';
-
-  @override
-  String get execHostErrPrepare => 'このパソコンに実行環境を準備できませんでした';
-
-  @override
-  String get execHostErrUnavailable => 'このパソコンに接続できません';
-
-  @override
-  String get remoteSshConnectionMode => '接続モード';
-
-  @override
-  String get remoteSshModeAgentHostHelp => 'DSH のインストール不要。ホストに Node 22+ があればエージェントを自動管理し、ハイブにも参加できます';
-
-  @override
-  String get remoteSshAgentHostFooter => 'ホストに Node 22+ があれば、初回接続時に軽量なエージェントホストを自動配置します。';
-
-  @override
-  String get remoteSshJoinHive => 'ハイブに自動参加';
-
-  @override
-  String get remoteSshJoinHiveHelp => 'ホストを切り替えずにハイブからこのホストのエージェントを直接呼び出せます';
-
-  @override
-  String get remoteRemoveHost => 'ホストを削除';
-
-  @override
-  String remoteRemoveHostTitle(String name) {
-    return '「$name」を削除しますか？';
-  }
-
-  @override
-  String get remoteRemoveHostBody => 'この端末とホスト間の接続許可を解除します。アカウント内の他の端末には影響しません。再接続する場合は再度ペアリングまたはログインしてください。';
-
-  @override
-  String remoteHostRemoved(String name) {
-    return '「$name」を削除しました';
-  }
-
-  @override
-  String get remoteErrRemoveHostUnsupported => 'このサーバーはホストの直接削除にまだ対応していません。Web コンソールで管理してください。';
-
-  @override
-  String get remotePairEntry => 'QR コードでパソコンをペアリング';
-
-  @override
-  String get remotePairTitle => 'パソコンをペアリング';
-
-  @override
-  String get remotePairSubtitle => 'Remote アカウント登録不要。DeepSeek のパスワードや認証情報は送信されません';
-
-  @override
-  String get remotePairNeedsDeepSeek => '先に DeepSeek アカウントにログインしてください';
-
-  @override
-  String get remotePairNeedsDeepSeekBody =>
-      'まず DSH Go で DeepSeek アカウントにログインしてください。\n\nペアリングではこのスマホを識別するためのアカウント ID のみを使用し、パスワード・Cookie・トークンは一切送信しません。';
-
-  @override
-  String get remotePairScanHint => 'パソコンの Remote プラグインに表示されたペアリング QR コードに向けてください';
-
-  @override
-  String get remotePairPasteLink => 'ペアリングリンクを貼り付け';
-
-  @override
-  String get remotePairPasteEmpty => 'クリップボードにペアリングリンクがありません';
-
-  @override
-  String get remotePairScannerFailed => 'QR スキャナーを利用できません。代わりにペアリングリンクを貼り付けて続行できます';
-
-  @override
-  String get remotePairFromImage => '写真から読み取る';
-
-  @override
-  String get remotePairImageNoCode => 'この画像から QR コードが見つかりませんでした';
-
-  @override
-  String get remotePairCameraDenied => 'カメラの権限がありません。システム設定で許可するか、「写真から読み取る」「ペアリングリンクを貼り付け」をご利用ください';
-
-  @override
-  String get remotePairCameraFailed => 'カメラを開けませんでした。「写真から読み取る」または「ペアリングリンクを貼り付け」をお試しください';
-
-  @override
-  String get remotePairSystemScan => 'スキャン';
-
-  @override
-  String get remotePairSystemScanHint => 'システムのスキャナーを使用（写真からのスクリーンショット選択にも対応）';
-
-  @override
-  String get remotePairReading => 'ペアリング情報を読み込み中…';
-
-  @override
-  String get remotePairConfirmTitle => 'このパソコンに接続しますか？';
-
-  @override
-  String get remotePairComputer => 'パソコン';
-
-  @override
-  String get remotePairServer => 'サーバー';
-
-  @override
-  String get remotePairFingerprint => 'パソコンのフィンガープリント';
-
-  @override
-  String get remotePairFingerprintHint => 'パソコンの Remote プラグインに表示されているフィンガープリントと一致しているか確認してから続行してください';
-
-  @override
-  String get remotePairConfirm => 'このパソコンとペアリング開始';
-
-  @override
-  String get remotePairNotThis => '違うパソコン・再スキャン';
-
-  @override
-  String get remotePairClaiming => '確認コードを生成中…';
-
-  @override
-  String get remotePairCodeTitle => 'パソコンでこの 8桁の確認コードを入力してください';
-
-  @override
-  String remotePairCodeSemantics(String digits) {
-    return '確認コード $digits';
-  }
-
-  @override
-  String get remotePairCodeHint => 'パソコンの Remote プラグインに入力して「紐付けを確定」をクリックしてください。スマホ側はこのまま待機します';
-
-  @override
-  String get remotePairOneAttempt => '入力チャンスは1回のみ：間違えると無効になり、パソコン側で QR コードを再生成する必要があります';
-
-  @override
-  String remotePairWaiting(String countdown) {
-    return 'パソコンの確認待ち · 残り $countdown';
-  }
-
-  @override
-  String get remotePairApproved => 'パソコン側で確認されました。紐付けを完了しています…';
-
-  @override
-  String get remotePairCodeExpired => '確認コードの有効期限が切れました。パソコンで QR コードを再生成してください';
-
-  @override
-  String remotePairConnecting(String name) {
-    return 'ペアリング完了、$name に接続中…';
-  }
-
-  @override
-  String get remotePairFailedTitle => 'ペアリングできませんでした';
-
-  @override
-  String remotePairOtherServerBody(String server) {
-    return 'この QR コードは現在の Remote サーバーとは異なる $server のものです。\n\n切り替えてペアリングを続けますか？双方のログインは保持されます。';
-  }
-
-  @override
-  String get remotePairSwitchServer => 'サーバーを切り替えて続行';
-
-  @override
-  String get remotePairScanAgain => 'もう一度スキャン';
-
-  @override
-  String get remotePairErrInvalidCode => 'DSH Go のペアリング用 QR コードではありません';
-
-  @override
-  String get remotePairErrOtherServer => '別の Remote サーバーの QR コードです';
-
-  @override
-  String get remotePairErrUnsupported => 'この Remote サーバーは QR スキャンペアリングにまだ対応していません';
-
-  @override
-  String get remotePairErrExpired => 'QR コードの有効期限切れまたは使用済みです。パソコンで新しく生成してください';
-
-  @override
-  String get remotePairErrCodeRejected => '確認コードが間違っていたため、このペアリングは無効になりました。パソコンで QR コードを再生成してスキャンしてください';
-
-  @override
-  String get remotePairErrCancelled => 'ペアリングをキャンセルしました';
-
-  @override
-  String get remotePairErrAccountConflict =>
-      'このスマホはパソコンとは別の Remote アカウントにログインしています。\n\n現在のログインは保持されます。切り替えるには先に現在の Remote アカウントからログアウトしてください。';
-
-  @override
-  String get remotePairErrIdentity => '端末検証が一致しなかったためペアリングを中止しました。パソコンで QR コードを再生成してください';
-
-  @override
-  String get remotePairErrHostLimit => 'このアカウントに紐付けできるパソコンの上限に達しています';
-
-  @override
-  String get remotePairErrNetwork => 'Remote サーバーに接続できません。ネットワークを確認してから再試行してください';
-
-  @override
-  String get remotePairErrFailed => 'ペアリングが完了しませんでした。もう一度スキャンしてください';
-
-  @override
-  String remotePairSwitchFailedTitle(String name) {
-    return '$name とペアリングしました';
-  }
-
-  @override
-  String get remotePairSwitchFailedBody => 'まだ切り替えできていません。再試行するか、「リモートホスト」から手動で選択してください';
-
-  @override
-  String get remotePairDone => '完了';
-
-  @override
-  String get remotePairErrPinSave => 'ペアリングは完了しましたが、パソコンのフィンガープリントを保存できませんでした。パソコンで QR コードを再生成してもう一度スキャンしてください';
-
-  @override
-  String get stateWorkspaceFilesHint => '現在のワークスペースにアップロードされたファイル：';
-
-  @override
-  String get stateRemoteUploadNameInvalid => 'ホストがこのファイル名に対応していません。特殊文字を取り除くか短くしてからお試しください';
-
-  @override
-  String get stateRemoteUploadWorkspaceUnavailable => 'このチャットには書き込み可能な作業フォルダがありません';
-
-  @override
-  String get stateRemoteUploadWorkspaceChanged => '作業フォルダが変更されました。確認してからもう一度アップロードしてください';
-
-  @override
-  String get stateRemoteUploadLimit => 'ホストによりアップロードが拒否されました。ファイルサイズを確認するか、しばらくしてからお試しください';
-
-  @override
-  String get stateRemoteUploadUnsupported => 'このホストはファイルアップロードに対応していません。ホスト上の Remote プラグインを更新してから再接続してください';
-
-  @override
-  String get stateRemoteUploadTooLarge => 'ファイルがリモートアップロードプロトコルのサイズ上限を超えています';
-
-  @override
   String get riskDontShowAgain => '今後表示しない';
 
   @override
@@ -26579,9 +24481,6 @@ class L10nJa extends L10n {
 
   @override
   String get askAiQuestionPlugins => 'プラグインで何ができますか？サードパーティ製プラグインを入れる際の注意点は？';
-
-  @override
-  String get askAiQuestionRemote => '自分のPCやサーバーにはどうやって接続しますか？スマホ単体で使う場合とどう違いますか？';
 
   @override
   String get rootTerminalTitle => 'Root ターミナル';
@@ -26878,9 +24777,6 @@ class L10nJa extends L10n {
   String get searchKwAccount => 'アカウント,残高,チャージ,ログイン,ログアウト,APIキー,使用量,DeepSeek';
 
   @override
-  String get searchKwRemote => 'リモート,SSH,PC,サーバー,DSH Remote,PC接続';
-
-  @override
   String get searchKwPermission => '権限,確認不要,確認,承認,自動許可,読み取り専用,フルアクセス,コマンド自動実行';
 
   @override
@@ -27067,12 +24963,6 @@ class L10nJa extends L10n {
   String get searchKwPairComputer => 'PC,QRコード,ペアリング,デスクトップ版,LAN';
 
   @override
-  String get searchKwAddSshHost => 'SSH,ホスト追加,PC接続';
-
-  @override
-  String get searchKwRemoteAutoConnect => '自動接続,起動時に接続';
-
-  @override
   String get searchKwPermissionCurrent => 'このチャットではすべて許可,現在の権限';
 
   @override
@@ -27191,9 +25081,6 @@ class L10nJa extends L10n {
       '端末のワイヤレスデバッグのペアリングを再利用し、インストールを押した時だけ接続します。スマホ操作やAI Shellを有効にする必要はありません。ペアリングコードやポート番号は保存もログ記録もしません。';
 
   @override
-  String get selfUpdatePairing => 'Android Shellペアリングガイドを開く';
-
-  @override
   String get selfUpdateAdbPaired => 'ローカルADBペアリング済み';
 
   @override
@@ -27239,107 +25126,6 @@ class L10nJa extends L10n {
   @override
   String get selfUpdateEndWaitingNote =>
       'システム側でインストールが終了したことを確認してから押してください。アプリ側の待機状態を解除するだけで、システムのインストールを中断したり自動再試行したりはしません。再インストール時は引き続き確認が必要です。';
-
-  @override
-  String get backupRecordFailed => '復元記録をローカルに保存できませんでした。上のチャットIDを控えたうえで、重複インポートを避けるため先に対象ホストを確認してください。';
-
-  @override
-  String get backupSearchKeywords => 'バックアップ,復元,移行,チャットコピー,同期,backup,restore';
-
-  @override
-  String get backupTitle => 'チャットバックアップ';
-
-  @override
-  String get backupHint => 'チャットをこのスマホに保存し、別のホストの既存ワークスペースにも復元できます。復元時は新しいチャットが作成され、添付ファイル・ソースコード・チャット間の関連付けは含まれません。';
-
-  @override
-  String get backupCancelled => 'キャンセルしました。以前に保存したバックアップはそのまま利用できます。';
-
-  @override
-  String get backupUnknown => '復元結果が不明です（自動再インポートは行いません）。対象ホストに再接続して確認するか、ホスト側で直接確認してください。';
-
-  @override
-  String backupPartial(String id) {
-    return '対象ホストにチャット（ID：$id）を作成しましたが、履歴が不完全な可能性があります。重複インポートせず先に確認してください。';
-  }
-
-  @override
-  String backupFailed(String code) {
-    return '操作に失敗しました（$code）。ネットワークや空き容量を確認して再試行してください。';
-  }
-
-  @override
-  String backupSaved(int count) {
-    return '$count件のバックアップを保存しました。';
-  }
-
-  @override
-  String backupSavedCloseFailed(int count) {
-    return '$count件のバックアップを保存しました。元ホストのエクスポートセッションが時間内に閉じませんでしたが、切断またはアイドル後に自動解放されます。';
-  }
-
-  @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return '「$title」を「$workspace」に復元しますか？新しいチャットが作成され、既存の履歴は上書きされません。';
-  }
-
-  @override
-  String backupRestored(String id) {
-    return '復元しました。新しいチャット：$id';
-  }
-
-  @override
-  String backupRestoredDetached(String id) {
-    return '履歴は復元されましたが、ワークスペースに紐付けられていません（ID：$id）。重複インポートせず対象ホストで直接探してください。';
-  }
-
-  @override
-  String get backupOriginalDevice => '元のRemoteデバイスIDで対象ホストに再接続してから確認してください。';
-
-  @override
-  String get backupStorageFailed => 'バックアップの読み込みに失敗しました。ストレージとシステムキーを確認してください。既存のバックアップは無事です。';
-
-  @override
-  String get backupConnectHost => 'ペアリング済みのRemoteホストに接続するとバックアップや復元ができます。';
-
-  @override
-  String get backupNoWorkspace => 'ワークスペースを読み込んでいます…まだない場合は先にホスト上で作成してください。';
-
-  @override
-  String get backupWorkspace => 'ワークスペース全体';
-
-  @override
-  String get backupToPhone => 'スマホにバックアップ';
-
-  @override
-  String get backupExportUnsupported => 'このホストはエクスポートに対応していません。先にホスト側のRemoteプラグインを更新してください。';
-
-  @override
-  String get backupImportUnsupported => 'このホストは復元に対応していません。先にホスト側のRemoteプラグインを更新してください。';
-
-  @override
-  String get backupPending => '確認待ちの復元';
-
-  @override
-  String get backupCheck => '確認';
-
-  @override
-  String get backupAcknowledge => '対象側で確認済み';
-
-  @override
-  String get backupAcknowledgeConfirm => '対象ホスト側で確認を済ませましたか？この確認待ち記録を消すと手動で再インポートできるようになりますが、チャットが重複する可能性があります。';
-
-  @override
-  String get backupOnPhone => 'スマホ内のバックアップ';
-
-  @override
-  String get backupEmpty => 'バックアップはまだありません。バックアップはこのスマホ内にのみ保存され、アプリをアンインストールすると一緒に消えます。';
-
-  @override
-  String get backupRestore => '現在のワークスペースに復元';
-
-  @override
-  String get backupDeleteConfirm => 'このスマホ上のバックアップと復元記録を削除しますか？ホスト上の元のチャットには影響しません。';
 
   @override
   String get shellDeletePermanently => '完全に削除';
@@ -29022,11 +26808,6 @@ class L10nJa extends L10n {
   String get porchStampVisitor => 'VISITOR';
 
   @override
-  String porchStampSerial(String serial) {
-    return 'NO. $serial';
-  }
-
-  @override
   String get porchEditName => '彼女の名前';
 
   @override
@@ -29100,9 +26881,6 @@ class L10nJa extends L10n {
 
   @override
   String get porchPostcardTranscriptHide => '会話を閉じる';
-
-  @override
-  String get porchPostcardIsland => 'クジラ島をのぞく';
 
   @override
   String get porchPostcardKeep => '手帳にしまう';
@@ -29659,10 +27437,6 @@ class L10nJa extends L10n {
 
   @override
   String get speechCallEndMicrophone => 'マイクが使用中か開けません';
-
-  @override
-  String get speechCallEndNoRecognizerSignedIn =>
-      '通話音声を認識できません：現在の接続ではログイン中のアカウントでDeepSeek音声を利用できません（DSHが古い、またはDSH Remote経由です）。\n\n設定でDeepSeek APIキーを入力するか、「設定 › 音声」で音声モデルをダウンロードしてください。';
 
   @override
   String get speechCallEndNoRecognizer => '通話には音声認識が必要です。DeepSeekにログインするか、APIキーを入力するか、音声モデルをダウンロードしてください。';
@@ -30486,9 +28260,6 @@ class L10nJa extends L10n {
   String get stateGoalStateChanged => 'ゴールの状態が変わりました';
 
   @override
-  String get stateSshHost => 'SSHホスト';
-
-  @override
   String get stateHostBrowserFailed => 'ブラウザを開けませんでした。ログインリンクをコピーして手動で開いてください。';
 
   @override
@@ -30628,9 +28399,6 @@ class L10nJa extends L10n {
 
   @override
   String get statePluginOperationIncomplete => '操作が完了しませんでした';
-
-  @override
-  String get statePluginRemoteForbidden => 'このホストはリモートインストールを許可していません';
 
   @override
   String get statePluginRelayToggleOnly => 'リレー接続ではプラグインのオン／オフ切替のみ可能です';
@@ -30997,11 +28765,6 @@ class L10nJa extends L10n {
   }
 
   @override
-  String stateHostRemoteLabel(String name) {
-    return '$name · リモート';
-  }
-
-  @override
   String stateMarketHttpError(int status) {
     return 'プラグインカタログを開けませんでした（HTTP $status）';
   }
@@ -31129,6 +28892,9 @@ class L10nJa extends L10n {
   String get statePasteFailed => 'クリップボードを読み取れませんでした。再試行するか手動で入力してください';
 
   @override
+  String get stateWorkspaceFilesHint => '現在のワークスペースにアップロードされたファイル：';
+
+  @override
   String get systemActionsTitle => 'システム操作';
 
   @override
@@ -31154,12 +28920,6 @@ class L10nJa extends L10n {
 
   @override
   String get systemActionsToggleFailed => '保存できませんでした。もう一度お試しください';
-
-  @override
-  String get systemActionsRemoteTitle => '現在リモートホストに接続中';
-
-  @override
-  String get systemActionsRemoteHint => 'システム操作はローカルエンジンのチャットでのみ動作します';
 
   @override
   String get systemActionsOnScreenTitle => 'DSH Go が画面に表示されている間のみ動作';
@@ -35484,6 +33244,9 @@ class L10nJa extends L10n {
   String get updateDesktopOpenInstaller => 'インストーラーを手動で開く';
 
   @override
+  String get selfUpdatePairing => 'Android Shellペアリングガイドを開く';
+
+  @override
   String get usageStatsTitle => '匿名の利用統計を送信';
 
   @override
@@ -37738,24 +35501,6 @@ class L10nJa extends L10n {
   String get voiceModeEngineHint => 'エンジン内の音声モデルで認識します';
 
   @override
-  String get voiceRemoteHint => '録音を現在のリモートホストへ送信し、ホスト上のモデルまたはクラウドサービスで認識します';
-
-  @override
-  String get voiceRemoteNotReady => 'リモートホストの音声認識がまだ準備できていません。音声設定を確認するか別の認識方式を選んでください';
-
-  @override
-  String get voiceRemoteUnavailable => 'このホストは音声認識に対応していないか、まだ有効になっていません';
-
-  @override
-  String get voiceRemoteFooter => 'ホスト側でモデルをダウンロードしたり既定の認識サービスを変更しても、上の認識方式は切り替わりません。';
-
-  @override
-  String get voiceRemoteCloud => 'クラウドサービス';
-
-  @override
-  String get voiceRemoteUse => '既定に設定';
-
-  @override
   String get voiceFallbackStarted => '音声モデルに切り替えました。もう一度話してください';
 
   @override
@@ -38147,9 +35892,6 @@ class L10nJa extends L10n {
 
   @override
   String get searchKwWallpaper => '背景,背景画像,チャット背景,カスタム背景,背景変更,ぼかし,壁紙画像,アニメーション,ライブ壁紙,GIF,動画壁紙,MP4,壁紙音声';
-
-  @override
-  String get webRelayUnavailable => 'DSH Remote では音声文字起こし設定を利用できません。';
 
   @override
   String get webPageClosed => 'ページが閉じられました';
@@ -39284,6 +37026,320 @@ class L10nJa extends L10n {
 
   @override
   String get workshopPublishLetGoUnsupported => 'このバージョンではここから記録を手放せません。';
+
+  @override
+  String get directoryPickerTitle => 'フォルダを選択';
+
+  @override
+  String get directoryChoose => '選択';
+
+  @override
+  String get directoryDefault => 'デフォルト作業ディレクトリ';
+
+  @override
+  String get directoryHome => 'ホーム';
+
+  @override
+  String get directoryPhoneStorage => '端末ストレージ';
+
+  @override
+  String get directoryDownloads => 'ダウンロード';
+
+  @override
+  String get directoryDownloadsPath => '端末ストレージ/Download';
+
+  @override
+  String get directoryDocuments => 'ドキュメント';
+
+  @override
+  String get directoryDocumentsPath => '端末ストレージ/Documents';
+
+  @override
+  String get directoryLocations => '場所';
+
+  @override
+  String get directoryRecent => '最近';
+
+  @override
+  String get directoryEnterPath => 'パスを入力';
+
+  @override
+  String get directoryGo => '移動';
+
+  @override
+  String get directoryAbsolutePath => 'フルパスを入力（例：/root/workspace または C:/Users/me）';
+
+  @override
+  String get directoryNewFolder => '新規フォルダ';
+
+  @override
+  String directoryParentCaption(String name) {
+    return '「$name」内';
+  }
+
+  @override
+  String get directoryFolderName => 'フォルダ名';
+
+  @override
+  String get directoryRoot => 'ルート';
+
+  @override
+  String get directoryErrCreate => 'フォルダを作成できませんでした';
+
+  @override
+  String get directoryNoSubfolders => 'サブフォルダがありません';
+
+  @override
+  String get directoryHideHidden => '隠しフォルダを非表示';
+
+  @override
+  String directoryShowHidden(int count) {
+    return '隠しフォルダ $count個を表示';
+  }
+
+  @override
+  String get directoryTruncated => 'フォルダが多すぎるため、先頭の一部のみ表示しています';
+
+  @override
+  String get workspaceAdd => 'ワークスペースを追加';
+
+  @override
+  String workspaceAdded(String name) {
+    return '「$name」を追加しました';
+  }
+
+  @override
+  String get workspaceErrAdd => 'ワークスペースを追加できませんでした';
+
+  @override
+  String get workspaceNoChats => 'チャットなし';
+
+  @override
+  String workspaceChatCount(int count) {
+    return 'チャット $count件';
+  }
+
+  @override
+  String get workspaceErrRename => '名前を変更できませんでした';
+
+  @override
+  String workspaceRemoved(String name) {
+    return '「$name」を削除しました';
+  }
+
+  @override
+  String get workspaceErrRemove => 'ワークスペースを削除できませんでした';
+
+  @override
+  String get workspaceRename => 'ワークスペース名を変更';
+
+  @override
+  String get workspaceName => 'ワークスペース名';
+
+  @override
+  String get workspaceNameRequired => '名前を入力してください';
+
+  @override
+  String workspaceRemoveTitle(String name) {
+    return '「$name」を削除しますか？';
+  }
+
+  @override
+  String get workspaceRemoveBody => 'フォルダとチャットはそのまま残ります';
+
+  @override
+  String get workspaceRemove => '削除';
+
+  @override
+  String get workspace => 'ワークスペース';
+
+  @override
+  String get workspaceNewChatHere => 'ここで新しいチャット';
+
+  @override
+  String get workspaceUnpin => '固定を解除';
+
+  @override
+  String get workspaceGroup => 'グループ';
+
+  @override
+  String get workspaceUngrouped => '未分類';
+
+  @override
+  String get workspaceRemoveAction => 'ワークスペースを削除';
+
+  @override
+  String get workspaceNewGroup => '新規グループ';
+
+  @override
+  String get workspaceGroupName => 'グループ名';
+
+  @override
+  String directoryPhonePath(String path) {
+    return '端末ストレージ/$path';
+  }
+
+  @override
+  String get directoryInvalidName => '名前に「/」は使えません';
+
+  @override
+  String get workspaceErrNameConflict => '同名のワークスペースがすでに存在します';
+
+  @override
+  String get workspaceErrInvalidPath => 'このフォルダはワークスペースとして使用できません';
+
+  @override
+  String get workspaceErrNotFound => 'このワークスペースはもう存在しません';
+
+  @override
+  String get directoryErrUnreadable => 'このフォルダを開けませんでした';
+
+  @override
+  String get directoryErrExists => '同名のフォルダがすでに存在します';
+
+  @override
+  String get directoryErrUnavailable => 'このホストではここからフォルダを閲覧できません';
+
+  @override
+  String get directorySystemPicker => 'システムウィンドウで選択';
+
+  @override
+  String get workspaceErrUnsupported => 'このホストはこの操作に対応していません';
+
+  @override
+  String get workspaceAllChats => 'すべてのチャット';
+
+  @override
+  String workspaceSwitcherSemantics(String name) {
+    return 'ワークスペース：$name。ワークスペースを切り替え';
+  }
+
+  @override
+  String get workspaceManage => 'ワークスペース管理';
+
+  @override
+  String get workspaceErrLoad => 'ワークスペースを読み込めませんでした';
+
+  @override
+  String get workspaceEmpty => 'ワークスペースはまだありません';
+
+  @override
+  String get workspaceEmptyHint => 'よく使うフォルダを追加してください';
+
+  @override
+  String workspaceCount(int count) {
+    return 'ワークスペース $count個';
+  }
+
+  @override
+  String directoryConfirmFolder(String action, String name) {
+    return '「$name」を$action';
+  }
+
+  @override
+  String get dsImportTitle => 'DeepSeek からチャットをインポート';
+
+  @override
+  String dsImportHint(int max) {
+    return 'DeepSeek のチャット履歴をこのワークスペースに1会話1セッションとしてインポートします（1回あたり最大 $max件）。';
+  }
+
+  @override
+  String get dsImportUnavailable => 'このホストは DeepSeek チャットのインポートに対応していません';
+
+  @override
+  String get dsImportFromAccount => 'ホストでログイン中の DeepSeek アカウントからインポート';
+
+  @override
+  String get dsImportFromAccountHint => 'ホストが DeepSeek へエクスポートを依頼し、ダウンロードして取り込みます（数分かかる場合があります）';
+
+  @override
+  String get dsImportFromArchive => 'エクスポート ZIP を選択';
+
+  @override
+  String get dsImportFromArchiveHint => 'DeepSeek の設定で「すべてのチャット履歴をエクスポート」して得られたファイル';
+
+  @override
+  String get dsImportStarting => '開始中…';
+
+  @override
+  String get dsImportExporting => 'DeepSeek でエクスポートを準備中…';
+
+  @override
+  String dsImportDownloading(String received, String total) {
+    return 'エクスポートをダウンロード中 $received / $total MB';
+  }
+
+  @override
+  String dsImportProgress(int done, int total) {
+    return 'インポート中 $done / $total';
+  }
+
+  @override
+  String get dsImportKeepsWritten => '途中でキャンセルまたは切断されても、インポート済みのチャットは残ります';
+
+  @override
+  String dsImportDone(int count) {
+    return '$count件のチャットをインポートしました';
+  }
+
+  @override
+  String dsImportSkipped(int count) {
+    return '$count件はインポートできませんでした';
+  }
+
+  @override
+  String dsImportOmitted(int count) {
+    return '1回の上限を超えたため、残り $count件は未インポートです';
+  }
+
+  @override
+  String get dsImportOpen => '最初の1件を開く';
+
+  @override
+  String get dsImportCancelled => 'キャンセルしました。インポート済みのチャットは保持されます';
+
+  @override
+  String get dsImportInterrupted => '接続が切れました。インポート済みのチャットは残っているため、再度インポートできます';
+
+  @override
+  String get dsImportFailed => 'インポートに失敗しました。再試行してください';
+
+  @override
+  String get dsImportBusy => 'ホスト上で別のインポートが進行中です。しばらくしてからお試しください';
+
+  @override
+  String get dsImportSignedOut => 'ホストで DeepSeek アカウントにログインしていないか、チャットがありません';
+
+  @override
+  String get dsImportExportTimeout => 'DeepSeek のエクスポートがタイムアウトしました。しばらくしてからお試しください';
+
+  @override
+  String get dsImportExportFailed => 'DeepSeek からエクスポートを取得できませんでした。しばらくしてからお試しください';
+
+  @override
+  String get dsImportTooLarge => 'ファイルがホストの許容上限を超えています';
+
+  @override
+  String get dsImportNotExport => 'DeepSeek のエクスポート ZIP ではないか、ファイルが破損しています';
+
+  @override
+  String get dsImportEmpty => 'エクスポート内にチャットがありません';
+
+  @override
+  String get dsImportNoWorkspace => 'このワークスペースはもう存在しません';
+
+  @override
+  String get dsImportPhaseExport => 'エクスポート';
+
+  @override
+  String get dsImportPhaseDownload => 'ダウンロード';
+
+  @override
+  String get dsImportPhaseWrite => '書き込み';
+
+  @override
+  String get dsImportWriting => 'セッションを書き込み中';
 
   @override
   String get workspaceRecoveryTitle => 'ワークスペース索引のリカバリ';

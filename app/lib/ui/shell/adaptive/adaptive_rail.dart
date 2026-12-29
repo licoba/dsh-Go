@@ -1,3 +1,5 @@
+import '../../../runtime/runtime_state.dart';
+import '../../engine/engine_status.dart';
 // The folded conversation list of a wide window: a
 // column of round keys, like DSH Web's 56px sidebar rail.
 
@@ -7,8 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
-import '../../../state/connection_state.dart' show hostNameProvider;
-import '../../../state/hosts_state.dart' show activeHostProvider;
 import '../../chat/chat_header.dart';
 import '../../common/status_dot.dart';
 import '../../theme/app_icons.dart';
@@ -56,9 +56,8 @@ class AdaptiveRail extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final host = ref.watch(activeHostProvider);
-    final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
-    final status = watchHostStatus(ref, host, showRelayPath: true);
+    final name = l10n.commonThisPhone;
+    final status = EngineStatusView.of(ref.watch(localRuntimeProvider));
     const gap = SizedBox(height: AdaptiveMetrics.gap);
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -100,7 +99,7 @@ class AdaptiveRail extends ConsumerWidget {
                 children: [
                   GlassIconButton(
                     key: const ValueKey('rail-host'),
-                    icon: hostKindIcon(host.kind),
+                    icon: AppIcons.thisPhone,
                     tooltip: '$name · ${status.label}',
                     onPressed: onHost,
                     badge: StatusDot(tone: status.tone, size: 7),

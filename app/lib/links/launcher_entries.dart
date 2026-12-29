@@ -44,6 +44,7 @@ sealed class LauncherEntry {
       // A companion phone task's way back comes on its own session id: she is
       // no conversation in the chat.
       'chat' when companion != null => OpenCompanionEntry(room: companion == 'room'),
+      'chat' when host != null && host != HostRef.local.encode() && host != HostRef.thisComputer.encode() => null,
       'chat' when draftId != null && ((host != null && host != HostRef.local.encode()) ||
           draftId is! String || !_draftUuid.hasMatch(draftId)) => null,
       'chat' when sessionId is String && sessionId.isNotEmpty => OpenChatEntry(
@@ -139,8 +140,7 @@ class RecentShortcut {
       other is RecentShortcut &&
       other.sessionId == sessionId &&
       other.title == title &&
-      other.host == host &&
-      other.host.name == host.name;
+      other.host == host;
 
   @override
   int get hashCode => Object.hash(sessionId, title, host);

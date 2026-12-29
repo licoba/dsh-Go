@@ -110,5 +110,6 @@
   "harmonyRemindersNoDevice": "Este dispositivo no admite recordatorios del sistema",
   "harmonyReminderSet": "Recordatorio creado",
   "harmonyReminderRefused": "El sistema rechazó el recordatorio y no se creó (puede haberse alcanzado el límite o no estar disponible en esta versión).",
-  "harmonyPluginVoiceUnavailable": "Este dispositivo no puede escucharte"
+  "harmonyPluginVoiceUnavailable": "Este dispositivo no puede escucharte",
+  "harmonyCredentialsClearBody": "Elimina las claves de API, la sesión del foro y las credenciales sociales del compañero guardadas en este dispositivo. Tendrás que volver a introducir las claves o iniciar sesión. Se conservan las conversaciones. No se puede deshacer."
 }

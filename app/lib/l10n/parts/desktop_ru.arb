@@ -162,5 +162,6 @@
   "desktopSshLeaveHive": "Из Улья",
   "desktopSshHiveEnabled": "Улей включён",
   "desktopSshHiveUnverified": "Отпечаток не подтверждён",
-  "desktopPairScopeRelay": "Со своим ретранслятором · Доступ из других сетей"
+  "desktopPairScopeRelay": "Со своим ретранслятором · Доступ из других сетей",
+  "computerNoChatsYet": "Чаты появятся здесь после запуска DSH"
 }

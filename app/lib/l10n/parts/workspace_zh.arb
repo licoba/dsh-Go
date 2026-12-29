@@ -1,0 +1,217 @@
+{
+  "directoryPickerTitle": "选择文件夹",
+  "directoryChoose": "选择",
+  "directoryDefault": "默认工作目录",
+  "directoryHome": "主目录",
+  "directoryPhoneStorage": "手机存储",
+  "directoryDownloads": "下载",
+  "directoryDownloadsPath": "手机存储/Download",
+  "directoryDocuments": "文档",
+  "directoryDocumentsPath": "手机存储/Documents",
+  "directoryLocations": "位置",
+  "directoryRecent": "最近",
+  "directoryEnterPath": "输入路径",
+  "directoryGo": "前往",
+  "directoryAbsolutePath": "写完整路径，如 /root/workspace 或 C:/Users/me",
+  "directoryNewFolder": "新建文件夹",
+  "directoryParentCaption": "在「{name}」里",
+  "@directoryParentCaption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryFolderName": "文件夹名称",
+  "directoryRoot": "根目录",
+  "directoryErrCreate": "没能新建文件夹",
+  "directoryNoSubfolders": "这里没有子文件夹",
+  "directoryHideHidden": "收起隐藏文件夹",
+  "directoryShowHidden": "显示 {count} 个隐藏文件夹",
+  "@directoryShowHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "directoryTruncated": "文件夹太多，只列出了前面一部分",
+  "workspaceAdd": "添加工作区",
+  "workspaceAdded": "已添加「{name}」",
+  "@workspaceAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceErrAdd": "没能添加工作区",
+  "workspaceNoChats": "没有对话",
+  "workspaceChatCount": "{count} 个对话",
+  "@workspaceChatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceErrRename": "没能重命名",
+  "workspaceRemoved": "已移除「{name}」",
+  "@workspaceRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceErrRemove": "没能移除工作区",
+  "workspaceRename": "重命名工作区",
+  "workspaceName": "工作区名称",
+  "workspaceNameRequired": "起个名字",
+  "workspaceRemoveTitle": "移除「{name}」？",
+  "@workspaceRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceRemoveBody": "文件夹和对话都会保留",
+  "workspaceRemove": "移除",
+  "workspace": "工作区",
+  "workspaceNewChatHere": "在这里新建对话",
+  "workspaceUnpin": "取消置顶",
+  "workspaceGroup": "分组",
+  "workspaceUngrouped": "未分组",
+  "workspaceRemoveAction": "移除工作区",
+  "workspaceNewGroup": "新建分组",
+  "workspaceGroupName": "分组名称",
+  "directoryPhonePath": "手机存储/{path}",
+  "@directoryPhonePath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryInvalidName": "名字里不能有「/」",
+  "workspaceErrNameConflict": "已有同名的工作区",
+  "workspaceErrInvalidPath": "这个文件夹不能用作工作区",
+  "workspaceErrNotFound": "这个工作区已经不在了",
+  "directoryErrUnreadable": "打不开这个文件夹",
+  "directoryErrExists": "已经有同名的文件夹",
+  "directoryErrUnavailable": "这台主机不能在这里浏览文件夹",
+  "directorySystemPicker": "用系统窗口选择",
+  "workspaceErrUnsupported": "这台主机不支持这个操作",
+  "workspaceAllChats": "全部对话",
+  "workspaceSwitcherSemantics": "工作区：{name}。切换工作区",
+  "@workspaceSwitcherSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceManage": "管理工作区",
+  "workspaceErrLoad": "没能读取工作区",
+  "workspaceEmpty": "还没有工作区",
+  "workspaceEmptyHint": "把常用的文件夹加进来",
+  "workspaceCount": "{count} 个工作区",
+  "@workspaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "directoryConfirmFolder": "{action}「{name}」",
+  "@directoryConfirmFolder": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dsImportTitle": "从 DeepSeek 导入对话",
+  "dsImportHint": "DeepSeek 里的历史对话会导进这个工作区，每段成为一个会话，一次最多 {max} 段。",
+  "@dsImportHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportUnavailable": "这台主机不支持导入 DeepSeek 对话",
+  "dsImportFromAccount": "从主机登录的 DeepSeek 账号导入",
+  "dsImportFromAccountHint": "主机会请 DeepSeek 打包导出，再下载导入，可能要等几分钟",
+  "dsImportFromArchive": "选择导出的 ZIP",
+  "dsImportFromArchiveHint": "在 DeepSeek 设置里「导出所有历史对话」得到的文件",
+  "dsImportStarting": "正在开始…",
+  "dsImportExporting": "DeepSeek 正在准备导出…",
+  "dsImportDownloading": "正在下载导出 {received} / {total} MB",
+  "@dsImportDownloading": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dsImportProgress": "正在导入 {done} / {total}",
+  "@dsImportProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportKeepsWritten": "中途取消或断开，已导入的对话会保留",
+  "dsImportDone": "导入了 {count} 段对话",
+  "@dsImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportSkipped": "{count} 段没能导入",
+  "@dsImportSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportOmitted": "超过一次的上限，还有 {count} 段没导入",
+  "@dsImportOmitted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportOpen": "打开第一段",
+  "dsImportCancelled": "已取消，已导入的对话会保留",
+  "dsImportInterrupted": "连接断了，已导入的对话会保留，可以再导一次",
+  "dsImportFailed": "导入失败，请重试",
+  "dsImportBusy": "主机上已经有一个导入在进行，稍后再试",
+  "dsImportSignedOut": "主机上没有登录 DeepSeek 账号，或这个账号没有对话",
+  "dsImportExportTimeout": "DeepSeek 导出太久没完成，请稍后再试",
+  "dsImportExportFailed": "没能从 DeepSeek 拿到导出，请稍后再试",
+  "dsImportTooLarge": "文件太大，超过了主机允许的上限",
+  "dsImportNotExport": "这不是 DeepSeek 导出的 ZIP，或者文件损坏了",
+  "dsImportEmpty": "导出里没有对话",
+  "dsImportNoWorkspace": "这个工作区已经不在了",
+  "dsImportPhaseExport": "导出",
+  "dsImportPhaseDownload": "下载",
+  "dsImportPhaseWrite": "写入",
+  "dsImportWriting": "正在写入会话"
+}

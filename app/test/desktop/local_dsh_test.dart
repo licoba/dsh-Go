@@ -10,13 +10,12 @@ import 'dart:io';
 import 'package:dsh_app/desktop/dsh_presence.dart';
 import 'package:dsh_app/desktop/local_computer.dart';
 import 'package:dsh_app/desktop/this_computer.dart';
-import 'package:dsh_app/remote/ssh/agent_host_package.dart';
-import 'package:dsh_app/state/agent_host_state.dart';
+import 'package:dsh_app/desktop/agent_host_package.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../remote/support/agent_host_sources.dart';
+import 'support/agent_host_sources.dart';
 import 'support/real_host.dart';
 
 const _fake = '''
@@ -60,15 +59,6 @@ void _installFakeDsh(Directory folder, {String script = _fake}) {
 }
 
 void main() {
-  test('the firewall of this computer can be read without asking for anything', () async {
-    final result = await Process.run('node', [
-      '--input-type=module',
-      '-e',
-      "import { firewallState } from './../runtime/agent-host/lib/gateway/firewall.js'; console.log(String(await firewallState()))",
-    ]);
-    expect(result.exitCode, 0, reason: '${result.stderr}');
-    expect('${result.stdout}'.trim(), Platform.isWindows ? anyOf('allowed', 'blocked', 'missing', 'null') : 'null');
-  }, skip: missingForRealHost());
 
   final skip = missingForRealHost();
   late Directory home;

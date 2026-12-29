@@ -17,9 +17,9 @@ String get localHome => LocalPaths.home;
 /// `~` (the engine's `/root` on the phone, [home] elsewhere when known).
 String displayPath(String path, {required bool local, String? home}) {
   if (local) {
-    if (path == phoneStorageRoot) return appL10n.remoteDirectoryPhoneStorage;
+    if (path == phoneStorageRoot) return appL10n.directoryPhoneStorage;
     if (path.startsWith('$phoneStorageRoot/')) {
-      return appL10n.remoteDirectoryPhonePath(path.substring(phoneStorageRoot.length + 1));
+      return appL10n.directoryPhonePath(path.substring(phoneStorageRoot.length + 1));
     }
   }
   final base = local ? localHome : home;
@@ -47,8 +47,8 @@ String folderName(String path) {
 /// A valid single folder name, else why not (shown under the field).
 String? folderNameProblem(String name) {
   final n = name.trim();
-  if (n.isEmpty) return appL10n.remoteWorkspaceNameRequired;
-  if (n == '.' || n == '..' || n.contains('/')) return appL10n.remoteDirectoryInvalidName;
+  if (n.isEmpty) return appL10n.workspaceNameRequired;
+  if (n == '.' || n == '..' || n.contains('/')) return appL10n.directoryInvalidName;
   return null;
 }
 
@@ -56,14 +56,14 @@ String? folderNameProblem(String name) {
 String workspaceErrorText(Object error, {String? fallback}) {
   if (error is DshRemoteException) {
     return switch (error.code) {
-      WorkspaceErrors.nameConflict => appL10n.remoteWorkspaceErrNameConflict,
-      WorkspaceErrors.invalidPath => appL10n.remoteWorkspaceErrInvalidPath,
-      WorkspaceErrors.notFound => appL10n.remoteWorkspaceErrNotFound,
-      WorkspaceErrors.unreadable => appL10n.remoteDirectoryErrUnreadable,
-      WorkspaceErrors.exists || 'ALREADY_EXISTS' => appL10n.remoteDirectoryErrExists,
-      WorkspaceErrors.createFailed || 'DIRECTORY_CREATE_FAILED' => appL10n.remoteDirectoryErrCreate,
-      WorkspaceErrors.pickerUnavailable => appL10n.remoteDirectoryErrUnavailable,
-      'gateway/method-not-found' => appL10n.remoteWorkspaceErrUnsupported,
+      WorkspaceErrors.nameConflict => appL10n.workspaceErrNameConflict,
+      WorkspaceErrors.invalidPath => appL10n.workspaceErrInvalidPath,
+      WorkspaceErrors.notFound => appL10n.workspaceErrNotFound,
+      WorkspaceErrors.unreadable => appL10n.directoryErrUnreadable,
+      WorkspaceErrors.exists || 'ALREADY_EXISTS' => appL10n.directoryErrExists,
+      WorkspaceErrors.createFailed || 'DIRECTORY_CREATE_FAILED' => appL10n.directoryErrCreate,
+      WorkspaceErrors.pickerUnavailable => appL10n.directoryErrUnavailable,
+      'gateway/method-not-found' => appL10n.workspaceErrUnsupported,
       _ => fallback ?? appL10n.commonFailedTryAgain,
     };
   }

@@ -19,6 +19,9 @@
 // session, they show and set what new chats start on (the agent's settings'
 // 新对话默认值), as DSH's sheet does for its new chat.
 
+import '../../agents/channels/channel_bits.dart';
+import '../../agents/channels/agent_route_chip.dart';
+import '../../agents/agent_settings_page.dart';
 import 'dart:async';
 
 import 'package:dsh_client/dsh_client.dart';

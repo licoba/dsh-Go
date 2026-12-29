@@ -83,7 +83,6 @@ Future<void> _pump(
         operatingSystemProvider.overrideWithValue(android ? 'android' : 'ohos'),
         runtimeBridgeProvider.overrideWithValue(bridge),
         activeHostProvider.overrideWith(() => FixedActiveHost(HostRef.local)),
-        hostsProvider.overrideWith(FixedHosts.new),
         localRuntimeProvider.overrideWith(() => FakeRuntime(LocalRuntimeState(loaded: true, status: status))),
         settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
       ],

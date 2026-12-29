@@ -7,12 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../desktop/platform.dart';
-import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/hive_state.dart';
 import '../../state/hosts_state.dart';
-import '../../state/settings_state.dart';
 import '../common/fluid_bits.dart';
 import '../common/pressable.dart';
 import '../common/text_shimmer.dart';
@@ -323,16 +321,11 @@ class HivePanelDevice extends ConsumerStatefulWidget {
 }
 
 class _HivePanelDeviceState extends ConsumerState<HivePanelDevice> {
-  bool _pairingSsh = false;
-
-  Future<void> _pairSsh(HiveSource device) async {}
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n, theme = Theme.of(context), scheme = theme.colorScheme, colors = DshColors.of(context);
     final device = widget.model.devices[widget.device];
     final cells = widget.model.cells.values.where((cell) => cell.device == widget.device);
-    final canPairSsh = device.host.kind == HostKind.ssh && device.client?.agentHost != null;
     final quiet = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     return Padding(
       padding: _inside,
@@ -408,92 +401,7 @@ class _HivePanelDeviceState extends ConsumerState<HivePanelDevice> {
               ),
             ),
           ),
-          if (canPairSsh) ...[
-            const SizedBox(height: 10),
-            Material(
-              color: scheme.onSurface.withValues(alpha: 0.045),
-              shape: AppShape.card,
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                key: const ValueKey('hive-pair-ssh-node'),
-                onTap: _pairingSsh ? null : () => unawaited(_pairSsh(device)),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(13, 10, 12, 10),
-                  child: Row(
-                    spacing: 10,
-                    children: [
-                      Icon(AppIcons.link, size: 17, color: scheme.primary),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(l10n.hivePairSshNode, style: theme.textTheme.bodyMedium),
-                            Text(l10n.hivePairSshNodeAbout, style: quiet),
-                          ],
-                        ),
-                      ),
-                      if (_pairingSsh)
-                        QuietArc(size: 16, color: scheme.primary)
-                      else
-                        Icon(AppIcons.disclosure, size: 14, color: colors.textTertiary),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-          if (widget.model.devices.length > 1 || ref.watch(hiveHasCrossDeviceHostsProvider)) ...[
-            const SizedBox(height: 10),
-            const _Across(),
-          ],
         ],
-      ),
-    );
-  }
-}
-
-/// Whether the agents of the devices on the map may talk to each other.
-class _Across extends ConsumerWidget {
-  const _Across();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n, theme = Theme.of(context);
-    final on = ref.watch(settingsProvider.select((settings) => settings.hiveAcross));
-    void change(bool next) {
-      Feel.toggle(next);
-      unawaited(ref.read(settingsProvider.notifier).setHiveAcross(next));
-    }
-
-    return MergeSemantics(
-      child: Material(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.045),
-        shape: AppShape.card,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => change(!on),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(13, 8, 8, 8),
-            child: Row(
-              spacing: 10,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l10n.hiveAcross, style: theme.textTheme.bodyMedium),
-                      Text(
-                        l10n.hiveAcrossAbout,
-                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                      ),
-                    ],
-                  ),
-                ),
-                Switch.adaptive(value: on, onChanged: change),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

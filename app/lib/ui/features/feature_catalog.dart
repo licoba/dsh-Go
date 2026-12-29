@@ -417,13 +417,6 @@ final featureSections = <FeatureSection>[
       tile: FeatureKind.phone,
       native: (_) => const PhoneControlScreen(),
     ),
-    FeatureItem.localized(
-      id: 'remote',
-      title: (l10n) => l10n.commonRemoteHost,
-      summary: (l10n) => l10n.catalogRemoteSummary,
-      icon: AppIcons.remoteHosts,
-      native: (_) => const RemoteScreen(),
-    ),
   ], id: settingsFeatureSection),
 ];
 

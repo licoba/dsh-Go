@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:dsh_app/companion/social/social_identity.dart';
 import 'package:dsh_app/links/app_links.dart';
 import 'package:dsh_app/links/social_invite_links.dart';
-import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/secrets/secret_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

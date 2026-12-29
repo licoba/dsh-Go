@@ -97,7 +97,7 @@ function started(result) {
   assert.equal(result.stdout.trim(), 'profile ready');
 }
 
-test('the generated local overlay enables bridge app execution hosts', async t => {
+test('the generated local overlay omits bridge app execution hosts', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'local-web-overlay-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const overlay = join(dir, 'local.patch.yml');
@@ -106,10 +106,10 @@ test('the generated local overlay enables bridge app execution hosts', async t =
     overlayPaths: [overlay], telemetryDisabledEnv: undefined };
   const profile = { dir, layers: [], patches: [] };
   const rows = composeEntries([readProfilePatches('dsh', context, profile)]);
-  assert.equal(rows.find(row => row.id === 'dsh-go-bridge').config.appExecHosts, true);
+  assert.equal(rows.find(row => row.id === 'dsh-go-bridge').config?.appExecHosts, undefined);
 });
 
-test('safe startup keeps the official reset, then adds the bundle in the isolated rescue profile', async t => {
+test('safe startup keeps the official reset, with the official template in the isolated rescue profile', async t => {
   const f = await fixture(t, 'safe', { dependencies: { custom: '1.0.0' },
     dsh: { profile: { bundles: ['custom-bundle'] } } });
   const original = join(f.root, 'root/.dsh/profiles/web/package.json');
@@ -118,7 +118,7 @@ test('safe startup keeps the official reset, then adds the bundle in the isolate
   await writeFile(original, originalBytes);
   started(f.start('0'));
   assert.deepEqual(await f.read(), { name: 'dsh-profile-dsh-app-safe', private: true, dependencies: {},
-    dsh: { profile: { bundles: [...PROFILE_TEMPLATES.web.bundles, bundle] } } });
+    dsh: { profile: { bundles: PROFILE_TEMPLATES.web.bundles } } });
   assert.deepEqual(await f.args(), ['--profile', 'dsh-app-safe', '--patch', '/safe.patch.yml', '--no-open']);
   const once = await readFile(f.manifestPath);
   started(f.start());
@@ -127,11 +127,11 @@ test('safe startup keeps the official reset, then adds the bundle in the isolate
 });
 
 for (const mode of ['shim', 'direct']) {
-  test(`${mode}: an old profile gains the bundle once, including with the cache disabled`, async t => {
-    const old = { name: 'old-web', dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'] } } };
+  test(`${mode}: an old profile removes the exec-host bundle once, including with the cache disabled`, async t => {
+    const old = { name: 'old-web', dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', bundle, '@deepseek-ai/dsh-web-app'] } } };
     const f = await fixture(t, mode, old);
     started(f.start('0'));
-    assert.deepEqual(await f.read(), { ...old, dsh: { profile: { bundles: [...old.dsh.profile.bundles, bundle] } } });
+    assert.deepEqual(await f.read(), { ...old, dsh: { profile: { bundles: old.dsh.profile.bundles.filter(name => name !== bundle) } } });
     assert.equal((await stat(f.manifestPath)).mode & 0o777, 0o640);
     const once = await readFile(f.manifestPath);
     started(f.start());
@@ -144,21 +144,21 @@ for (const mode of ['shim', 'direct']) {
     const f = await fixture(t, mode, old);
     started(f.start());
     assert.deepEqual(await f.read(), { ...old, dsh: { ...old.dsh,
-      profile: { ...old.dsh.profile, bundles: [...old.dsh.profile.bundles, bundle] } } });
+      profile: { ...old.dsh.profile, bundles: old.dsh.profile.bundles.filter(name => name !== bundle) } } });
   });
 
-  test(`${mode}: an existing bundle is neither moved nor rewritten`, async t => {
-    const old = { dsh: { profile: { bundles: ['custom-first', bundle, 'custom-last'] } } };
+  test(`${mode}: a profile without the exec-host bundle stays byte-identical`, async t => {
+    const old = { dsh: { profile: { bundles: ['custom-first', 'custom-last'] } } };
     const f = await fixture(t, mode, old);
     const before = await readFile(f.manifestPath);
     started(f.start());
     assert.deepEqual(await readFile(f.manifestPath), before);
   });
 
-  test(`${mode}: a fresh profile uses the official template and the same additive preparation`, async t => {
+  test(`${mode}: a fresh profile uses the official template and the same local profile migration`, async t => {
     const f = await fixture(t, mode);
     started(f.start());
-    assert.deepEqual((await f.read()).dsh.profile.bundles, [...PROFILE_TEMPLATES.web.bundles, bundle]);
+    assert.deepEqual((await f.read()).dsh.profile.bundles, PROFILE_TEMPLATES.web.bundles);
   });
 
   test(`${mode}: a malformed manifest remains intact and prevents CLI startup`, async t => {
@@ -172,7 +172,7 @@ for (const mode of ['shim', 'direct']) {
   });
 
   test(`${mode}: strips removed 0.2.x z.never config keys while keeping user settings and !!js tags`, async t => {
-    const f = await fixture(t, mode, { dsh: { profile: { bundles: [...PROFILE_TEMPLATES.web.bundles, bundle] } } });
+    const f = await fixture(t, mode, { dsh: { profile: { bundles: PROFILE_TEMPLATES.web.bundles } } });
     const webPatch = join(dirname(f.manifestPath), 'cordis.patch.yml');
     const homePatch = join(dirname(dirname(dirname(f.manifestPath))), 'cordis.patch.yml');
     await writeFile(webPatch, [

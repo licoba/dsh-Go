@@ -2,7 +2,6 @@
 //   - it opens a conversation file the app wrote (checksum, schema, pictures);
 //   - its replay schedule equals the app's (app/test/replay/fixtures/timeline.json,
 //     written by app/test/replay/replay_timeline_test.dart);
-//   - it decrypts a hosted blob in the agreed format (DSG1 + IV + AES-GCM of gzip);
 //   - broken or tampered input fails with the right short message.
 // The opener check records async delivery at mount; it does not render a page.
 //
@@ -534,23 +533,8 @@ await test('a tampered file or picture is refused', async () => {
   });
 });
 
-async function encrypt(text, rawKey) {
-  const key = await crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['encrypt']);
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, gzipSync(Buffer.from(text, 'utf8'))));
-  const out = new Uint8Array(4 + 12 + ct.length);
-  out.set([0x44, 0x53, 0x47, 0x31]);
-  out.set(iv, 4);
-  out.set(ct, 16);
-  return out;
-}
-
-const b64url = (bytes) => Buffer.from(bytes).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-
 await test('unsupported raw decompression asks for a newer browser', async () => {
   const NativeDecompressionStream = globalThis.DecompressionStream;
-  const raw = crypto.getRandomValues(new Uint8Array(32));
-  const blob = await encrypt(fixture.file, raw);
   const browserError = (error) => {
     assert.equal(V.errorText(error), '这个浏览器打不开，换个新版浏览器试试');
     assert.equal(error.message, 'browser');
@@ -566,73 +550,10 @@ await test('unsupported raw decompression asks for a newer browser', async () =>
         return new NativeDecompressionStream(format);
       }
     };
-    assert.equal(await V.decryptHosted(blob.buffer, b64url(raw)), fixture.file);
     await assert.rejects(V.openFile(fixture.file), browserError);
   } finally {
     globalThis.DecompressionStream = NativeDecompressionStream;
   }
-});
-
-await test('hosted links: fetch, decrypt with the key after #, open', async () => {
-  const raw = crypto.getRandomValues(new Uint8Array(32));
-  const blob = await encrypt(fixture.file, raw);
-  assert.equal(await V.decryptHosted(blob.buffer, b64url(raw)), fixture.file);
-  const seen = [];
-  const fetchOk = async (url, init) => {
-    seen.push([url, init.credentials]);
-    return new Response(blob, { status: 200, headers: { 'Content-Type': 'application/octet-stream' } });
-  };
-  const opened = await V.openHosted('a1B2c3D4e5', b64url(raw), fetchOk);
-  assert.deepEqual(seen, [['/api/v1/c/a1B2c3D4e5', 'omit']]);
-  assert.equal(opened.conversation.entries.length, 14);
-  assert.equal(opened.fileText, fixture.file);
-  assert.equal(Object.keys(opened.assets).length, 1);
-});
-
-await test('hosted links: wrong key, missing blob, network, bad magic', async () => {
-  const raw = crypto.getRandomValues(new Uint8Array(32));
-  const blob = await encrypt(fixture.file, raw);
-  const other = b64url(crypto.getRandomValues(new Uint8Array(32)));
-  await assert.rejects(V.decryptHosted(blob.buffer, other), /key/);
-  await assert.rejects(V.decryptHosted(blob.buffer, 'short'), /key|format/);
-  const bad = blob.slice();
-  bad[0] = 0x58;
-  await assert.rejects(V.decryptHosted(bad.buffer, b64url(raw)), /format/);
-  await assert.rejects(V.openHosted('a1B2c3D4e5', b64url(raw), async () => new Response(bad)), /format/);
-  await assert.rejects(V.openHosted('a1B2c3D4e5', b64url(raw), async () => new Response('', { status: 404 })), /gone/);
-  await assert.rejects(V.openHosted('a1B2c3D4e5', b64url(raw), async () => { throw new TypeError('offline'); }), /network/);
-  assert.equal(V.errorText(new Error('gone')), '链接已过期或被删除');
-  assert.equal(V.errorText(new Error('key')), '链接不完整');
-});
-
-await test('hosted links: body read failure is a network error', async () => {
-  let pulls = 0;
-  const body = new ReadableStream({
-    pull(controller) {
-      if (++pulls === 1) controller.enqueue(Uint8Array.of(0x44, 0x53, 0x47, 0x31));
-      else controller.error(new TypeError('connection reset'));
-    },
-  }, { highWaterMark: 0 });
-  await assert.rejects(V.openHosted('a1B2c3D4e5', b64url(new Uint8Array(32)), async () =>
-    new Response(body, { status: 200 })), (error) => {
-    assert.equal(V.errorText(error), '没能打开，检查网络后重试');
-    assert.equal(error.message, 'network');
-    return true;
-  });
-  assert.equal(pulls, 2);
-});
-
-await test('hosted links reject gzip output over the byte limit', async () => {
-  const limit = 64 * 1024 * 1024;
-  const envelope = JSON.parse(fixture.file);
-  envelope.name = '中'.repeat(Math.floor(limit / 3) + 1);
-  const text = JSON.stringify(envelope);
-  assert.ok(text.length < limit);
-  assert.ok(Buffer.byteLength(text, 'utf8') > limit);
-  const raw = crypto.getRandomValues(new Uint8Array(32));
-  const blob = await encrypt(text, raw);
-  assert.ok(blob.length < 20 * 1024 * 1024);
-  await assert.rejects(V.decryptHosted(blob.buffer, b64url(raw)), /format/);
 });
 
 await test('newer files ask for an update', async () => {

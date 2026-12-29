@@ -38,7 +38,6 @@ List<String> _ids(String q) => [for (final h in _search(q)) h.spot?.id ?? 'featu
 
 List<Override> _overrides({HostRef host = HostRef.local}) => [
   activeHostProvider.overrideWith(() => FixedActiveHost(host)),
-  hostsProvider.overrideWith(FixedHosts.new),
   localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus))),
   settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
   guidePageReaderProvider.overrideWithValue((asset) async => '# 设置'),

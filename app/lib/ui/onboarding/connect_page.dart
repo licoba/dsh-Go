@@ -102,7 +102,7 @@ class _ConnectPageState extends ConsumerState<ConnectPage> {
   }
 
   void _showUnpackFailure() =>
-      unawaited(showSetupStatusSheet(context, onRemote: OnboardingProgress.maybeOf(context)?.onRemote));
+      unawaited(showSetupStatusSheet(context));
 
   void _onResume() {
     ref.read(accountProvider.notifier).noteAppResumed();

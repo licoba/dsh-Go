@@ -63,7 +63,7 @@ class CordisPage extends ConsumerWidget {
           FeatureMessage(
             icon: AppIcons.offline,
             title: l10n.featuresCordisUnavailable,
-            body: l10n.featuresCordisRemoteUnavailable,
+            body: l10n.commonEngineUnreachable,
           )
         else if (list == null && inventory.hasError)
           FeatureMessage.error(

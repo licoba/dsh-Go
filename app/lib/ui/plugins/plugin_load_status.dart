@@ -93,11 +93,6 @@ class PluginLoadStatus extends ConsumerWidget {
               onTap: () {
                 if (ref.read(activeHostProvider).isLocal) showRuntimeLogSheet(context);
               },
-            )
-          else
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-              child: Text(l10n.pluginsLoadRemoteLogs, style: Theme.of(context).textTheme.bodySmall),
             ),
         ],
       ),

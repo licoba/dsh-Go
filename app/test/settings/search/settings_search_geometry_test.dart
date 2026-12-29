@@ -25,7 +25,6 @@ const _width = 390.0;
 
 List<Override> _overrides() => [
   activeHostProvider.overrideWith(() => FixedActiveHost(HostRef.local)),
-  hostsProvider.overrideWith(FixedHosts.new),
   localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus))),
   settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
 ];

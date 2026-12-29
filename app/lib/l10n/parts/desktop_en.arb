@@ -211,5 +211,6 @@
   "desktopSshLeaveHive": "Leave Hive",
   "desktopSshHiveEnabled": "Hive enabled",
   "desktopSshHiveUnverified": "Fingerprint unverified",
-  "desktopPairScopeRelay": "Includes self-hosted relay · Cross-network ready"
+  "desktopPairScopeRelay": "Includes self-hosted relay · Cross-network ready",
+  "computerNoChatsYet": "Chats appear here once DSH runs"
 }

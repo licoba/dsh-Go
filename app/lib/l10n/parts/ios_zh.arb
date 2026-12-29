@@ -139,5 +139,14 @@
     }
   },
   "iosPetPipChoosePetHint": "在宠物设置里选一只",
-  "iosPetPipReopen": "重新准备画中画"
+  "iosPetPipReopen": "重新准备画中画",
+  "iosPhoneLinkStepPairing": "导入配对凭据",
+  "iosPhoneLinkPairingHint": "用 Mac 或 Windows 电脑生成的远程配对文件（.plist）",
+  "iosPhoneLinkPairingDevice": "已记住在这台手机上",
+  "iosPhoneLinkPairingSession": "只用这一次，退出 App 后清除",
+  "iosPhoneLinkPairingLocked": "手机解锁后才能读取保存的凭据",
+  "iosPhoneLinkPairingUnreadable": "保存的凭据读不出来，重新导入一次",
+  "iosPhoneLinkErrorPairingInvalid": "这个文件不是可用的远程配对凭据。",
+  "iosPhoneLinkErrorPairingRequired": "先导入配对凭据。",
+  "iosPhoneLinkErrorPairingRejected": "手机不认这份配对凭据。重新生成一份再导入。"
 }

@@ -162,5 +162,6 @@
   "desktopSshLeaveHive": "Salir de Colmena",
   "desktopSshHiveEnabled": "Colmena activa",
   "desktopSshHiveUnverified": "Huella sin verificar",
-  "desktopPairScopeRelay": "Incluye relevo propio · Listo para acceso remoto"
+  "desktopPairScopeRelay": "Incluye relevo propio · Listo para acceso remoto",
+  "computerNoChatsYet": "Los chats aparecerán aquí cuando DSH esté en ejecución"
 }

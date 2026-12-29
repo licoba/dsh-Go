@@ -7,7 +7,6 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
-import '../../share_hosted/hosted_config.dart' show shareHostOrigin;
 import '../companion_elapsed_clock.dart';
 import 'social_card_codec.dart';
 import 'social_identity.dart';
@@ -254,5 +253,5 @@ final socialClientProvider = Provider<SocialClient>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
   // The official share host is the mailbox relay, so polling is paused there.
-  return SocialClient(origin: Uri.parse(shareHostOrigin), httpClient: client, mailPaused: true);
+  return SocialClient(origin: Uri.https('go.chimneys.ai'), httpClient: client, mailPaused: true);
 });

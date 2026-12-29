@@ -162,5 +162,6 @@
   "desktopSshLeaveHive": "ハイブから外す",
   "desktopSshHiveEnabled": "ハイブ有効",
   "desktopSshHiveUnverified": "フィンガープリント未確認",
-  "desktopPairScopeRelay": "セルフホストリレー付き · 外出先からの接続に対応"
+  "desktopPairScopeRelay": "セルフホストリレー付き · 外出先からの接続に対応",
+  "computerNoChatsYet": "DSHを起動するとチャットがここに表示されます"
 }

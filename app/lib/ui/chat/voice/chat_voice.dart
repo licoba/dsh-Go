@@ -10,7 +10,7 @@ import '../../../speech/voice_cloud.dart';
 import '../../../state/account_state.dart';
 import '../../../state/android_features.dart';
 import '../../../state/connection_state.dart';
-import '../../../state/hosts_state.dart' show HostKind, activeHostProvider;
+import '../../../state/hosts_state.dart' show activeHostProvider;
 import '../../../state/streaming_asr_state.dart';
 import '../../../state/streaming_pcm_state.dart';
 import '../../../state/voice_model_state.dart';
@@ -31,7 +31,6 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input, 
   final voice = VoiceInputController(
     input: input,
     bridge: ref.read(voiceBridgeProvider),
-    allowRemote: ref.read(voiceSettingsProvider.notifier).allowsRemote,
     mode: () async {
       final mode = await ref.read(voiceSettingsProvider.notifier).ready();
       return mounted() && ref.read(harmonyLocalVoiceProvider) ? voiceModeOnHarmonyLocal(mode) : mode;
@@ -72,11 +71,8 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input, 
       unawaited(voice.refreshAfterModelChange());
     }
   });
-  // Opting into a Remote recognizer can make the microphone available.
   ref.listenManual(voiceSettingsProvider, (_, _) {
-    if (mounted() && ref.read(passiveActiveConnectionProvider)?.kind == HostKind.relay) {
-      unawaited(voice.refreshAfterModelChange());
-    }
+    if (mounted()) unawaited(voice.refreshAfterModelChange());
   });
   return voice;
 }

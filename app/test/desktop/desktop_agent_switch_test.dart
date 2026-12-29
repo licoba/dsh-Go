@@ -17,8 +17,8 @@ import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/model_channels_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/ui/common/status_dot.dart';
-import 'package:dsh_app/ui/remote/agent_settings_page.dart';
-import 'package:dsh_app/ui/remote/agents_page.dart';
+import 'package:dsh_app/ui/agents/agent_settings_page.dart';
+import 'package:dsh_app/ui/agents/agents_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/shell/drawer/agent_session_list.dart';
 import 'package:dsh_app/ui/shell/drawer/drawer_filter_bar.dart';
@@ -126,64 +126,6 @@ void main() {
   });
   tearDown(thawClocks);
 
-  testWidgets('desktop sidebar dedupes acp:dsh and switches agents in 1 click at 256px', (tester) async {
-    final container = await _pumpDesktop(
-      tester,
-      liveAgents: const [
-        AgentLiveSession(key: 'claude/c1', backendId: 'claude', sessionId: 'c1', cwd: '/work', status: 'running'),
-      ],
-    );
-
-    final switcher = find.byType(DesktopAgentSwitcher);
-    expect(switcher, findsOneWidget);
-    // DSH must appear exactly once even though acp:dsh is present alongside native DSH.
-    expect(find.descendant(of: switcher, matching: find.text('DSH')), findsOneWidget);
-    expect(find.descendant(of: switcher, matching: find.text('Claude Code')), findsOneWidget);
-    expect(find.descendant(of: switcher, matching: find.text('Codex')), findsOneWidget);
-    expect(find.descendant(of: switcher, matching: find.text('Antigravity')), findsOneWidget);
-    // Running agent shows a live StatusDot inside its pill.
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('desktop-agent-pill-claude')),
-        matching: find.byType(StatusDot),
-      ),
-      findsOneWidget,
-    );
-    // All pills stay strictly inside the 256px sidebar with zero overflow.
-    final sidebarRight = tester.getBottomRight(find.byType(DesktopSidebar)).dx;
-    expect(tester.getBottomRight(find.byKey(const ValueKey('desktop-agent-pill-acp:agy'))).dx, lessThanOrEqualTo(sidebarRight));
-    expect(find.byType(DrawerFilterBar), findsOneWidget);
-
-    // Move to 蜂巢, then click Antigravity: switches backend to acp:agy and jumps to 对话.
-    container.read(desktopSectionProvider.notifier).show(DesktopSection.hive);
-    await _settle(tester);
-    expect(container.read(desktopSectionProvider), DesktopSection.hive);
-
-    await tester.tap(find.byKey(const ValueKey('desktop-agent-pill-acp:agy')));
-    await _settle(tester);
-    expect(container.read(agentBackendChoiceProvider), 'acp:agy');
-    expect(container.read(desktopSectionProvider), DesktopSection.chat);
-    // External agents do not use DSH's filter bar.
-    expect(find.byType(DrawerFilterBar), findsNothing);
-
-    // Clicking the already-selected Antigravity pill while on 蜂巢 still jumps back to 对话.
-    container.read(desktopSectionProvider.notifier).show(DesktopSection.hive);
-    await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('desktop-agent-pill-acp:agy')));
-    await _settle(tester);
-    expect(container.read(agentBackendChoiceProvider), 'acp:agy');
-    expect(container.read(desktopSectionProvider), DesktopSection.chat);
-
-    // Clicking DSH switches back to native DSH (null) and restores DSH filters.
-    container.read(desktopSectionProvider.notifier).show(DesktopSection.devices);
-    await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('desktop-agent-pill-dsh')));
-    await _settle(tester);
-    expect(container.read(agentBackendChoiceProvider), isNull);
-    expect(container.read(desktopSectionProvider), DesktopSection.chat);
-    expect(find.byType(DrawerFilterBar), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
 
   testWidgets('desktop sidebar populates from agentBackendsProvider on startup without visiting AgentsPage', (
     tester,

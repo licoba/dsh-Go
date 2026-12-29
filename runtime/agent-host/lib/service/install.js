@@ -98,7 +98,7 @@ async function publish(id, dataRoot) {
   // Only published versions: a staging directory is not ours to remove.
   const kept = new Set([hash, previous?.hash, running?.build]);
   for (const name of await readdir(versions)) if (/^[0-9a-f]{16}$/.test(name) && !kept.has(name)) await rm(join(versions, name), { recursive: true, force: true }).catch(() => {});
-  // What the app sent to get here, and uploads that were cut short (app/lib/remote/ssh/agent_host_link.dart).
+  // The local desktop app stages the bundled host beside the installed versions.
   for (const name of await readdir(dirname(PROGRAM_ROOT))) {
     if (!/^incoming-[0-9a-f]{1,16}(\.tgz)?$/.test(name)) continue;
     const path = join(dirname(PROGRAM_ROOT), name);

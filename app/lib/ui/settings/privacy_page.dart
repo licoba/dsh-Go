@@ -16,7 +16,6 @@ import '../engine_settings/namespace_copy.dart';
 import '../phone/phone_control_screen.dart';
 import '../engine_settings/schema_form.dart';
 import '../share_code/profile_share_sheet.dart';
-import '../share_hosted/hosted_links_tile.dart';
 import '../shell/page_frame.dart';
 import 'credential_recovery_dialog.dart';
 import 'settings_widgets.dart';
@@ -37,7 +36,6 @@ class PrivacyPage extends ConsumerWidget {
         SettingsSection(
           title: l10n.hubPrivacySharing,
           children: [
-            const HostedLinksSettingsTile(icon: false),
             SettingsTile(spot: Spots.shareConfig, onTap: () => unawaited(showShareProfileSheet(context))),
           ],
         ),

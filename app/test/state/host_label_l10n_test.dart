@@ -15,8 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../chat/support/harness.dart';
-import '../remote/support/ready_mux.dart';
-import '../remote/support/wait.dart';
+import '../chat/support/ready_mux.dart';
+import '../support/wait.dart';
 import '../support/english_preview.dart';
 
 class _Runtime extends LocalRuntimeController {

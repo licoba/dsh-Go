@@ -27,6 +27,10 @@
 // column beside the chat on a wide window, a sheet on a medium one, a page
 // ([AgentDetailPage]) on a phone.
 
+import '../agents/channels/channel_bits.dart';
+import '../agents/channels/agent_channel_sheet.dart';
+import '../agents/agent_settings_page.dart';
+import '../agents/agent_live_card.dart';
 import 'dart:async';
 
 import 'package:dsh_client/dsh_client.dart';

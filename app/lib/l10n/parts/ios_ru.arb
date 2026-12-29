@@ -114,5 +114,14 @@
   "iosPetPipErrorClosed": "Окно «Картинка в картинке» было закрыто",
   "iosPetPipErrorOther": "«Картинка в картинке» остановлена ({code})",
   "iosPetPipChoosePetHint": "Выберите в настройках питомца",
-  "iosPetPipReopen": "Снова подготовить «Картинку в картинке»"
+  "iosPetPipReopen": "Снова подготовить «Картинку в картинке»",
+  "iosPhoneLinkStepPairing": "Импорт файла сопряжения",
+  "iosPhoneLinkPairingHint": "Файл удалённого сопряжения (.plist), созданный на Mac или Windows",
+  "iosPhoneLinkPairingDevice": "Сохранить на этом телефоне",
+  "iosPhoneLinkPairingSession": "Только на этот раз, очистится после выхода из приложения",
+  "iosPhoneLinkPairingLocked": "Сохранённые учётные данные доступны после разблокировки телефона",
+  "iosPhoneLinkPairingUnreadable": "Не удалось прочитать сохранённый файл сопряжения — импортируйте его заново.",
+  "iosPhoneLinkErrorPairingInvalid": "Этот файл не является корректным файлом удалённого сопряжения.",
+  "iosPhoneLinkErrorPairingRequired": "Сначала импортируйте файл сопряжения.",
+  "iosPhoneLinkErrorPairingRejected": "Телефон не принял эти данные сопряжения. Создайте новый файл и импортируйте его заново."
 }

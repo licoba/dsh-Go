@@ -188,9 +188,5 @@ final readListIdentityProvider = Provider<ReadListIdentity?>((ref) {
     case HostKind.computer:
       // Nothing here vouches for who the lists belong to; they are read afresh.
       return null;
-    case HostKind.ssh:
-    case HostKind.relay:
-    case HostKind.computer:
-      return null;
   }
 });

@@ -150,10 +150,7 @@ class SettingsScreen extends ConsumerWidget {
     // 通用. HarmonyOS has no battery exemption to report.
     final exempt = android ? ref.watch(batteryExemptProvider).value : null;
     // 主机.
-    final ssh = ref.watch(hostsProvider.select((s) => s.ssh.length));
-    final hostName = host.isLocal
-        ? (desktop ? l10n.desktopThisComputer : l10n.commonThisPhone)
-        : ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
+    final hostName = desktop ? l10n.desktopThisComputer : l10n.commonThisPhone;
     // 帮助与关于.
     final update = ref.watch(appUpdateProvider);
     final newVersion = update.hasUpdate && !update.isSkipped;

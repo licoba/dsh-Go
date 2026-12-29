@@ -6,8 +6,6 @@ import { createServer } from 'node:http';
 import { createDiagnosticLog } from './diagnostic-log.js';
 import { createDsh } from './dsh.js';
 import { createWebHive } from './web-hive.js';
-import { Gateway } from './gateway/gateway.js';
-import { RemoteManager } from './remote/manager.js';
 import { claimHost, DEFAULT_DATA_ROOT, lastHost } from './instance.js';
 import { readAutostart, setAutostart } from './service/autostart.js';
 import { readInstalled, RUNNER } from './service/install.js';
@@ -18,8 +16,6 @@ import { AGENTS_CHANNEL_PATH, createAgentRoutes } from './agents/routes.js';
 
 export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const SERVICE_PATH = '/dsh-go/v1/agent-host';
-const GATEWAY_PATH = '/dsh-go/v1/gateway';
-const REMOTE_ACCOUNT_PATH = '/dsh-go/v1/remote-account';
 const DSH_PATH = '/dsh-go/v1/dsh';
 const COOKIE = 'dsh-go-agents-auth';
 
@@ -47,11 +43,9 @@ async function readJson(req, maxBytes = 4096) {
 function error(res, status, code, message) { send(res, status, { error: { code, message } }); }
 
 /**
- * [build]: the installed version this is, when the runner (service/run.mjs) started it; [onRestart]
- * is then called once it has closed to let the installed version take over. [gateway] and [dsh] are for tests:
- * options of the Gateway (gateway/gateway.js) and of createDsh (dsh.js).
+ * The installed runner calls [onRestart] after closing to let the new version take over.
  */
-export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = DEFAULT_DATA_ROOT, logger, build, onRestart, gateway: gatewayOptions, dsh: dshOptions, remote: remoteOptions, hub: hubOptions } = {}) {
+export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = DEFAULT_DATA_ROOT, logger, build, onRestart, dsh: dshOptions, hub: hubOptions } = {}) {
   await mkdir(dataRoot, { recursive: true });
   const last = await lastHost(dataRoot), lastPort = Number(last?.url?.split(':').at(-1));
   const token = last?.token ?? randomBytes(32).toString('base64url');
@@ -71,7 +65,7 @@ export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = 
   const hub = new AgentHub({ dataRoot, logger: diagnosticLog, appVersion: VERSION, mcpServers: dshMcpServers, peers: [webHive.driver], cliEnv, ...hubOptions });
   const routes = createAgentRoutes({ send, getHub: () => hub });
   const startedAt = Date.now();
-  let closing, release, restarting, gateway, remote, autostartReading;
+  let closing, release, restarting, autostartReading;
   const dsh = createDsh({ dataRoot, cliEnv, webHive, ...dshOptions });
 
   const server = createServer((req, res) => {
@@ -103,8 +97,6 @@ export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = 
       return;
     }
     if (url.pathname === SERVICE_PATH) return service(req, res, url);
-    if (url.pathname === GATEWAY_PATH) return gateway.handle(req, res, url, { send, readJson, error });
-    if (url.pathname === REMOTE_ACCOUNT_PATH) return remote.handle(req, res, url, { send, readJson: r => readJson(r, 16384), error });
     if (url.pathname === DSH_PATH) return dshRoute(req, res);
     if (!await routes.handle(req, res, url.pathname, url)) error(res, 404, 'not-found', 'no such route');
   }
@@ -203,8 +195,6 @@ export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = 
     clearInterval(restarting);
     routes.dispose();
     const hiveStopped = webHive.close();
-    remote?.close();
-    gateway?.close();
     const stopped = new Promise((resolve, reject) => server.close(failure => failure ? reject(failure) : resolve()));
     server.closeIdleConnections?.();
     const forceClose = setTimeout(() => server.closeAllConnections?.(), 250);
@@ -226,18 +216,9 @@ export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = 
   try {
     release = await claimHost(dataRoot, { v: 1, url: `http://${local}:${address.port}`, token, pid: process.pid, version: VERSION, build, program: process.execPath });
     await webHive.start(hub);
-    gateway = new Gateway({
-      dataRoot, version: VERSION, token: () => token, node: () => hub.node, dsh, logger: diagnosticLog,
-      target: () => ({ host: local.replace(/^\[|\]$/g, ''), port: address.port }),
-      // DSH_GO_GATEWAY_HOST: where the gateway listens (default every interface); 127.0.0.1 for runs that must not meet a firewall.
-      ...process.env.DSH_GO_GATEWAY_HOST ? { listen: { host: process.env.DSH_GO_GATEWAY_HOST } } : {}, ...gatewayOptions,
-    });
-    remote = new RemoteManager({
-      dataRoot, hub, gateway, dsh, version: VERSION, logger: diagnosticLog, ...remoteOptions,
-    });
   } catch (failure) {
     await close();
     throw failure;
   }
-  return { url: `http://${hostname}:${address.port}/?token=${token}`, close, gateway, dsh, remote, hub };
+  return { url: `http://${hostname}:${address.port}/?token=${token}`, close, dsh, hub };
 }

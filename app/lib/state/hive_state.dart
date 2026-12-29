@@ -11,31 +11,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../desktop/platform.dart';
-import '../desktop/this_computer.dart';
-import '../l10n/l10n.dart';
-import 'agent_backend_state.dart' show agentBackendsRefreshProvider;
-import 'agent_host_state.dart' show agentHostProvider;
 import 'agent_settings_state.dart';
-import 'computer_introductions.dart' show ComputerIntroducer, computerIntroducerProvider;
 import 'connection_state.dart';
 import 'hosts_state.dart';
-import 'settings_state.dart';
-import 'unified_hosts.dart';
-
-/// This phone among the Hosts. What it passes on from one to another: who is there, the
-/// rooms, and what they say to each other; never a person's chats.
-final _hiveNodeProvider = Provider.autoDispose<HiveNode?>((ref) {
-  final across = ref.watch(settingsProvider.select((settings) => settings.loaded && settings.hiveAcross));
-  if (!across) return null;
-  return HiveNode(newHiveId(), may: (_, feed) => _passed.hasMatch(feed));
-});
-
-final _passed = RegExp(r'^[^/]+/(hive$|talk$|t/|to/)');
 
 /// A Host's hive, followed while something shows it. The stream starts with an
 /// empty view: the device is there before its agents are known.
 final hiveWatchProvider = Provider.autoDispose.family<HiveWatch, DshClient>((ref, client) {
-  final watch = HiveWatch(client.openAgentChannel(node: ref.watch(_hiveNodeProvider)));
+  final watch = HiveWatch(client.openAgentChannel());
   ref.onDispose(() => unawaited(watch.dispose()));
   return watch;
 });
@@ -81,12 +64,6 @@ final _hiveDefaultsProvider = Provider.autoDispose.family<void, _HiveHostClient>
   unawaited(ref.read(hiveWatchProvider(target.client)).keepDefaults(defaults).then((_) {}, onError: (Object _) {}));
 });
 
-/// Keeps this phone's cross-device [HiveNode] bridge alive while connected to a paired
-/// computer, relay, or agent-host/joinHive SSH host with [AppSettings.hiveAcross] enabled,
-/// so both sides keep seeing each other in Hive even when [HivePage] is not open on the phone.
-final hiveAcrossBridgeProvider = Provider.autoDispose<void>((ref) {});
-final hiveHasCrossDeviceHostsProvider = Provider.autoDispose<bool>((ref) => false);
-
 /// One device of the hive and what is known of it. [watch] is null where nothing can
 /// be asked of it.
 @immutable
@@ -127,26 +104,26 @@ class HiveSource {
   bool get mobile => mobileDevice ?? (phone && !isDesktop);
 }
 
-/// The phone first, then the Host the App works with when that is another device.
-final hiveSourcesProvider = Provider.autoDispose<List<HiveSource>>((ref) => _hiveSources(ref, across: true));
+final hiveSourcesProvider = Provider.autoDispose<List<HiveSource>>((ref) {
+  final host = ref.watch(activeHostProvider);
+  final connection = host.isThisComputer
+      ? ref.watch(thisHostAgentsConnectionProvider)
+      : ref.watch(localConnectionProvider).value;
+  final client = connection?.client;
+  if (client != null) ref.watch(_hiveDefaultsProvider((host: host, client: client)));
+  return [
+    HiveSource(
+      host: host,
+      name: hostLabel(host.kind, null),
+      phone: true,
+      view: client == null ? HiveHostView.empty : ref.watch(_hiveViewProvider(client)).value ?? HiveHostView.empty,
+      client: client,
+      watch: client == null ? null : ref.watch(hiveWatchProvider(client)),
+    ),
+  ];
+});
 
-/// The same without the paired computers: nothing is connected for it that the chat does
-/// not hold already. What the key in the chat's header goes by.
-final hiveNearProvider = Provider.autoDispose<HiveModel>((ref) => HiveModel.of(_hiveSources(ref, across: false)));
-
-List<GatewayDevice> _gatewayDevices(Ref ref) {
-  if (!isDesktop) return const [];
-  try {
-    return ref.watch(thisComputerProvider.select((c) => c.gateway?.devices)) ?? const [];
-  } on UnimplementedError {
-    return const [];
-  }
-}
-
-List<HiveSource> _hiveSources(Ref ref, {required bool across}) {
-  final connection = ref.watch(localConnectionProvider).value;
-  return [HiveSource(host: HostRef.local, name: appL10n.commonThisPhone, phone: true, view: connection == null ? HiveHostView.empty : ref.watch(_hiveViewProvider(connection.client)).value, client: connection?.client, watch: connection == null ? null : ref.watch(hiveWatchProvider(connection.client)))];
-}
+final hiveNearProvider = Provider.autoDispose<HiveModel>((ref) => HiveModel.of(ref.watch(hiveSourcesProvider)));
 
 /// Maximum active member seats allowed in a single Hive room (matches runtime `MAX_SEATS`).
 const hiveMaxRoomSeats = 16;
@@ -704,133 +681,7 @@ String hiveAgentName(String id, String label) => switch (id) {
 /// the relay when no closing reply follows.
 const _relayGrace = Duration(seconds: 15);
 
-enum _RelayNeed { none, grace, hold }
-
-_RelayNeed _relayNeed(HiveModel model) {
-  var need = _RelayNeed.none;
-
-  bool roomActive(HiveRoom room) => room.cells.entries.any((entry) {
-    if (entry.key == roomYou) return false;
-    final cell = model.cells[entry.value];
-    return cell != null && cell.room == room.id && (cell.busy || cell.asked || cell.waiting);
-  });
-
-  for (final room in model.rooms) {
-    if (!room.spread || room.view.paused) continue;
-    if (roomActive(room)) return _RelayNeed.hold;
-    if (room.view.tasks.isNotEmpty && !room.finished) return _RelayNeed.hold;
-    if (!room.view.settled) need = _RelayNeed.grace;
-  }
-
-  final byHost = {
-    for (final source in model.devices)
-      if (source.view.id.isNotEmpty) source.view.id: source.view,
-  };
-  String? askKey(HiveSource source, HiveTalk talk) =>
-      talk.ask == null || talk.ask!.contains('@') ? talk.ask : '${source.host.kind.name}:${source.host.id}:${talk.ask}';
-  final answered = {
-    for (final source in model.devices)
-      for (final talk in source.view.talk)
-        if (talk.kind == PeerMessageKind.answer || talk.kind == PeerMessageKind.noAnswer) ?askKey(source, talk),
-  };
-
-  (HiveHostView?, String, String) resolve(HiveSource source, String address) {
-    final at = address.lastIndexOf('@');
-    if (at < 0) return (source.view, source.view.id, address);
-    final host = address.substring(at + 1);
-    return (byHost[host], host, address.substring(0, at));
-  }
-
-  bool sessionActive(HiveHostView? view, String key) {
-    if (view == null) return false;
-    if (key.startsWith('room/')) {
-      final parts = key.split('/');
-      if (parts.length >= 3) {
-        return view.sessions.any(
-          (session) => (session.busy || session.waiting) && session.room == parts[1] && session.seat == parts[2],
-        );
-      }
-    }
-    final hasSession = key.contains('/');
-    return view.sessions.any(
-      (session) => (session.busy || session.waiting) && (hasSession ? session.key == key : session.agent == key),
-    );
-  }
-
-  for (final source in model.devices) {
-    for (final talk in source.view.talk) {
-      if (talk.kind != PeerMessageKind.ask) continue;
-      final ask = askKey(source, talk);
-      if (ask == null || answered.contains(ask)) continue;
-      if (!talk.from.contains('@') && !talk.to.contains('@')) continue;
-      final (fromView, fromHost, fromKey) = resolve(source, talk.from);
-      final (toView, toHost, toKey) = resolve(source, talk.to);
-      if (fromHost == toHost) continue;
-      if (sessionActive(fromView, fromKey) || sessionActive(toView, toKey)) return _RelayNeed.hold;
-      if (fromView != null && toView != null) need = _RelayNeed.grace;
-    }
-  }
-
-  return need;
-}
-
-/// Keeps an active container-level subscription to [hiveSourcesProvider] while cross-device
-/// work is in flight so Riverpod does not pause [_hiveViewProvider] streams or drop the
-/// phone's relay [_hiveNodeProvider] when no hive page is open, and releases it once every
-/// cross-device room settles and every cross-device direct ask closes.
-final _hiveRelayProvider = Provider<_HiveRelay>((ref) {
-  final relay = _HiveRelay(ref.container);
-  ref.onDispose(relay.dispose);
-  return relay;
-});
-
-class _HiveRelay {
-  _HiveRelay(this._container);
-
-  final ProviderContainer _container;
-  ProviderSubscription<List<HiveSource>>? _hold;
-  Timer? _grace;
-  bool _disposed = false;
-
-  void sync(HiveModel model) {
-    if (_disposed) return;
-    switch (_relayNeed(model)) {
-      case _RelayNeed.hold:
-        _grace?.cancel();
-        _grace = null;
-        _ensureHeld();
-      case _RelayNeed.grace:
-        _ensureHeld();
-        _grace ??= Timer(_relayGrace, _release);
-      case _RelayNeed.none:
-        _release();
-    }
-  }
-
-  void _ensureHeld() {
-    _hold ??= _container.listen(hiveSourcesProvider, (_, next) => sync(HiveModel.of(next)));
-  }
-
-  void _release() {
-    _grace?.cancel();
-    _grace = null;
-    _hold?.close();
-    _hold = null;
-  }
-
-  void dispose() {
-    _disposed = true;
-    _release();
-  }
-}
-
-/// The hive now. While agents on several devices work together it stays, with no page open
-/// too: they hear each other through this phone.
-final hiveProvider = Provider.autoDispose<HiveModel>((ref) {
-  final model = HiveModel.of(ref.watch(hiveSourcesProvider));
-  ref.read(_hiveRelayProvider).sync(model);
-  return model;
-});
+final hiveProvider = Provider.autoDispose<HiveModel>((ref) => HiveModel.of(ref.watch(hiveSourcesProvider)));
 
 /// Opens a Hive room on [source] with structured multi-instance [members] (or legacy [agents]).
 Future<String> openHiveRoom(

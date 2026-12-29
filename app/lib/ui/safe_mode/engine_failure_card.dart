@@ -77,7 +77,6 @@ class FailureCardModel {
             // HarmonyOS: a safe run that couldn't launch can still go back to the person's own configuration.
             if (f.safeMode && f.causeUnknown) FailureAction.startNormal,
             if (rootMaintenanceAvailable) FailureAction.enterRootMaintenance,
-            FailureAction.remote,
             FailureAction.showLog,
           ],
         );
@@ -176,7 +175,6 @@ enum FailureAction {
   retryWithTawcroot,
   startNormal,
   background,
-  remote,
   showLog;
 
   String get label => switch (this) {
@@ -188,7 +186,6 @@ enum FailureAction {
     FailureAction.retryWithTawcroot => appL10n.phoneFailureRetryWithTawcroot,
     FailureAction.startNormal => appL10n.phoneFailureStartNormal,
     FailureAction.background => appL10n.phoneEngineKeepAlive,
-    FailureAction.remote => appL10n.commonRemoteHost,
     FailureAction.showLog => appL10n.commonViewLogs,
   };
 }
@@ -255,8 +252,6 @@ class EngineFailureCard extends ConsumerWidget {
           unawaited(SafeModeActions.showFailureLog(context, summary: model.detail));
         case FailureAction.background:
           unawaited(Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => const BackgroundGuidePage())));
-        case FailureAction.remote:
-          unawaited(Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => const RemoteScreen())));
       }
     }
 

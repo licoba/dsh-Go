@@ -31,7 +31,7 @@ Future<bool> _decide(BuildContext context, WidgetRef ref, SessionAutoResumeDecis
   try {
     if (client != null) {
       if (await client.decideSessionAutoResume(decision) == true) return true;
-      messenger?.showBriefNotice(l10n.remoteWorkspaceErrUnsupported);
+      messenger?.showBriefNotice(l10n.workspaceErrUnsupported);
       return false;
     }
   } catch (_) {

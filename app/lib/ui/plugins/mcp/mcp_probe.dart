@@ -26,7 +26,7 @@ Future<void> probeMcpServer(BuildContext context, DshClient client, String name)
   }
   if (!context.mounted) return;
   if (error != null && client.isOptionalEndpointAbsent(error, 'mcpManager/probe')) {
-    ScaffoldMessenger.maybeOf(context)?.showBriefNotice(context.l10n.remoteWorkspaceErrUnsupported);
+    ScaffoldMessenger.maybeOf(context)?.showBriefNotice(context.l10n.workspaceErrUnsupported);
     return;
   }
   unawaited(
@@ -45,7 +45,7 @@ Future<void> restartMcpServer(BuildContext context, DshClient client, String nam
   } catch (error) {
     if (!context.mounted) return;
     final message = client.isOptionalEndpointAbsent(error, 'mcpManager/restart')
-        ? context.l10n.remoteWorkspaceErrUnsupported
+        ? context.l10n.workspaceErrUnsupported
         : context.l10n.connectorsFailed;
     ScaffoldMessenger.maybeOf(context)?.showBriefNotice(message);
   }

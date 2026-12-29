@@ -162,5 +162,6 @@
   "desktopSshLeaveHive": "하이브 제외",
   "desktopSshHiveEnabled": "하이브 켜짐",
   "desktopSshHiveUnverified": "지문 미확인",
-  "desktopPairScopeRelay": "자체 릴레이 포함 · 원격 연결 지원"
+  "desktopPairScopeRelay": "자체 릴레이 포함 · 원격 연결 지원",
+  "computerNoChatsYet": "DSH를 시작하면 채팅이 여기에 표시돼요"
 }

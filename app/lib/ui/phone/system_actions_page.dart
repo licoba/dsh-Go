@@ -65,14 +65,6 @@ class _SystemActionsPageState extends ConsumerState<SystemActionsPage> {
       title: l10n.systemActionsTitle,
       subtitle: Text(l10n.systemActionsSubtitle),
       children: [
-        if (!ref.watch(activeHostProvider).isLocal) ...[
-          PhoneNote(
-            icon: AppIcons.remoteHost,
-            title: l10n.systemActionsRemoteTitle,
-            text: l10n.systemActionsRemoteHint,
-          ),
-          const SizedBox(height: 10),
-        ],
         OverviewCard(
           margin: const EdgeInsets.symmetric(horizontal: 16),
           leading: const FeatureTile(FeatureKind.phone, size: OverviewCard.avatarSize),

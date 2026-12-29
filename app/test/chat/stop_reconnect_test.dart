@@ -24,7 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../remote/support/ready_mux.dart';
+import 'support/ready_mux.dart';
 
 class _Connection extends Notifier<AsyncValue<HostConnection?>> {
   @override

@@ -18,7 +18,6 @@ import 'package:dsh_app/ui/common/app_sheet.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
 import 'package:dsh_app/ui/engine/engine_screen.dart';
 import 'package:dsh_app/ui/onboarding/welcome_page.dart';
-import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
 import 'package:dsh_app/ui/theme/app_theme.dart';
@@ -160,7 +159,6 @@ final _stops = <_Stop>[
   _Stop('drawer', () => HomeShell(chatBuilder: (_) => const _Backdrop(), initiallyOpen: true)),
   _Stop('settings', () => const SettingsScreen()),
   _Stop('push', () => const SettingsScreen(), act: _push),
-  _Stop('remote', () => const RemoteScreen()),
 ];
 
 /// Behind the drawer, so its glass has something to blur.

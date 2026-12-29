@@ -114,5 +114,14 @@
   "iosPetPipErrorClosed": "Se cerró la imagen en imagen",
   "iosPetPipErrorOther": "Imagen en imagen se detuvo ({code})",
   "iosPetPipChoosePetHint": "Elige una en la configuración de mascotas",
-  "iosPetPipReopen": "Volver a preparar imagen en imagen"
+  "iosPetPipReopen": "Volver a preparar imagen en imagen",
+  "iosPhoneLinkStepPairing": "Importar credencial de emparejamiento",
+  "iosPhoneLinkPairingHint": "Archivo de emparejamiento remoto (.plist) generado en un equipo Mac o Windows",
+  "iosPhoneLinkPairingDevice": "Guardada en este teléfono",
+  "iosPhoneLinkPairingSession": "Solo esta vez; se borra al cerrar la app",
+  "iosPhoneLinkPairingLocked": "Desbloquea el teléfono para leer la credencial guardada",
+  "iosPhoneLinkPairingUnreadable": "No se puede leer la credencial guardada. Vuelve a importarla.",
+  "iosPhoneLinkErrorPairingInvalid": "Este archivo no es una credencial de emparejamiento remoto válida.",
+  "iosPhoneLinkErrorPairingRequired": "Importa primero una credencial de emparejamiento.",
+  "iosPhoneLinkErrorPairingRejected": "El teléfono no aceptó esta credencial de emparejamiento. Genera una nueva y vuelve a importarla."
 }

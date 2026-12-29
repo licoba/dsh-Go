@@ -22,7 +22,6 @@ import '../../desktop/ui/file_drop_overlay.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../notify/chat_alerts.dart' show AlertKind, approvalText, questionText;
-import '../../runtime/local_footprint.dart' show RuntimeMissing;
 import '../../runtime/runtime_bridge.dart' show RuntimePhase;
 import '../../runtime/runtime_state.dart' show localRuntimeProvider;
 import '../../speech/read_aloud.dart';
@@ -42,10 +41,9 @@ import '../../state/draft_store.dart';
 import '../../state/drawer_view_state.dart';
 import '../../state/engine_control.dart';
 import '../../state/engine_settings_state.dart' show engineSettingsProvider;
-import '../../state/exec_host_state.dart' show execHostStateProvider;
 import '../../state/features_state.dart' show agentPresetsProvider, jobsProvider, permissionStateProvider;
 import '../../state/fork_prompt_receipt.dart';
-import '../../state/hosts_state.dart' show HostKind, HostRef, activeHostProvider, hostLabel, hostsProvider;
+import '../../state/hosts_state.dart' show HostRef, activeHostProvider;
 import '../../state/media_generation.dart';
 import '../../state/mention_state.dart';
 import '../../state/models_state.dart';
@@ -91,7 +89,6 @@ import '../plugins/native/native_taps.dart'
 import '../plugins/seats/plugin_overlay_layer.dart';
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_banner.dart';
-import '../session/exec_host_sheet.dart' show execHostLabel;
 import '../session/session_detail_page.dart';
 import '../settings/media_settings_page.dart' show MediaSettingsPage, showMediaInstallSheet, showMediaUnavailableSheet;
 import '../shell/adaptive/adaptive_layout.dart' show WindowClass;
@@ -1800,11 +1797,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
 
   /// The engine could not be reached: try again.
   void _reconnect() {
-    final host = ref.read(activeHostProvider);
-    if (host.kind == HostKind.local) {
-      ref.invalidate(localConnectionProvider);
+    if (ref.read(activeHostProvider).isThisComputer) {
+      ref.invalidate(thisHostDshConnectionProvider);
     } else {
-      ref.read(remoteConnectionProvider(host).notifier).retry();
+      ref.invalidate(localConnectionProvider);
     }
   }
 
@@ -2031,18 +2027,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     };
     final approval = chat?.approval;
     final question = chat?.question;
-    final remoteStatus = local ? null : watchHostStatus(ref, host, showRelayPath: true);
-    // The link and the conversation recover separately, even on the same client.
-    final linkReady = remoteStatus?.tone == StatusTone.ok;
     // The live region reads out what is waiting, or how the turn ended.
     final spoken = approval != null
         ? approvalText(approval)
         : question != null
         ? questionText(question)
         : _spoken;
-    final sessionStatus = connected && (local || linkReady)
+    final sessionStatus = connected
         ? _sessionStatus(
-            remote: !local,
             streamLost: chat?.streamLost ?? false,
             syncing: chat?.syncing ?? false,
             connection: chat?.connection,
@@ -2056,15 +2048,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
             spoken: spoken,
           )
         : null;
-    final status = switch (remoteStatus) {
-      final remote? => HeaderStatus(
-        remote.tone,
-        remote.label,
-        spoken: linkReady && sessionStatus == null ? spoken : null,
-      ),
-      null when sessionStatus != null => sessionStatus,
-      null when conn != null => HeaderStatus(StatusTone.ok, conn.label, spoken: spoken),
-      _ => _localOfflineStatus(
+    final status = sessionStatus ??
+        (conn != null ? HeaderStatus(StatusTone.ok, conn.label, spoken: spoken) : _localOfflineStatus(
         starting: starting,
         connecting: connAsync.isLoading,
         idleLabel: localMaintenance
@@ -2074,8 +2059,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                 RuntimePhase.installed => l10n.commonStopped,
                 _ => null,
               },
-      ),
-    };
+      ));
     final viewport = ChatViewport.of(context);
     final narrow = viewport.narrow;
     // Where a new conversation starts (the drawer's workspace, else the one a
@@ -2095,18 +2079,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     final liveJobs = sessionId == null
         ? 0
         : ref.watch(jobsProvider(sessionId).select((jobs) => jobs.value?.where((job) => job.live).length ?? 0));
-    // Commands running on another computer: that computer and its folder
-    // take the folder's place, since the folder is the one over there. Only
-    // the phone's engine runs on the phone's saved computers, so the header
-    // asks only then; elsewhere the side panel row shows it.
-    final canRunElsewhere = local && ref.watch(hostsProvider.select((hosts) => hosts.ssh.isNotEmpty));
-    final execHost = sessionId == null || !canRunElsewhere ? null : ref.watch(execHostStateProvider(sessionId)).value;
     final headerDetails = [
-      if (!local) hostLabel(host.kind, ref.watch(hostNameProvider(host))),
       if (liveJobs > 0) l10n.chatHeaderJobs(liveJobs),
-      if (execHost != null && execHost.selection != null)
-        execHostLabel(l10n, execHost, phone: local)
-      else if (narrow && !isChild)
+      if (narrow && !isChild)
         ?folderLabel(
           ref.watch(
             sessionsProvider.select(
@@ -2754,7 +2729,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   static HeaderStatus? _sessionStatus({
-    required bool remote,
     required bool streamLost,
     required bool syncing,
     required DshConnectionState? connection,
@@ -2763,13 +2737,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     required String? waiting,
     String? spoken,
   }) {
-    final disconnected = remote ? appL10n.stateChatSyncInterrupted : appL10n.chatDisconnected;
+    final disconnected = appL10n.chatDisconnected;
     if (streamLost) return HeaderStatus(StatusTone.error, disconnected);
     switch (connection) {
       case DshConnectionState.reconnecting || DshConnectionState.connecting:
-        return remote
-            ? HeaderStatus(StatusTone.busy, appL10n.stateChatSynchronizing)
-            : HeaderStatus(StatusTone.warn, appL10n.chatReconnecting);
+        return HeaderStatus(StatusTone.warn, appL10n.chatReconnecting);
       case DshConnectionState.unauthorized || DshConnectionState.closed:
         return HeaderStatus(StatusTone.error, disconnected);
       default:

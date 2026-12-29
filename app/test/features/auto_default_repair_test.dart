@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../plugins/support/fake_plugin_host.dart';
-import '../remote/support/wait.dart';
+import '../support/wait.dart';
 
 /// The main profile once an older app saved Auto as the default for new chats
 /// (DSH's settings forms write it this way).

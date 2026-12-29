@@ -274,5 +274,6 @@
   "desktopSshLeaveHive": "移出蜂巢",
   "desktopSshHiveEnabled": "已启用蜂巢",
   "desktopSshHiveUnverified": "待验证指纹",
-  "desktopPairScopeRelay": "已附带自建中继 · 支持跨网连接"
+  "desktopPairScopeRelay": "已附带自建中继 · 支持跨网连接",
+  "computerNoChatsYet": "启动 DSH 后，对话会列在这里"
 }

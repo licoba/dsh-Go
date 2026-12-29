@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dsh_app/desktop/this_computer.dart';
-import 'package:dsh_app/desktop/ui/pair_card.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/agent_backend_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
@@ -96,19 +95,6 @@ class _FakeAgentServer {
 }
 
 void main() {
-  test('ThisComputer implements value equality with GatewayState', () {
-    final g1 = sampleGateway(pairing: samplePairing());
-    final g2 = sampleGateway(pairing: samplePairing());
-    expect(ThisComputer(phase: ThisComputerPhase.ready, gateway: g1), ThisComputer(phase: ThisComputerPhase.ready, gateway: g2));
-    expect(
-      ThisComputer(phase: ThisComputerPhase.ready, gateway: g1).hashCode,
-      ThisComputer(phase: ThisComputerPhase.ready, gateway: g2).hashCode,
-    );
-    expect(
-      ThisComputer(phase: ThisComputerPhase.ready, gateway: g1),
-      isNot(ThisComputer(phase: ThisComputerPhase.starting, gateway: g2)),
-    );
-  });
 
   test('AgentChatController coalesces burst assistant.delta pushes and flushes immediately on turn end', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -193,43 +179,4 @@ void main() {
     expect(settled.items.whereType<AssistantChatItem>().single.text, 'final answer');
   });
 
-  testWidgets('PairCard pauses its 1s countdown timer while offstage via TickerMode', (tester) async {
-    var now = desktopNow;
-    pairClock = () => now;
-    addTearDown(() => pairClock = DateTime.now);
-    final enabled = ValueNotifier<bool>(false);
-    addTearDown(enabled.dispose);
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: desktopOverrides(),
-        child: MaterialApp(
-          theme: testTheme(Brightness.light),
-          locale: AppLocale.zhCN,
-          supportedLocales: AppLocale.supported,
-          localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
-          home: Scaffold(
-            body: ValueListenableBuilder<bool>(
-              valueListenable: enabled,
-              builder: (_, on, _) => TickerMode(enabled: on, child: const PairCard()),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.pump();
-    expect(find.textContaining('4:32'), findsOneWidget);
-
-    // Advance virtual time while offstage: countdown must not tick or schedule rebuilds.
-    now = now.add(const Duration(seconds: 5));
-    await tester.pump(const Duration(seconds: 5));
-    expect(find.textContaining('4:32'), findsOneWidget);
-
-    // Bring onstage: timer resumes and updates countdown on the next 1s tick.
-    enabled.value = true;
-    await tester.pump();
-    now = now.add(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.textContaining('4:26'), findsOneWidget);
-  });
 }

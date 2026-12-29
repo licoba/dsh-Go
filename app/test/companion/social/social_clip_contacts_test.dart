@@ -7,7 +7,7 @@ import 'package:dsh_app/companion/social/social_generation.dart';
 import 'package:dsh_app/companion/social/social_identity.dart';
 import 'package:dsh_app/companion/social/social_public_text.dart';
 import 'package:dsh_app/companion/social/social_types.dart';
-import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/secrets/secret_store.dart';
 import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:flutter_test/flutter_test.dart';
 

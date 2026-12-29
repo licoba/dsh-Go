@@ -76,7 +76,7 @@ class _VoiceScribeSettingsPageState extends ConsumerState<VoiceScribeSettingsPag
         if (state != DshConnectionState.connected) _controller.invalidate();
       }),
     );
-    if (client.carrier is DshHttpCarrier && widget.source.kind != HostKind.relay) unawaited(_controller.refresh());
+    if (client.carrier is DshHttpCarrier) unawaited(_controller.refresh());
   }
 
   @override
@@ -120,7 +120,7 @@ class _VoiceScribeSettingsPageState extends ConsumerState<VoiceScribeSettingsPag
           title: voiceScribePageTitle,
           subtitle: Text(widget.source.label),
           actions: [
-            if (widget.source.kind != HostKind.relay && widget.source.client.carrier is DshHttpCarrier)
+            if (widget.source.client.carrier is DshHttpCarrier)
               IconButton(
                 tooltip: appL10n.voiceScribeRefresh,
                 icon: const Icon(AppIcons.refresh),
@@ -130,8 +130,6 @@ class _VoiceScribeSettingsPageState extends ConsumerState<VoiceScribeSettingsPag
           children: [
             if (!_current())
               FeatureMessage(icon: AppIcons.disconnected, title: appL10n.voiceScribeHostChanged)
-            else if (widget.source.kind == HostKind.relay)
-              FeatureMessage(icon: AppIcons.unsupported, title: voiceScribePageTitle, body: l10n.webRelayUnavailable)
             else if (widget.source.client.carrier is! DshHttpCarrier)
               FeatureMessage(
                 icon: AppIcons.unsupported,

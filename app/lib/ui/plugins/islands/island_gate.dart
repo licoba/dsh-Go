@@ -28,8 +28,6 @@ const islandsWithoutGuard = bool.fromEnvironment('DSH_GO_LOCAL_ISLANDS');
 
 /// Whether a host may have islands at all (§9). Pure:
 ///
-/// - relay: never (no DSH Web over the relay);
-/// - SSH: yes, the same exposure as the 网页版 entry that's already there;
 /// - on-device: only once the route guard ships with the runtime — the
 ///   bridge says so ([reported], `routeGuard` in `/dsh-go/v1/inventory`)
 ///   *and* a cookieless call to a plugin route is refused ([probed]). Any
@@ -41,8 +39,7 @@ bool islandHostAllowed(
   RouteGuard probed = RouteGuard.unknown,
   bool override = false,
 }) => switch (kind) {
-  HostKind.relay || HostKind.computer => false,
-  HostKind.ssh => true,
+  HostKind.computer => false,
   HostKind.local => override || (reported == true && probed == RouteGuard.present),
 };
 

@@ -114,5 +114,14 @@
   "iosPetPipErrorClosed": "ピクチャ・イン・ピクチャが閉じられました",
   "iosPetPipErrorOther": "ピクチャ・イン・ピクチャが停止しました（{code}）",
   "iosPetPipChoosePetHint": "ペット設定から1体選んでください",
-  "iosPetPipReopen": "ピクチャ・イン・ピクチャを再準備"
+  "iosPetPipReopen": "ピクチャ・イン・ピクチャを再準備",
+  "iosPhoneLinkStepPairing": "ペアリング認証情報をインポート",
+  "iosPhoneLinkPairingHint": "MacまたはWindows PCで作成したリモートペアリングファイル（.plist）",
+  "iosPhoneLinkPairingDevice": "このiPhoneに保存済み",
+  "iosPhoneLinkPairingSession": "今回のみ使用（アプリ終了時に消去）",
+  "iosPhoneLinkPairingLocked": "保存済みの認証情報を読み込むにはロックを解除してください",
+  "iosPhoneLinkPairingUnreadable": "保存済みの認証情報を読み込めません。もう一度インポートしてください。",
+  "iosPhoneLinkErrorPairingInvalid": "このファイルは利用可能なリモートペアリング認証情報ではありません。",
+  "iosPhoneLinkErrorPairingRequired": "先にペアリング認証情報をインポートしてください。",
+  "iosPhoneLinkErrorPairingRejected": "このiPhoneがペアリング認証情報を受け入れませんでした。新しく作成してインポートし直してください。"
 }

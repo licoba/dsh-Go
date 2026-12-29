@@ -220,7 +220,7 @@ class _JobOutputPageState extends ConsumerState<JobOutputPage> {
       }
     } catch (e) {
       final message = client.isOptionalEndpointAbsent(e, 'job/kill')
-          ? l10n.remoteWorkspaceErrUnsupported
+          ? l10n.workspaceErrUnsupported
           : featureErrorText(l10n.featuresJobStopFailed, e);
       messenger?.showSnackBar(SnackBar(content: Text(message)));
       if (mounted) setState(() => _stopping = false);

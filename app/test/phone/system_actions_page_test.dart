@@ -93,7 +93,6 @@ Future<_Actions> _pump(
         if (reminders != null) runtimeBridgeProvider.overrideWithValue(_Reminders(reminders)),
         systemActionsProvider.overrideWith(() => actions),
         activeHostProvider.overrideWith(() => FixedActiveHost(host)),
-        hostsProvider.overrideWith(FixedHosts.new),
         localRuntimeProvider.overrideWith(
           () => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus)),
         ),

@@ -1,3 +1,5 @@
+import '../agents/agent_engine_bar.dart';
+import '../engine/engine_status.dart';
 // SPDX-FileCopyrightText: 2026 CikeSeven
 // SPDX-License-Identifier: MIT
 // See THIRD_PARTY_NOTICES.md.
@@ -25,7 +27,6 @@ import '../../state/hosts_state.dart';
 import '../../state/drawer_view_state.dart';
 import '../../state/session_attention_state.dart';
 import '../../state/session_deletion_state.dart';
-import '../../state/session_list_refresh.dart';
 import '../../state/sessions_state.dart';
 import '../../state/slim_mode_state.dart';
 import '../../state/read_list_cache.dart';
@@ -301,7 +302,7 @@ class SessionsDrawer extends ConsumerWidget {
                       child: ExcludeSemantics(
                         excluding: selecting,
                         child: IdentityBar(
-                          onHost: () => showHostSheet(context, onManage: () => onOpen(DrawerDestination.remote)),
+                          onHost: () => onOpen(DrawerDestination.engine),
                           onLocalDetails: () => onOpen(DrawerDestination.engine),
                           onFeatures: () => onOpen(DrawerDestination.features),
                           onSettings: () => onOpen(DrawerDestination.settings),
@@ -497,9 +498,6 @@ class DrawerSessionList extends ConsumerWidget {
     final l10n = context.l10n;
     if (ref.watch(activeAgentBackendProvider) != null) return AgentSessionDrawerList(onClose: onClose);
     final sessions = ref.watch(sessionsProvider);
-    if (TickerMode.valuesOf(context).enabled && ModalRoute.isCurrentOf(context) != false) {
-      ref.watch(sessionListRefreshProvider(SessionArchiveFilter.active));
-    }
     final identity = ref.watch(readListIdentityProvider);
     final workspace = ref.watch(selectedWorkspaceProvider);
     // Null while loading, or while a selected workspace's members haven't
@@ -974,7 +972,7 @@ class _WorkspaceEmptyState extends ConsumerWidget {
         icon: AppIcons.folderOpen,
         title: l10n.shellWorkspaceNoChats,
         message: l10n.shellWorkspaceNewChatsHint,
-        actionLabel: l10n.remoteWorkspaceAllChats,
+        actionLabel: l10n.workspaceAllChats,
         onAction: () => ref.read(workspacePrefsProvider.notifier).select(null),
       ),
     );
@@ -990,7 +988,6 @@ class _EmptyState extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final host = ref.watch(activeHostProvider);
-    if (!host.isLocal) return _RemoteEmptyState(host: host);
     final status = ref.watch(localRuntimeProvider.select((s) => s.status));
     if (status.rootMaintenanceEnabled) {
       return _Centered(
@@ -1051,14 +1048,6 @@ class _EmptyState extends ConsumerWidget {
   }
 }
 
-/// Empty list on a remote host: connecting, failed (with the reason and a
-/// retry), or connected with no conversations yet.
-class _RemoteEmptyState extends StatelessWidget {
-  const _RemoteEmptyState({required this.host});
-  final HostRef host;
-  @override Widget build(BuildContext context) => const SizedBox.shrink();
-}
-
 class IdentityBar extends ConsumerWidget {
   const IdentityBar({
     super.key,
@@ -1091,10 +1080,10 @@ class IdentityBar extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final host = ref.watch(activeHostProvider);
-    final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
-    final view = watchHostStatus(ref, host, showRelayPath: true);
+    final name = l10n.commonThisPhone;
+    final view = EngineStatusView.of(ref.watch(localRuntimeProvider));
     final statusLabel = view.label;
-    final tint = hostKindTint(host.kind);
+    final tint = 0;
     return Padding(
       // Same 10 / 20 grid as the rows above: the highlight's edge at 10, the
       // avatar on the 20 text line, the last button's edge at 10. The host
@@ -1110,8 +1099,8 @@ class IdentityBar extends ConsumerWidget {
                 const SizedBox(width: 6),
                 IconButton(
                   key: const ValueKey('identity-host-details'),
-                  tooltip: host.isLocal ? l10n.phoneEngineTitle : l10n.remoteNetworkDetails,
-                  onPressed: host.isLocal ? onLocalDetails : () => showRemoteNetworkDetails(context, host),
+                  tooltip: l10n.phoneEngineTitle,
+                  onPressed: onLocalDetails,
                   padding: const EdgeInsets.all(4),
                   constraints: const BoxConstraints.tightFor(width: keySize, height: keySize),
                   style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
@@ -1119,7 +1108,7 @@ class IdentityBar extends ConsumerWidget {
                     decoration: ShapeDecoration(color: colors.identity[tint], shape: const CircleBorder()),
                     child: SizedBox.square(
                       dimension: 36,
-                      child: Icon(hostKindIcon(host.kind), size: 19, color: colors.onIdentity[tint]),
+                      child: Icon(AppIcons.thisPhone, size: 19, color: colors.onIdentity[tint]),
                     ),
                   ),
                 ),

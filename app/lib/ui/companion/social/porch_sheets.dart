@@ -349,7 +349,7 @@ class _PairSheetState extends ConsumerState<_PairSheet> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: kSheetGutter),
             child: SegmentedPill<bool>(
-              segments: [PillSegment(false, l10n.porchPairMine), PillSegment(true, l10n.porchPairScan)],
+              segments: [PillSegment(false, l10n.porchPairMine), PillSegment(true, l10n.commonPaste)],
               selected: _scan,
               onChanged: (scan) => setState(() => _scan = scan),
             ),
@@ -518,23 +518,12 @@ class _ScanPane extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final scanner = ref.watch(pairingScannerProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: kSheetGutter),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 280),
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: ClipRSuperellipse(borderRadius: AppShape.radiusLg, child: scanner(context, onCode)),
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
           Row(
             children: [
               Expanded(
@@ -635,7 +624,7 @@ class _Sent extends StatelessWidget {
           if (refused == null)
             FilledButton(onPressed: onClose, child: Text(l10n.porchEditDone))
           else ...[
-            FilledButton(onPressed: () => onDismiss(close: false), child: Text(l10n.porchPairScanAgain)),
+            FilledButton(onPressed: () => onDismiss(close: false), child: Text(l10n.commonPaste)),
             const SizedBox(height: 4),
             TextButton(onPressed: () => onDismiss(close: true), child: Text(l10n.porchPairGotIt)),
           ],

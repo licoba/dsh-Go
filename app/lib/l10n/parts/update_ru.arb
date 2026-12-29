@@ -85,5 +85,6 @@
   "updateDownloadingPercent": "Загрузка {percent}%",
   "updateDesktopInstallRestart": "Установить и перезапустить",
   "updateDesktopInstallingNote": "Запускается установщик. Приложение закроется и откроется снова после обновления.",
-  "updateDesktopOpenInstaller": "Открыть установщик вручную"
+  "updateDesktopOpenInstaller": "Открыть установщик вручную",
+  "selfUpdatePairing": "Открыть руководство по сопряжению Android Shell"
 }

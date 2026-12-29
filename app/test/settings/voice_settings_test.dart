@@ -60,7 +60,6 @@ void main() {
           overrides: [
             operatingSystemProvider.overrideWithValue(os),
             activeHostProvider.overrideWith(() => FixedActiveHost(host)),
-            hostsProvider.overrideWith(FixedHosts.new),
             voiceBridgeProvider.overrideWithValue(
               FakeVoiceBridge(caps: VoiceCapabilities(recognizer: true, recorder: true, languages: languages)),
             ),

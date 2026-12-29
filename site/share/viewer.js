@@ -1,13 +1,10 @@
 // dsh-go conversation viewer (docs/design/sharing.md). One source,
-// three ways a conversation arrives ([boot]):
+// two ways a conversation arrives ([boot]):
 //
 //   - a `.dshgo` file picked or dropped on the landing page (site/share/);
 //   - the app's 「导出为网页」: this script inlined into one self-contained
 //     page with the file in it (app/tool/make_replay_viewer.py →
-//     app/lib/share_code/replay_viewer.g.dart);
-//   - a hosted link `https://<host>/c/<id>#k=<key>`: the page fetches
-//     `/api/v1/c/<id>` and decrypts it here with the key after `#`, which the
-//     browser never sends (AES-256-GCM, `DSG1` + IV + ciphertext, gzip inside).
+//     app/lib/share_code/replay_viewer.g.dart).
 //
 // Reads a conversation share code (deflate-raw + SHA-256 checksum, the same
 // format as app/lib/share_code/share_codec.dart), checks the pictures against
@@ -379,56 +376,6 @@
     return { conversation: conv, assets: await readAssets(env.assets, conv, opts), code: env.code };
   }
 
-
-  // ── Hosted links ──────────────────────────────────────────────────────
-
-  var MAGIC = [0x44, 0x53, 0x47, 0x31]; // "DSG1"
-
-  /** The `.dshgo` text inside a hosted blob: `DSG1` + 12-byte IV + AES-GCM
-   *  ciphertext (tag included) of the gzipped file. */
-  async function decryptHosted(buffer, keyText) {
-    var bytes = new Uint8Array(buffer);
-    if (bytes.length < 4 + 12 + 16) throw new Error('format');
-    for (var i = 0; i < 4; i++) if (bytes[i] !== MAGIC[i]) throw new Error('format');
-    if (!canHash() || typeof DecompressionStream === 'undefined') throw new Error('browser');
-    var raw;
-    try { raw = b64urlToBytes(String(keyText || '')); } catch (e) { throw new Error('key'); }
-    if (raw.length !== 32) throw new Error('key');
-    var key = await root.crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
-    var plain;
-    try {
-      plain = await root.crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(4, 16) }, key, bytes.slice(16));
-    } catch (e) {
-      throw new Error('key');
-    }
-    var text;
-    try {
-      text = new TextDecoder().decode(await inflate(plain, 64 * 1024 * 1024, 'gzip'));
-    } catch (e) {
-      throw new Error('format');
-    }
-    return text;
-  }
-
-  /** Fetches and opens a hosted conversation. */
-  async function openHosted(id, keyText, fetchImpl) {
-    var res;
-    try {
-      res = await (fetchImpl || root.fetch.bind(root))('/api/v1/c/' + encodeURIComponent(id), {
-        credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'
-      });
-    } catch (e) {
-      throw new Error('network');
-    }
-    if (res.status === 404 || res.status === 410) throw new Error('gone');
-    if (!res.ok) throw new Error('network');
-    var bytes;
-    try { bytes = await res.arrayBuffer(); } catch (e) { throw new Error('network'); }
-    var text = await decryptHosted(bytes, keyText);
-    var opened = await openFile(text);
-    opened.fileText = text;
-    return opened;
-  }
 
   // ── Replay pacing (app/lib/ui/replay/replay_timeline.dart) ──────────────
 
@@ -1676,7 +1623,7 @@
   }
 
   /** Starts whichever page this is: the file inside it (the exported page),
-   *  a hosted link, or the file opener. */
+   *  or the file opener. */
   async function boot(host) {
     host = host || document.getElementById('dv-root');
     var data = document.getElementById('dshgo-data');
@@ -1687,22 +1634,6 @@
       if (embedded && embedded !== '__DSHGO_' + 'DATA__') {
         var opened = await openFile(embedded, { trust: true });
         mount(host, opened.conversation, { assets: opened.assets, fileText: embedded });
-        return;
-      }
-      var path = /\/c\/([A-Za-z0-9]{6,32})\/?$/.exec(location.pathname);
-      if (path) {
-        document.title = tr('viewerTitle');
-        var key = new URLSearchParams(location.hash.replace(/^#/, '')).get('k');
-        if (!key) throw new Error('key');
-        card(host, tr('opening'), null, null);
-        var hosted = await openHosted(path[1], key);
-        document.title = hosted.conversation.title + ' · dsh-go';
-        mount(host, hosted.conversation, {
-          assets: hosted.assets,
-          fileText: hosted.fileText,
-          // The app opens the same link (the key stays in the fragment).
-          appLink: 'dshgo://' + location.host + location.pathname + location.hash
-        });
         return;
       }
       document.title = tr('viewerTitle');
@@ -1721,9 +1652,6 @@
     return m === 'newer' ? tr('errorNewer')
       : m === 'browser' ? tr('errorBrowser')
       : m === 'kind' ? tr('errorKind')
-      : m === 'gone' ? tr('errorGone')
-      : m === 'network' ? tr('errorNetwork')
-      : m === 'key' ? tr('errorKey')
       : tr('errorFormat');
   }
 
@@ -1733,8 +1661,6 @@
     readConversation: readConversation,
     readAssets: readAssets,
     openFile: openFile,
-    decryptHosted: decryptHosted,
-    openHosted: openHosted,
     opener: opener,
     boot: boot,
     timeline: timeline,

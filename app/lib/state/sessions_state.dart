@@ -1042,7 +1042,6 @@ class CurrentSessionController extends Notifier<String?> {
       final legacy = prefs.getString(_key);
       if (raw == null && legacy == null) return;
 
-      await owner.read(activeHostProvider.notifier).ready;
       if (!owner.mounted || _touched || state != null) return;
       final host = owner.read(activeHostProvider);
       if (raw != null) {
@@ -1050,15 +1049,18 @@ class CurrentSessionController extends Notifier<String?> {
         if (saved is! Map || saved['host'] != _hostKey(host)) return;
         final id = saved['sessionId'];
         if (id is String) state = id;
-      } else {
-        // Old IDs have no host binding. Keep their existing compatibility
-        // only when startup actually chose the saved host; a skipped remote
-        // must not turn its unbound ID into a local conversation.
-        if (HostRef.decode(prefs.getString(ActiveHostController.prefsKey)) == host) state = legacy;
+      } else if (_wasLocalHost(prefs.getString('active_host'))) {
+        state = legacy;
       }
     } catch (_) {
       // No preferences backend (tests) or unreadable store: start with a new chat.
     }
+  }
+
+  bool _wasLocalHost(String? raw) {
+    if (raw == null) return true;
+    final saved = jsonDecode(raw);
+    return saved is Map && saved['kind'] == 'local';
   }
 
   void select(String? sessionId) {

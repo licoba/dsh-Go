@@ -72,24 +72,6 @@ void main() {
   });
   tearDown(thawClocks);
 
-  testWidgets('Ctrl+1…4 change the part in front and keep the one left', (tester) async {
-    final container = await _pump(tester);
-    expect(container.read(desktopSectionProvider), DesktopSection.chat);
-
-    await _command(tester, LogicalKeyboardKey.digit2);
-    expect(container.read(desktopSectionProvider), DesktopSection.hive);
-    expect(_onScreen(tester, find.byType(HivePage)), isTrue);
-
-    await _command(tester, LogicalKeyboardKey.digit3);
-    expect(container.read(desktopSectionProvider), DesktopSection.devices);
-    expect(_onScreen(tester, find.byType(HivePage)), isFalse);
-    // Kept, only out of sight.
-    expect(find.byType(HivePage, skipOffstage: false), findsOneWidget);
-
-    await _command(tester, LogicalKeyboardKey.digit1);
-    expect(container.read(desktopSectionProvider), DesktopSection.chat);
-    expect(tester.takeException(), isNull);
-  });
 
   testWidgets('settings push beside the sidebar; Esc comes back', (tester) async {
     await _pump(tester);
@@ -140,25 +122,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('opening all features from Devices switches to Chat so conversation shortcuts return to chat', (
-    tester,
-  ) async {
-    final container = await _pump(tester);
-    await _command(tester, LogicalKeyboardKey.digit3);
-    expect(container.read(desktopSectionProvider), DesktopSection.devices);
-
-    await tester.tap(find.byKey(const ValueKey('desktop-sidebar-features')));
-    await _settle(tester);
-    expect(container.read(desktopSectionProvider), DesktopSection.chat);
-    expect(_onScreen(tester, find.byType(AllFeaturesPage)), isTrue);
-
-    // Tapping the current-conversation card pops back into the active Chat section, not Devices.
-    await tester.tap(find.descendant(of: find.byType(AllFeaturesPage), matching: find.text('修复登录重复提交')));
-    await _settle(tester);
-    expect(find.byType(AllFeaturesPage), findsNothing);
-    expect(container.read(desktopSectionProvider), DesktopSection.chat);
-    expect(tester.takeException(), isNull);
-  });
 
   testWidgets('Ctrl+N starts a new conversation', (tester) async {
     final container = await _pump(tester);
@@ -300,32 +263,8 @@ void main() {
     expect(find.text('给设置页加深色模式'), findsNWidgets(2));
   });
 
-  testWidgets('a phone taking the code turns it into that phone', (tester) async {
-    final fake = FakeComputer(
-      ThisComputer(
-        phase: ThisComputerPhase.ready,
-        gateway: sampleGateway(devices: const []),
-      ),
-    );
-    await _pump(tester, fake: fake);
-    await _command(tester, LogicalKeyboardKey.digit3);
-    // Opening the page opens the computer to pairing.
-    expect(fake.calls, contains('pair'));
-    expect(find.textContaining('后失效'), findsOneWidget);
 
-    fake.arrive(GatewayDevice(id: 'p9', name: 'Pixel 9', platform: 'android', online: true, path: GatewayPath.lan));
-    await _settle(tester);
-    expect(find.text('已连上'), findsOneWidget);
-    expect(find.text('Pixel 9'), findsNWidgets(2));
-
-    fake.calls.clear();
-    await tester.tap(find.text('再连一台'));
-    await _settle(tester);
-    expect(fake.calls, ['pair']);
-    expect(find.text('已连上'), findsNothing);
-  });
-
-  testWidgets('the first run goes through its four steps, the phone skippable', (tester) async {
+  testWidgets('the first run goes through its three local setup steps', (tester) async {
     final container = await _pump(tester, firstRunDone: false);
     expect(find.byType(DesktopFirstRun), findsOneWidget);
     expect(find.byType(DesktopSidebar), findsNothing);
@@ -340,8 +279,6 @@ void main() {
     await _settle(tester);
     expect(find.byKey(const ValueKey('wizard-theme-dark')), findsOneWidget);
     await tester.tap(find.text('下一步'));
-    await _settle(tester);
-    await tester.tap(find.text('跳过'));
     await _settle(tester);
     await tester.tap(find.widgetWithText(FilledButton, '开始'));
     await _settle(tester);
@@ -405,8 +342,6 @@ void main() {
     await tester.tap(find.text('下一步'));
     await _settle(tester);
     await tester.tap(find.text('下一步'));
-    await _settle(tester);
-    await tester.tap(find.text('跳过'));
     await _settle(tester);
     await tester.tap(find.widgetWithText(FilledButton, '开始'));
     await _settle(tester);

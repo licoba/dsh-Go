@@ -36,7 +36,6 @@ class OnboardingFlow extends StatefulWidget {
     required this.onRuntimeDone,
     required this.onKeyDone,
     this.chooseRuntime = false,
-    this.onRemote,
     this.onLocal,
     this.onTavern,
     this.onSlimDone,
@@ -56,8 +55,6 @@ class OnboardingFlow extends StatefulWidget {
   /// ([RuntimeSetupPage.choose]); false installs (resume, upgrade, reset).
   final bool chooseRuntime;
 
-  /// Picked 「远程主机」 (or gave up on a failed install for one).
-  final VoidCallback? onRemote;
 
   /// Picked 「本机」: the caller starts the unpack and moves on to
   /// [OnboardingStep.appearance]. Null: the runtime page installs itself.
@@ -102,7 +99,6 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       OnboardingStep.runtime => RuntimeSetupPage(
         onDone: widget.onRuntimeDone,
         choose: widget.chooseRuntime,
-        onRemote: widget.onRemote,
         onLocal: widget.onLocal,
         onTavern: widget.onTavern,
       ),
@@ -113,7 +109,6 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       OnboardingStep.finishing => RuntimeSetupPage(
         onDone: widget.onFinished ?? widget.onRuntimeDone,
         waiting: true,
-        onRemote: widget.onRemote,
       ),
     };
     // The step bar counts first run's questions: where DSH runs, what to put
@@ -141,7 +136,6 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                 steps: steps.length,
                 since: _since,
                 runtime: widget.beside && step != OnboardingStep.runtime,
-                onRemote: widget.onRemote,
                 child: page,
               ),
       ),

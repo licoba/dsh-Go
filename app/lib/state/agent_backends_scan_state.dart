@@ -28,7 +28,7 @@ String agentDetectErrorReason(L10n l10n, Object error) {
   String combine(String primary, String detail) {
     final clean = detail.trim();
     if (clean.isEmpty || clean == primary) return primary;
-    return l10n.remoteErrorDetail(primary, clean);
+    return '$primary\n$clean';
   }
 
   if (error is TimeoutException) {

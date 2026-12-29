@@ -5,6 +5,7 @@
 // pendingNewChatModesProvider and applied when the first message creates the
 // session (chat_screen.dart `_ensureSession`), before the prompt.
 
+import '../agents/agent_engine_bar.dart';
 import 'dart:async';
 
 import 'package:dsh_client/dsh_client.dart';

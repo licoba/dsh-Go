@@ -277,7 +277,7 @@ class _ScheduleDetailPageState extends ConsumerState<ScheduleDetailPage> {
     } catch (error) {
       if (!mounted) return;
       final unavailable = task.usesTargetProtocol && client.isOptionalEndpointAbsent(error, 'schedule/run');
-      _toast(unavailable ? context.l10n.remoteWorkspaceErrUnsupported : context.l10n.featuresSendFailed);
+      _toast(unavailable ? context.l10n.workspaceErrUnsupported : context.l10n.featuresSendFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -322,7 +322,7 @@ class _ScheduleDetailPageState extends ConsumerState<ScheduleDetailPage> {
       if (mounted) {
         setState(() => _busy = false);
         if (task.usesTargetProtocol && client.isOptionalEndpointAbsent(e, 'schedule/edit')) {
-          _toast(context.l10n.remoteWorkspaceErrUnsupported);
+          _toast(context.l10n.workspaceErrUnsupported);
         } else if (e is DshRemoteException && e.code == 'schedule_conflict') {
           ref.invalidate(schedulesProvider);
           _toast(context.l10n.featuresScheduleConflict);

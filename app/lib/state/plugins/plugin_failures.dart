@@ -262,8 +262,8 @@ PluginFailure describePluginError(Object error) {
     case DshRemoteException(code: 'METHOD_NOT_ALLOWED'):
       return PluginFailure(
         PluginFailureKind.unsupported,
-        appL10n.statePluginRemoteForbidden,
-        appL10n.statePluginRelayToggleOnly,
+        appL10n.statePluginManagementUnsupported,
+        appL10n.statePluginEngineUnsupported,
       );
     case DshRemoteException(:final code, :final message) when code.startsWith('gateway/'):
       return PluginFailure(

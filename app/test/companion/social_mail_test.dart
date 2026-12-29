@@ -5,7 +5,7 @@ import 'package:dsh_app/companion/social/social_card_codec.dart';
 import 'package:dsh_app/companion/social/social_identity.dart';
 import 'package:dsh_app/companion/social/social_mail.dart';
 import 'package:dsh_app/companion/social/social_types.dart';
-import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/secrets/secret_store.dart';
 import 'package:dsh_app/companion/social/crypto/noise_ik.dart' show NoiseIkSession, NoiseRole, X25519KeyPair;
 import 'package:flutter_test/flutter_test.dart';
 

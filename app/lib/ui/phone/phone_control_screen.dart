@@ -41,7 +41,6 @@ import 'always_allow_page.dart';
 import 'app_rules_page.dart';
 import 'dnd_mode_page.dart';
 import 'ios_pet_pip_section.dart';
-import 'ios_phone_link_section.dart';
 import 'phone_disclosure_sheet.dart';
 import 'phone_operator_model_picker.dart';
 import 'phone_background_guide.dart';
@@ -49,6 +48,7 @@ import 'phone_unlock_page.dart';
 import 'phone_self_check_panel.dart';
 import '../chat/widgets/phone_skill_banner.dart';
 import 'phone_skills_page.dart';
+import 'ios_phone_link_section.dart';
 import 'phone_widgets.dart';
 import 'restricted_settings_guide.dart';
 import 'screen_text_sheet.dart';
@@ -746,7 +746,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
     if (blocker == PhoneBlocker.notReady) return context.l10n.phoneControlNotReady;
     if (!s.enabled) return context.l10n.phoneControlNotEnabled;
     if (blocker == PhoneBlocker.safeMode) return context.l10n.phoneControlSafeModeNotLoaded;
-    if (blocker == PhoneBlocker.remoteHost) return context.l10n.phoneControlLocalOnly;
     if (runtime.runtimeMissing) return context.l10n.localEnvPhoneNeedsRuntime;
     if (runtime.phase != RuntimePhase.running) return context.l10n.phoneControlAfterEngineStarts;
     if (!s.a11y.enabled) return context.l10n.phoneControlNeedsAccessibility;
@@ -797,8 +796,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                 title: context.l10n.phoneControlNotifications,
                 subtitle: status.notifications && status.confirmationNotifications == false
                     ? context.l10n.phoneBackgroundNotificationBlocked
-                    : status.notifications
-                    ? context.l10n.phoneControlNotificationsPairingHint
                     : context.l10n.phoneControlNotificationsHint,
                 trailing: confirmationReady
                     ? DoneMark(label: context.l10n.phoneControlAllowed)
@@ -1043,11 +1040,6 @@ class _BlockerNote extends ConsumerWidget {
         icon: AppIcons.safeMode,
         title: l10n.phoneControlSafeModeUnavailable,
         text: l10n.phoneControlSafeModeHint,
-      ),
-      PhoneBlocker.remoteHost => PhoneNote(
-        icon: AppIcons.remoteHost,
-        title: l10n.phoneControlRemoteHost,
-        text: l10n.phoneControlRemoteHint(hostName ?? l10n.commonRemoteHost),
       ),
     };
   }

@@ -711,5 +711,12 @@
   "phoneIosServiceHint": "Starts on demand after approval and stops when done, clearing the system “Automation Running” banner.",
   "phoneIosSetupHint": "Keep LocalDevVPN connected. On first use, allow control for 30 minutes.",
   "phoneIosReturnHint": "Return to this conversation when the task finishes, then stop the phone-control service.",
-  "phoneIosNeedsSetup": "Runner not ready. Verify the local engine and developer setup."
+  "phoneIosNeedsSetup": "Runner not ready. Verify the local engine and developer setup.",
+  "phoneDndStartPairingStep": "Return here and tap “Start pairing”. DSH sends a notification.",
+  "phoneDndGetPairingCodeStep": "In “Wireless debugging”, tap “Pair device with pairing code” to get the 6-digit code.",
+  "phoneDndEnterPairingCodeStep": "Enter the code in DSH’s notification, then tap “Connect” once paired.",
+  "phoneDndStartPairing": "Start pairing",
+  "phoneDndPairingNotificationSent": "Notification sent. Get the code in “Wireless debugging”.",
+  "phoneDndPairingHelp": "Pairing help / manual entry",
+  "phoneLocalOcrDetails": "On by default. When off, OCR won’t load or initialize the SDK or start new runs (in-flight work may still finish).\n\nScreenshots and recognized text may go to your configured model. Turning this off doesn’t uninstall the SDK or guarantee clearing or halting previously collected SDK stats."
 }

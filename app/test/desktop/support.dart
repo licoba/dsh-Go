@@ -9,7 +9,6 @@ import 'package:dsh_app/desktop/dsh_presence.dart';
 import 'package:dsh_app/desktop/platform.dart';
 import 'package:dsh_app/desktop/this_computer.dart';
 import 'package:dsh_app/desktop/ui/desktop_layout_state.dart';
-import 'package:dsh_app/desktop/ui/pair_card.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/adaptive_layout_state.dart';
 import 'package:dsh_app/state/agent_backend_state.dart';
@@ -57,189 +56,20 @@ void useDesktop(WidgetTester tester, Size size) {
   addTearDown(() {
     tester.view.reset();
     debugDesktop = false;
-    pairClock = DateTime.now;
   });
 }
 
-GatewayPairing samplePairing([Duration left = const Duration(minutes: 4, seconds: 32)]) => GatewayPairing(
-  link:
-      'dshgo://pair?v=1&k=q3Jm0x7VQpN1fW8sKc2LrYb6TgHd9ZeA4uiOE5nSvMI&s=Hk2t9wQ'
-      '&n=%E4%B9%A6%E6%88%BF%E7%94%B5%E8%84%91&a=192.168.1.8:47120',
-  expires: desktopNow.add(left),
-);
-
-List<GatewayDevice> sampleDevices() => [
-  GatewayDevice(
-    id: 'p1',
-    name: '小米 14',
-    platform: 'android',
-    online: true,
-    path: GatewayPath.lan,
-    lastSeen: desktopNow,
-  ),
-  GatewayDevice(
-    id: 'c1',
-    name: '公司电脑',
-    platform: 'windows',
-    computer: true,
-    online: true,
-    path: GatewayPath.relay,
-    lastSeen: desktopNow,
-  ),
-  GatewayDevice(id: 'p2', name: 'iPad', platform: 'ios', lastSeen: desktopNow.subtract(const Duration(hours: 3))),
-];
-
-GatewayState sampleGateway({
-  GatewayPairing? pairing,
-  List<GatewayDevice>? devices,
-  String? firewall,
-  GatewayRelayState? relay = const GatewayRelayState(),
-}) => GatewayState(
-  id: 'k3f9a',
-  name: '书房电脑',
-  listening: true,
-  port: 47120,
-  addresses: const ['192.168.1.8:47120'],
-  firewall: firewall,
-  pairing: pairing,
-  relay: relay,
-  devices: devices ?? sampleDevices(),
-);
-
 class FakeComputer extends ThisComputerController {
-  FakeComputer(
-    this.initial, {
-    this.firewallResult = const WindowsFirewallResult.allowed(),
-    this.onJoin,
-    this.onConfigureRelay,
-  });
+  FakeComputer(this.initial);
 
   final ThisComputer initial;
-  final WindowsFirewallResult firewallResult;
-  final Future<void> Function(String link, {String? relayToken})? onJoin;
-  final Future<void> Function({
-    bool? enabled,
-    String? url,
-    bool clearUrl,
-    String? token,
-    bool clearToken,
-  })? onConfigureRelay;
   final calls = <String>[];
 
   @override
   ThisComputer build() => initial;
 
-  GatewayState get _gateway => state.gateway ?? sampleGateway(devices: const []);
-
-  void _set({
-    GatewayPairing? pairing,
-    bool clearPairing = false,
-    List<GatewayDevice>? devices,
-    String? name,
-    String? firewall,
-    GatewayRelayState? relay,
-    bool clearRelay = false,
-  }) {
-    final g = _gateway;
-    state = ThisComputer(
-      phase: ThisComputerPhase.ready,
-      remoteAccount: state.remoteAccount,
-      gateway: GatewayState(
-        id: g.id,
-        name: name ?? g.name,
-        listening: true,
-        port: g.port,
-        addresses: g.addresses,
-        firewall: firewall ?? g.firewall,
-        pairing: clearPairing ? null : pairing ?? g.pairing,
-        relay: clearRelay ? null : relay ?? g.relay,
-        devices: devices ?? g.devices,
-      ),
-    );
-  }
-
-  static GatewayPairing _withRelayInLink(GatewayPairing pairing, GatewayRelayState? relay) {
-    final uri = Uri.tryParse(pairing.link);
-    if (uri == null) return pairing;
-    final params = Map<String, String>.from(uri.queryParameters);
-    if (relay != null && relay.enabled && relay.url != null && relay.url!.isNotEmpty) {
-      params['r'] = relay.url!;
-    } else {
-      params.remove('r');
-    }
-    return GatewayPairing(link: uri.replace(queryParameters: params).toString(), expires: pairing.expires);
-  }
-
-  /// A phone took the code.
-  void arrive(GatewayDevice device) => _set(clearPairing: true, devices: [device, ..._gateway.devices]);
-
   @override
   Future<void> retry() async => calls.add('retry');
-
-  @override
-  Future<void> pair() async {
-    calls.add('pair');
-    _set(pairing: _withRelayInLink(samplePairing(const Duration(minutes: 5)), _gateway.relay));
-  }
-
-  @override
-  Future<void> cancelPairing() async => _set(clearPairing: true);
-
-  @override
-  Future<void> join(String link, {String? relayToken}) async {
-    calls.add(relayToken == null ? 'join $link' : 'join $link [token]');
-    if (onJoin != null) await onJoin!(link, relayToken: relayToken);
-  }
-
-  @override
-  Future<void> configureRelay({
-    bool? enabled,
-    String? url,
-    bool clearUrl = false,
-    String? token,
-    bool clearToken = false,
-  }) async {
-    calls.add('relay enabled=$enabled url=$url clearUrl=$clearUrl hasToken=${token != null} clearToken=$clearToken');
-    if (onConfigureRelay != null) {
-      await onConfigureRelay!(enabled: enabled, url: url, clearUrl: clearUrl, token: token, clearToken: clearToken);
-    }
-    final current = _gateway.relay ?? const GatewayRelayState();
-    final nextUrl = clearUrl ? null : (url ?? current.url);
-    final nextEnabled = enabled ?? (nextUrl != null ? current.enabled : false);
-    final nextHasToken = clearToken ? false : (token != null && token.isNotEmpty ? true : current.hasToken);
-    final nextRelay = GatewayRelayState(
-      enabled: nextEnabled && nextUrl != null,
-      url: nextUrl,
-      hasToken: nextHasToken,
-      status: nextEnabled && nextUrl != null ? GatewayRelayStatus.connected : GatewayRelayStatus.off,
-    );
-    final nextPairing = _gateway.pairing == null ? null : _withRelayInLink(_gateway.pairing!, nextRelay);
-    _set(relay: nextRelay, pairing: nextPairing);
-  }
-
-  @override
-  Future<void> rename(String name) async => _set(name: name);
-
-  @override
-  Future<void> remove(String deviceId) async {
-    calls.add('remove $deviceId');
-    _set(
-      devices: [
-        for (final d in _gateway.devices)
-          if (d.id != deviceId) d,
-      ],
-    );
-  }
-
-  @override
-  Future<WindowsFirewallResult> allowFirewall() async {
-    calls.add('allowFirewall');
-    if (firewallResult.isAllowed) _set(firewall: 'allowed');
-    return firewallResult;
-  }
-
-  @override
-  Future<void> refreshFirewall() async => calls.add('refreshFirewall');
 }
 
 const sampleAgents = [
@@ -339,7 +169,6 @@ List<Override> desktopOverrides({
           computer ??
               ThisComputer(
                 phase: ThisComputerPhase.ready,
-                gateway: sampleGateway(pairing: samplePairing()),
               ),
         ),
   ),

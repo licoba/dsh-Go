@@ -17,6 +17,7 @@
 // While the agent starts, the cards wait dimmed as DSH's do while its engine
 // boots. The tips are the ones true of this chat.
 
+import '../../agents/agent_engine_bar.dart';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';

@@ -1,4 +1,4 @@
-# The agent host's files as Flutter assets: the app installs them on a computer over SSH
+# The agent host's files as Flutter assets: the app installs them on the local desktop
 # (docs/design/agent-host.md). Not part of the npm package.
 name: dsh_agent_host
 description: The standalone agent host, carried by the app.
@@ -18,9 +18,6 @@ flutter:
     - bin/
     - lib/
     - lib/agents/
-    - lib/gateway/
     - lib/hive/
-    - lib/remote/
     - lib/service/
     - lib/vendor/agent-backends/
-    - lib/vendor/werift/

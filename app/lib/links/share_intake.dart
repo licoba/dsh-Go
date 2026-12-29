@@ -5,8 +5,8 @@
 // into the app cache first (photos scaled like the composer's own picker).
 //
 // Where a share goes is decided in lib/ui/shell/system_entry_host.dart: a
-// lone `.dshgo` file or a share link to the share-code importer, a hosted
-// conversation link to its replay, everything else into a new conversation's
+// lone `.dshgo` file or a share link to the share-code importer,
+// everything else into a new conversation's
 // composer (lib/state/compose_inbox.dart).
 
 import 'package:flutter/foundation.dart';
@@ -15,7 +15,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../share_code/share_codec.dart' show shareFileExtension, shareFileMime;
 import '../share_code/share_link.dart';
-import '../share_hosted/hosted_link.dart' show findHostedUrl;
 import '../state/android_features.dart';
 import 'native_inbox.dart';
 import 'share_consumption.dart';
@@ -67,14 +66,6 @@ class IncomingShare {
   /// A lone `.dshgo` file: imported, not chatted about.
   SharedFile? get shareCodeFile =>
       files.length == 1 && skipped.isEmpty && files.single.isShareCode ? files.single : null;
-
-  /// A hosted conversation link inside shared text (forwarded from a chat
-  /// app): opens its replay.
-  Uri? get hostedLink {
-    final body = text;
-    if (body == null || files.isNotEmpty || skipped.isNotEmpty) return null;
-    return findHostedUrl(body);
-  }
 
   /// A share link inside shared text (a 分享码 forwarded from a chat app).
   ShareLink? get shareLink {

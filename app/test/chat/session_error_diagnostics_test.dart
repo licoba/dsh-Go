@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../diagnostics/support/zip_reader.dart';
-import '../remote/support/ready_mux.dart';
+import 'support/ready_mux.dart';
 
 class _Client extends DshClient {
   _Client() : super(DshConnection(Uri.parse('http://127.0.0.1:9')));

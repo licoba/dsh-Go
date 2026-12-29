@@ -110,5 +110,6 @@
   "harmonyRemindersNoDevice": "この端末にはシステムリマインダーがありません",
   "harmonyReminderSet": "リマインダーを設定しました",
   "harmonyReminderRefused": "システムがリマインダーを受け付けなかったため未設定です（上限到達または本バージョン非対応の可能性があります）。",
-  "harmonyPluginVoiceUnavailable": "この端末では音声の聞き取りを利用できません"
+  "harmonyPluginVoiceUnavailable": "この端末では音声の聞き取りを利用できません",
+  "harmonyCredentialsClearBody": "この端末に保存された API キー、フォーラムのログイン、コンパニオン交流の認証情報を消去します。キーの再入力や再ログインが必要です。会話は保持されます。この操作は取り消せません。"
 }

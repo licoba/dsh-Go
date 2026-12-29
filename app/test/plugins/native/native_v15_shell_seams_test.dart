@@ -148,7 +148,6 @@ void main() {
           brightness: Brightness.light,
           overrides: [
             ...nativeOverrides(bridge),
-            hostsProvider.overrideWith(FixedHosts.new),
             localRuntimeProvider.overrideWith(
               () => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus)),
             ),
@@ -204,7 +203,6 @@ void main() {
           brightness: Brightness.light,
           overrides: [
             ...nativeOverrides(bridge),
-            hostsProvider.overrideWith(FixedHosts.new),
             localRuntimeProvider.overrideWith(
               () => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus)),
             ),

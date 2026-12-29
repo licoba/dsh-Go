@@ -110,5 +110,6 @@
   "harmonyRemindersNoDevice": "이 기기에는 시스템 알림 기능이 없어요",
   "harmonyReminderSet": "알림 설정됨",
   "harmonyReminderRefused": "시스템이 알림을 거부해 설정되지 않았어요(한도 초과이거나 이 버전에서 지원되지 않을 수 있어요).",
-  "harmonyPluginVoiceUnavailable": "이 기기에서는 음성 입력을 들을 수 없어요"
+  "harmonyPluginVoiceUnavailable": "이 기기에서는 음성 입력을 들을 수 없어요",
+  "harmonyCredentialsClearBody": "이 기기에 저장된 API 키, 포럼 로그인 및 동반자 소셜 인증 정보를 지웁니다. 키를 다시 입력하거나 로그인해야 합니다. 대화는 유지됩니다. 이 작업은 되돌릴 수 없습니다."
 }

@@ -1,3 +1,4 @@
+import '../../ui/agents/agents_page.dart';
 // The desktop window: the title bar across the top, the sidebar on the left, and beside it
 // the part in front (对话, 蜂巢, 设备, Agent), each with its own stack of pages, so a page
 // opened from one pushes in beside the sidebar and comes back to where it was. The
@@ -234,8 +235,6 @@ class DesktopFrameState extends ConsumerState<DesktopFrame> with SingleTickerPro
         show(DesktopSection.chat);
       case DesktopCommand.hive:
         show(DesktopSection.hive);
-      case DesktopCommand.devices:
-        show(DesktopSection.devices);
       case DesktopCommand.agents:
         show(DesktopSection.agents);
       case DesktopCommand.shortcuts:
@@ -515,8 +514,7 @@ class _Root extends StatelessWidget {
   Widget build(BuildContext context) => switch (section) {
     DesktopSection.chat => const _ChatColumns(),
     DesktopSection.hive => const HiveInFront(child: HivePage()),
-    DesktopSection.devices => const _ChatColumns(),
-    DesktopSection.agents => const _ChatColumns(),
+    DesktopSection.agents => const AgentsPage(),
   };
 }
 

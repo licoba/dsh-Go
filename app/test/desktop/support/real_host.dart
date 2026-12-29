@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:dsh_app/desktop/local_computer.dart';
-import 'package:dsh_app/remote/ssh/agent_host_package.dart';
+import 'package:dsh_app/desktop/agent_host_package.dart';
 import 'package:dsh_client/dsh_client.dart';
 
-import '../../remote/support/agent_host_sources.dart';
+import '../support/agent_host_sources.dart';
 
 /// Why the real host cannot run here, or null: it needs Node 22.
 String? missingForRealHost() {

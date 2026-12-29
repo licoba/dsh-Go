@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:clock/clock.dart' show clock;
-import 'package:crypto/crypto.dart' show sha256;
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -561,7 +560,6 @@ class ChatController extends Notifier<ChatState> {
   HostRef? _approvalHost;
   Object _approvalScope = Object();
   final _commands = CommandLog();
-  _RemoteCompaction? _compaction;
   var _localCommands = 0;
 
   /// A send whose outcome is unknown (the connection dropped mid-call).
@@ -693,7 +691,6 @@ class ChatController extends Notifier<ChatState> {
     });
     // Not connected is a screen state (the composer explains it), not an
     // error. What was loaded stays until a new snapshot replaces it.
-    _compaction = null;
     _commands.removeWhere((_, command) => command is CompactNotice);
     if (client == null) return _retained(loading: false);
     final continuation = sessionPanelsProvider(sessionId).select((panels) => panels.conversationContinuation);
@@ -731,7 +728,6 @@ class ChatController extends Notifier<ChatState> {
       if (!buildOwner.mounted || !identical(client, _client)) return;
       if (connection != DshConnectionState.connected) {
         _markSyncing();
-        _compaction?.disconnected();
       }
       final stopping = _stoppingOperation;
       if (stopping != null && !_currentOperation(stopping)) _endStopping();

@@ -91,5 +91,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "remoteUnavailable": "暂不可用"
 }

@@ -17,9 +17,8 @@ export interface Env {
   MARKET_SOURCE_URL?: string;
   /** "1": cron also verifies and mirrors pets/adapters from the same market. */
   PET_MARKET_ENABLED?: string;
-  /** Static files (public/): the site, and the viewer the Worker serves at /c/<id>. */
+  /** Static files (public/): public site assets. */
   ASSETS: { fetch(request: Request): Promise<Response> };
-  /** Ciphertexts, under the tier prefixes of ids.ts. */
   BUCKET: R2Bucket;
   /** The public download bucket (dshgo-dl, at DL_BASE_URL): the cron writes
    *  the market's files there (src/market.ts). */
@@ -28,10 +27,7 @@ export interface Env {
   QUOTA?: KVNamespace;
   UPLOAD_BURST?: RateLimiter;
   READ_LIMIT?: RateLimiter;
-  /** Secret: lets `DELETE` remove any link (reports). */
-  ADMIN_KEY?: string;
   UPLOADS_PER_HOUR?: string;
-  MAX_BYTES?: string;
   /** Per-fish card and opaque mail, with a rolling cross-recipient client quota. */
   BLIND_MAILBOX?: DurableObjectNamespace;
   FISH_MAIL_QUOTA?: DurableObjectNamespace;

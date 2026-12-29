@@ -30,12 +30,11 @@
     // The site is served as files, without running the Worker (no request
     // counted against its limits), with the headers in public/_headers and
     // / and /share/ from public/_redirects. The Worker runs first only for
-    // its own routes (src/index.ts) and the files it hides (/c.html,
-    // /index.html: 404). Paths are taken literally; one with no file goes
+    // its own routes (src/index.ts) and the files it hides (/index.html: 404). Paths are taken literally; one with no file goes
     // to the Worker too (its 404).
     "run_worker_first": [
-      "/api/*", "/c/*", "/market", "/market/*", "/p", "/p/*", "/beta", "/beta/*",
-      "/download", "/download/*", "/share", "/f", "/workshop/admin", "/c.html", "/index.html"
+      "/api/*", "/market", "/market/*", "/p", "/p/*", "/beta", "/beta/*",
+      "/download", "/download/*", "/share", "/f", "/workshop/admin", "/index.html"
     ],
     "html_handling": "none",
     "not_found_handling": "none"
@@ -101,7 +100,6 @@
     // capabilities say clientId null and the App offer no sign-in.
     "WORKSHOP_GITHUB_CLIENT_ID": "Ov23liTzDLV00cgtMBqG",
     "UPLOADS_PER_HOUR": "20",
-    "MAX_BYTES": "20971520",
     // "key": /beta asks for an access key (the private beta). "public": anyone
     // downloads at /download, and /beta redirects there (docs/release.md「公测」).
     "DOWNLOAD_ACCESS": "public",

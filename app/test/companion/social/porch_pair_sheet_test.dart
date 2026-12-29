@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:dsh_app/companion/social/social_models.dart';
 import 'package:dsh_app/ui/companion/social/porch_sheets.dart';
-import 'package:dsh_app/ui/remote/pairing_page.dart' show pairingScannerProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -106,7 +105,6 @@ void main() {
         ),
         overrides: [
           companionSocialProvider.overrideWith(() => social),
-          pairingScannerProvider.overrideWithValue((_, _) => const SizedBox.shrink()),
         ],
       ),
     );

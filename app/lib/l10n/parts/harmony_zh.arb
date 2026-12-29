@@ -125,5 +125,6 @@
   "harmonyRemindersNoDevice": "这台设备没有系统提醒",
   "harmonyReminderSet": "已设提醒",
   "harmonyReminderRefused": "系统未接受提醒，未设置（可能达上限或本版未开通）。",
-  "harmonyPluginVoiceUnavailable": "这台设备不能听你开口"
+  "harmonyPluginVoiceUnavailable": "这台设备不能听你开口",
+  "harmonyCredentialsClearBody": "将清除本机保存的 API Key、论坛登录和伙伴社交凭据。之后需要重新填写或登录。对话会保留。此操作不可撤销。"
 }

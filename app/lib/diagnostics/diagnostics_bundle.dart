@@ -25,7 +25,6 @@ import '../runtime/runtime_bridge.dart';
 import '../performance/performance_state.dart';
 import '../runtime/runtime_state.dart';
 import '../state/app_info.dart';
-import '../state/connection_state.dart';
 import '../state/settings_state.dart';
 import '../state/phone_state.dart' show phoneChannelProvider;
 import '../state/voice_settings.dart';
@@ -236,7 +235,6 @@ Future<DiagnosticsSnapshot> collectDiagnostics(Ref ref, DateTime at, {bool inclu
     settings: settings,
     native: native,
     phone: phone,
-    connection: ref.read(connectionDiagnosticsProvider).snapshot,
     performance: {
       ...performanceDiagnostics(ref),
       if (protection != null && protection.supported)

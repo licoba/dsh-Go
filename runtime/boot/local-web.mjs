@@ -62,7 +62,7 @@ async function migratePatchFile(patchPath) {
 }
 
 // The shim also admits Android's exact rescue invocation. Consume its official
-// reset before adding the bundle, so the CLI cannot replace the result again.
+// reset here so the CLI cannot replace the migrated profile.
 const name = process.argv[2] === '--profile' ? process.argv[3] : 'web';
 if (name !== 'web') {
   const { initializeProfileFromDefault } = await import('../dsh/node_modules/@deepseek-ai/dsh/lib/profile-boot.js');
@@ -84,8 +84,9 @@ await withFileLock(filename, async () => {
   }
   const bundles = profile.bundles ?? [];
   if (!Array.isArray(bundles)) throw new Error('dsh-app: web profile bundles must be an array');
-  if (bundles.includes(bundle)) return;
-  const next = { ...manifest, dsh: { ...dsh, profile: { ...profile, bundles: [...bundles, bundle] } } };
+  const localBundles = bundles.filter(name => name !== bundle);
+  if (localBundles.length === bundles.length) return;
+  const next = { ...manifest, dsh: { ...dsh, profile: { ...profile, bundles: localBundles } } };
   const mode = (await stat(filename)).mode & 0o777;
   await writeFileAtomic(filename, JSON.stringify(next, null, 2) + '\n', { mode });
 });

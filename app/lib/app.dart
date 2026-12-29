@@ -19,7 +19,6 @@ import 'performance/performance_state.dart';
 import 'performance/refresh_rate.dart';
 import 'plugins/native/native_state.dart' show emitNativeLifecycleEvent;
 import 'state/app_info.dart';
-import 'state/exec_host_bridge_state.dart' show execHostBridgeStatusProvider;
 import 'state/appearance_state.dart';
 import 'state/live_activity_state.dart' show liveActivityProvider;
 import 'state/locale_state.dart';
@@ -259,7 +258,6 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
       ref.watch(localRootSyncProvider);
     }
     if (Platform.isAndroid || Platform.operatingSystem == 'ohos') {
-      ref.listen(execHostBridgeStatusProvider, (_, _) {});
     }
     ref.watch(companionAlwaysOnOwnerProvider);
     // Each day the app is opened counts for 来过的日子, from the first launch on;

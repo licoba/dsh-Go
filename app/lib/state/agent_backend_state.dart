@@ -125,19 +125,14 @@ class AgentBackendChoiceController extends Notifier<String?> {
     _initialStartups.clear();
     try {
       final prefs = await SharedPreferences.getInstance();
-      final autoConnect = prefs.getBool(RemoteAutoConnectController.prefsKey) ?? true;
-      final decoded = HostRef.decode(prefs.getString(ActiveHostController.prefsKey), defaultHost);
-      final normalized = decoded.isLocal && defaultHost.isThisComputer ? defaultHost : decoded;
-      final hosts = <HostRef>{defaultHost, if (autoConnect) normalized};
-      for (final host in hosts) {
-        _preloadedHosts.add(host);
-        final startupKey = StartupAgentController.keyFor(host);
-        final choiceKey = keyFor(host);
-        final startup = prefs.getString(startupKey);
-        final choice = prefs.getString(choiceKey);
-        if (startup != null && startup.isNotEmpty) _initialStartups[startupKey] = startup;
-        if (choice != null && choice.isNotEmpty) _initialChoices[choiceKey] = choice;
-      }
+      final host = defaultHost;
+      _preloadedHosts.add(host);
+      final startupKey = StartupAgentController.keyFor(host);
+      final choiceKey = keyFor(host);
+      final startup = prefs.getString(startupKey);
+      final choice = prefs.getString(choiceKey);
+      if (startup != null && startup.isNotEmpty) _initialStartups[startupKey] = startup;
+      if (choice != null && choice.isNotEmpty) _initialChoices[choiceKey] = choice;
     } catch (_) {}
   }
 

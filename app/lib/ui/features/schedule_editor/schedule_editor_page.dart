@@ -353,7 +353,7 @@ class _ScheduleEditorPageState extends ConsumerState<ScheduleEditorPage> {
       final unavailable = task.usesTargetProtocol && client.isOptionalEndpointAbsent(e, 'schedule/edit');
       setState(() {
         _formError = unavailable
-            ? context.l10n.remoteWorkspaceErrUnsupported
+            ? context.l10n.workspaceErrUnsupported
             : context.l10n.featuresScheduleSaveError(_short(e));
       });
     }

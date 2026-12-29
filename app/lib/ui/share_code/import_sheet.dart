@@ -495,9 +495,7 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
                   ? appL10n.pluginsImportFailedCount(failed)
                   : (result.statuses.values.firstOrNull?.message ?? appL10n.pluginsCouldNotInstall))
             : result.needsRestart
-            ? (local
-                  ? appL10n.pluginsEngineRestartToApply
-                  : appL10n.pluginsRemoteRestartToApply(_target?.label ?? appL10n.pluginsThatComputer))
+            ? appL10n.pluginsEngineRestartToApply
             : (_isProfile ? appL10n.pluginsImportedCount(result.done) : appL10n.commonCompleted);
         final done = OutlinedButton(
           key: const ValueKey('share-import-done'),

@@ -125,5 +125,6 @@
   "harmonyRemindersNoDevice": "This device doesn't have system reminders",
   "harmonyReminderSet": "Reminder set",
   "harmonyReminderRefused": "System declined the reminder—nothing set (may be at its limit or unavailable here).",
-  "harmonyPluginVoiceUnavailable": "This device can't listen for you"
+  "harmonyPluginVoiceUnavailable": "This device can't listen for you",
+  "harmonyCredentialsClearBody": "Clears saved API keys, the forum sign-in, and companion social credentials on this device. You’ll need to enter the keys or sign in again. Chats are kept. This can’t be undone."
 }

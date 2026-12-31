@@ -162,3 +162,15 @@ final passiveActiveConnectionProvider = Provider<HostConnection?>(
 final networkKicksProvider = Provider<Stream<void>>((ref) => const Stream.empty());
 final thisHostAgentsConnectionProvider = Provider<HostConnection?>((ref) => null);
 final hostNameProvider = Provider.autoDispose.family<String?, HostRef>((ref, host) => null);
+
+
+class _ConnectionDiagnostics {
+  Map<String, Object?> get snapshot => const {};
+  void dispose() {}
+}
+final connectionDiagnosticsProvider = Provider<_ConnectionDiagnostics>((ref) {
+  final value = _ConnectionDiagnostics();
+  ref.onDispose(value.dispose);
+  return value;
+});
+bool watchActiveConnectionStarted(Ref ref) => ref.exists(activeConnectionProvider);

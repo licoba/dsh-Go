@@ -172,7 +172,7 @@ class DeviceVoiceModelPlatform implements VoiceModelPlatform {
   @override
   Future<bool> metered() async {
     try {
-      final kinds = await currentConnectivity();
+      final kinds = await Connectivity().checkConnectivity();
       return kinds.contains(ConnectivityResult.mobile) &&
           !kinds.contains(ConnectivityResult.wifi) &&
           !kinds.contains(ConnectivityResult.ethernet);

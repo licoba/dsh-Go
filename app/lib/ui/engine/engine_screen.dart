@@ -126,7 +126,7 @@ class EngineScreen extends ConsumerWidget {
     final guest = ref.watch(androidSystemFeaturesProvider);
     final view = EngineStatusView.of(state);
     final settings = ref.watch(settingsProvider);
-    final restoreRemote = !ref.watch(activeHostProvider).isLocal && ref.watch(remoteAutoConnectProvider);
+    final restoreRemote = false;
     final colors = DshColors.of(context);
     final logHeight = (MediaQuery.sizeOf(context).height * 0.42).clamp(260.0, 520.0);
     final failureCard = EngineFailureCard.visibleFor(status);

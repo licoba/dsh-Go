@@ -33,3 +33,13 @@ class ActiveHostController extends Notifier<HostRef> {
   void select(HostRef host) { state = ref.read(defaultHostProvider); }
 }
 final activeHostProvider = NotifierProvider<ActiveHostController, HostRef>(ActiveHostController.new);
+
+/// Stable ownership key for local conversation drafts and transcripts.
+final hostViewOwnerProvider = Provider<String>((ref) {
+  final host = ref.watch(activeHostProvider);
+  return '${host.kind.name}.${host.id}';
+});
+
+/// Resolve a preference key for the selected host. Remote host retargeting was
+/// removed from the fork, so the base key is already stable.
+Future<String> hostViewKey(Ref ref, String Function(HostRef) baseKey) async => baseKey(ref.watch(activeHostProvider));

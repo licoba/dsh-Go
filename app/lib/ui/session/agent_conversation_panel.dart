@@ -256,7 +256,6 @@ class AgentConversationPanel extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              const BrowserPanelKey(),
               PanelKey(
                 key: const ValueKey('agent-pane-history'),
                 icon: AppIcons.history,

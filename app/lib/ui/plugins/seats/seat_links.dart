@@ -88,17 +88,18 @@ class SeatWebLink extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final o = item.occupant;
     final bundle = seatBundleOf(ref.watch(installedPluginsProvider.select((s) => s.value)), o.package);
     if (item.configNamespace case final ns?) {
       final title =
           bundle?.rows.where((row) => row.rowId == ns).firstOrNull?.meta?.title?.resolve(l10n.localeName) ??
           namespaceTitle(ns);
-      return SchemaUnsupportedField(title: title, ns: ns);
+      return SchemaUnsupportedField(title: title);
     }
     final name = seatEntryTitle(o, inventory: ref.watch(seatInventoryProvider), bundle: bundle);
     final config = o.slot == Slots.bundleConfig || o.slot == Slots.rowConfig;
-    final entry = seatRowEntry(ref, seat, item, title: config ? (bundle?.title(l10n.localeName) ?? name) : name);
+    final open = seatRowAction(context, ref, seat, item, title: config ? (bundle?.title(l10n.localeName) ?? name) : name);
     return ListPageRow(
       icon: config ? AppIcons.configure : AppIcons.plugin,
       title: config ? seatConfigTitle(o, bundle: bundle) : name,

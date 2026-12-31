@@ -17,6 +17,7 @@ import '../../state/companion_appearance_state.dart';
 import '../../state/slim_mode_state.dart';
 import '../bots/bots_page.dart';
 import '../common/app_sheet.dart';
+import '../fx/waves/distortion_wave.dart';
 import '../common/sheet_title_bar.dart';
 import '../companion/companion_backdrop.dart';
 import '../companion/companion_page.dart';

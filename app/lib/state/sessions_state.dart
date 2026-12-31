@@ -1135,7 +1135,7 @@ class CurrentSessionController extends Notifier<String?> {
         if (saved is! Map || saved['host'] != _hostKey(host)) return;
         final id = saved['sessionId'];
         if (id is String) state = id;
-      } else if (_wasLocalHost(prefs.getString('active_host'))) {
+      } else {
         state = legacy;
       }
     } catch (_) {

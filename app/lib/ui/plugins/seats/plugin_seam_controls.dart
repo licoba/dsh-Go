@@ -130,7 +130,7 @@ class _PluginSeamControlsState extends ConsumerState<PluginSeamControls> {
               title: o.label?.isNotEmpty == true ? o.label! : label,
               subtitle: o.label?.isNotEmpty == true ? label : null,
               chevron: true,
-              onTap: () => unawaited(Navigator.of(context).push(PluginSeatPage.route(title: title, request: request))),
+              onTap: () => unawaited(Navigator.of(context).push(PluginSeatPage.route(title: o.label ?? label, request: request))),
             ),
         ],
       ),

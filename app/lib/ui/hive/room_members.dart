@@ -65,7 +65,7 @@ class RoomMembers extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final view = room.view, watch = room.source.watch;
-    final canSay = watch != null || remoteRoomWriter(ref, model, room) != null;
+    final canSay = watch != null;
     void add() => unawaited(showAddHiveMemberSheet(context, room: room, model: model));
     final adds = roomTakesMembers(model, room);
     return Column(

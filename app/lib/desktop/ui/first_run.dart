@@ -382,7 +382,7 @@ class _ScanState extends ConsumerState<_Scan> {
           trailing: OutlinedButton(
             key: const ValueKey('first-run-connect-next'),
             style: _AgentRow._small(theme),
-            onPressed: () => unawaited(connectDesktopNext(context, ref)),
+            onPressed: null,
             child: Text(l10n.desktopPathP2p),
           ),
         ),

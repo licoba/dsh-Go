@@ -527,7 +527,7 @@ class _CompanionStageState extends State<CompanionStage> with WidgetsBindingObse
                       label: context.l10n.commonSettings,
                       onPressed: () {
                         if (mounted && ModalRoute.isCurrentOf(context) == true) {
-                          unawaited(openSpot(context, Spots.webCompatibility));
+                          Navigator.of(context).pop();
                         }
                       },
                     )

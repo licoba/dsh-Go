@@ -98,7 +98,7 @@ class FailureCardModel {
             title: appL10n.phoneFailureLaunch,
             body: appL10n.engineIllegalInstruction,
             detail: f.summary,
-            primary: FailureAction.remote,
+            primary: FailureAction.retry,
             secondary: const [FailureAction.retry, FailureAction.showLog],
           );
         }

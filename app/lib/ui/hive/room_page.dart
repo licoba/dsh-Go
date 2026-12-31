@@ -136,11 +136,8 @@ class _RoomPageState extends ConsumerState<RoomPage> with HiveVisibility<RoomPag
     final watch = room.source.watch, wide = size.width >= HivePage.wideMin;
     // A Remote neighbour has no direct watch. Keep the draft through a
     // tunnel reconnect, scoped to the account that selected the recipient.
-    final account = remote == null ? null : ref.read(thisComputerProvider).remoteAccount;
-    final owner = account == null
-        ? watch?.roomOwner
-        : (account.serverUrl, account.provider, account.account, account.hostDeviceId);
-    final scope = (room.source.view.id, room.id, remote?.id, owner);
+    final owner = watch?.roomOwner;
+    final scope = (room.source.view.id, room.id, owner);
     _controls = _rooms.putIfAbsent(scope, _RoomControls.new);
     if (hiveVisible && room.source.direct && watch != null && _remembered != (watch, room.id)) {
       _remembered = (watch, room.id);
@@ -215,7 +212,7 @@ class _RoomPageState extends ConsumerState<RoomPage> with HiveVisibility<RoomPag
               style: theme.textTheme.labelMedium?.copyWith(color: DshColors.of(context).textTertiary),
             ),
           ),
-        if (watch != null || remote != null)
+        if (watch != null)
           Padding(
             padding: EdgeInsets.fromLTRB(
               12,

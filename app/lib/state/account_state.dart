@@ -17,6 +17,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../desktop/dsh_presence.dart';
+import '../links/system_browser.dart';
 import '../l10n/l10n.dart';
 import '../runtime/local_footprint.dart';
 import '../runtime/runtime_bridge.dart';

@@ -1419,7 +1419,7 @@ class ChatController extends Notifier<ChatState> {
     if (client == null || !trimmed.startsWith('/')) return false;
     _retireLocalCommand();
     state = state.copyWith(clearError: true, commands: _commandList());
-    final space trimmed.indexOf(RegExp(r'\s'));
+    final space = trimmed.indexOf(RegExp(r'\s'));
     final name = trimmed.substring(1, space < 0 ? trimmed.length : space);
     final args = space < 0 ? null : trimmed.substring(space);
     final localId = 'local-${_localCommands++}';

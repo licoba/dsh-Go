@@ -19,20 +19,8 @@ import 'hive_files.dart';
 
 /// Mesh presence alone grants no write access. Match the node seen from
 /// this computer with the unique live tunnel advertised by its own host.
-RemoteAccountHost? remoteRoomWriter(WidgetRef ref, HiveModel model, HiveRoom room) {
-  if (!isDesktop || room.source.direct) return null;
-  final node = room.source.view.id;
-  final here = model.devices.where((source) => source.host.isThisComputer).firstOrNull;
-  if (here == null || !here.view.neighbours.any((n) => n.id == node && n.rooms.containsKey(room.id))) return null;
-  final computer = ref.watch(thisComputerProvider);
-  final account = computer.remoteAccount;
-  if (computer.phase != ThisComputerPhase.ready || account == null || !account.signedIn || account.hostOnly) {
-    return null;
-  }
-  final matching = account.hosts.where((host) => host.roomTextNode == node);
-  if (matching.length != 1) return null;
-  final host = matching.single;
-  return host.online && host.connected && host.roomTextLink?.isNotEmpty == true ? host : null;
+Object? remoteRoomWriter(WidgetRef ref, HiveModel model, HiveRoom room) {
+  return null;
 }
 
 /// Page-owned so a temporary loss of the room does not discard the draft.
@@ -58,7 +46,7 @@ class RoomComposer extends ConsumerStatefulWidget {
 
   final HiveRoom room;
   final HiveWatch? watch;
-  final RemoteAccountHost? remote;
+  final Object? remote;
   final ValueChanged<String?> onSendError;
 
   /// The words are for everybody again.
@@ -137,10 +125,6 @@ class RoomComposerState extends ConsumerState<RoomComposer> {
     final draft = widget.draft, files = List.of(_files);
     widget.onSendError(null);
     try {
-      if (widget.remote case final remote?) {
-        await ref.read(thisComputerProvider.notifier).remoteRoomText(remote, widget.room.id, text, to: draft.to);
-        return true;
-      }
       await widget.watch!.say(
         widget.room.id,
         text.isEmpty ? context.l10n.hiveFilesOnly : text,

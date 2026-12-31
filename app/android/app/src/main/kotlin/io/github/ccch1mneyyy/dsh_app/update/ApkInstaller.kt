@@ -104,7 +104,6 @@ class ApkInstaller(private val context: Context) {
                     }
                 }
                 val action = "${context.packageName}.UPDATE_INSTALL_STATUS.$sessionId"
-                register(action, sessionId, confirm, onResult)
                 val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                     // The installer fills in the status extras.
                     (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
@@ -114,7 +113,14 @@ class ApkInstaller(private val context: Context) {
                     Intent(action).setPackage(context.packageName),
                     flags,
                 )
-                session.commit(pending.intentSender)
+                val receiver = register(action, sessionId, confirm, onResult)
+                try {
+                    session.commit(pending.intentSender)
+                } catch (e: Exception) {
+                    // A synchronous rejection will never send a terminal broadcast.
+                    runCatching { context.unregisterReceiver(receiver) }
+                    throw e
+                }
             }
         } catch (e: Exception) {
             runCatching { installer.abandonSession(sessionId) }
@@ -122,7 +128,12 @@ class ApkInstaller(private val context: Context) {
         }
     }
 
-    private fun register(action: String, sessionId: Int, confirm: (Intent) -> Boolean, onResult: (Map<String, Any?>) -> Unit) {
+    private fun register(
+        action: String,
+        sessionId: Int,
+        confirm: (Intent) -> Boolean,
+        onResult: (Map<String, Any?>) -> Unit,
+    ): BroadcastReceiver {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(ctx: Context, intent: Intent) {
                 val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
@@ -144,6 +155,7 @@ class ApkInstaller(private val context: Context) {
         } else {
             context.registerReceiver(receiver, filter)
         }
+        return receiver
     }
 
     private fun confirmIntent(intent: Intent): Intent? =

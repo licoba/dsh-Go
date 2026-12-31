@@ -213,5 +213,11 @@
   "dsImportPhaseExport": "导出",
   "dsImportPhaseDownload": "下载",
   "dsImportPhaseWrite": "写入",
-  "dsImportWriting": "正在写入会话"
+  "dsImportWriting": "正在写入会话",
+  "remoteDirectoryPathHint": "D:/work 或 /home/me",
+  "remoteDirectoryDriveHelp": "可从任意文件夹开始浏览。在 Windows 上，输入 D:/ 后点「前往」即可从 D 盘根目录开始。",
+  "remoteWorkspacePathTree": "按目录查看",
+  "remoteWorkspaceManualGroups": "按分组查看",
+  "remoteWorkspaceTree": "项目树",
+  "remoteWorkspaceNewSubgroup": "新建子组"
 }

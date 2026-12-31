@@ -415,7 +415,13 @@ class _RootGateState extends ConsumerState<RootGate> {
       StartupTrace.mark(
         'waiting: settings $settingsLoaded, engine $runtimeLoaded, setup $prefsLoaded',
       );
-      child = const _Splash();
+      final system = ref.watch(operatingSystemProvider);
+      child = _Splash(
+        system: system,
+        retryStatus: !runtimeLoaded && (system == 'android' || system == 'ohos')
+            ? () => unawaited(ref.read(localRuntimeProvider.notifier).refreshStatus())
+            : null,
+      );
     } else {
       if (!_decided) {
         _decided = true;
@@ -483,34 +489,22 @@ class _RootGateState extends ConsumerState<RootGate> {
 
 /// Shown for the few hundred ms before settings and runtime status arrive. Same
 /// colour as the Android launch window; the mark fades in only if loading is slow.
-class _Splash extends StatefulWidget {
-  const _Splash();
+class _Splash extends ConsumerStatefulWidget {
+  const _Splash({required this.system, this.retryStatus});
+
+  final String system;
+  bool get harmony => system == 'ohos';
+  final VoidCallback? retryStatus;
 
   @override
-  State<_Splash> createState() => _SplashState();
+  ConsumerState<_Splash> createState() => _SplashState();
 }
 
-/// HarmonyOS finishes a reset as the app opens, before the first status: a
-/// reinstall can take a while under the mark.
-class _ResetFinishing extends ConsumerWidget {
-  const _ResetFinishing();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (ref.watch(operatingSystemProvider) != 'ohos' ||
-        ref.watch(localRuntimeProvider.select((s) => s.progress)) == null) {
-      return const SizedBox.shrink();
-    }
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Text(context.l10n.harmonyResetFinishing, style: Theme.of(context).textTheme.bodySmall),
-    );
-  }
-}
-
-class _SplashState extends State<_Splash> {
+class _SplashState extends ConsumerState<_Splash> {
   bool _visible = false;
   Timer? _timer;
+  Timer? _statusWait;
+  bool _slow = false;
 
   @override
   void initState() {
@@ -518,16 +512,27 @@ class _SplashState extends State<_Splash> {
     _timer = Timer(const Duration(milliseconds: 400), () {
       if (mounted) setState(() => _visible = true);
     });
+    // Settings can still be pending when the first engine status arrives.
+    if (widget.harmony || widget.system == 'android') {
+      _statusWait = Timer(StartupTrace.deadline, () {
+        setState(() => _slow = true);
+        // Reveal the manual action or wait message without bypassing setup.
+        LaunchController.active.value?.ready();
+      });
+    }
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _statusWait?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    // On HarmonyOS the first status waits for any in-progress reset.
+    final resetting = widget.harmony && ref.watch(localRuntimeProvider.select((s) => s.progress != null));
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: dshSystemOverlay(Theme.of(context).brightness),
       child: AppBackdrop(
@@ -535,9 +540,31 @@ class _SplashState extends State<_Splash> {
           child: AnimatedOpacity(
             opacity: _visible ? 1 : 0,
             duration: AppMotion.of(context, AppMotion.slow),
-            child: const Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [BrandMark(size: 64, tile: true), _ResetFinishing()],
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const BrandMark(size: 64, tile: true),
+                  if (resetting || (_slow && widget.retryStatus == null))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+                      child: Text(
+                        resetting ? context.l10n.harmonyResetFinishing : context.l10n.launchWaitingSettings,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    )
+                  else if (_slow && widget.retryStatus != null)
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: FilledButton.tonal(
+                        key: const ValueKey('launch-refresh-status'),
+                        onPressed: widget.retryStatus,
+                        child: Text(context.l10n.launchRefreshStatus, textAlign: TextAlign.center),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

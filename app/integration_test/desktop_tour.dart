@@ -13,7 +13,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:dsh_app/desktop/ui/pair_card.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
@@ -60,7 +59,6 @@ Future<void> main() async {
   if (!_show) await windowManager.setPosition(const Offset(-20000, -20000));
   await windowManager.show(inactive: true);
   freezeClocks();
-  pairClock = () => desktopNow;
   AppLocale.use(AppLocale.zhCN);
   FlutterError.onError = (details) => (_log['errors'] ??= <String>[]) as List..add(details.exceptionAsString());
   _set(Brightness.light, desktopOverrides());

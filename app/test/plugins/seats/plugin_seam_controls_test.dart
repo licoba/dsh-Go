@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:dsh_app/plugins/seams/seams.dart';
 import 'package:dsh_app/plugins/seams/seat_preferences.dart';
 import 'package:dsh_app/state/hosts_state.dart';
+import 'package:dsh_app/ui/plugins/native/chat_plugins_sheet.dart';
 import 'package:dsh_app/ui/plugins/seats/plugin_seam_controls.dart';
+import 'package:dsh_app/ui/plugins/seats/session_plugins_tab.dart';
 import 'package:dsh_app/ui/plugins/seats/plugin_seat_page.dart';
 import 'package:dsh_app/ui_config/ui_config.dart';
 import 'package:dsh_client/dsh_client.dart';
@@ -21,6 +23,9 @@ final _occupancy = <String, List<SlotOccupant>>{
   Slots.sidebarFooter: [occupant(Slots.sidebarFooter, probe, 'footer')],
   Slots.settingsPluginsTab: [occupant(Slots.settingsPluginsTab, probe, 'settings')],
   Slots.pluginDetailSection: [occupant(Slots.pluginDetailSection, probe, 'detail')],
+  Slots.main: [occupant(Slots.main, probe, 'board'), occupant(Slots.main, pet, 'other')],
+  Slots.panelList: [occupant(Slots.panelList, probe, 'board', label: 'Superagent')],
+  Slots.rightPaneTab: [occupant(Slots.rightPaneTab, pet, 'chat-tab')],
 };
 
 Future<ProviderContainer> _pump(
@@ -55,6 +60,54 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
+  testWidgets('#1683 hiding web parts in chats keeps the plugin on global pages', (tester) async {
+    final c = await _pump(
+      tester,
+      inventory: seatInventory(
+        occupancy: {
+          Slots.inputDock: [occupant(Slots.inputDock, probe, 'input')],
+          Slots.main: [occupant(Slots.main, probe, 'board')],
+        },
+      ),
+    );
+    const request = SeatRequest(slot: Slots.main, placement: SeatPlacement.page);
+    final toggle = find.byKey(const ValueKey('plugin-chat-pages-switch'));
+    expect(c.read(chatWebPluginsProvider('s1')).packages, [probe]);
+    expect(c.read(sessionPluginPlanProvider('s1')).visible, hasLength(1));
+    expect(tester.widget<Switch>(toggle).value, isTrue);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(c.read(chatWebPluginsProvider('s1')).isEmpty, isTrue);
+    expect(c.read(sessionPluginPlanProvider('s2')).isEmpty, isTrue);
+    expect(c.read(seatPlanProvider(request)).visible, hasLength(1));
+    expect(_page(Slots.main, 'board'), findsOneWidget);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(c.read(chatWebPluginsProvider('s2')).packages, [probe]);
+    expect(c.read(sessionPluginPlanProvider('s1')).visible, hasLength(1));
+  });
+
+  testWidgets('#1683 a hidden package stays out of the combined chat island and conversation tabs', (tester) async {
+    final c = await _pump(
+      tester,
+      inventory: seatInventory(
+        occupancy: {
+          Slots.inputDock: [occupant(Slots.inputDock, probe, 'input'), occupant(Slots.inputDock, pet, 'pet')],
+          Slots.rightPaneTab: [occupant(Slots.rightPaneTab, probe, 'tab')],
+          Slots.conversationView: [occupant(Slots.conversationView, probe, 'view')],
+        },
+      ),
+    );
+    expect(c.read(chatWebPluginsProvider('s1')).island, isNotNull);
+    expect(c.read(sessionPluginPlanProvider('s1')).visible, hasLength(2));
+    await tester.tap(find.byKey(const ValueKey('plugin-chat-pages-switch')));
+    await tester.pumpAndSettle();
+    final chat = c.read(chatWebPluginsProvider('s1'));
+    expect(chat.island, isNull);
+    expect(chat.packages, [pet]);
+    expect(c.read(sessionPluginPlanProvider('s1')).isEmpty, isTrue);
+  });
+
   testWidgets('overlay is off by default; each plugin opts in and out independently', (tester) async {
     final c = await _pump(tester);
     const request = SeatRequest(slot: Slots.shellOverlay, placement: SeatPlacement.overlay, package: probe);
@@ -62,12 +115,12 @@ void main() {
     Switch control() => tester.widget<Switch>(find.byKey(const ValueKey('plugin-overlay-switch')));
     expect(control().value, isFalse);
     expect(c.read(seatPlanProvider(request)).visible.where((i) => i.mode == SeatMode.island), isEmpty);
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byKey(const ValueKey('plugin-overlay-switch')));
     await tester.pumpAndSettle();
     expect(control().value, isTrue);
     expect(c.read(seatPlanProvider(request)).visible.single.mode, SeatMode.island);
     expect(c.read(seatPlanProvider(other)).visible.where((i) => i.mode == SeatMode.island), isEmpty);
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byKey(const ValueKey('plugin-overlay-switch')));
     await tester.pumpAndSettle();
     expect(control().value, isFalse);
     expect(c.read(seatPlanProvider(request)).visible, isEmpty);
@@ -124,7 +177,7 @@ void main() {
   testWidgets('ui.json wins, locks the switch and can restore the saved local choice', (tester) async {
     final source = FakeUiSource();
     final c = await _pump(tester, source: source);
-    await c.read(seatPreferencesProvider.notifier).setOverlay(HostRef.local, probe, false);
+    await c.read(seatPreferencesProvider.notifier).setVisible(HostRef.local, probe, false);
     source.text(
       jsonEncode({
         'version': 1,
@@ -136,7 +189,7 @@ void main() {
       }),
     );
     await tester.pumpAndSettle();
-    var control = tester.widget<Switch>(find.byType(Switch));
+    var control = tester.widget<Switch>(find.byKey(const ValueKey('plugin-overlay-switch')));
     expect(control.value, isTrue);
     expect(control.onChanged, isNull);
     final setting = UiSettingKey.seat(Slots.shellOverlay, probe);
@@ -144,7 +197,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('ui-json-restore-default')));
     await tester.pumpAndSettle();
-    control = tester.widget<Switch>(find.byType(Switch));
+    control = tester.widget<Switch>(find.byKey(const ValueKey('plugin-overlay-switch')));
     expect(control.value, isFalse);
     expect(control.onChanged, isNotNull);
     expect(c.read(uiSettingEntryProvider(setting)), isNull);

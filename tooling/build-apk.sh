@@ -231,14 +231,21 @@ if ! python3 -I "$ROOT/runtime/root-pty/build.py"; then
   echo "build-apk: building without libdsh-pty.so; interactive root PTY will be unavailable" >&2
 fi
 
-# aapt2 to read back what was built (optional).
-aapt2=$(command -v aapt2 || true)
-if [[ -z $aapt2 ]]; then
-  sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
+# Optional SDK checks on the finished APK.
+android_build_tool() {
+  local name=$1 extension=$2 sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
+  command -v "$name" && return
   [[ -n $sdk ]] || sdk=$(sed -n 's/^sdk\.dir=//p' "$APP/android/local.properties" 2>/dev/null || true)
-  aapt2=$(ls -1d "$sdk"/build-tools/*/aapt2{,.exe} 2>/dev/null | sort -V | tail -n 1 || true)
-fi
+  [[ -n $sdk ]] || return 0
+  ls -1d "$sdk"/build-tools/*/"$name"{,"$extension"} 2>/dev/null | sort -V | tail -n 1 || true
+}
+aapt2=$(android_build_tool aapt2 .exe)
 [[ -n $aapt2 ]] || echo "build-apk: aapt2 not found; the APKs' versionCode won't be read back" >&2
+apksigner=''
+if [[ $mode == release && -s $APP/android/key.properties ]]; then
+  apksigner=$(android_build_tool apksigner .bat)
+  [[ -n $apksigner ]] || echo "build-apk: apksigner not found; skipping release signature verification" >&2
+fi
 
 built=()
 for i in "${!flavors[@]}"; do
@@ -256,6 +263,10 @@ for i in "${!flavors[@]}"; do
     badge=$("$aapt2" dump badging "$apk" 2>/dev/null | sed -n '/^package:/p' || true)
     [[ $badge == *"versionCode='$code'"* && $badge == *"versionName='$name'"* ]] ||
       die "$f: APK says ${badge:-nothing}; expected versionName '$name' versionCode '$code'"
+  fi
+  if [[ -n $apksigner ]]; then
+    # At the app's minSdk 26 apksigner skips the v1 signature some OEM installers still read.
+    "$apksigner" verify --min-sdk-version 21 "$apk" || die "$f: release APK signature verification failed"
   fi
   built+=("$apk")
 done

@@ -1,4 +1,19 @@
 {
+  "webLegacyEngine": "This browser engine may be too old for DSH Web. Update Android System WebView or switch to the native interface.",
+  "webCompatibility": "Web display compatibility",
+  "webCompatibilityHint": "Try this if local or SSH pages or the Companion room have display problems. Save your draft first. Pages reload when you switch. Reopen the room to apply the change there.",
+  "webMissingStructuredClone": "Plugins could not load because structuredClone is missing. Update Android System WebView and reopen this page.",
+  "webWindowsUnavailable": "Could not open DSH Web on this PC. Check that Microsoft Edge WebView2 Runtime is installed.",
   "webPageClosed": "Page closed",
-  "webReopen": "Reopen"
+  "webReopen": "Reopen",
+  "webSshUnauthorized": "SSH is connected, but web sign-in failed. Check the DSH Web token for this instance. A desktop SSH token may work only in the native app.",
+  "webPageBlank": "The page is still blank. Retry or switch back to the native interface.",
+  "webMicrophoneUnsupported": "This page can’t use the microphone directly. Use voice input in the native chat.",
+  "webLocalAuthRejected": "The local engine rejected the web sign-in. Restart the local engine and try again. If sign-in still fails, check for plugins that change how you sign in.",
+  "webPluginImportFailed": "A web plugin failed to load. Retry or check for plugin updates in the native app.",
+  "webReopenPage": "Reopen web page",
+  "webReopenConfirm": "Unsent text and attachments may be lost. Reopen this page?",
+  "webPluginBootSlow": "Web plugins haven’t made progress in a while. You can keep waiting or retry.",
+  "webSidebarBrowser": "Use the built-in browser",
+  "webSidebarBrowserHint": "Open addresses entered in the chat sidebar inside the app. Account sign-in still uses the system browser."
 }

@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:dsh_app/plugins/seams/seams.dart';
-import 'plugin_config_memory.dart';
 import 'package:dsh_app/state/plugin_config/plugin_config_state.dart';
 import 'package:dsh_app/ui/common/list_page_row.dart';
+import 'package:dsh_app/ui/common/search_capsule.dart';
 import 'package:dsh_app/ui/plugins/config/plugin_config_page.dart';
+import 'package:dsh_app/ui/plugins/config/plugin_settings_page.dart';
 import 'package:dsh_app/ui/plugins/plugin_detail_sheet.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_client/dsh_client.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../engine_settings/support.dart';
+import 'plugin_config_memory.dart';
 import 'support.dart';
 
 const _package = '@acme/dsh-weather';
@@ -44,20 +46,22 @@ Future<ProviderContainer> _open(WidgetTester tester, PluginConfigApi? api) async
   final bundle = PluginBundle.fromJson(host.bundles.single);
   await pumpPage(
     tester,
-    Builder(
-      builder: (context) => Center(
-        child: TextButton(onPressed: () => showBundleSheet(context, bundle), child: const Text('open')),
-      ),
-    ),
+    shortcut
+        ? const PluginSettingsPage()
+        : Builder(
+            builder: (context) => Center(
+              child: TextButton(onPressed: () => showBundleSheet(context, bundle), child: const Text('open')),
+            ),
+          ),
     overrides: [
       ...engineOverrides(client),
       pluginConfigApiProvider.overrideWithValue(api),
       seatInventoryProvider.overrideWithValue(
-        const SeatInventory(
+        SeatInventory(
           tier: ClientInventoryTier.bridge,
           routeGuard: true,
-          webReachable: true,
-          packages: {
+          webReachable: web,
+          packages: const {
             _package: PluginClientInfo(
               package: _package,
               hasClient: true,
@@ -66,7 +70,7 @@ Future<ProviderContainer> _open(WidgetTester tester, PluginConfigApi? api) async
               rowIds: ['weather'],
             ),
           },
-          occupancy: {
+          occupancy: const {
             Slots.bundleConfig: [SlotOccupant(slot: Slots.bundleConfig, package: _package, cell: _package)],
           },
         ),
@@ -74,9 +78,9 @@ Future<ProviderContainer> _open(WidgetTester tester, PluginConfigApi? api) async
       islandBudgetProvider.overrideWithValue(const NoIslandBudget()),
     ],
   );
-  await tester.tap(find.text('open'));
+  if (!shortcut) await tester.tap(find.text('open'));
   await flush(tester);
-  return ProviderScope.containerOf(tester.element(find.byType(BundleSheet)));
+  return ProviderScope.containerOf(tester.element(find.byType(shortcut ? PluginSettingsPage : BundleSheet)));
 }
 
 void main() {

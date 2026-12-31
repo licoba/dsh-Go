@@ -3,9 +3,16 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../speech/speech_settings.dart';
 import '../voice/voice_bridge.dart';
 
 final voiceBridgeProvider = Provider<VoiceBridge>((ref) => MethodChannelVoiceBridge());
+
+/// A minimized call still owns the microphone, including on the chat underneath it.
+final voiceEntriesProvider = Provider<({bool input, bool call})>((ref) {
+  if (ref.watch(voiceCallOpenProvider)) return (input: false, call: false);
+  return ref.watch(callSettingsProvider.select((s) => (input: s.showInput, call: s.showCall)));
+});
 
 /// Asked once per page that shows them.
 final voiceCapabilitiesProvider = FutureProvider.autoDispose<VoiceCapabilities>(

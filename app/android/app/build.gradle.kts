@@ -1,5 +1,6 @@
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -25,6 +26,10 @@ val hasWholeReleaseKey = listOf("storeFile", "keyAlias").all { !keyProps.getProp
 // Both install next to the released app with the same signing key.
 val sideBuild = providers.environmentVariable("DSH_SIDE_BUILD").orNull == "1"
 val runBuild = providers.environmentVariable("DSH_RUN_BUILD").orNull == "1"
+// Flutter passes each --dart-define as a separate base64 entry. Derive the
+// source sets and the runtime channel's answer from one decision.
+val dartDefines = providers.gradleProperty("dart-defines").orNull.orEmpty().split(',')
+fun dartFlag(name: String) = Base64.getEncoder().encodeToString("$name=true".toByteArray()) in dartDefines
 check(!(sideBuild && runBuild)) { "DSH_SIDE_BUILD and DSH_RUN_BUILD cannot both be 1" }
 val variantSuffix = when {
     runBuild -> ".run"
@@ -119,6 +124,8 @@ android {
     }
 
     defaultConfig {
+        // The device suite uses the platform test libraries declared above.
+        testInstrumentationRunner = "android.test.InstrumentationTestRunner"
         applicationId = "io.github.ccch1mneyyy.dsh_app"
         if (variantSuffix.isNotEmpty()) applicationIdSuffix = variantSuffix
         manifestPlaceholders["appLabel"] = when {
@@ -148,6 +155,11 @@ android {
     }
 
     sourceSets {
+        // Some x86_64 Vulkan drivers corrupt embedded WebGL surfaces. Leave
+        // the engine default untouched on normal x64 builds and on arm64.
+        if (dartFlag("DSH_X64_SKIA")) {
+            getByName("x64").manifest.srcFile("src/x64/AndroidManifest.skia.xml")
+        }
         getByName("main") {
             jniLibs.srcDir(File(tawcrootOut, "jniLibs"))
             jniLibs.srcDir(File(rootPtyOut, "jniLibs"))

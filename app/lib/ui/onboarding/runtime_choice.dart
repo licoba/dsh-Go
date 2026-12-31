@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../performance/performance_state.dart';
 import '../../runtime/local_footprint.dart';
 import '../../runtime/runtime_state.dart';
 import '../common/pressable.dart';
@@ -62,7 +61,7 @@ class _RuntimeChoiceViewState extends ConsumerState<RuntimeChoiceView> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final footprint = ref.watch(localFootprintProvider).value;
+    final footprint = ref.watch(installFootprintProvider);
     final available = ref.watch(localRuntimeProvider.select((s) => s.available));
     final selected = available ? _picked ?? RuntimeOption.local : RuntimeOption.tavern;
     final onTavern = widget.onTavern;

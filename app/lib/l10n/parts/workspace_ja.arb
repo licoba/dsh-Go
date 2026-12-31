@@ -92,5 +92,11 @@
   "dsImportPhaseExport": "エクスポート",
   "dsImportPhaseDownload": "ダウンロード",
   "dsImportPhaseWrite": "書き込み",
-  "dsImportWriting": "セッションを書き込み中"
+  "dsImportWriting": "セッションを書き込み中",
+  "remoteDirectoryPathHint": "D:/work または /home/me",
+  "remoteDirectoryDriveHelp": "任意のフォルダから参照できます。Windows では D:/ と入力して「移動」を押すと、D ドライブのルートが開きます。",
+  "remoteWorkspacePathTree": "フォルダ別に表示",
+  "remoteWorkspaceManualGroups": "グループ別に表示",
+  "remoteWorkspaceTree": "プロジェクトツリー",
+  "remoteWorkspaceNewSubgroup": "サブグループを作成"
 }

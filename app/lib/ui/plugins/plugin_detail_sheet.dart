@@ -455,28 +455,7 @@ class BundleSheet extends ConsumerWidget {
     final configSource = ref.watch(pluginConfigProvider);
     final config = configSource.value;
     final configurable = bundleSettingsRows(bundle, config);
-    // Native forms cover their own rows, not a sibling's custom config page.
-    final configuredRows = {for (final row in configurable) row.rowId};
-    final configSeat = PluginSeat(slot: Slots.bundleConfig, placement: SeatPlacement.row, package: bundle.name);
-    final configSeats = <PluginSeat>[];
-    if (!bundle.official && !gone && bundle.enabled) {
-      if (configurable.isEmpty && !ref.watch(seatPlanProvider(configSeat.request)).isEmpty) {
-        configSeats.add(configSeat);
-      } else {
-        for (final row in bundle.rows) {
-          if (configuredRows.contains(row.rowId)) continue;
-          final seat = PluginSeat(
-            slot: Slots.rowConfig,
-            placement: SeatPlacement.row,
-            package: bundle.name,
-            cell: '${bundle.name}#${row.rowId}',
-          );
-          if (ref.watch(seatPlanProvider(seat.request)).visible.any((item) => !item.occupant.inferred)) {
-            configSeats.add(seat);
-          }
-        }
-      }
-    }
+    final configSeats = gone ? const <PluginSeat>[] : bundleConfigSeats(ref, bundle, configurable);
 
     // Local installs can't be shared; a market entry adds the picture card.
     final shareable = !gone && sharedPluginFromBundle(bundle) != null;
@@ -769,6 +748,32 @@ class BundleSheet extends ConsumerWidget {
       onPressed: () => unawaited(removePluginBundle(context, bundle, ownerRoute: ownerRoute)),
     );
   }
+}
+
+/// Custom settings destinations shared by plugin detail and the shortcuts page.
+List<PluginSeat> bundleConfigSeats(WidgetRef ref, PluginBundle bundle, List<PluginBundleRow> configurable) {
+  if (bundle.official || !bundle.enabled) return const [];
+  // Native forms cover their own rows, not a sibling's custom config page.
+  final configuredRows = {for (final row in configurable) row.rowId};
+  final configSeat = PluginSeat(slot: Slots.bundleConfig, placement: SeatPlacement.row, package: bundle.name);
+  final configSeats = <PluginSeat>[];
+  if (configurable.isEmpty && !ref.watch(seatPlanProvider(configSeat.request)).isEmpty) {
+    configSeats.add(configSeat);
+  } else {
+    for (final row in bundle.rows) {
+      if (configuredRows.contains(row.rowId)) continue;
+      final seat = PluginSeat(
+        slot: Slots.rowConfig,
+        placement: SeatPlacement.row,
+        package: bundle.name,
+        cell: '${bundle.name}#${row.rowId}',
+      );
+      if (ref.watch(seatPlanProvider(seat.request)).visible.any((item) => !item.occupant.inferred)) {
+        configSeats.add(seat);
+      }
+    }
+  }
+  return configSeats;
 }
 
 /// Rows of [bundle] with a settings page (a row id is its settings

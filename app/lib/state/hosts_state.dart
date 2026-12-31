@@ -27,6 +27,8 @@ String hostLabel(HostKind kind, String? name) =>
 
 final defaultHostProvider = Provider<HostRef>((ref) => HostRef.local);
 class ActiveHostController extends Notifier<HostRef> {
+  static const prefsKey = 'active_host';
+
   @override HostRef build() => ref.watch(defaultHostProvider);
   void select(HostRef host) { state = ref.read(defaultHostProvider); }
 }

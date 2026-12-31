@@ -30,6 +30,7 @@ import '../theme/theme.dart';
 import 'share_image_page.dart';
 import 'share_panel.dart';
 import 'share_picker.dart';
+import 'share_recap.dart';
 
 /// The first page: scope, what it includes, the card, then the ways out.
 class SharePanelHome extends StatelessWidget {
@@ -144,7 +145,17 @@ class SharePanelHome extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (ready) _Summary(onAdjust: model.scope == ShareScope.picked ? () => _pick(context, model) : null),
+          if (ready)
+            _Summary(
+              onAction: switch (model.scope) {
+                ShareScope.picked => () => _pick(context, model),
+                ShareScope.whole when conversation => () {
+                  final recap = ShareRecap(model.chat.items, tools: privacy.tools, l10n: l10n);
+                  _open(context, (_) => ShareFilePage(recap: recap));
+                },
+                _ => null,
+              },
+            ),
           if (model.error case final error?)
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -192,9 +203,9 @@ class _Placeholder extends StatelessWidget {
 /// 「⛨ 2 条消息 · 3 次工具调用 · 密钥已隐藏  调整」: what goes out, in one
 /// line; a file's kind and size for a delivered file.
 class _Summary extends StatelessWidget {
-  const _Summary({this.onAdjust});
+  const _Summary({this.onAction});
 
-  final VoidCallback? onAdjust;
+  final VoidCallback? onAction;
 
   /// The row's height: the 「调整」 button's, so the row keeps its place when
   /// the button comes and goes.
@@ -243,16 +254,16 @@ class _Summary extends StatelessWidget {
           Expanded(
             child: Text(text, key: const ValueKey('share-summary'), style: style),
           ),
-          if (onAdjust case final onAdjust?)
+          if (onAction != null)
             TextButton(
-              key: const ValueKey('share-adjust'),
+              key: ValueKey(model.scope == ShareScope.picked ? 'share-adjust' : 'share-recap'),
               style: TextButton.styleFrom(
                 minimumSize: const Size(0, height),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              onPressed: onAdjust,
-              child: Text(l10n.viewShareAdjust),
+              onPressed: onAction,
+              child: Text(model.scope == ShareScope.picked ? l10n.viewShareAdjust : l10n.viewShareRecap),
             ),
         ],
       ),
@@ -308,7 +319,9 @@ class _FileTile extends StatelessWidget {
 ///               我的分享链接
 /// ```
 class ShareFilePage extends StatefulWidget {
-  const ShareFilePage({super.key});
+  const ShareFilePage({super.key, this.recap});
+
+  final ShareRecap? recap;
 
   @override
   State<ShareFilePage> createState() => _ShareFilePageState();
@@ -321,7 +334,7 @@ class _ShareFilePageState extends State<ShareFilePage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _model.conversation != null) unawaited(_model.prepare());
+      if (mounted && widget.recap == null && _model.conversation != null) unawaited(_model.prepare());
     });
   }
 
@@ -332,6 +345,31 @@ class _ShareFilePageState extends State<ShareFilePage> {
     final colors = DshColors.of(context);
     final model = SharePanelScope.of(context);
     final artifact = model.artifact;
+    if (widget.recap case final recap?) {
+      return SharePageLayout(
+        title: recap.title,
+        top: [
+          Text(recap.hint, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
+          const SizedBox(height: 12),
+          SheetGroup(
+            margin: EdgeInsets.zero,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(recap.facts.join('\n'), style: AppType.tabular(theme.textTheme.bodyMedium!)),
+              ),
+            ],
+          ),
+          for (final entry in recap.excerpts) ...[
+            const SizedBox(height: 16),
+            Text(entry.label, style: theme.textTheme.titleSmall),
+            const SizedBox(height: 6),
+            Text(entry.text, style: theme.textTheme.bodyMedium),
+          ],
+        ],
+        bottom: _actions(context, model),
+      );
+    }
     final built = model.built;
     final format = model.format;
     final String name;
@@ -381,31 +419,37 @@ class _ShareFilePageState extends State<ShareFilePage> {
           ),
         ),
     ];
-    final ready = artifact != null || built != null;
-    final idle = ready && !model.fileTooLarge;
+    return SharePageLayout(title: l10n.viewShareAsFile, top: top, bottom: _actions(context, model));
+  }
+
+  Widget _actions(BuildContext context, SharePanelModel model) {
+    final l10n = context.l10n;
+    final recap = widget.recap;
+    final built = model.built;
+    final ready = recap != null || model.artifact != null || built != null;
+    final tooLarge = recap == null && model.fileTooLarge;
+    final idle = ready && !tooLarge;
     final progress = model.progress;
-    final String? error =
-        model.error ??
-        (model.fileTooLarge ? l10n.viewShareTooLarge(built!.sizeLimit ~/ (1024 * 1024)) : null);
-    return SharePageLayout(
-      title: l10n.viewShareAsFile,
-      top: top,
-      bottom: ShareStatusBar(
-        error: error,
-        status: progress == null || model.work == null ? null : l10n.chatDownloadingPercent((progress * 100).round()),
-        child: ShareActionBar(
-          saveKey: const ValueKey('share-file-save'),
-          shareKey: const ValueKey('share-file-send'),
-          saveLabel: l10n.commonSave,
-          saved: model.fileSaved,
-          busy: switch (model.work) {
-            ShareWork.saving => ShareActionBusy.saving,
-            ShareWork.sharing => ShareActionBusy.sharing,
-            _ => null,
-          },
-          onSave: idle ? model.saveFile : null,
-          onShare: idle ? model.shareFile : null,
-        ),
+    final String? error = model.error ?? (tooLarge ? l10n.viewShareTooLarge(built!.sizeLimit ~/ (1024 * 1024)) : null);
+    return ShareStatusBar(
+      error: error,
+      status: recap != null
+          ? 'Markdown'
+          : progress == null || model.work == null
+          ? null
+          : l10n.chatDownloadingPercent((progress * 100).round()),
+      child: ShareActionBar(
+        saveKey: const ValueKey('share-file-save'),
+        shareKey: const ValueKey('share-file-send'),
+        saveLabel: l10n.commonSave,
+        saved: recap == null ? model.fileSaved : model.recapSaved(recap),
+        busy: switch (model.work) {
+          ShareWork.saving => ShareActionBusy.saving,
+          ShareWork.sharing => ShareActionBusy.sharing,
+          _ => null,
+        },
+        onSave: idle ? () => model.saveFile(recap: recap) : null,
+        onShare: idle ? () => model.shareFile(recap: recap) : null,
       ),
     );
   }

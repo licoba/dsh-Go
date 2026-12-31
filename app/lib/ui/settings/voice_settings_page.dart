@@ -9,8 +9,7 @@ import '../../l10n/l10n.dart';
 import '../../speech/speech_audio.dart';
 import '../../speech/speech_settings.dart';
 import '../../state/android_features.dart';
-import '../../state/connection_state.dart';
-import '../../state/hosts_state.dart';
+import '../../state/settings_state.dart';
 import '../../state/streaming_asr_model_state.dart';
 import '../../state/streaming_asr_state.dart' show SystemAsrReadiness, ohosStreamingAsrReadyProvider;
 import '../../state/voice_model_state.dart';
@@ -23,6 +22,7 @@ import '../speech/call/call_backdrop.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'microphone_check.dart';
 import 'settings_widgets.dart';
 
 String voiceModeLabel(L10n l10n, VoiceMode mode) => switch (mode) {
@@ -103,7 +103,7 @@ class VoiceSettingsTile extends ConsumerWidget {
     icon: AppIcons.voice,
     tint: tint,
     spot: SettingsIndex.entry(SettingsPageId.voice),
-    value: Text(voiceModeLabel(context.l10n, wordsForIos ? VoiceMode.system : ref.watch(voiceSettingsProvider))),
+    value: Text(voiceModeLabel(context.l10n, ref.watch(dictationModeProvider))),
     onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage())),
   );
 }
@@ -134,9 +134,12 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
     final stored = ref.watch(voiceSettingsProvider);
     final settings = ref.read(voiceSettingsProvider.notifier);
     final selected = harmonyLocal ? voiceModeOnHarmonyLocal(stored) : stored;
-    final ohos = ref.watch(operatingSystemProvider) == 'ohos';
+    final os = ref.watch(operatingSystemProvider);
+    final ohos = os == 'ohos';
+    final wordsForIos = os == 'ios';
     final languages = ohos ? ref.watch(voiceCapabilitiesProvider).value?.languages : null;
     final chineseOnly = languages != null && languages.isNotEmpty && languages.every((l) => l.startsWith('zh'));
+    final voice = ref.watch(speechVoiceSettingsProvider);
     final call = ref.watch(callSettingsProvider);
     final calls = ref.read(callSettingsProvider.notifier);
     return AppPage.list(
@@ -151,7 +154,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
               icon: AppIcons.readAloud,
               tinted: false,
               spot: SettingsIndex.entry(SettingsPageId.voiceReading),
-              value: Text(speechVoiceLabel(l10n, ref.watch(speechVoiceSettingsProvider))),
+              subtitle: voice == null ? null : speechVoiceLabel(l10n, voice),
               onTap: () =>
                   Navigator.of(context)
                       .push(MaterialPageRoute<void>(builder: (_) => const CompanionVoicePage(shared: true))),
@@ -191,7 +194,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                       ),
                       onTap: () => unawaited(settings.setMode(mode)),
                     ),
-                  ),
+                ),
           ],
         ),
         if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),
@@ -212,6 +215,12 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
           title: l10n.speechCallSection,
           footer: Text(l10n.speechCallFooter),
           children: [
+            SettingsSwitchTile(
+              key: const ValueKey('speech-show-call'),
+              title: l10n.speechShowCall,
+              value: call.showCall,
+              onChanged: (on) => unawaited(calls.edit((saved) => saved.copyWith(showCall: on))),
+            ),
             SettingsTile(
               key: const ValueKey('speech-call-backdrop'),
               title: l10n.speechBackdropTitle,
@@ -265,8 +274,11 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
               value: call.background,
               onChanged: (on) => unawaited(calls.edit((saved) => saved.copyWith(background: on))),
             ),
+            const CallIdleTile(),
+            if (os == 'android') const CallVolumeGateTile(),
           ],
         ),
+        if (os == 'android') const MicrophoneCheckSection(),
       ],
     );
   }

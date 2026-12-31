@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../state/engine_settings_state.dart';
+import '../../../state/hosts_state.dart';
 import '../../../state/plugin_config/plugin_config_state.dart';
 import '../../../state/plugins_state.dart';
 import '../../common/app_dialog.dart';
@@ -34,11 +35,15 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'plugin_config_entries.dart' show pluginConfigNamedByBundle, pluginConfigTitle, retryPluginList;
 import 'plugin_config_layout.dart';
+import 'plugin_model_picker.dart';
 import 'plugin_config_save_bar.dart';
 
 /// A plugin form's fields read and write [PluginConfigController].
 class PluginConfigSource extends SchemaFormSource {
   const PluginConfigSource(this.ns);
+
+  @override
+  Widget? fieldAction(SchemaFieldSpec spec, SchemaNode node) => pluginModelPicker(spec, node);
 
   final String ns;
 
@@ -116,6 +121,9 @@ class _PageFrame {
     if (state == null) return [async.isLoading, async.hasError, async.error];
     final form = state[ns];
     final settings = form == null ? null : state.settingsFor(ns);
+    final layout = form == null
+        ? null
+        : cachedPluginConfigLayout(form, copy: namespaceCopy[ns] ?? const {}, query: query, draft: settings?[ns]);
     return [
       state.forms,
       state.entries,
@@ -125,10 +133,14 @@ class _PageFrame {
       state.writable,
       state.local,
       state.hostLabel,
-      if (form != null && settings != null) ...[
+      // 「在网页版设置」 is shut while a save or a live write is on its way.
+      state.isApplying(ns),
+      state.pending[ns]?.isNotEmpty ?? false,
+      if (layout != null && settings != null) ...[
         settings.canWrite(ns),
         settings.isLocked(ns),
-        _capsules(cachedPluginConfigLayout(form, copy: namespaceCopy[ns] ?? const {}, query: query), settings),
+        layout,
+        _capsules(layout, settings),
       ],
     ];
   }
@@ -366,7 +378,7 @@ class _PluginConfigPageState extends ConsumerState<PluginConfigPage> {
 
     final settings = state.settingsFor(ns);
     final copy = namespaceCopy[ns] ?? const <String, FieldCopy>{};
-    final layout = cachedPluginConfigLayout(form, copy: copy, query: _query);
+    final layout = cachedPluginConfigLayout(form, copy: copy, query: _query, draft: settings[ns]);
     final searching = _query.trim().isNotEmpty;
     // What the Host keeps as the person's own (held edits are 放弃's).
     final userSet = form.view.user?.isNotEmpty ?? false;

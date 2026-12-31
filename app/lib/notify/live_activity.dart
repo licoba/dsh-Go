@@ -20,6 +20,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../l10n/l10n.dart';
+import '../state/app_info.dart';
 import '../pets/pet_mood.dart';
 import '../pets/pet_state.dart';
 import 'chat_alerts.dart' show alertTitle;
@@ -158,11 +159,16 @@ LiveActivity? liveActivityOf({
   Map<PetTarget, String> titles = const {},
   bool showDone = true,
   bool showFailed = true,
+  bool hideDetails = false,
+  bool showStatusChip = false,
 }) {
   final l10n = appL10n;
   final roots = {for (final r in runs) PetTarget(r.host, r.root)};
   final running = roots.isNotEmpty;
   final fallbackTarget = pet.target ?? (running ? roots.first : null);
+  final active = roots.length;
+  final waitingBadge =
+      math.max(pending.length, {...roots, for (final p in pending) p.target}.length) - 1;
   if (fallbackTarget == null) return null;
 
   DateTime? started(PetTarget t) {
@@ -209,15 +215,13 @@ LiveActivity? liveActivityOf({
   }
 
   int badgeCountFor(LiveKind kind) => switch (kind) {
-    LiveKind.done || LiveKind.failed => roots.length.clamp(0, 99),
-    LiveKind.waiting => math
-        .max(pending.length - 1, {...roots, for (final p in pending) p.target}.length - 1)
-        .clamp(0, 99),
-    LiveKind.running => (roots.length - 1).clamp(0, 99),
+    LiveKind.done || LiveKind.failed => (active).clamp(0, 99),
+    LiveKind.waiting => waitingBadge.clamp(0, 99),
+    LiveKind.running => (active - 1).clamp(0, 99),
   };
 
   // More conversations than the one it names: 「· 3 个对话在跑」.
-  String counted(String line) => roots.length > 1 ? '$line · ${l10n.liveRunsCount(roots.length)}' : line;
+  String counted(String line) => active > 1 ? '$line · ${l10n.liveRunsCount(active)}' : line;
 
   LiveActivity make(
     LiveKind kind,
@@ -230,19 +234,20 @@ LiveActivity? liveActivityOf({
     String? requestId,
   }) => LiveActivity(
     kind: kind,
-    title: titleFor(target),
-    text: text,
-    chip: chip,
-    focusChip: focusChip,
+    title: hideDetails ? AppInfo.name : titleFor(target),
+    text: hideDetails ? publicText : text,
+    chip: hideDetails && kind == LiveKind.running ? l10n.liveChipWorking : chip,
+    focusChip: hideDetails && kind == LiveKind.running ? l10n.liveFocusChipWorking : focusChip,
     publicText: publicText,
     mood: pet.state,
-    since: kind == LiveKind.running || kind == LiveKind.waiting ? started(target) : null,
+    // Android uses the short status when a running card has no chronometer.
+    since: kind == LiveKind.waiting || (kind == LiveKind.running && !showStatusChip) ? started(target) : null,
     target: target,
     eventId: eventId,
     requestId: requestId,
     approveLabel: requestId != null ? l10n.liveApprove : null,
     declineLabel: requestId != null ? l10n.liveDecline : null,
-    hasActiveRuns: running,
+    hasActiveRuns: active > 0,
     badgeCount: badgeCountFor(kind),
   );
 
@@ -255,7 +260,14 @@ LiveActivity? liveActivityOf({
       PetStateName.sweeping => (l10n.liveSweeping, l10n.liveChipSweeping, l10n.liveFocusChipSweeping),
       _ => (l10n.liveThinking, l10n.liveChipThinking, l10n.liveFocusChipThinking),
     };
-    return make(LiveKind.running, target, counted(text), chip, focusChip, l10n.livePublicRunning);
+    return make(
+      LiveKind.running,
+      target,
+      counted(text),
+      showStatusChip ? focusChip : chip,
+      focusChip,
+      l10n.livePublicRunning,
+    );
   }
 
   switch (pet.state) {
@@ -264,7 +276,7 @@ LiveActivity? liveActivityOf({
       final target = request?.target ?? fallbackTarget;
       final question = request?.question ?? false;
       final realEventId = request?.realEventId;
-      final requestId = !question && (request?.approvable ?? false) ? realEventId : null;
+      final requestId = !hideDetails && !question && (request?.approvable ?? false) ? realEventId : null;
       final detail = request?.detail;
       final line = detail != null && detail.isNotEmpty
           ? detail

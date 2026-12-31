@@ -1,12 +1,12 @@
 package io.github.ccch1mneyyy.dsh_app.runtime
 
-import io.github.ccch1mneyyy.dsh_app.i18n.AppStrings
-import io.github.ccch1mneyyy.dsh_app.R
 import android.content.Context
 import android.content.res.AssetManager
+import java.io.EOFException
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.nio.channels.FileChannel
@@ -14,8 +14,11 @@ import java.nio.file.Files
 import java.nio.file.StandardOpenOption
 import java.security.DigestInputStream
 import java.security.MessageDigest
+import java.util.zip.ZipException
 import org.json.JSONObject
 import org.tukaani.xz.SeekableFileInputStream
+import org.tukaani.xz.CorruptedInputException
+import org.tukaani.xz.XZFormatException
 
 /**
  * Unpacks the bundled rootfs into app-private storage.
@@ -49,7 +52,10 @@ class RuntimeInstaller(
     private val engineUpgrade = EngineUpgrade(baseDir, sync)
 
     fun installedVersion(): String? =
-        if (!engineUpgrade.isPending() && rootfs.isDirectory && versionFile.isFile) versionFile.readText().trim().ifEmpty { null } else null
+        if (!engineUpgrade.isPending() && rootfs.isDirectory &&
+            Files.isRegularFile(versionFile.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            versionFile.readText().trim().ifEmpty { null }
+        } else null
 
     fun isCurrent(): Boolean = installedVersion() == manifest.runtimeVersion
 
@@ -68,6 +74,8 @@ class RuntimeInstaller(
         // The transaction owns its payload outside staging. Finish it before any
         // cleanup, including when a different APK resumes this install.
         val recoveredVersion = engineUpgrade.recover()
+        // A legacy swap can already block activation. Preserve staging and avoid another full extraction.
+        checkLegacyRootfs(baseDir, onLog)
         staging.deleteRecursivelySafely()
         // Recovery already installed this payload. A same-version repair without a journal still extracts.
         if (recoveredVersion == manifest.runtimeVersion) return
@@ -97,29 +105,27 @@ class RuntimeInstaller(
             if (bundled[index]) {
                 if (expected != null) {
                     timed("verify") {
-                        // Parallel readers revisit compressed bytes; hash each selected asset once, in order.
-                        val digest = MessageDigest.getInstance("SHA-256")
-                        DigestInputStream(context.assets.open(assetPath, AssetManager.ACCESS_STREAMING), digest).use { input ->
-                            val buffer = ByteArray(1 shl 16)
-                            while (input.read(buffer) >= 0) {}
-                        }
-                        val actual = digest.digest().joinToString("") { "%02x".format(it) }
-                        if (!expected.equals(actual, ignoreCase = true)) {
+                        // Verify each compressed layer once, in order, before opening parallel readers.
+                        val mismatch = context.assets.open(assetPath, AssetManager.ACCESS_STREAMING)
+                            .use { archive.checksumFailure(it) }
+                        if (mismatch != null) {
                             staging.deleteRecursivelySafely()
-                            throw IllegalStateException(AppStrings.get(context, R.string.service_package_checksum_failed))
+                            throw RuntimeUpgradeBlocked(mismatch)
                         }
                     }
                 }
                 timed("extract") {
-                    val extractor = TarExtractor(staging, cleanTarget = index == 0, onProgress = progress)
-                    if (archive.asset.endsWith(".xz") && assetLengths[index] > 0) {
-                        val decoded = ParallelXZInputStream.open(
-                            { AssetSeekableInputStream(context.assets.openFd(assetPath)) }, progress,
-                        )
-                        extractor.extractDecoded(decoded)
-                    } else {
-                        context.assets.open(assetPath, AssetManager.ACCESS_STREAMING).use { raw ->
-                            extractor.extract(raw, archive.asset)
+                    archive.extractToStaging(staging) {
+                        val extractor = TarExtractor(staging, cleanTarget = index == 0, onProgress = progress)
+                        if (archive.asset.endsWith(".xz") && assetLengths[index] > 0) {
+                            val decoded = ParallelXZInputStream.open(
+                                { AssetSeekableInputStream(context.assets.openFd(assetPath)) }, progress,
+                            )
+                            extractor.extractDecoded(decoded)
+                        } else {
+                            context.assets.open(assetPath, AssetManager.ACCESS_STREAMING).use { raw ->
+                                extractor.extract(raw, archive.asset)
+                            }
                         }
                     }
                 }
@@ -140,23 +146,25 @@ class RuntimeInstaller(
                     if (expected != null && !expected.equals(actualSha, ignoreCase = true)) {
                         downloaded.delete()
                         staging.deleteRecursivelySafely()
-                        throw IllegalStateException(AppStrings.get(context, R.string.service_package_checksum_failed))
+                        throw RuntimeUpgradeBlocked("archive_checksum,layer=${archive.layer}")
                     }
                     timed("extract") {
-                        val half = totals[index] / 2L
-                        val extractProgress: (Long) -> Unit = { read ->
-                            val mapped = half + if (totals[index] > 0) (read * (totals[index] - half)) / totals[index] else 0L
-                            progress(mapped.coerceIn(half, totals[index]))
-                        }
-                        val extractor = TarExtractor(staging, cleanTarget = index == 0, onProgress = extractProgress)
-                        if (archive.asset.endsWith(".xz")) {
-                            val decoded = ParallelXZInputStream.open(
-                                { SeekableFileInputStream(downloaded) }, extractProgress,
-                            )
-                            extractor.extractDecoded(decoded)
-                        } else {
-                            downloaded.inputStream().use { raw ->
-                                extractor.extract(raw, archive.asset)
+                        archive.extractToStaging(staging) {
+                            val half = totals[index] / 2L
+                            val extractProgress: (Long) -> Unit = { read ->
+                                val mapped = half + if (totals[index] > 0) (read * (totals[index] - half)) / totals[index] else 0L
+                                progress(mapped.coerceIn(half, totals[index]))
+                            }
+                            val extractor = TarExtractor(staging, cleanTarget = index == 0, onProgress = extractProgress)
+                            if (archive.asset.endsWith(".xz")) {
+                                val decoded = ParallelXZInputStream.open(
+                                    { SeekableFileInputStream(downloaded) }, extractProgress,
+                                )
+                                extractor.extractDecoded(decoded)
+                            } else {
+                                downloaded.inputStream().use { raw ->
+                                    extractor.extract(raw, archive.asset)
+                                }
                             }
                         }
                     }
@@ -333,9 +341,51 @@ class RuntimeInstaller(
     }
 }
 
+/** Compare bytes. Report whole MiB to Flutter, which owns the current display language. */
+internal fun checkRuntimeInstallSpace(needed: Long, free: Long) {
+    check(free >= needed) {
+        val mib = 1024L * 1024
+        "runtime_storage_insufficient:${(needed + mib - 1) / mib},${free / mib}"
+    }
+}
+
 internal fun requiredRuntimeInstallSpace(archives: List<RuntimeArchive>): Long {
     val bytes = archives.sumOf { it.uncompressedBytes }
     return (bytes.takeIf { it > 0 } ?: 600L * 1024 * 1024) * 115 / 100
+}
+
+private val RuntimeArchive.layer: String
+    get() = asset.substringBefore('-').takeIf { it == "base" || it == "engine" } ?: "rootfs"
+
+/** A partial layer cannot be resumed. Never touch the active rootfs or the upgrade journal. */
+internal inline fun RuntimeArchive.extractToStaging(staging: File, extract: () -> Unit) {
+    try {
+        extract()
+    } catch (failure: IOException) {
+        staging.deleteRecursivelySafely()
+        if (failure is CorruptedInputException || failure is XZFormatException ||
+            failure is ZipException || failure is EOFException) {
+            throw RuntimeUpgradeBlocked("archive_extract,layer=$layer").apply { initCause(failure) }
+        }
+        throw failure
+    }
+}
+
+/** The controller logs this reason once. The UI translates the stable code before the first comma. */
+internal fun RuntimeArchive.checksumFailure(input: InputStream): String? {
+    val expected = sha256 ?: return null
+    val digest = MessageDigest.getInstance("SHA-256")
+    val buffer = ByteArray(1 shl 16)
+    var read = 0L
+    while (true) {
+        val count = input.read(buffer)
+        if (count < 0) break
+        digest.update(buffer, 0, count)
+        read += count
+    }
+    if (expected.equals(digest.digest().joinToString("") { "%02x".format(it) }, ignoreCase = true)) return null
+    val size = if (bytes >= 0) ",expected=$bytes" else ""
+    return "archive_checksum,layer=$layer,read=$read$size"
 }
 
 /**
@@ -374,16 +424,14 @@ internal fun activateRuntimeUpdate(
 ) {
     val rootfs = File(base, "rootfs")
     if (Files.exists(rootfs.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
-        val spec = checkEngineCompatibility(base, raw, version, abi)
+        val spec = checkEngineCompatibility(base, raw, version, abi, onLog = onLog)
         // Finish an interrupted first install before the engine journal can mark it ready.
         if (keep != null && !File(base, "rootfs.version").present()) restoreKept(keep, rootfs, dropKept)
         onLog("[dsh-app] upgrading engine; preserving installed Linux system and user tools")
         EngineUpgrade(base, sync).activate(version, spec)
         File(base, "staging").deleteRecursivelySafely()
     } else {
-        if (File(base, "home.carry").exists() || File(base, "rootfs.old").exists()) {
-            throw RuntimeUpgradeBlocked("legacy_interrupted")
-        }
+        checkLegacyRootfs(base, onLog)
         // Only first install (or an explicit user-confirmed reset) may activate
         // an entire rootfs. Never use this as an incompatible-upgrade fallback.
         if (raw.optInt("schema", 1) == 2) {

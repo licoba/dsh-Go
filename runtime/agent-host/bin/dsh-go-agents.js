@@ -52,6 +52,7 @@ const commands = {
       return console.log('DSH Desktop conversation joined. Hive members can read subsequent messages.');
     }
     if (session !== undefined || !['on', 'off', 'status'].includes(action)) throw new Error(USAGE);
+    const { desktopHive } = await import('../lib/desktop-hive.js');
     const enabled = await desktopHive(action, dataRoot ?? DEFAULT_DATA_ROOT);
     console.log('DSH Desktop hive plugin: ' + (enabled ? 'on' : 'off'));
     if (action !== 'status') console.log('Restart DSH Desktop to apply the change.');

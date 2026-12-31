@@ -52,8 +52,9 @@ class PluginSettingsTile extends ConsumerWidget {
     final bundle = seatBundleOf(ref.watch(installedPluginsProvider.select((s) => s.value)), o.package);
     if (item.configNamespace case final ns?) {
       final title =
-          bundle?.rows.where((row) => row.rowId == ns).firstOrNull?.meta?.title?.resolve() ?? namespaceTitle(ns);
-      return SchemaUnsupportedField(title: title);
+          bundle?.rows.where((row) => row.rowId == ns).firstOrNull?.meta?.title?.resolve(l10n.localeName) ??
+          namespaceTitle(ns);
+      return SchemaUnsupportedField(title: title, ns: ns);
     }
     final title = seatEntryTitle(o, inventory: ref.watch(seatInventoryProvider), bundle: bundle);
     final VoidCallback? open;

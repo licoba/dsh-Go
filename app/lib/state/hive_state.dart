@@ -14,7 +14,21 @@ import '../desktop/platform.dart';
 import '../l10n/l10n.dart' show appL10n;
 import 'agent_settings_state.dart';
 import 'connection_state.dart';
+import 'hive_room_cache.dart';
 import 'hosts_state.dart';
+
+// Only the selected, live Host can supply a cache owner. Background mesh
+// links must never start the local runtime or its account service.
+final _hiveRoomOwner = Provider.autoDispose.family<ReadListIdentity?, DshClient>((ref, client) {
+  if (!watchActiveConnectionStarted(ref)) return null;
+  if (!identical(ref.watch(activeConnectionProvider.select((c) => c.value?.client)), client)) return null;
+  if (ref.watch(activeHostProvider).isLocal && !ref.exists(accountProvider)) {
+    ref.watch(readListCredentialEpochProvider);
+    return null;
+  }
+  if (!identical(ref.watch(readListLiveConnectionProvider)?.client, client)) return null;
+  return ref.watch(readListIdentityProvider);
+});
 
 /// A Host's hive, followed while something shows it. The stream starts with an
 /// empty view: the device is there before its agents are known.
@@ -215,6 +229,7 @@ class HiveEvent {
   const HiveEvent({
     required this.id,
     required this.time,
+    int? replayTime,
     required this.kind,
     required this.from,
     required this.text,
@@ -224,10 +239,15 @@ class HiveEvent {
     this.about,
     this.room,
     this.task,
-  });
+  }) : replayTime = replayTime ?? time;
 
   final String id;
+
+  /// The author's original clock for the timestamp on the message.
   final int time;
+
+  /// When the event can be shown along with the room records that precede it.
+  final int replayTime;
   final HiveEventKind kind;
 
   /// Cells.
@@ -292,7 +312,15 @@ class HiveRoom {
   /// Every task is done and a closing review has been asked for all of them.
   bool get finished => view.allFinished;
 
-  int get last => view.records.lastOrNull?.time ?? 0;
+  /// Revisions follow the merged log even when two devices' clocks disagree.
+  Iterable<RoomTask> get latestTasksFirst sync* {
+    final byRevision = {for (final task in view.allTasks.values) task.rev: task};
+    for (final record in view.records.reversed) {
+      if (byRevision[record.id] case final task?) yield task;
+    }
+  }
+
+  int get last => view.records.isEmpty ? 0 : view.replayTime(view.records.last);
   int get done => view.tasks.values.where((task) => task.state == RoomTaskState.done).length;
 
   /// The first decision that waits for the person.
@@ -325,6 +353,11 @@ class HiveModel {
 
   /// Whoever [id] is: on the map, an un-woken room seat, or away.
   HiveCell? who(String? id) => cells[id] ?? seatCells[id] ?? away[id];
+
+  /// The first session of an agent takes the agent's map id. Its conversation
+  /// must keep its own identity when the next snapshot reorders sessions.
+  Object targetOf(HiveCell cell) =>
+      cell.session == null ? cell.id : (devices[cell.device].host, cell.room, cell.session);
 
   /// The name of the device [cell] is on; null when that cannot be reached.
   String? placeOf(HiveCell cell) => cell.device < 0 ? null : devices[cell.device].name;
@@ -547,13 +580,27 @@ class HiveModel {
       });
     }
     rooms.sort((a, b) => b.last - a.last);
-    events
-      ..removeWhere(
-        (event) =>
-            !cells.containsKey(event.from) && !seatCells.containsKey(event.from) && !away.containsKey(event.from),
-      )
-      ..sort((a, b) => a.time - b.time);
-    return HiveModel(devices: sources, cells: cells, rooms: rooms, events: events, seatCells: seatCells, away: away);
+    // Use the same cut as replay, including records without a visible event.
+    // Keep logical order for a group that appears at the same instant.
+    final timeline = <({HiveEvent event, int index})>[];
+    for (final event in events) {
+      if (!cells.containsKey(event.from) && !seatCells.containsKey(event.from) && !away.containsKey(event.from)) {
+        continue;
+      }
+      timeline.add((event: event, index: timeline.length));
+    }
+    timeline.sort((a, b) {
+      final order = a.event.replayTime.compareTo(b.event.replayTime);
+      return order == 0 ? a.index.compareTo(b.index) : order;
+    });
+    return HiveModel(
+      devices: sources,
+      cells: cells,
+      rooms: rooms,
+      events: [for (final item in timeline) item.event],
+      seatCells: seatCells,
+      away: away,
+    );
   }
 
   static Iterable<HiveEvent> _eventsOf(String room, RoomView view, Map<String, String> cells) sync* {
@@ -569,6 +616,7 @@ class HiveModel {
       }) => HiveEvent(
         id: record.id,
         time: record.time,
+        replayTime: view.replayTime(record),
         kind: kind,
         from: from,
         to: to.isNotEmpty || kind != HiveEventKind.say
@@ -595,11 +643,19 @@ class HiveModel {
       }
       if (record.trouble case final why?) yield event(HiveEventKind.trouble, why);
       if (record.afresh) yield event(HiveEventKind.afresh, '');
-      final change = record.change, task = view.tasks[record.task];
+      final change = record.change, task = view.allTasks[record.task];
       if (change == null || task == null) continue;
       final who = cells[change['who'] ?? task.who] ?? from;
-      HiveEvent at(String cell, HiveEventKind kind, String text) =>
-          HiveEvent(id: record.id, time: record.time, kind: kind, from: cell, text: text, room: room, task: task);
+      HiveEvent at(String cell, HiveEventKind kind, String text) => HiveEvent(
+        id: record.id,
+        time: record.time,
+        replayTime: view.replayTime(record),
+        kind: kind,
+        from: cell,
+        text: text,
+        room: room,
+        task: task,
+      );
       switch (change['state']) {
         // Everybody was given the same, and what came of it are their own words.
         case 'doing' when view.each:
@@ -608,6 +664,7 @@ class HiveModel {
           yield HiveEvent(
             id: record.id,
             time: record.time,
+            replayTime: view.replayTime(record),
             kind: HiveEventKind.say,
             from: from,
             to: const [HiveCell.you],

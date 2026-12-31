@@ -110,7 +110,7 @@ used under the MIT License with the author's permission.
 | 项目 | DS Bot，https://github.com/Fei2411/DeepSeek-Bot （基于提交 `1bebe82`） |
 | 版权人 | Copyright 2026 Fei2411 and the DS Bot contributors |
 | 许可 | Apache License 2.0 |
-| 用途 | 可交互回复（dsh-ui）的规范化、校验、上限、摘要、选择规则与图表刻度；DS Bot 客户端的配色与默认颜色 |
+| 用途 | 可交互回复（dsh-ui）的规范化、校验、上限、摘要、选择规则与图表刻度；DS Bot 客户端的配色、默认颜色、静态头像与默认角色 |
 
 以下文件均已修改，每个文件第二行起有 `Modified: …` 说明改动：
 
@@ -122,6 +122,7 @@ used under the MIT License with the author's permission.
 | `app/test/chat/dsh_ui/dsh_ui_model_test.dart` | `ds-bot/test/views.test.js` 的用例 |
 | `packages/dsh_client/lib/src/dsbot_api.dart` | `src/client/inks.js`（配色表）、`src/client/characters.js`（`fnv1a`、`defaultColor`） |
 | `app/android/.../runtime/GuestSetup.kt` | `ds-bot/src/host/tools.js`、`prompt.js`（`show_view` 说明与提示规则） |
+| `app/lib/ui/bots/bot_shapes.g.dart`、`packages/dsh_client/lib/src/dsbot_api.dart` | [DS Bot e818174](https://github.com/Fei-Craft/DS-Bot/blob/e818174f1d48b06150989ee21239c2ed5bf05e66/ds-bot/src/shared/characters.js)（Apache-2.0；角色轮廓转为绝对坐标、旧形状别名及 `defaultShape`） |
 | `app/lib/ui/bots/bot_mention.dart` | `ds-bot/src/shared/mentions.js`（「所有人」与地址判定等提及规则） |
 
 DS Bot 的 NOTICE 原文附在文末。
@@ -240,7 +241,7 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 版权人 | Copyright (c) 2023 LobeHub |
 | 许可 | MIT |
 | 用途 | 外部 Agent 的标志（主机面板「Agent 引擎」、自定义 Agent、换个 Agent 接着做、Agent 新对话页）；标志本身是各家的商标 |
-| 文件 | `app/assets/agents/` 下 8 张 PNG：取 `light/` 里的 `codex-color`、`claude-color`、`antigravity-color`、`gemini-color`、`qwen-color` 与单色的 `opencode`、`goose`、`pi`，裁边后按视觉大小缩放到 192×192（`codex-color` 自带的白色底板已去掉）；单色的三张只用透明度，App 按主题着色 |
+| 文件 | `app/assets/agents/` 下 9 张 PNG：取 `light/` 里的 `codex-color`、`claude-color`、`antigravity-color`、`gemini-color`、`qwen-color`、`minimax-color` 与单色的 `opencode`、`goose`、`pi`，裁边后按视觉大小缩放到 192×192（`codex-color` 自带的白色底板已去掉）；单色的三张只用透明度，App 按主题着色 |
 
 ### jQuery 3.7.1（MIT）
 
@@ -348,6 +349,154 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 
 - 版权：Copyright (c) 2026 Sophie Winter
 - 许可：MIT（全文见文末「MIT License」），App 内「开源许可」页的 `tawcroot (tawc)` 条目附全文
+
+### WebRTC 150.7871.04 核对记录（2026-10-30）
+
+已核对实际 Gradle 缓存中的两个 AAR 及其 `classes.jar`：均未包含 LICENSE、NOTICE 或 PATENTS 文件。AAR 摘要如下，用于区分实际消费的 Maven/JitPack 产物与其他同名下载：
+
+```text
+1872dda4e3bf7d6ea6f7c6e11861332081c57081a1e62fc82fab72415c69c84c  android-150.7871.04.aar  (49,068,339 B)
+c8240221daa9a96d4ea01a4dc6f6f6b10b4903d2a71f9b57f838bdfeb6c3fcbc  audioswitch-039a35aefab7747c557242fa216c9ea11743b604.aar  (95,318 B)
+```
+
+| 来源 | 已确认内容 | 不能据此推断的内容 |
+|---|---|---|
+| `flutter_webrtc 1.6.3` pub 包的 `LICENSE`、`NOTICE`、`android/build.gradle` | MIT 版权与 NOTICE 原文；Android 依赖固定为上表两个版本。文末补入 NOTICE 全文及 MIT 版权行 | Flutter 自动收集包根 LICENSE 不保证额外 NOTICE 或原生静态依赖通知已自动收录 |
+| [AudioSwitch 固定 commit 的 LICENSE.txt](https://github.com/davidliu/audioswitch/blob/039a35aefab7747c557242fa216c9ea11743b604/LICENSE.txt) | Apache-2.0 与 `Copyright 2020 Twilio, inc.`；与 App 已登记的版权及许可一致 | AAR 本身没有附正文，仍需由发行物提供 |
+| [Android SDK v150.7871.04 的许可汇编](https://github.com/webrtc-sdk/android/blob/1d6a68a74162d3f218f9681d49c6b5eef8f02800/Licenses/WEBRTC.md) | 发布标签指向 `1d6a68a74162d3f218f9681d49c6b5eef8f02800`；该文件 blob 为 `f371735b3a706ff1401bce870f096efc9bbb5f51`，含 30 个许可章节，包括 WebRTC、Abseil、BoringSSL 等 | 该文件未附实际 AAR 的构建提交、GN 参数或各 ABI 目标依赖清单；不能直接认定 30 节恰好覆盖此 AAR 的所有实际链接组件 |
+| [m150 源码 LICENSE](https://github.com/webrtc-sdk/webrtc/blob/a802fa9849e0dae7f54c7d3deb05820a674b2f46/LICENSE) 与 [PATENTS](https://github.com/webrtc-sdk/webrtc/blob/a802fa9849e0dae7f54c7d3deb05820a674b2f46/PATENTS) | 核查时将 `m150_release` 固定为 `a802fa9849e0dae7f54c7d3deb05820a674b2f46`；顶层 BSD 与 Google 专利文本可核对，全文见文末 | 该源码快照不是已经证明对应上述 AAR 的构建提交；顶层 BSD 与专利文本也不替代静态链接的第三方许可 |
+
+上游 [v150.7871.04 发布流程](https://github.com/webrtc-sdk/android/blob/1d6a68a74162d3f218f9681d49c6b5eef8f02800/.github/workflows/fetch-webrtc-artifacts.yml) 从构建归档中取出 AAR，[发布附件](https://github.com/webrtc-sdk/android/releases/expanded_assets/v150.7871.04) 为三种 AAR 和两种仓库源码归档，没有单独的该次构建许可清单。Maven 发布还会按 [downloadAar.sh](https://github.com/webrtc-sdk/android/blob/1d6a68a74162d3f218f9681d49c6b5eef8f02800/downloadAar.sh) 修改 Java class 版本；不能把 GitHub AAR 的摘要与 Maven AAR 摘要混用。
+
+### 完整上游通知的随包收录（2026-10-31）
+
+App 现将 **同一发布标签的完整 `Licenses/WEBRTC.md`** 原样保存为 `app/assets/licenses/webrtc-150.7871.04.md`，通过 `pubspec.yaml` 打包；设置中的开源许可页在 `WebRTC` 条目展示全部 30 个章节，并继续展示顶层 BSD 与 PATENTS 文本。未按功能使用情况裁掉任何章节。这个改动补齐上游发布通知的随包收录，不代表逐一审计过所有静态链接组件。
+
+来源固定为 `webrtc-sdk/android@1d6a68a74162d3f218f9681d49c6b5eef8f02800`（`v150.7871.04`）：该标签的 `gradle.properties` 明确 `VERSION_NAME=150.7871.04`；上述 `downloadAar.sh` 从同标签发布附件下载 `libwebrtc.aar` 再修改 Java class 版本。2026-10-31 实际下载此附件并与前述 Gradle 缓存 Maven AAR 比较，ZIP 条目列表一致，除 `classes.jar` 外全部条目的内容相同；JAR 条目列表亦一致，唯一内容差异为 433 个 class 的 major version 从 65 改为 61，其他字节均一致。这将实际消费的二进制与通知所在的官方发布标签对应起来，未将移动的 `m150_release` 分支冒充精确构建源码。
+
+```text
+f15e6bf94c1cbb9d6defaa95f04d1ae16b84e897f584032781091022d8366e30  官方 v150.7871.04/libwebrtc.aar（49,068,339 B）
+d1f9382c6878ac024155fd6d44a5977329108bb8b0a01cea40e4a2f1d7de252e  webrtc-150.7871.04.md（788,358 B）
+f371735b3a706ff1401bce870f096efc9bbb5f51  同一通知的 Git blob SHA-1
+```
+
+官方与 Maven AAR 的原生库 SHA-256 均为：
+
+| ABI | `libjingle_peerconnection_so.so` SHA-256 |
+|---|---|
+| arm64-v8a | `2b561520298d9fec3e216baf58a53fbddf4a46dfd247880cbc3821875ed20200` |
+| x86_64 | `b87bbb6d6c81c50f04538cd809575de633a789cc3555af2c5eb6ec414b148908` |
+| armeabi-v7a | `5415e7a02ce83e983329575e7c2e46b8ced6c75baea3c41aa52b5699ccb54eda` |
+| x86 | `9a532ef72dcda8b4b9874d4f578dbd3a5eb18bce01f9f91bee883bc0962dce3c` |
+
+**核验边界：**本次选择完整保留发布方提供的许可汇编，未自行重建 Chromium、取得该构建的 GN 依赖图，亦未证明 30 个章节与二进制实际组件一一对应。此前表格中关于缺少逐组件构建清单的限制仍成立；它与“没有随包附带完整上游通知”是不同事项。后续升级 WebRTC 必须重新核对发布标签、二进制和通知，不得沿用此版本的汇编与摘要。
+
+定向测试验证 `LicenseRegistry` 可加载完整 asset，核对原始摘要、30 个章节、现有 BSD/PATENTS 与其他许可条目。发行构建后还须对每个最终 APK 执行以下校验（将路径替换为实际待分发文件），成功时打印许可摘要与该 APK 含有的 WebRTC ABI：
+
+```bash
+python3 - path/to/final.apk <<'PY_APK'
+import hashlib, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as apk:
+    name = 'assets/flutter_assets/assets/licenses/webrtc-150.7871.04.md'
+    data = apk.read(name)
+    digest = hashlib.sha256(data).hexdigest()
+    assert len(data) == 788358
+    assert digest == 'd1f9382c6878ac024155fd6d44a5977329108bb8b0a01cea40e4a2f1d7de252e'
+    libraries = [n for n in apk.namelist() if n.endswith('/libjingle_peerconnection_so.so')]
+    assert libraries, 'No packaged WebRTC native library found'
+    print(sys.argv[1], digest, libraries)
+PY_APK
+```
+
+最终 App 的开源许可页还应能打开 `WebRTC` 条目并查看汇编末尾 `zlib` 章节。上述命令和定向测试不代表已经运行最终发行 APK；构建与 UI 检查结果应另记在实际发行验证记录中。默认关闭 P2P 不会移除这些已打包依赖或免除通知收录。
+
+
+## 四、Linux 运行时组件
+
+APK 内置的 Linux 运行时由 `runtime/build-runtime.sh` 构建，以下组件来自上游二进制或软件包，各自保留许可证；构建会裁剪文件，并为 APK 命名规则修改 proot 的 DT_NEEDED 和 libtalloc 的 DT_SONAME，具体修改记录在构建报告中：原生部分的许可证文本在 APK 的 `assets/runtime/licenses/` 下，Ubuntu 软件包的版权文件保留在运行时的 `/usr/share/doc/`。
+
+| 组件 | 版本 | 来源 | 许可 |
+|---|---|---|---|
+| proot | 5.1.107.106 | Termux（源码 https://github.com/termux/proot） | GPL-2.0（`licenses/proot-COPYING.txt`） |
+| libtalloc | 2.6.0 | Termux | LGPL-3.0-or-later（`licenses/libtalloc-notice.txt`） |
+| libandroid-shmem | 0.7 | Termux | BSD-3-Clause（`licenses/libandroid-shmem-copyright.txt`） |
+| Ubuntu Base 与软件包（tzdata、ca-certificates、git 及依赖） | 24.04.5 | Canonical / Ubuntu | 各包自带，见 `/usr/share/doc/` |
+| Node.js | 24.22.3 | https://nodejs.org | MIT 及其捆绑组件的许可 |
+| CPython | 3.12.15 | astral-sh/python-build-standalone | PSF-2.0 及其捆绑组件的许可 |
+| pnpm | 11.28.5 | npm | MIT |
+| DeepSeek Harness 主包（`@deepseek-ai/dsh`） | 0.3.0-rc.2 | npm | MIT；构建补丁集合由 `runtime/patches/pins.json` 决定 |
+
+GPL / LGPL 组件的对应源码：proot、libtalloc、libandroid-shmem 的二进制取自 Termux 官方 apt 仓库（https://packages.termux.dev/apt/termux-main ），`runtime/build-runtime.sh` 固定了每个 .deb 的 SHA-256。源码分别在 https://github.com/termux/proot （tag `v5.1.107.106`，构建时一并下载并核对哈希）、https://www.samba.org/ftp/talloc/ （2.6.0）、https://github.com/termux/libandroid-shmem （0.7）；Termux 的构建配方在 https://github.com/termux/termux-packages 。本项目对这三个二进制的修改只有上面说的 DT_NEEDED / DT_SONAME 改名。
+
+### npm 传递依赖与发行核验
+
+主包的 MIT 许可不覆盖所有传递依赖。当前默认依赖由 [`runtime/locks/dsh-0.3.0-rc.2/package-lock.json`](runtime/locks/dsh-0.3.0-rc.2/package-lock.json) 固定。以下版本和许可对应这份 lock；可选平台包是否分发，以目标 ABI 的实际 rootfs 文件清单为准。
+
+| 组件 | 固定版本 | 许可声明与随包条款 | 发行边界 |
+|---|---|---|---|
+| DeepSeek Harness 功能包（`@deepseek-ai/dsh-*`，包括对话导入、设备管理、SessionData、SQLite 存储及工具 registry） | 0.3.0-rc.2 | MIT | 保留各包 LICENSE；该范围不包括下面单列的 LibreOffice 与原生系统包 |
+| `@deepseek-ai/libreoffice-kit` | 0.2.5 | MPL-2.0，另附组件通知 | 保留 LICENSE、NOTICE 与 `frame-forwarding/LICENSE`；字体数据和 Windows delay-load 的独立通知也随对应文件保留 |
+| `@deepseek-ai/libreoffice-kit-linux-arm64-glibc`、`@deepseek-ai/libreoffice-kit-linux-x64-glibc` | 0.2.4 | MPL-2.0；捆绑库另有各自许可 | 按 ABI 保留平台包的 LICENSE、`licenses/` 与 `sources/`；对应源码和第三方通知由具体引擎发行物确定 |
+| `@deepseek-ai/node-addon-system` 及 Linux 原生平台包 | 0.1.2 | 包声明 BSD-3-Clause；入口包另附 DeepSeek MIT 通知 | 保留原生平台包的 BSD 三条款及 node-addon-landlock-run contributors 版权声明，同时保留入口包通知 |
+| `@earendil-works/pi-ai` | 1.10.0 | MIT | 版权所有 © 2026 Earendil Inc.；来源为[上游 v1.10.0 许可](https://github.com/earendil-works/pi/blob/v1.10.0/LICENSE)，版权行与 MIT 全文见下文 |
+| `@modelcontextprotocol/core`、`@modelcontextprotocol/client`、`@modelcontextprotocol/server` | 2.2.0 | 包声明 MIT；实际 LICENSE 同时包含 Apache-2.0 与 MIT 文本 | 保留完整迁移说明与许可全文，按各贡献适用的条款分发，见下文 |
+| `@img/sharp-libvips-linux-arm64`、`@img/sharp-libvips-linux-x64` | 1.3.4 | LGPL-3.0-or-later | 按目标 ABI 的实际安装结果核对 libvips 及其捆绑组件许可与对应源码 |
+| `@isaacs/fs-minipass` | 4.0.1 | ISC | 保留 Isaac Z. Schlueter and Contributors 的版权与 ISC 许可 |
+| `chownr` | 3.0.0 | BlueOak-1.0.0 | 保留完整 LICENSE.md，包括其中对各源码组件许可的说明 |
+| `minipass` | 7.1.3 | BlueOak-1.0.0 | 保留 LICENSE.md 或[Blue Oak 1.0.0 许可链接](https://blueoakcouncil.org/license/1.0.0) |
+| `tar` | 7.5.24 | BlueOak-1.0.0 | 保留 LICENSE.md 或上述许可链接 |
+| `yallist` | 5.0.0 | BlueOak-1.0.0 | 保留完整 LICENSE.md，包括其中对各源码组件许可的说明 |
+| `lru-cache` | 11.6.0 | BlueOak-1.0.0 | 保留 LICENSE.md 或上述许可链接 |
+| `smol-toml` | 1.9.1 | BSD-3-Clause | 保留 Squirrel Chat et al. 的版权与 BSD 三条款 |
+| `fuzzysort` | 4.0.2 | MIT | 保留包内版权与许可 |
+| `minizlib` | 3.1.0 | MIT | 保留 Isaac Z. Schlueter and Contributors 及 Node.js contributors 的版权与许可 |
+| `pend` | 1.2.0 | MIT | 保留包内版权与许可 |
+| `ssh-config` | 5.3.0 | MIT | 保留包内版权与许可 |
+| `yauzl` | 3.4.0 | MIT | 保留包内版权与许可 |
+| `@mixmark-io/domino` | 2.3.0 | BSD-2-Clause AND MIT | 同时保留 Mozilla Foundation 与 Google LLC 的版权及两份许可 |
+| 其他 npm 直接及传递依赖 | 见 DSH 与 pnpm 的固定 lock | 各包各自许可 | lock 包含可选平台包，不能把全部条目当成每个 APK 都已打包；以实际 rootfs 文件清单为准 |
+
+MCP 2.2.0 的随包 LICENSE 与[上游同版本文本](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.2.0/LICENSE)一致：已取得重新授权的贡献及新代码、规范贡献按 Apache-2.0，尚未取得同意的原 MIT 贡献继续按 MIT；文档贡献（不含规范）按 CC-BY-4.0。发行时保留这一说明及其附带的 Apache-2.0、MIT 全文，不能只根据 package.json 的 MIT 字段裁掉其余条款。
+
+`runtime/lib/rtbuild.py` 保留 Node 发行包的 `LICENSE` 为 `/opt/node/LICENSE`，保留 Ubuntu `/usr/share/doc/*/copyright`，npm 的许可文件不属于常规开发元数据裁剪项。仍须对最终归档检查许可文件和 symlink 目标是否可用，特别是 npm 包未附许可正文的情形。保留许可文本与提供 GPL/LGPL 等组件适用的对应源码是不同检查项；应为具体发行物记录版本、构建配方、修改和可获取的对应源码，不能只用项目主页或一份声明代替。
+
+### Unicode Character Database 15.0.0（Unicode 数据许可）
+
+宠物 ZIP 文件名去重使用从 CPython 3.12 / Unicode 15.0.0 生成的 NFC 与 full casefold 数据表；生成脚本为 `app/tool/generate_pet_validation_data.py`，表为 `app/lib/pets/pet_unicode_data.g.dart`。未复制 CPython 实现代码。
+
+Copyright © 1991-2026 Unicode, Inc.
+
+数据版本来源：https://www.unicode.org/Public/15.0.0/ucd/ReadMe.txt （原始数据通知 © 2022 Unicode®, Inc.）。完整 Unicode 当前许可原文取自 https://www.unicode.org/license.txt ，检索于 2026-11-07；这是当前 V3 通知，不把它冒称为 2022 发布时的许可版本。许可全文原样存于 `app/tool/unicode-15.0-LICENSE.txt`，同字节打包为 `app/assets/licenses/unicode-15.0.txt`，由现有 LicenseRegistry 页面展示。
+
+C710 新增的 `image` 4.12.0 是 MIT 许可 pub 依赖；其原许可由 Flutter 的依赖许可收集流程随包提供。Codex Pet 转换根据公开格式独立实现，不把源码许可当作第三方图集再分发授权。
+
+## 五、格式兼容与致谢（未复制代码）
+
+- **Clawd on Desk**（https://github.com/rullerzhou-afk/clawd-on-desk，AGPL-3.0）：桌宠的主题包格式、状态名、优先级与时长默认值与它兼容，宠物包可以在两边通用。本项目没有复制它的代码。
+- **Streamdown**（https://github.com/vercel/streamdown）：`app/lib/ui/chat/render/stream_repair.dart` 修补流式 Markdown 末尾的方式参照了它的 `remend`。
+- **DS Bot**：dsh-ui 组件的名称与 DS Bot 一致。
+- **Open-Meteo**（https://open-meteo.com，数据 CC BY 4.0）：示例插件 `examples/plugins/dsh-go-example-weather` 使用它的天气数据，卡片上注明来源。
+
+## 六、OpenHarmony 虚拟进程与构建工具
+
+OpenHarmony 的虚拟 shell / 搜索 / Git 适配使用独立固定依赖。逐包清单、111 份许可、归属与原始元数据摘录、来源文件和 SHA-256 见 [OpenHarmony 第三方通知](runtime/ohos/licenses/README.md) 与 [机器可读清单](runtime/ohos/licenses/manifest.json)。范围从三个固定根沿非可选依赖及非可选 peer 边计算，共 91 个 npm 包路径；可选平台组件不冒充每个发行物的实际内容。
+
+| 组件 | 版本 | 来源 | 许可与核验范围 |
+|---|---|---|---|
+| just-bash | 3.6.0 | npm / vercel-labs/just-bash | 包声明 Apache-2.0；非可选闭包和随包嵌入内容分别登记，不能把全部文件概括为 Apache-2.0 |
+| isomorphic-git | 1.44.9 | npm / isomorphic-git/isomorphic-git | 包声明 MIT；Node 实际入口还含 @zenfs/core/path 的 LGPL-3.0-or-later 片段，原通知与 GNU 条款已单列 |
+| re2js | 1.3.3 | npm / le0pard/re2js | MIT；已补直接依赖声明；OHOS 私有 Unicode 适配说明与归属见 `runtime/ohos/process/README.md` 与 `runtime/ohos/process/regex-src/NOTICE.md`，保留原 MIT 通知 |
+| Angular style_parser 编译副本 | 提交 `92e41e9cb417223d9888a4c23b4c0e73188f87d0` | `@mixmark-io/domino` 2.2.0 及 just-bash 3.6.0 实际捆绑文件 | MIT；Copyright (c) 2010-2022 Google LLC.；精确上游全文与两处原始许可头单独收录，同时保留 domino 的 BSD-2-Clause |
+| 其余非可选依赖 | 见 process/package-lock.json 与逐包索引 | 固定 npm 包 | 包括 TypeScript 5.9.3、sql.js 1.15.2、undici 7.29.0、run 2.1.3 等；完整 ThirdPartyNoticeText、AUTHORS、嵌入 QuickJS/devalue 通知、双许可和原始许可注释均按原文收录 |
+| esbuild / 实际主机 @esbuild/linux-x64 | 0.27.3 / 0.27.3 | npm / evanw/esbuild | MIT，Copyright (c) 2020 Evan Wallace；主机构建工具，不据此声称已打入 HAP |
+
+clean-git-ref 2.0.1 的 Apache-2.0 声明已经由精确 package.json 核实；本目录补入 Apache 官方标准全文，并原样保留其 author/license 字段。实际发行物未附 NOTICE，不能把 Apache §4(d) 的条件改写为必须另造 NOTICE，也没有从 author 字段补写版权人或年份。
+
+**尚未闭合：**minimisted 2.0.1 的 MIT 声明和作者元数据已知且原样保留，但尚未取得精确版本对应的完整版权/许可通知。just-bash 随包 CPython/Emscripten 的三个文件已经与精确发布标签的 Git/LFS 摘要绑定，但 `3.13.2-dirty` 的实际源码修订、工具链和嵌入组件通知尚缺。两项逐条标记 BLOCKED，并写明所缺证据；这不是宣称许可名称未知，当前也不能宣布 HAP 许可检查完成。
+
+isomorphic-git 的 LGPL 片段对应源码已定位到发布提交 `86df2db391962c8690a7550c6887ca0e87798542` 的 `src/utils/join.js`。登记原通知与完整条款，不代替实际发行时适用的对应源码等要求。最终 HAP 尚未构建核验；O2 需核对真实分发文件与通知路径。独立 shadow 裁剪实验支持把 TypeScript/sql.js/CPython 列为当前未启用功能配置下的候选，但未修改共享依赖或打包规则，也未证明最终 HAP 已排除。安卓现有许可资产和界面不在本项改动范围。
+
+## 许可证全文
 
 ### MIT License
 

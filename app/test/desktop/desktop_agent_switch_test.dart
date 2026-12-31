@@ -3,6 +3,7 @@
 
 import 'dart:async';
 
+import 'package:dsh_app/desktop/desktop_next.dart';
 import 'package:dsh_app/desktop/dsh_presence.dart';
 import 'package:dsh_app/desktop/ui/desktop_layout_state.dart';
 import 'package:dsh_app/desktop/ui/desktop_sidebar.dart';
@@ -37,6 +38,7 @@ import '../shell/adaptive/support.dart';
 import 'support.dart';
 
 const _allInstalledWithAcpDsh = [
+  AgentBackendInfo(id: 'dsh', label: 'DSH', acp: false, installed: true, auth: 'ok'),
   AgentBackendInfo(id: 'acp:dsh', label: 'DSH', acp: true, installed: true, auth: 'ok', version: '0.3.0-rc.1'),
   AgentBackendInfo(id: 'claude', label: 'Claude Code', acp: false, installed: true, auth: 'ok', version: '2.1.346'),
   AgentBackendInfo(id: 'codex', label: 'Codex', acp: false, installed: true, auth: 'ok', version: '0.177.4'),
@@ -44,6 +46,7 @@ const _allInstalledWithAcpDsh = [
 ];
 
 const _knownWithAcpDsh = [
+  KnownAgent(id: 'dsh', label: 'DSH'),
   KnownAgent(id: 'acp:dsh', label: 'DSH'),
   KnownAgent(id: 'claude', label: 'Claude Code'),
   KnownAgent(id: 'codex', label: 'Codex'),
@@ -213,6 +216,23 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('AgentsPage limits the desktop login shortcut to this computer', (tester) async {
+    final container = await _pumpDesktop(
+      tester,
+      extra: [
+        activeHostProvider.overrideWith(() => _FixedHost(HostRef.thisComputer)),
+        desktopNextFoundProvider.overrideWith((_) => true),
+      ],
+    );
+    container.read(desktopSectionProvider.notifier).show(DesktopSection.agents);
+    await _settle(tester);
+    final login = find.byKey(const ValueKey('agents-connect-next'));
+    expect(login, findsOneWidget);
+    container.read(activeHostProvider.notifier).select(const HostRef.computer('other'));
+    await _settle(tester);
+    expect(login, findsNothing);
+  });
 
   testWidgets('AgentsPage dedupes acp:dsh, switches in 1 click without drilling in, and row tap opens settings', (
     tester,

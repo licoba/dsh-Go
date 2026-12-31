@@ -6,7 +6,7 @@
 
 - [对话](zh/01-chat.md)：新对话、模型、图片与语音通话、生成图视频、插话排队与时间线、划词引用与网页预览、右侧面板与 PR、来过的日子热力图、外接键盘
 - [模型与渠道](zh/02-models.md)：切换模型、思考深度、自定义渠道、模型设置、DeepSeek 账号与 API Key
-- [本机引擎与远程主机](zh/03-engine-hosts.md)：本机或远程、启动与重启后恢复、索引救援、Linux 环境、重置与卸载、SSH、DSH Remote 与已登录设备、对话备份
+- [本机引擎](zh/03-engine-hosts.md)：本机或远程、启动与重启后恢复、索引救援、Linux 环境、重置与卸载、SSH、DSH Remote 与已登录设备、对话备份
 - [系统操作](zh/04-phone-control.md)：鸿蒙版用它代替手机操控，开启、能做什么、做不到什么、确认方式、交还给你、记录
 - [宠物与创意工坊](zh/06-pets.md)：选择状态宠物、气泡、让 AI 做宠物、创意工坊发现与投稿
 - [伙伴小屋、门廊](zh/19-companion.md)：五页签小屋、全屏玻璃球与外观、桌面卡片、门廊结契串门与明信片
@@ -27,7 +27,7 @@
 
 - [Chat](en/01-chat.md): new chats, models, images and voice calls, image/video generation, steering/queueing and timeline, passage quotes and HTML preview, side panel and PRs, visit calendar and heatmap, hardware keyboard
 - [Models and providers](en/02-models.md): switching models, thinking effort, custom providers, model settings, DeepSeek account and API key
-- [Engine and remote hosts](en/03-engine-hosts.md): this phone or remote, starting and resume after restart, index recovery, Linux environment, reset and uninstall, SSH, DSH Remote and signed-in devices, backups
+- [Local engine](en/03-engine-hosts.md): this phone or remote, starting and resume after restart, index recovery, Linux environment, reset and uninstall, SSH, DSH Remote and signed-in devices, backups
 - [System actions](en/04-phone-control.md): what HarmonyOS has instead of phone control; turning it on, what it can and can't do, confirmation, handing back, the log
 - [Pets and Workshop](en/06-pets.md): choosing a status pet, bubbles, making a pet with AI, Workshop browse and uploads
 - [Companion room, Porch](en/19-companion.md): five-tab room, full-log glass ball and room appearance, home-screen card, Porch pairing/visits/postcards

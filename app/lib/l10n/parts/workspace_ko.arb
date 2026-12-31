@@ -92,5 +92,11 @@
   "dsImportPhaseExport": "내보내기",
   "dsImportPhaseDownload": "다운로드",
   "dsImportPhaseWrite": "저장",
-  "dsImportWriting": "세션 저장 중"
+  "dsImportWriting": "세션 저장 중",
+  "remoteDirectoryPathHint": "D:/work 또는 /home/me",
+  "remoteDirectoryDriveHelp": "어느 폴더에서든 탐색할 수 있습니다. Windows에서는 D:/ 를 입력하고 이동을 누르면 D 드라이브의 루트가 열립니다.",
+  "remoteWorkspacePathTree": "폴더별로 보기",
+  "remoteWorkspaceManualGroups": "그룹별로 보기",
+  "remoteWorkspaceTree": "프로젝트 트리",
+  "remoteWorkspaceNewSubgroup": "하위 그룹 만들기"
 }

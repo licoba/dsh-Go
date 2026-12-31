@@ -12,6 +12,7 @@ import '../../../plugins/native/native_icons.dart';
 import '../../../plugins/native/native_model.dart';
 import '../../../plugins/native/native_state.dart';
 import '../../../plugins/seams/seams.dart';
+import '../../../plugins/seams/seat_preferences.dart';
 import '../../../state/plugins_state.dart';
 import '../../common/app_sheet.dart' show groupTitleStyle;
 import '../../common/list_page_row.dart';
@@ -189,11 +190,7 @@ class _SingleTabState extends ConsumerState<_SingleTab> {
           Expanded(
             child: KeyedSubtree(
               key: ValueKey('session-canvas|${canvasAdapter.canvas.package}|${canvasAdapter.canvas.id}'),
-              child: NativeCanvasView(
-                canvas: canvasAdapter.canvas,
-                sessionId: widget.seat.sessionId,
-                embedded: true,
-              ),
+              child: NativeCanvasView(canvas: canvasAdapter.canvas, sessionId: widget.seat.sessionId, embedded: true),
             ),
           ),
         ],

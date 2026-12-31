@@ -92,5 +92,11 @@
   "dsImportPhaseExport": "Export",
   "dsImportPhaseDownload": "Download",
   "dsImportPhaseWrite": "Write",
-  "dsImportWriting": "Writing sessions"
+  "dsImportWriting": "Writing sessions",
+  "remoteDirectoryPathHint": "D:/work or /home/me",
+  "remoteDirectoryDriveHelp": "Start browsing from any folder. On Windows, enter D:/ and tap Go to browse from the root of drive D.",
+  "remoteWorkspacePathTree": "View by folder",
+  "remoteWorkspaceManualGroups": "View by group",
+  "remoteWorkspaceTree": "Project tree",
+  "remoteWorkspaceNewSubgroup": "New subgroup"
 }

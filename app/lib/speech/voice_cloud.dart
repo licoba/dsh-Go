@@ -27,6 +27,15 @@ abstract class VoiceCloud {
   Future<String> transcribe(Uint8List wav);
 }
 
+/// Fixed diagnostic labels. Keep host names, model IDs and credentials out.
+extension VoiceCloudDiagnostics on VoiceCloud {
+  String get diagnosticBackend => switch (this) {
+    DeepSeekVoiceCloud() => 'deepseek',
+    EngineVoiceCloud() => 'local',
+    _ => 'cloud',
+  };
+}
+
 /// DeepSeek's recognizer. Each recording asks who pays afresh and closes what
 /// it opened, so a call can use it turn after turn.
 class DeepSeekVoiceCloud implements VoiceCloud {
@@ -179,8 +188,8 @@ class EngineVoiceCloud implements VoiceCloud {
 }
 
 /// The recognizer a 语音通话 uses: it needs one that takes a recording (the
-/// phone's own service can't). The chosen mode's first, then DeepSeek's, then
-/// the engine's voice model.
+/// phone's own service can't). A chosen model or custom service never sends
+/// recordings to a different provider if it is unavailable.
 final callRecognizerProvider = Provider<Future<VoiceCloud?> Function()>((ref) {
   return () async {
     final settings = ref.read(voiceSettingsProvider.notifier);
@@ -201,8 +210,8 @@ final callRecognizerProvider = Provider<Future<VoiceCloud?> Function()>((ref) {
     }
 
     return switch (mode) {
-      VoiceMode.engine => await engine() ?? await cloud(VoiceMode.deepseek),
-      VoiceMode.cloud => await cloud(VoiceMode.cloud) ?? await cloud(VoiceMode.deepseek) ?? await engine(),
+      VoiceMode.engine => await engine(),
+      VoiceMode.cloud => await cloud(VoiceMode.cloud),
       VoiceMode.auto || VoiceMode.deepseek || VoiceMode.system => await cloud(VoiceMode.deepseek) ?? await engine(),
     };
   };

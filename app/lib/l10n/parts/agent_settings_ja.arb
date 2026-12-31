@@ -14,6 +14,9 @@
   "agentSettingsUpdateHint": "このバージョンは古いため、DSH Go 対応バージョンに更新してください",
   "agentSettingsUpdating": "更新中…",
   "agentSettingsInstall": "インストール",
+  "agentCodexPackageMissing": "この環境用の Codex パッケージがありません。npm レジストリにパッケージがあることを確認し、エージェント設定で再スキャンするか、動作する Codex の CLI パスを指定してください。",
+  "agentCodexReinstall": "Codex を再インストール",
+  "agentCodexReinstallConfirm": "この端末で npm を使って @openai/codex@{version} をグローバルにインストールし、現在のグローバル版を置き換えます。レジストリにこの環境用のパッケージがない場合、引き続き起動できない可能性があります。",
   "agentSettingsUpdateUnsupported": "このホストでは {name} を自動更新できません",
   "agentSettingsGone": "このホストにこのエージェントはもうありません",
   "agentSettingsUnavailable": "このホストでは外部エージェントを実行できません",
@@ -91,5 +94,12 @@
   "agentLimitsIdleMinutes": "{minutes, plural, other{{minutes}分}}",
   "agentLimitsMax": "最大同時実行数",
   "agentLimitsNote": "待機中でかつどこでも開かれていないセッションのみ自動終了します。作業中や確認待ちのセッションは終了しません。",
-  "agentLimitsFailed": "変更できませんでした：{detail}"
+  "agentLimitsFailed": "変更できませんでした：{detail}",
+  "agentCodexServerCrash": "Codex サーバーが異常終了しました（SIGSEGV / 139）。ホストの CLI バージョンと起動環境を確認し、報告時に発生時刻を添えてください。",
+  "agentRemoveComponent": "コンポーネントを削除",
+  "agentRemoveSdk": "Claude SDK を削除",
+  "agentRemoveSdkConfirm": "このホスト上で DSH Go がインストールした Claude SDK と付属プログラムのみを削除します。別途インストールした CLI、ログイン情報、チャンネル、会話履歴は残ります。後から再インストールできます。",
+  "agentComponentBusy": "コンポーネントを使用中です。該当するセッションを閉じ、ログインまたはインストールの完了後にもう一度お試しください。",
+  "agentRemoveAgy": "Antigravity CLI をアンインストール",
+  "agentRemoveAgyConfirm": "このホストに DSH Go がダウンロードした agy のみを削除します。ログイン情報と会話履歴は残ります。再インストールするまで他の端末でも使用できません。"
 }

@@ -92,5 +92,11 @@
   "dsImportPhaseExport": "Экспорт",
   "dsImportPhaseDownload": "Загрузка",
   "dsImportPhaseWrite": "Запись",
-  "dsImportWriting": "Запись сессий"
+  "dsImportWriting": "Запись сессий",
+  "remoteDirectoryPathHint": "D:/work или /home/me",
+  "remoteDirectoryDriveHelp": "Начните с любой папки. В Windows введите D:/ и нажмите «Перейти», чтобы открыть корневую папку диска D.",
+  "remoteWorkspacePathTree": "По папкам",
+  "remoteWorkspaceManualGroups": "По группам",
+  "remoteWorkspaceTree": "Дерево проектов",
+  "remoteWorkspaceNewSubgroup": "Новая подгруппа"
 }

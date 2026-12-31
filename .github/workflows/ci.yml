@@ -50,14 +50,15 @@ jobs:
       android: ${{ (steps.scope.outputs.all == 'true' || steps.filter.outputs.android == 'true') && !startsWith(github.head_ref, 'pro/') }}
       startup_policy: ${{ (steps.scope.outputs.all == 'true' || steps.filter.outputs.startup_policy == 'true') && !startsWith(github.head_ref, 'pro/') }}
       packages: ${{ (steps.scope.outputs.all == 'true' || steps.filter.outputs.packages == 'true') && !startsWith(github.head_ref, 'pro/') }}
-      # The packages whose tests a pull request runs; a push (or an empty file list) runs all four.
+      # Without a complete pull request file list, run all three packages.
       dart_packages: ${{ steps.scope.outputs.all == 'true' && 'dsh_client dsh_tavern dartssh2' || format('{0} {1} {2}', steps.filter.outputs.pkg_client == 'true' && 'dsh_client' || '', steps.filter.outputs.pkg_tavern == 'true' && 'dsh_tavern' || '', steps.filter.outputs.pkg_ssh == 'true' && 'dartssh2' || '') }}
       runtime: ${{ (steps.scope.outputs.all == 'true' || steps.filter.outputs.runtime == 'true' || steps.filter.outputs.memory == 'true') && !startsWith(github.head_ref, 'pro/') }}
       memory: ${{ (steps.scope.outputs.all == 'true' || steps.filter.outputs.memory == 'true') && !startsWith(github.head_ref, 'pro/') }}
-      ios_runtime: ${{ steps.filter.outputs.ios_runtime == 'true' && !startsWith(github.head_ref, 'pro/') }}
+      ios_runtime: ${{ (steps.scope.outputs.all == 'true' || steps.filter.outputs.ios_runtime == 'true') && !startsWith(github.head_ref, 'pro/') }}
     steps:
       - id: filter
-        if: github.event_name == 'pull_request'
+        # The pull request files API stops at 3000 even with pagination.
+        if: github.event_name == 'pull_request' && github.event.pull_request.changed_files <= 3000
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           # The paths outside each area's own are files its tests read.
@@ -86,9 +87,8 @@ jobs:
               - 'app/ohos/entry/src/main/ets/runtime/RuntimeCore.ets'
               - 'app/ios/**'
               - 'app/integration_test/ios_engine_check.dart'
-      # A pull request whose file list GitHub has not computed yet (just opened) comes
-      # back with no files, and every filter above false would skip every test while
-      # CI OK still passed. No file list means run everything, as a push does.
+      # Run everything on a push, a skipped filter or an empty list (a newly
+      # opened pull request can return no files while GitHub computes the diff).
       - id: scope
         run: echo "all=${{ github.event_name != 'pull_request' || steps.filter.outputs.any != 'true' }}" >> "$GITHUB_OUTPUT"
 
@@ -301,41 +301,6 @@ jobs:
         run: |
           sudo install -Dm644 -t "$DSH_TEST_FONT_DIR" ~/test-fonts/NotoSansCJK-*.ttc
           sudo install -Dm644 ~/test-fonts/NotoColorEmoji.ttf /usr/share/fonts/noto/NotoColorEmoji.ttf
-      # fish and zsh for test/remote/ssh_start_completion_test.dart, cached like the fonts and
-      # for the same reason. The packages are whatever this runner image lacks, so the image
-      # version is in the key. Split companion shards never run SSH tests.
-      - name: Name the runner image
-        id: image
-        if: matrix.split_file == 'none'
-        run: echo "version=$ImageVersion" >> "$GITHUB_OUTPUT"
-      - name: Restore the account shells for SSH bootstrap tests
-        id: shells
-        if: matrix.split_file == 'none'
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/test-shells
-          key: test-shells-${{ runner.os }}-${{ runner.arch }}-${{ steps.image.outputs.version }}
-      - name: Download the shells
-        # fish/zsh are installed on the local runner already.
-        if: matrix.split_file == 'none' && steps.shells.outputs.cache-hit != 'true' && !startsWith(runner.name, 'dshgo-arch')
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends --download-only fish zsh
-          mkdir -p ~/test-shells
-          echo "$ImageVersion" > ~/test-shells/image
-          find /var/cache/apt/archives -maxdepth 1 -name '*.deb' -exec cp {} ~/test-shells/ \;
-      - name: Save the shells
-        if: matrix.split_file == 'none' && steps.shells.outputs.cache-hit != 'true' && !startsWith(runner.name, 'dshgo-arch')
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/test-shells
-          key: ${{ steps.shells.outputs.cache-primary-key }}
-      - name: Install the shells
-        if: ${{ matrix.split_file == 'none' && !startsWith(runner.name, 'dshgo-arch') }}
-        run: |
-          debs=(~/test-shells/*.deb)
-          [ ! -e "${debs[0]}" ] || sudo dpkg -i "${debs[@]}"
-          fish --version && zsh --version
       - run: flutter pub get --enforce-lockfile
       # `flutter test` compiles each test file by itself and starts a process for it; with 1300
       # files that was four fifths of a shard. A pull request runs them as bundles
@@ -483,7 +448,7 @@ jobs:
           mkdir "$prefix"
           cp "runtime/locks/dsh-$version/package.json" "runtime/locks/dsh-$version/package-lock.json" "$prefix/"
           npm ci --prefix "$prefix" --ignore-scripts --no-audit --no-fund
-          cp "$prefix/node_modules/@deepseek-ai/dsh-fs-local/lib/index.js" "$prefix/fs-local-original.js"
+          cp -R "$prefix/node_modules/@deepseek-ai/dsh-util-file-operations/lib" "$prefix/file-operations-original"
           python3 -I runtime/lib/rtbuild.py patch-dsh --prefix "$prefix" --dsh-version "$version" --target android
           pnpm_version=$(sed -nE 's/^PNPM_VERSION="\$\{PNPM_VERSION:-(.+)\}"$/\1/p' runtime/build-runtime.sh)
           pnpm_prefix="$RUNNER_TEMP/pnpm"
@@ -525,7 +490,7 @@ jobs:
             echo "PNPM_BIN=$pnpm_prefix/node_modules/pnpm/bin/pnpm.mjs"
             echo "DSH_INSTALL=$prefix/node_modules/@deepseek-ai/dsh"
             echo "DSH_TOOLS_DIR=$prefix/node_modules/@deepseek-ai/dsh-tools"
-            echo "DSH_FS_LOCAL_ORIGINAL_JS=$prefix/fs-local-original.js"
+            echo "DSH_FILE_OPERATIONS_ORIGINAL_DIR=$prefix/file-operations-original"
           } >> "$GITHUB_ENV"
       - name: Unit tests
         run: |
@@ -537,7 +502,7 @@ jobs:
           c++ -std=c++17 -shared -fPIC -I "$node_headers" tooling/ohos/tests/runtime-zip-zlib.cc -lz -o "$RUNNER_TEMP/ohos-test-zlib.node"
           OHOS_TEST_ZLIB_ADDON="$RUNNER_TEMP/ohos-test-zlib.node" node --test tooling/ohos/tests/lifecycle-host.test.mjs tooling/ohos/tests/transient-task.test.mjs tooling/ohos/tests/background-task-submodes.test.mjs tooling/ohos/tests/runtime-channel.test.mjs
           # test_bridge_dependencies.py already runs in `checks` (same inputs/env);
-          # test_patch_dsh.py runs here with DSH_FS_LOCAL_ORIGINAL_JS set for its npm patch test.
+          # test_patch_dsh.py runs here with DSH_FILE_OPERATIONS_ORIGINAL_DIR set for its npm patch test.
           python3 -I runtime/tests/test_patch_dsh.py
       # Evidence for people, not a check: a dropped upload must not fail the job.
       - name: Keep actual engine replay evidence

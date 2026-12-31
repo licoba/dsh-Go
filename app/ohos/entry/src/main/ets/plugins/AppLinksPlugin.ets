@@ -104,8 +104,11 @@ export default class AppLinksPlugin implements FlutterPlugin, AbilityAware, Meth
   }
 
   private take(want: Want): boolean {
-    if (want.action !== 'ohos.want.action.viewData') return false;
     const uri = want.uri ?? '';
+    // The companion card's router and the "Open with" picker can omit the
+    // action. Other deep links still require viewData.
+    const implicit = !want.action && (uri === 'dshgo://open/companion' || uri.startsWith('file://'));
+    if (want.action !== 'ohos.want.action.viewData' && !implicit) return false;
     if (uri.length === 0 || uri.length > 64 * 1024) return false;
     const colon = uri.indexOf(':');
     if (colon < 1) return false;

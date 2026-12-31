@@ -67,7 +67,11 @@ apk.write_bytes(b'fake APK: shell flow only')
 ''')
         flutter.chmod(0o755)
         aapt = tools / "aapt2"
-        aapt.write_text(f"#!{sys.executable}\n" + '''print("package: name='fixture' versionCode='10251234' versionName='1.0.0'")
+        aapt.write_text(f"#!{sys.executable}\n" + '''import os,sys
+if "xmltree" in sys.argv:
+    print(os.environ.get("RUNTIME_GATE_CHAT_PERMISSION", "android.permission.INTERNET"))
+else:
+    print("package: name='fixture.chat' versionCode='10251234' versionName='1.0.0'")
 ''')
         aapt.chmod(0o755)
         self.env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ["PATH"],
@@ -80,6 +84,34 @@ apk.write_bytes(b'fake APK: shell flow only')
                                *(["--keep-daemon"] if keep_daemon else []),
                                "--build-name", "1.0.0", "-n", "10251234", *args],
                               env=self.env, capture_output=True, text=True, timeout=15)
+
+    def test_signed_release_checks_final_apk_without_changing_local_builds(self):
+        self.make_bundle("arm64", 2)
+        calls = self.root / "signature-checks"
+        verifier = self.root / "bin/apksigner"
+        verifier.write_text(f"""#!{sys.executable}
+import os, sys
+from pathlib import Path
+assert sys.argv[1] == "verify" and Path(sys.argv[-1]).is_file()
+Path({str(calls)!r}).write_text(" ".join([*sys.argv[1:-1], Path(sys.argv[-1]).name]))
+sys.exit(int(os.environ.get("VERIFY_EXIT", "0")))
+""")
+        verifier.chmod(0o755)
+        self.env["VERIFY_EXIT"] = "1"
+        self.assertEqual(self.run_script().returncode, 0)
+        self.assertFalse(calls.exists())
+
+        key = self.root / "app/android/key.properties"
+        key.parent.mkdir(exist_ok=True)
+        key.write_text("keyAlias=fixture\n")
+        self.assertEqual(self.run_script("--debug").returncode, 0)
+        self.assertFalse(calls.exists())
+        result = self.run_script()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("signature", result.stderr)
+        self.assertEqual(calls.read_text(), "verify --min-sdk-version 21 app-arm64-release.apk")
+        self.env["VERIFY_EXIT"] = "0"
+        self.assertEqual(self.run_script().returncode, 0)
 
     def test_release_places_and_checks_the_companion_pack(self):
         self.make_bundle("arm64", 2)

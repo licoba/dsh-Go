@@ -5,7 +5,6 @@
 Check the host status at the bottom of the chat list:
 
 - **This phone**: open the engine page to check status and **Logs**; on startup failure, the failure card links straight to logs and diagnostics.
-- **Remote host**: the remote host page offers targeted actions such as **Reconnect**, **Sign in again** or **Trust again**.
 - If no model is configured, **Choose model** prompts you to enter an API key or add a provider.
 
 Reset and uninstall both erase on-device data; you rarely need them for troubleshooting.
@@ -60,7 +59,6 @@ The top of the System actions page shows the current state:
 - **On, works once you're back in DSH Go**: background apps aren't allowed to run these, so return to DSH Go;
 - **On, can't connect right now, retrying**: wait a moment;
 - **Not available in this version**: this build does not include system actions;
-- **You're connected to a remote host**: switch to **This phone**.
 
 If the AI reports unsupported: screen reading, tapping inside other apps, reading the clipboard, finding apps by name and SMS are unavailable; alarms and timers require a build with system reminders. See [System actions](04-phone-control.md).
 
@@ -69,10 +67,12 @@ If the AI reports unsupported: screen reading, tapping inside other apps, readin
 <!-- nav: commonSettings,linuxTitle -->
 `Settings › Linux environment` · [Open](dshgo://open/linux)
 
-On HarmonyOS's local engine, these commands rely on the Linux environment (see [Engine and remote hosts](03-engine-hosts.md#linux-environment)). Check the page status:
+On HarmonyOS's local engine, these commands rely on the Linux environment (see [Local engine](03-engine-hosts.md#linux-environment)). Check the page status:
 
 - **Off**: turn on **Turn on Linux** and wait until first-time setup finishes before retrying (commands fail immediately rather than queuing during setup).
+- If you see `ERR_OHOS_LINUX_ASSETS_UNAVAILABLE`, the app package lacks usable Linux components. Use a build that includes them and keep your existing Linux data.
 - Engine not running: start the local engine first; if asked to reopen the app, tap **Reopen app** or restart manually, then turn Linux on.
+- If a clean shutdown could not be confirmed, turn off Linux to stop automatic recovery attempts. The disk is still there. Avoid reinstalling if you need the files inside Linux.
 - Existing Linux data incompatible (often after an app update): tap **Reinstall Linux** (clears packages inside Linux, keeps workspace files), then turn on **Turn on Linux**.
 - **Failed** or an error code: include the code and a diagnostics bundle when reporting.
 - Linux busy: only one command runs at a time; a plugin's persistent Python service occupies it, so disable that plugin or try later.

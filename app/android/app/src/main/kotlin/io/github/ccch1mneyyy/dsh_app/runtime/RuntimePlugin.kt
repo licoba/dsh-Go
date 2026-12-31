@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import io.github.ccch1mneyyy.dsh_app.files.saf.HomeBackup
 import io.github.ccch1mneyyy.dsh_app.files.saf.RootMaintenanceActiveException
 import io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentsUi
 import android.net.Uri
@@ -41,6 +42,7 @@ class RuntimePlugin :
     private var sink: RuntimeController.EventSink? = null
     private var listenGen = 0L
     private var activity: ActivityPluginBinding? = null
+    private val homeBackup by lazy { HomeBackup(appContext) }
     private var pendingStorageResult: MethodChannel.Result? = null
     private var pendingLocationResult: (() -> Unit)? = null
     private val protection get() = AndroidBackgroundProtection.get(appContext)
@@ -119,16 +121,21 @@ class RuntimePlugin :
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
         activity = binding
         binding.addRequestPermissionsResultListener(this)
+        binding.addActivityResultListener(homeBackup)
     }
 
-    override fun onDetachedFromActivityForConfigChanges() = onDetachedFromActivity()
+    override fun onDetachedFromActivityForConfigChanges() {
+        activity?.removeActivityResultListener(homeBackup)
+        activity?.removeRequestPermissionsResultListener(this)
+        activity = null
+        finishLocationRequest()
+    }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) = onAttachedToActivity(binding)
 
     override fun onDetachedFromActivity() {
-        activity?.removeRequestPermissionsResultListener(this)
-        activity = null
-        finishLocationRequest()
+        onDetachedFromActivityForConfigChanges()
+        homeBackup.cancelPicker()
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -252,12 +259,28 @@ class RuntimePlugin :
                     else controller.setRootMaintenance(enabled, done)
                 }
             }
+            "backupHome" -> homeBackup.choose(activity?.activity, call.argument<Boolean>("dshOnly") == true, result)
             "openDocumentsUi" -> {
                 val raw = (call.arguments as? Map<*, *>)?.get("scope")
                 val scope = raw ?: "workspace"
                 if (scope != "workspace" && scope != "rootfs") {
                     result.error("saf_share_invalid", "unknown document scope", null)
                 } else result.success(SafDocumentsUi.open(appContext, activity?.activity, scope as String))
+            }
+            "setGuestDns" -> {
+                val servers = call.argument<List<*>>("servers")?.let(GuestSetup::decodeDnsServers)
+                if (servers == null) result.error("invalid_dns", null, null)
+                else ensureController().setGuestDns(servers) { saved ->
+                    if (saved) result.success(null) else result.error("dns_write_failed", null, null)
+                }
+            }
+            "setStartupTimeoutMinutes" -> {
+                val minutes = call.argument<Int>("minutes")
+                if (minutes == null || minutes <= 0) result.error("invalid_timeout", "Expected positive minutes", null)
+                else {
+                    ensureController().setStartupTimeoutMinutes(minutes)
+                    result.success(null)
+                }
             }
             "setDirectEngine" -> {
                 try {

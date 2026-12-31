@@ -12,11 +12,14 @@ import '../../desktop/platform.dart';
 import '../../l10n/l10n.dart';
 import '../../state/credential_recovery.dart';
 import '../../state/engine_settings_state.dart';
+import '../../state/recents_preview.dart';
 import '../engine_settings/namespace_copy.dart';
 import '../phone/phone_control_screen.dart';
 import '../engine_settings/schema_form.dart';
 import '../share_code/profile_share_sheet.dart';
+import '../share_code/share_code_host.dart';
 import '../shell/page_frame.dart';
+import 'app_settings_backup_dialog.dart';
 import 'credential_recovery_dialog.dart';
 import 'settings_widgets.dart';
 import 'usage_stats_section.dart';
@@ -37,8 +40,31 @@ class PrivacyPage extends ConsumerWidget {
           title: l10n.hubPrivacySharing,
           children: [
             SettingsTile(spot: Spots.shareConfig, onTap: () => unawaited(showShareProfileSheet(context))),
+            SettingsTile(
+              spot: Spots.importConfig,
+              subtitle: '.dshgo',
+              onTap: () => unawaited(pickProfileShare(context)),
+            ),
+            SettingsTile(spot: Spots.appSettingsBackup, onTap: () => unawaited(showAppSettingsBackup(context, ref))),
           ],
         ),
+        if (ref.watch(recentsPreviewHiddenProvider).value case final hidden?)
+          SettingsSection(
+            title: l10n.commonThisPhone,
+            children: [
+              SettingsSwitchTile(
+                spot: Spots.recentsPreview,
+                subtitle: l10n.hubRecentsPreviewHint,
+                value: hidden,
+                onChanged: (next) async {
+                  final saved = await ref.read(recentsPreviewHiddenProvider.notifier).setHidden(next);
+                  if (!saved && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.commonSaveFailedRetry)));
+                  }
+                },
+              ),
+            ],
+          ),
         if (ref.watch(credentialsUnreadableProvider).value ?? false)
           SettingsSection(
             title: l10n.harmonyCredentialsSection,

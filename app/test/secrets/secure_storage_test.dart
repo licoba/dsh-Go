@@ -7,8 +7,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:dsh_app/desktop/platform.dart';
 import 'package:dsh_app/forum/forum_auth.dart';
 import 'package:dsh_app/secrets/secure_storage.dart';
+import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/provider_keys.dart';
 import 'package:dsh_app/state/settings_state.dart';
 
@@ -126,25 +128,34 @@ void main() {
     expect(calls, isEmpty);
   });
 
-  test('the existing defaults retain Android keys, namespaces and const construction', () async {
+  test('the build target routes credential defaults consistently and retains the key namespaces', () async {
+    const harmonyBuild = bool.fromEnvironment('DSH_OHOS_BUILD');
     final forum = SecureForumStore();
     const provider = SecureProviderKeyVault();
     await forum.write('keypair', '{"private":"rsa"}');
     await provider.write('custom', 'provider');
     final container = ProviderContainer();
     addTearDown(container.dispose);
+    if (harmonyBuild) {
+      expect(isDesktop, isFalse);
+      expect(container.read(operatingSystemProvider), 'ohos');
+    }
     final ready = Completer<void>();
     container.listen(settingsProvider, (_, next) {
       if (next.loaded && !ready.isCompleted) ready.complete();
     }, fireImmediately: true);
     await ready.future;
     await container.read(settingsProvider.notifier).setApiKey('  deepseek  ');
-    expect(await const FlutterSecureStorage().readAll(), {
+    final fallback = await const FlutterSecureStorage().readAll();
+    expect(harmonyBuild ? values : fallback, {
       'forum.keypair': '{"private":"rsa"}',
-      'provider_key_custom': 'provider',
-      'deepseek_api_key': 'deepseek',
+      'provider_key_custom': 'provider', 'deepseek_api_key': 'deepseek',
     });
     expect(await provider.readAll(), {'custom': 'provider'});
-    expect(calls, isEmpty);
+    if (harmonyBuild) {
+      expect(fallback, isEmpty);
+    } else {
+      expect(calls, isEmpty);
+    }
   });
 }

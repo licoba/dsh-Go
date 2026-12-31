@@ -44,6 +44,7 @@ async function fixture(t, mode, manifest) {
 import { initProfile, readProfileManifest, resolveProfileDir } from './opt/dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js';
 import { PROFILE_TEMPLATES } from './opt/dsh/node_modules/@deepseek-ai/dsh-official-bundles/lib/index.js';
 import { writeFileSync } from 'node:fs';
+import { getDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 const name = process.argv[2] === '--profile' ? process.argv[3] : 'web';
 if (process.argv[4] === '--from-default-profile') {
   const { initializeProfileFromDefault } = await import('./opt/dsh/node_modules/@deepseek-ai/dsh/lib/profile-boot.js');
@@ -51,6 +52,7 @@ if (process.argv[4] === '--from-default-profile') {
 } else initProfile(resolveProfileDir(name), PROFILE_TEMPLATES.web.bundles);
 readProfileManifest('dsh', resolveProfileDir(name));
 writeFileSync(new URL('./observed.json', import.meta.url), JSON.stringify(process.argv.slice(2)));
+writeFileSync(new URL('./attempt-timeout', import.meta.url), String(getDefaultAutoSelectFamilyAttemptTimeout()));
 console.log('profile ready');
 `);
   let command;
@@ -81,9 +83,9 @@ console.log('profile ready');
   return {
     root,
     manifestPath,
-    start(cache = '1') {
+    start(cache = '1', network = {}) {
       return spawnSync(...command, { encoding: 'utf8', timeout: 15000, env: {
-        ...process.env, DSH_HOME: home, DSH_GO_BOOT_CACHE: cache,
+        ...process.env, DSH_HOME: home, DSH_GO_BOOT_CACHE: cache, ...network,
         DSH_GO_DIRECT_MAIN: mode === 'direct' ? '1' : '0',
       } });
     },

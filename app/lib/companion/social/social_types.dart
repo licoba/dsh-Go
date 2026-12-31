@@ -283,6 +283,7 @@ enum SocialFailure {
   outingUnderway,
   neighborGone,
   noModel,
+  modelRequestFailed,
   rateLimited,
 
   /// The model answered, but not with a visit that could be told.

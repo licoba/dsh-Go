@@ -34,6 +34,17 @@ final stargazerVerifyProvider = NotifierProvider.autoDispose<StargazerVerifyCont
 class StargazerVerifyController extends Notifier<StargazerVerifyState> {
   @override
   StargazerVerifyState build() {
+    ref.listen(workshopAccountProvider.select((account) => account.credential), (_, _) {
+      if (state.phase == StargazerVerifyPhase.checking) state = _saved();
+    });
+    return _saved();
+  }
+
+  // A fresh sign-in, even with the same login, owns a different credential.
+  bool _current(WorkshopAccountCredential credential) =>
+      ref.mounted && identical(credential, ref.read(workshopAccountProvider).credential);
+
+  StargazerVerifyState _saved() {
     final existing = ref.read(easterEggProvider).stargazer;
     if (existing != null) {
       return StargazerVerifyState(phase: StargazerVerifyPhase.verified, checkedLogin: existing.login);
@@ -56,7 +67,7 @@ class StargazerVerifyController extends Notifier<StargazerVerifyState> {
     try {
       final check = ref.read(stargazerRepoCheckProvider);
       final res = await check(ref, credential.token);
-      if (!ref.mounted) return false;
+      if (!_current(credential)) return false;
       if (!res.starred) {
         state = StargazerVerifyState(phase: StargazerVerifyPhase.notStarred, checkedLogin: login);
         return false;
@@ -64,19 +75,17 @@ class StargazerVerifyController extends Notifier<StargazerVerifyState> {
 
       final egg = ref.read(easterEggProvider.notifier);
       await egg.ready;
-      if (!ref.mounted) return false;
+      if (!_current(credential)) return false;
       egg.recordVerifiedStargazer(githubId: id, login: login, starredAtMs: res.starredAtMs);
       unawaited(ref.read(starPromptProvider.notifier).finish());
 
       state = StargazerVerifyState(phase: StargazerVerifyPhase.verified, checkedLogin: login);
       return true;
     } on WorkshopException catch (e) {
-      if (!ref.mounted) return false;
+      if (!_current(credential)) return false;
       if (e.code == 'workshop_account_auth_invalid') {
+        state = const StargazerVerifyState(phase: StargazerVerifyPhase.authRequired);
         await ref.read(workshopAccountProvider.notifier).markInvalid();
-        if (ref.mounted) {
-          state = const StargazerVerifyState(phase: StargazerVerifyPhase.authRequired);
-        }
         return false;
       }
       state = StargazerVerifyState(
@@ -87,7 +96,7 @@ class StargazerVerifyController extends Notifier<StargazerVerifyState> {
       );
       return false;
     } on Object {
-      if (ref.mounted) {
+      if (_current(credential)) {
         state = StargazerVerifyState(phase: StargazerVerifyPhase.networkError, checkedLogin: login);
       }
       return false;

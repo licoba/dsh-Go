@@ -29,4 +29,4 @@ Tap the terminal to reopen the on-screen keyboard, or choose **More**, then **Sh
 - Commands run as the host's user and can read and write files there; the app doesn't ask you to confirm each command.
 - If a remote host disconnects, its terminal keeps running; reconnect and open the page to attach again.
 
-Related: [Engine and remote hosts](03-engine-hosts.md).
+Related: [Local engine](03-engine-hosts.md).

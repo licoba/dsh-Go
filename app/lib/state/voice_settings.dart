@@ -53,3 +53,9 @@ class VoiceSettingsController extends Notifier<VoiceMode> {
 }
 
 final voiceSettingsProvider = NotifierProvider<VoiceSettingsController, VoiceMode>(VoiceSettingsController.new);
+
+final dictationModeProvider = Provider<VoiceMode>((ref) {
+  if (ref.watch(operatingSystemProvider) == 'ios') return VoiceMode.system;
+  final mode = ref.watch(voiceSettingsProvider);
+  return ref.watch(harmonyLocalVoiceProvider) ? voiceModeOnHarmonyLocal(mode) : mode;
+});

@@ -92,5 +92,11 @@
   "dsImportPhaseExport": "Exportar",
   "dsImportPhaseDownload": "Descargar",
   "dsImportPhaseWrite": "Escribir",
-  "dsImportWriting": "Escribiendo sesiones"
+  "dsImportWriting": "Escribiendo sesiones",
+  "remoteDirectoryPathHint": "D:/work o /home/me",
+  "remoteDirectoryDriveHelp": "Puedes explorar desde cualquier carpeta. En Windows, escribe D:/ y pulsa Ir para explorar la unidad D desde la raíz.",
+  "remoteWorkspacePathTree": "Ver por carpeta",
+  "remoteWorkspaceManualGroups": "Ver por grupo",
+  "remoteWorkspaceTree": "Árbol de proyectos",
+  "remoteWorkspaceNewSubgroup": "Nuevo subgrupo"
 }

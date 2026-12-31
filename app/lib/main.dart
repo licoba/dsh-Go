@@ -14,8 +14,6 @@ import 'desktop/window.dart';
 import 'dev/frame_probe.dart';
 import 'diagnostics/app_error_log.dart';
 import 'feel/feel.dart';
-import 'launch/launch_state.dart';
-import 'launch/startup_trace.dart';
 import 'links/page_links.dart' show registerPageLink, tavernPageLink;
 import 'runtime/local_paths.dart';
 import 'state/agent_backend_state.dart' show AgentBackendChoiceController;
@@ -36,8 +34,8 @@ Future<void> _startApp([List<String> args = const []]) async {
   configureAndroidPhotoPicker();
   await preloadFirstFrame();
   // MIT / OFL notices must ship with the APK, not just the sources.
-  // 声音与触感: the stored choices and the launch sound first; the remaining 16 WAVs
-  // defer until after the first frame / launch settles.
+  // 声音与触感: the stored choices first; the remaining 16 WAVs
+  // defer until after the first frame.
   unawaited(Feel.load(deferRest: true));
   registerThirdPartyLicenses();
   registerFontLicenses();
@@ -64,16 +62,11 @@ Future<void> _startApp([List<String> args = const []]) async {
 }
 
 Future<void> preloadFirstFrame() async {
-  // Keep the first frame in the chosen language, host and launch theme.
-  // A late launch reply must never put an overlay back over a ready page.
+  // Load the small set of state needed to build the first page.
   await Future.wait([
-    StartupTrace.step('language', AppLanguageController.load),
-    StartupTrace.step('launch', LaunchController.begin, onLate: LaunchController.giveUp),
-    StartupTrace.step('paths', LocalPaths.load),
-    StartupTrace.step(
-      'agent',
-      () => AgentBackendChoiceController.preload(defaultHost: isDesktop ? HostRef.thisComputer : HostRef.local),
-    ),
+    AppLanguageController.load(),
+    LocalPaths.load(),
+    AgentBackendChoiceController.preload(defaultHost: isDesktop ? HostRef.thisComputer : HostRef.local),
   ]);
 }
 
@@ -82,19 +75,5 @@ void _scheduleDeferredWarmup() {
     unawaited(Feel.loadRestSounds());
   }
 
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    final launch = LaunchController.active.value;
-    if (launch == null || launch.phase == LaunchPhase.leaving || launch.phase == LaunchPhase.gone) {
-      runWarmup();
-      return;
-    }
-    void onLaunch() {
-      if (launch.phase == LaunchPhase.leaving || launch.phase == LaunchPhase.gone) {
-        launch.removeListener(onLaunch);
-        runWarmup();
-      }
-    }
-
-    launch.addListener(onLaunch);
-  });
+  WidgetsBinding.instance.addPostFrameCallback((_) => runWarmup());
 }

@@ -11,7 +11,6 @@ import android.util.Log
 import io.github.ccch1mneyyy.dsh_app.R
 import io.github.ccch1mneyyy.dsh_app.icons.LauncherIconPlugin
 import io.github.ccch1mneyyy.dsh_app.icons.LauncherIcons
-import org.json.JSONObject
 import java.lang.ref.WeakReference
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
@@ -29,8 +28,6 @@ import kotlin.concurrent.thread
  * splash shows that icon. A system that ignores the choice falls back to the blank theme, never
  * to another icon.
  *
- * With a custom launch screen the splash stays icon-less, on the colour nearest the picture's
- * background (the page, white or black), which the picture then fades in over.
  */
 internal object LaunchThemes {
     /** The manifest's LaunchTheme: the page colour, no icon. */
@@ -44,30 +41,8 @@ internal object LaunchThemes {
     /** Every theme a launch can be given, in R.style order of [LaunchThemeSync]. */
     val all: List<String> get() = listOf(BLANK, WHITE, BLACK) + LauncherIcons.variants.map(::forIcon)
 
-    /** What the stored custom launch screen asks of the splash (null: none, or not in use). */
-    data class Custom(val backdrop: String, val edge: Int?)
-
-    /**
-     * The theme for the next launches: the custom launch screen's plain colour, else [icon]'s.
-     * [dark]: the system is in dark mode now (the page colour follows it).
-     */
-    fun next(custom: Custom?, dark: Boolean, icon: () -> String): String =
-        if (custom != null) plain(custom, dark) else forIcon(icon())
-
-    /** An icon-less splash on the colour nearest the custom picture's background. */
-    fun plain(custom: Custom, dark: Boolean): String = when (custom.backdrop) {
-        "white" -> WHITE
-        "black" -> BLACK
-        "edge" -> custom.edge?.let { nearest(it, dark) } ?: BLANK
-        else -> BLANK
-    }
-
-    /** The page colour (light or dark), white or black, whichever is closest to [argb]. */
-    fun nearest(argb: Int, dark: Boolean): String {
-        val page = if (dark) PAGE_DARK else PAGE_LIGHT
-        return listOf(BLANK to page, WHITE to 0xFFFFFFFF.toInt(), BLACK to 0xFF000000.toInt())
-            .minByOrNull { (_, c) -> distance(argb, c) }!!.first
-    }
+    /** The splash theme for the active launcher icon. */
+    fun next(dark: Boolean, icon: () -> String): String = forIcon(icon())
 
     /** Whether a launch drawn from [applied] shows [icon] in the splash. */
     fun showsIcon(applied: String?, icon: String): Boolean = applied != null && applied == forIcon(icon)
@@ -87,7 +62,7 @@ internal object LaunchThemes {
         return dr * dr + dg * dg + db * db
     }
 
-    /** res/values{,-night}/colors.xml launch_background_top (LaunchGeometryTest keeps them equal). */
+    /** res/values{,-night}/colors.xml launch_background_top. */
     const val PAGE_LIGHT = 0xFFEBF1FE.toInt()
     const val PAGE_DARK = 0xFF1D222C.toInt()
 }
@@ -101,27 +76,10 @@ internal object LaunchThemeSync {
     private const val PREFS = "launch_theme"
     private const val KEY_APPLIED = "applied"
 
-    /** Flutter's shared_preferences store and the custom launch screen's key (lib/launch/custom_launch.dart). */
-    private const val FLUTTER_PREFS = "FlutterSharedPreferences"
-    private const val K_CUSTOM = "flutter.launch_custom"
-
     /** The splash theme this launch was drawn from (null: the manifest's, blank). */
     fun applied(context: Context): String? = if (Build.VERSION.SDK_INT >= 33) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_APPLIED, null)
     } else {
-        null
-    }
-
-    /** The custom launch screen in use, as the splash needs it; null without one. */
-    fun custom(context: Context): LaunchThemes.Custom? = try {
-        val raw = context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE).getString(K_CUSTOM, null)
-        val json = raw?.let(::JSONObject)
-        if (json == null || !json.optBoolean("on", true)) {
-            null
-        } else {
-            LaunchThemes.Custom(json.optString("backdrop", "auto"), if (json.has("edge")) json.getInt("edge") else null)
-        }
-    } catch (_: Exception) {
         null
     }
 
@@ -136,7 +94,7 @@ internal object LaunchThemeSync {
         if (Build.VERSION.SDK_INT < 33) return
         syncGen.incrementAndGet()
         try {
-            val want = LaunchThemes.next(custom(activity), dark(activity)) {
+            val want = LaunchThemes.next(dark(activity)) {
                 preReadVariant ?: LauncherIconPlugin.current(activity)
             }
             val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -159,7 +117,7 @@ internal object LaunchThemeSync {
         val ref = WeakReference(activity)
         thread(name = "dsh-launch-theme-sync", isDaemon = true) {
             try {
-                val want = LaunchThemes.next(custom(app), isDark) {
+                val want = LaunchThemes.next(isDark) {
                     preReadVariant ?: LauncherIconPlugin.current(app)
                 }
                 val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

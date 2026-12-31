@@ -29,7 +29,7 @@ object LaunchStart {
     /**
      * This process's own start of the engine: true once it asked for one, false when the rule said
      * no (or it failed, or a pending start was stopped); null before it has decided. The launch screen reads it
-     * (launch/LaunchScreen.kt): a start under way is a cold start, worth covering.
+     * (the native launch lifecycle): a start under way is a cold start, worth covering.
      */
     @Volatile var decided: Boolean? = null
         private set

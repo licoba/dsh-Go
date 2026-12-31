@@ -26,7 +26,7 @@ DSH_OHOS_RUNTIME=/path/to/dsh-runtime-rawfile.zip \
 - 长按桌面图标有新对话和语音输入。最近对话发不到桌面，公开的 `shortcutManager` 没有发布接口。语音输入只在系统说明是桌面快捷方式拉起时才开麦克风，其他应用带同样参数只会开新对话。
 - 设置 › 主题可以换桌面图标（`bundleManager.setAlternateIcon`），也可以把自己的图片做成桌面快捷方式（AppGallery Kit，见 `docs/design/harmonyos/platform-channels.md`，真机表现待确认）。
 - 伙伴小屋有一张 2×4 的桌面卡片（`CompanionFormAbility`、`ets/widget/pages/CompanionCard.ets`），点开回到小屋；卡片只在 App 运行时更新。
-- 冷启动有启动动画（`dsh/launch`），设置 › 主题可以换自定义启动画面。系统启动页的图标不能跟着备用图标换，所以系统启动页上总是默认图标。
+- 冷启动保留系统静态背景，应用首帧直接进入主界面。系统启动页的图标不能跟着备用图标换，所以系统启动页上总是默认图标。
 
 ## 安装包包含的可选组件
 

@@ -25,7 +25,6 @@ import { HmsShareInbox } from '../plugins/HmsShareInbox';
 import ShortcutsPlugin from '../plugins/ShortcutsPlugin';
 import LauncherIconPlugin from '../plugins/LauncherIconPlugin';
 import PictureShortcutPlugin from '../plugins/PictureShortcutPlugin';
-import LaunchPlugin from '../plugins/LaunchPlugin';
 import LaunchClipPlugin from '../plugins/LaunchClipPlugin';
 import MediaVideoPlugin from '../plugins/MediaVideoPlugin';
 import VoicePlugin from '../plugins/VoicePlugin';
@@ -146,7 +145,6 @@ export default class EntryAbility extends FlutterAbility {
     flutterEngine.getPlugins()?.add(new ShortcutsPlugin())
     flutterEngine.getPlugins()?.add(new LauncherIconPlugin())
     flutterEngine.getPlugins()?.add(new PictureShortcutPlugin())
-    flutterEngine.getPlugins()?.add(new LaunchPlugin())
     flutterEngine.getPlugins()?.add(new LaunchClipPlugin())
     flutterEngine.getPlugins()?.add(new MediaVideoPlugin(async (root: string, relative: string): Promise<number> => {
       return (await loadNativeHost()).openUserFile(root, relative);

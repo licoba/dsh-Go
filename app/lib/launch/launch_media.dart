@@ -1,4 +1,4 @@
-// The picture of a custom launch screen, opened while the system's launch picture still shows:
+// Shared media decoding for wallpaper and imported pictures:
 // a still, an animation played once (GIF, animated WebP) or a short silent clip played once.
 // Decoded no larger than the screen needs.
 

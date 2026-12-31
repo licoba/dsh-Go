@@ -1,6 +1,6 @@
 // 设置 › 主题: light / dark, the palette (six presets,
 // a custom hue, the wallpaper), the feature tile style, the launcher icon (and a
-// picture shortcut) and the launch screen.
+// picture shortcut).
 //
 // Every picker on the page shares one grid: previews start 16 from the card's
 // edges and sit 12 apart, labels 8 under them (TileStylePicker, AppIconPicker).
@@ -15,7 +15,6 @@ import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../state/android_features.dart';
 import '../../../state/appearance_state.dart';
-import '../../../state/launch_screen_state.dart';
 import '../../../state/settings_state.dart';
 import '../../../state/wallpaper_state.dart';
 import '../../../ui_config/ui_config.dart';
@@ -28,7 +27,6 @@ import '../settings_widgets.dart';
 import 'app_icon_picker.dart';
 import 'hue_slider.dart';
 import 'icon_shortcut_sheet.dart';
-import 'launch_screen_section.dart';
 import 'theme_packs_section.dart';
 import 'theme_studio_controls.dart' show StudioField;
 import 'tile_style_picker.dart';
@@ -134,17 +132,6 @@ class AppearancePage extends ConsumerWidget {
             SpotAnchor(spot: Spots.appIcon, child: const AppIconPicker()),
             if (pictureShortcut) const IconShortcutTile(),
           ],
-        ),
-        SettingsSection(
-          title: l10n.launchScreenTitle,
-          footer: Text(
-            ref.watch(launchPlaybackProvider).value == false
-                ? l10n.launchPlaybackOff
-                : ref.watch(launchImportProvider).videos
-                ? l10n.launchFooter
-                : l10n.launchFooterPictures,
-          ),
-          children: [SpotAnchor(spot: Spots.launchScreen, child: const LaunchScreenSection())],
         ),
         SettingsSection(
           title: l10n.wallpaperTitle,

@@ -1,4 +1,4 @@
-// A custom launch screen's clip: the platform's player on a Flutter texture
+// Wallpaper video playback on a platform texture.
 // (android/.../launch/LaunchClipPlugin.kt, Runner/LaunchChannel.swift, `dsh/launch_clip`), played
 // once, with its sound if it has one and the user lets it (CustomLaunch.sound; the ringer on silent
 // keeps it quiet). Its first frame, saved as a poster on import, shows at once and stays under the

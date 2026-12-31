@@ -36,7 +36,6 @@ import 'ui/chat/run_info.dart' show runActivityProvider;
 import 'ui/common/keyboard_motion.dart';
 import 'ui/common/side_insets.dart';
 import 'ui/fx/bot_avatar/bot_avatar.dart' show BotAvatar;
-import 'ui/launch/launch_overlay.dart';
 import 'ui/shell/root_gate.dart';
 import 'ui/theme/theme.dart';
 import 'ui_config/ui_config_state.dart';
@@ -348,7 +347,6 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
       supportedLocales: AppLocale.supported,
       localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
       // A phone on its side: the cutout's inset on both sides (side_insets). Over everything,
-      // the launch screen of a cold start (启动画面).
       builder: (context, child) {
         final media = MediaQuery.of(context);
         return MediaQuery(
@@ -361,18 +359,10 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
             textScramble: performance.textScramble && !reduced,
             dynamicToolbar: performance.dynamicToolbar && !reduced,
             child: ThemeRevealHost(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  LaunchUnder(
-                    child: MacWindowInsets(
-                      child: appOperatingSystem == 'ohos'
-                          ? EasedKeyboardInset(child: MirroredSideInsets(child: child!))
-                          : MirroredSideInsets(child: child!),
-                    ),
-                  ),
-                  const LaunchLayer(),
-                ],
+              child: MacWindowInsets(
+                child: appOperatingSystem == 'ohos'
+                    ? EasedKeyboardInset(child: MirroredSideInsets(child: child!))
+                    : MirroredSideInsets(child: child!),
               ),
             ),
           ),

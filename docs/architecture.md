@@ -106,7 +106,7 @@ flowchart TB
 ### 2.1 启动链、三模式外壳与平台通道分组
 
 ```text
-app/lib/main.dart (帧探针 -> preloadFirstFrame 并行加载语言/LaunchController/LocalPaths/后端 -> Feel.load -> 注册许可与 tavernPageLink -> 唯一 ProviderScope)
+app/lib/main.dart (帧探针 -> preloadFirstFrame 并行加载语言/LocalPaths/后端 -> Feel.load -> 注册许可与 tavernPageLink -> 唯一 ProviderScope)
   -> app/lib/app.dart (唯一 MaterialApp; _themesFor 缓存 7 键; 首帧后预热 DistortionWave/MetalShader)
   -> app/lib/ui/shell/root_gate.dart (initialOnboardingStep() 单一判据: 本机并行解压 / 酒馆零运行时)
   -> app/lib/state/app_mode_state.dart + app/lib/ui/modes/mode_switch.dart (ModeLaunch 三模式: 工作 / 伙伴 / 酒馆)
@@ -116,12 +116,12 @@ app/lib/main.dart (帧探针 -> preloadFirstFrame 并行加载语言/LaunchContr
 
 - 路由为分散式（页面自行 `Navigator.of(context).push`，转场走 `app/lib/ui/theme/page_transitions.dart`），仅深链（`app/lib/links/page_links.dart`）、设置索引（`app/lib/ui/settings/index/spots.dart`）和功能目录（`app/lib/ui/features/feature_catalog.dart`）有集中表。
 - 原生对话由 `app/lib/ui/shell/system_entry_host.dart` 接收 `dshgo://ask?q=…`，只将文本送入当前草稿。目的对话由 App 决定，链接不能指定会话、调用语音或发送消息。
-- HAP 以构建标识 `DSH_OHOS_BUILD` 和 `appOperatingSystem` 识别鸿蒙。iOS、鸿蒙的首帧并行预载共用 `StartupTrace.step` 的单项时限，启动页超时后丢弃迟到的遮罩。只有 iOS 上报 `dsh/startup`。鸿蒙本机和 SSH 连接在当前 isolate 读取列表。其他平台的 SSH 连接仅将 `session/list` 交给后台 isolate，通过原有的本地端口转发读取，保留主机地址与会话身份。
+- HAP 以构建标识 `DSH_OHOS_BUILD` 和 `appOperatingSystem` 识别鸿蒙。iOS、鸿蒙的首帧并行预载与其他平台共用同一加载路径。只有 iOS 上报 `dsh/startup`。鸿蒙本机和 SSH 连接在当前 isolate 读取列表。其他平台的 SSH 连接仅将 `session/list` 交给后台 isolate，通过原有的本地端口转发读取，保留主机地址与会话身份。
 - Android 的 `dsh/phone.finishTask` 只在自动返回对话时给 `dsh/shortcuts` 的 `chat` 事件附上 `phoneReturn: true`。Flutter 在入口路由和任务回执到达时复核通话状态，保留刚开始的通话。用户点通知、悬浮条或桌面快捷方式仍按原入口打开。
 - Android 的 `dsh/app.setTaskScreenOn` 由当前可见、执行回合中的原生聊天页按需调用。性能设置默认关闭此项。MainActivity 只释放自己设置的视图常亮请求，保留通话的窗口标记。
 - `dsh/app` 的 `recentsPreviewHidden` 仅 Android 13 及以上支持，按 Activity 保存最近任务预览开关。Android 的 `recentsTaskHidden` 独立控制主任务卡片，重建 Activity 时按需恢复，不停止前台服务。应用设置文件由 `app_settings_backup.dart` 选择可迁移项，仅保留选定的界面和输入偏好。
 - **平台通道按域分组**（完整覆盖与未实现降级见 `tooling/ios/CHANNEL_COVERAGE.md` 和 `app/ohos/README.md`）：
-  - **核心跨端**：`dsh/runtime`（+ `/events`）、`dsh/app`、`dsh/files`、`dsh/media`、`dsh/media_video`、`dsh/native-files`、`dsh/native-media`（+ `/events`）、`dsh/notify`（+ `/actions`、`/taps`）、`dsh/links`、`dsh/share`、`dsh/shortcuts`、`dsh/launch`、`dsh/launch_clip`、`dsh/launcher_icon`、`dsh/islands`、`dsh/performance`（+ `/events`）、`dsh/diagnostics`、`dsh/usage`、`dsh/voice`（+ `/events`）、`dsh/speech`、`dsh/companion_voice`、`dsh/companion_widget`。
+  - **核心跨端**：`dsh/runtime`（+ `/events`）、`dsh/app`、`dsh/files`、`dsh/media`、`dsh/media_video`、`dsh/native-files`、`dsh/native-media`（+ `/events`）、`dsh/notify`（+ `/actions`、`/taps`）、`dsh/links`、`dsh/share`、`dsh/shortcuts`、`dsh/launch_clip`、`dsh/launcher_icon`、`dsh/islands`、`dsh/performance`（+ `/events`）、`dsh/diagnostics`、`dsh/usage`、`dsh/voice`（+ `/events`）、`dsh/speech`、`dsh/companion_voice`、`dsh/companion_widget`。
   - Android 原生会话导出页可直接存入下载目录，也可用同一文件通道另选位置。分享或打开保存窗口前会复核当前页面和主机连接。
   - **Android 专有/特权**：`dsh/phone`（+ `/events`、`/preview`、`/operator`、`/trace`）、`dsh/update`、`dsh/root`（+ `/events`，插件门控 Root：门控状态、审批策略与 UID 0 PTY）、`dsh/pet_overlay`（iOS 仅支持 PiP 子集）、`dsh/dynamic_color`、`dsh/companion`、`dsh/companion/always_on`、`dsh/companion_embeddings`、`dsh/companion_maps`、`dsh/companion_reminders`、`dsh/companion_screen/state`、`dsh/feel`（iOS 亦有）、`dsh/picture_shortcut`（OHOS 亦有）、`dsh/web-files`（OHOS 亦有）。
   - **Android 选中文字**经 `ShareActivity` 接收 `ACTION_PROCESS_TEXT`，只取 `EXTRA_PROCESS_TEXT`，沿用 `dsh/share` 的待发送文字草稿，不改来源应用的选区。

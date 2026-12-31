@@ -16,7 +16,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../launch/launch_state.dart' show LaunchController;
 import '../../state/notify_state.dart' show launchNoticeShownProvider;
 import '../../state/star_prompt.dart';
 import 'star_prompt_dialog.dart';
@@ -104,8 +103,7 @@ class _StarPromptHostState extends ConsumerState<StarPromptHost> {
     // launch screen still playing. The next look is at most a minute away.
     if ((widget.drawer?.value ?? 0) != 0 ||
         (widget.quickPanel?.value ?? 0) != 0 ||
-        View.of(context).viewInsets.bottom > 0 ||
-        LaunchController.active.value != null) {
+        View.of(context).viewInsets.bottom > 0) {
       return;
     }
     _showing = true;

@@ -1,5 +1,5 @@
 // A clip as the wallpaper, playing: one player for the whole app ([wallpaperVideoProvider]), on
-// the platform's texture (`dsh/launch_clip`, as a custom launch screen's clip), looping, at the
+// the platform's texture (`dsh/launch_clip`, for wallpaper playback), looping, at the
 // wallpaper's volume (0, the default, is silent; the ringer on silent or vibrate keeps it quiet).
 //
 // Like an animated picture (wallpaper_frames.dart) it plays only while a page shows it: the

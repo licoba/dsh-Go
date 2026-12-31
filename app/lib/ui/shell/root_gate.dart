@@ -6,8 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../launch/launch_state.dart';
-import '../../launch/startup_trace.dart';
 import '../../runtime/local_footprint.dart';
 import '../../desktop/platform.dart';
 import '../../desktop/ui/desktop_layout_state.dart';
@@ -123,7 +121,6 @@ class _RootGateState extends ConsumerState<RootGate> {
 
   /// Published this engine run's diagnostics snapshot (the agent reads it on demand).
   bool _publishedDiagnostics = false;
-  bool _launchReady = false;
   OnboardingStep? _step;
   bool _autoStartDone = false;
   void Function(UsageOutcome, {UsageOperation? actual})? _setupUsage;
@@ -412,9 +409,6 @@ class _RootGateState extends ConsumerState<RootGate> {
                 }()
               : null);
     if (!loaded) {
-      StartupTrace.mark(
-        'waiting: settings $settingsLoaded, engine $runtimeLoaded, setup $prefsLoaded',
-      );
       final system = ref.watch(operatingSystemProvider);
       child = _Splash(
         system: system,
@@ -465,16 +459,6 @@ class _RootGateState extends ConsumerState<RootGate> {
         child = UsageUpgradeNotice(child: widget.home ?? const HomeShell());
       }
     }
-    if (child is! _Splash && !_launchReady) {
-      // 启动画面: the first page is up. The launch screen goes once its motion has played its round.
-      _launchReady = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        StartupTrace.mark('first page');
-        final launch = LaunchController.active.value;
-        if (launch == null) return StartupTrace.finished();
-        launch.ready();
-      });
-    }
     return AnimatedSwitcher(
       duration: AppMotion.of(context, AppMotion.page),
       switchInCurve: AppMotion.enter,
@@ -487,8 +471,7 @@ class _RootGateState extends ConsumerState<RootGate> {
   }
 }
 
-/// Shown for the few hundred ms before settings and runtime status arrive. Same
-/// colour as the Android launch window; the mark fades in only if loading is slow.
+/// Shown while settings and runtime status are loading.
 class _Splash extends ConsumerStatefulWidget {
   const _Splash({required this.system, this.retryStatus});
 
@@ -501,33 +484,6 @@ class _Splash extends ConsumerStatefulWidget {
 }
 
 class _SplashState extends ConsumerState<_Splash> {
-  bool _visible = false;
-  Timer? _timer;
-  Timer? _statusWait;
-  bool _slow = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(const Duration(milliseconds: 400), () {
-      if (mounted) setState(() => _visible = true);
-    });
-    // Settings can still be pending when the first engine status arrives.
-    if (widget.harmony || widget.system == 'android') {
-      _statusWait = Timer(StartupTrace.deadline, () {
-        setState(() => _slow = true);
-        // Reveal the manual action or wait message without bypassing setup.
-        LaunchController.active.value?.ready();
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _statusWait?.cancel();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -538,14 +494,14 @@ class _SplashState extends ConsumerState<_Splash> {
       child: AppBackdrop(
         child: Center(
           child: AnimatedOpacity(
-            opacity: _visible ? 1 : 0,
-            duration: AppMotion.of(context, AppMotion.slow),
+            opacity: 1,
+            duration: Duration.zero,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const BrandMark(size: 64, tile: true),
-                  if (resetting || (_slow && widget.retryStatus == null))
+                  if (resetting)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
                       child: Text(
@@ -554,7 +510,7 @@ class _SplashState extends ConsumerState<_Splash> {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     )
-                  else if (_slow && widget.retryStatus != null)
+                  else if (widget.retryStatus != null)
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: FilledButton.tonal(

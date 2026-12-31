@@ -20,12 +20,10 @@ import android.view.View
 import android.view.ViewGroup
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
 import io.github.ccch1mneyyy.dsh_app.companion.CompanionAssistant
 import io.github.ccch1mneyyy.dsh_app.files.cameraCaptureFallback
 import io.github.ccch1mneyyy.dsh_app.files.separateShareRecipientTask
-import io.github.ccch1mneyyy.dsh_app.launch.LaunchScreen
 import io.github.ccch1mneyyy.dsh_app.launch.LaunchThemeSync
 import io.github.ccch1mneyyy.dsh_app.phone.PhoneControl
 import io.github.ccch1mneyyy.dsh_app.runtime.AndroidBackgroundProtection
@@ -75,8 +73,6 @@ class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // 「打开 App 时自动启动」: DSH boots while Flutter starts, not after its first frame.
         LaunchStart.onActivityCreate(this)
-        // 启动画面: the first activity of a cold start hands the system's launch window to Dart's.
-        val launchVariant = LaunchScreen.onActivityCreate(this, coldDart = FlutterEngineCache.getInstance().get(ENGINE_ID) == null)
         // Recreated, or reopened from recents: the launch intent is an old notification tap or
         // link that was handled back then. Don't let the plugins route it again.
         if (savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) {
@@ -96,9 +92,6 @@ class MainActivity : FlutterActivity() {
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) window.setDecorFitsSystemWindows(false)
         current = WeakReference(this)
-        // After LaunchScreen read what this launch's splash showed: the next ones show the icon
-        // (and launch screen) chosen now (Android 13+), off the UI thread.
-        LaunchThemeSync.syncAsync(this, preReadVariant = launchVariant)
     }
 
     private fun syncRecentsPreview(hidden: Boolean? = null): Boolean? {
@@ -137,7 +130,7 @@ class MainActivity : FlutterActivity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         if (inForeground) applyRefreshRate()
-        // Light / dark: a custom launch screen's plain splash colour (the page's) may change with it.
+        // Keep the static splash theme in sync with the active launcher icon.
         LaunchThemeSync.syncAsync(this)
         // The language: other apps' text actions are named in it.
         textActions?.forget()

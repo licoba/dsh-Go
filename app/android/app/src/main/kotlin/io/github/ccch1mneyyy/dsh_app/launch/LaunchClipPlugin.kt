@@ -27,9 +27,8 @@ import java.io.FileOutputStream
 import kotlin.concurrent.thread
 
 /**
- * The app's clips (app/lib/launch/launch_video.dart): MethodChannel `dsh/launch_clip`. Media3's
- * ExoPlayer onto a Flutter texture: a custom launch screen's clip, played once (the last frame
- * stays), and a video wallpaper, looping without a seam (the next round is buffered before the end).
+ * The app's wallpaper clips use MethodChannel `dsh/launch_clip` and Media3 ExoPlayer
+ * on a Flutter texture, looping without a seam.
  *
  * - `probe {path, poster}` → `{durationMs, width, height, audio}` (rotation applied; `audio`: it has
  *   a sound track) and the first frame written as a PNG at `poster`; null when it isn't a playable

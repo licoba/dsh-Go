@@ -205,10 +205,7 @@ class RuntimeInstaller(
             .maxOfOrNull { it.bytes } ?: 0L
         val need = requiredRuntimeInstallSpace(archives) + downloadExtra
         val free = context.filesDir.usableSpace
-        if (free < need) {
-            val mb = { b: Long -> b / (1024 * 1024) }
-            throw IllegalStateException(AppStrings.get(context, R.string.service_storage_insufficient, mb(need), mb(free)))
-        }
+        checkRuntimeInstallSpace(need, free)
     }
 
     private fun hasBundledAsset(path: String): Boolean = try {

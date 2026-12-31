@@ -68,7 +68,7 @@ class _RoomPageState extends ConsumerState<RoomPage> with HiveVisibility<RoomPag
   late String _selected = widget.room;
   (HiveWatch, String)? _remembered;
   Timer? _clock;
-  final _rooms = <(String, String, String?, Object?), _RoomControls>{};
+  final _rooms = <(String, String, Object?), _RoomControls>{};
   late _RoomControls _controls;
   RoomDraft get _draft => _controls.draft;
 

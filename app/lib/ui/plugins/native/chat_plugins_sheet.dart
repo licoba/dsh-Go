@@ -35,7 +35,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../plugin_detail_sheet.dart' show showBundleSheet;
 import '../seats/plugin_seat_page.dart';
-import '../seats/seat_links.dart' show seatBundleOf, seatEntryTitle;
+import '../seats/seat_links.dart' show SeatWebLink, seatBundleOf, seatEntryTitle;
 import '../seats/session_plugins_tab.dart' show sessionPluginPlanProvider;
 import '../canvas/canvas_view.dart' show NativeCanvasEntryCard;
 import 'native_panel.dart';

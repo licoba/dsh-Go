@@ -4,6 +4,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../speech/speech_settings.dart';
+import 'notify_state.dart' show voiceCallOpenProvider;
 import '../voice/voice_bridge.dart';
 
 final voiceBridgeProvider = Provider<VoiceBridge>((ref) => MethodChannelVoiceBridge());

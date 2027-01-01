@@ -57,7 +57,10 @@ class RuntimeInstaller(
             versionFile.readText().trim().ifEmpty { null }
         } else null
 
-    fun isCurrent(): Boolean = installedVersion() == manifest.runtimeVersion
+    fun isCurrent(): Boolean = isCurrent(installedVersion())
+
+    internal fun isCurrent(version: String?): Boolean =
+        version != null && (version == manifest.runtimeVersion || canReuseRuntime(baseDir, version, manifest))
 
     /** A current runtime skips install(), but an interrupted final cleanup can still need this. */
     fun cleanupCommittedUpgrade() = engineUpgrade.cleanupCommitted()

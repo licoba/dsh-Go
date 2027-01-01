@@ -55,7 +55,7 @@ class _ProbeState extends State<_Probe> {
     try {
       var status = await _bridge.status();
       _log('abi=${status.abi} bundled=${status.bundledVersion} installed=${status.installedVersion}');
-      if (status.installedVersion != status.bundledVersion) {
+      if (!status.runtimeCurrent) {
         await _bridge.install();
         _log('installed in ${sw.elapsed.inSeconds}s');
       }

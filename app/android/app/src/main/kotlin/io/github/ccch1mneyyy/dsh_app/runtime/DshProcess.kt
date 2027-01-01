@@ -30,6 +30,7 @@ class DshProcess(
     private val listener: Listener,
     private val startupTimeoutMinutes: Int = DEFAULT_STARTUP_TIMEOUT_MINUTES,
     private val knownProotTraceFailure: Boolean = false,
+    private val installedShimSha256: String? = manifest.shimSha256,
 ) {
     interface Listener {
         /** Raw display line and a separate copy with streamed private-key bodies removed. */
@@ -210,7 +211,7 @@ class DshProcess(
         }
         if (!direct && cleanup.complete) {
             try {
-                if (restoreEngineShimMode(rootfs, manifest.shimSha256)) {
+                if (restoreEngineShimMode(rootfs, installedShimSha256)) {
                     listener.onLog("[dsh-app] restored owner execute permission on the bundled DSH launcher", "system")
                 }
                 if (restoreMissingGuestShell(rootfs)) {

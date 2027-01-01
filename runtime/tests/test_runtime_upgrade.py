@@ -91,7 +91,10 @@ class RuntimeUpgradePackaging(unittest.TestCase):
                             '--versions', json.dumps(versions), '--out', str(manifest)], check=True,
                            capture_output=True, text=True)
             self.assertEqual(archived['upgrade'], json.loads(report.read_text())['upgrade'])
-            self.assertEqual(archived['upgrade'], json.loads(manifest.read_text())['upgrade'])
+            bundled = json.loads(manifest.read_text())
+            self.assertEqual(archived['upgrade'], bundled['upgrade'])
+            self.assertEqual(archived['forkCompatibilityEpoch'], bundled['forkCompatibilityEpoch'])
+            self.assertEqual(archived['shimSha256'], bundled['launch']['shimSha256'])
 
 
 if __name__ == '__main__':

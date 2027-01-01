@@ -84,9 +84,7 @@ SetupRuntime setupRuntimeOf(RuntimeStatus status, {bool launchFailed = false}) =
   RuntimePhase.stopping => SetupRuntime.ready,
   // An engine error with a current runtime is the engine's business, not setup's.
   RuntimePhase.error =>
-    status.installedVersion != null && status.installedVersion == status.bundledVersion
-        ? SetupRuntime.ready
-        : SetupRuntime.failed,
+    status.runtimeCurrent ? SetupRuntime.ready : SetupRuntime.failed,
   RuntimePhase.notInstalled => launchFailed ? SetupRuntime.failed : SetupRuntime.absent,
 };
 

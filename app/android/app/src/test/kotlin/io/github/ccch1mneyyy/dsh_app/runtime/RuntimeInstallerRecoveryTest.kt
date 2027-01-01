@@ -4,6 +4,7 @@ import android.content.ContextWrapper
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.*
@@ -54,17 +55,48 @@ class RuntimeInstallerRecoveryTest {
         })
     }
 
-    private fun installer(version: String) = RuntimeInstaller(context, RuntimeManifest(
-        runtimeVersion = version, abi = "arm64-v8a",
-        archives = listOf(RuntimeArchive("engine-arm64-v8a.tar.xz", 1, null, 1024)),
-        dshVersion = "0.2.2-rc.1", nodeVersion = "24.22.1",
-        launchArgv = emptyList(), launchEnv = emptyMap(), raw = JSONObject(),
-    ), onLog = {}, sync = {})
+    private fun installer(version: String, metadata: JSONObject = JSONObject()) = RuntimeInstaller(
+        context, RuntimeManifest.fromJson(metadata.put("runtimeVersion", version)
+            .put("rootfs", "rootfs-arm64-v8a.tar.xz")), onLog = {}, sync = {},
+    )
 
     private fun expectArchiveReservation(version: String) {
         assertSame(spaceCheck, assertThrows(SpaceCheckReached::class.java) {
             installer(version).install { _, _ -> }
         })
+    }
+
+    @Test fun compatibleGuestKeepsItsActualVersionAcrossApkUpdates() {
+        installed("old")
+        val upgrade = JSONObject().put("schema", 1).put("baseId", spec.baseId)
+            .put("ubuntuVersion", spec.ubuntuVersion).put("paths", JSONArray(ENGINE_PATHS))
+        val previous = JSONObject().put("abi", "arm64-v8a").put("upgrade", upgrade)
+            .put("runtimeVersion", "old").put("dshVersion", "0.3.0-rc.2")
+            .put("nodeVersion", "24.22.1").put("prootVersion", "5.1.106.106")
+        write("rootfs/etc/dsh-app/runtime.json", previous.toString())
+        for (path in listOf("opt/node/bin/node", "opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js",
+            "etc/dsh-app/dsh-web.patch.yml")) write("rootfs/$path", "present")
+        val bundled = JSONObject(previous.toString()).put("forkCompatibilityEpoch", 1)
+            .put("prootVersion", "5.1.107.107").put("nodeVersion", "24.23.0").put("dshVersion", "0.3.1")
+        val current = installer("new", bundled)
+        assertTrue(current.isCurrent())
+        assertEquals("old", current.installedVersion())
+        assertEquals("user notes", File(base, "rootfs/root/workspace/notes.txt").readText())
+
+        for ((key, changed) in listOf("dshVersion" to "0.4.0", "nodeVersion" to "25.0.0",
+            "abi" to "x86_64", "forkCompatibilityEpoch" to 2)) {
+            assertFalse(key, installer("new", JSONObject(bundled.toString()).put(key, changed)).isCurrent())
+        }
+        val otherBase = JSONObject(bundled.toString())
+        otherBase.getJSONObject("upgrade").put("baseId", "b".repeat(64))
+        assertFalse(installer("new", otherBase).isCurrent())
+
+        val node = "rootfs/opt/node/bin/node"
+        assertTrue(File(base, node).delete())
+        assertFalse(current.isCurrent())
+        write(node, "present")
+        interruptUpgrade("earlier-apk", "journal")
+        assertFalse(current.isCurrent())
     }
 
     @Test fun incompleteLegacySwapBlocksBeforeDiscardingStagingOrReadingAnotherArchive() {

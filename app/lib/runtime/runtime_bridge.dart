@@ -187,6 +187,7 @@ class RuntimeStatus {
     this.abi,
     this.bundledVersion,
     this.installedVersion,
+    bool? runtimeCurrent,
     this.dshVersion,
     this.nodeVersion,
     this.baseUrl,
@@ -229,7 +230,7 @@ class RuntimeStatus {
     this.workspaceShareEnabled = false,
     this.rootMaintenanceEnabled = false,
     this.documentsAuthority,
-  });
+  }) : _runtimeCurrent = runtimeCurrent;
 
   const RuntimeStatus.unknown() : this(phase: RuntimePhase.notInstalled);
 
@@ -248,6 +249,8 @@ class RuntimeStatus {
   final String? abi;
   final String? bundledVersion;
   final String? installedVersion;
+  final bool? _runtimeCurrent;
+  bool get runtimeCurrent => _runtimeCurrent ?? (installedVersion != null && installedVersion == bundledVersion);
   final String? dshVersion;
   final String? nodeVersion;
   final String? baseUrl;
@@ -385,6 +388,7 @@ class RuntimeStatus {
     abi: map['abi'] as String?,
     bundledVersion: map['bundledVersion'] as String?,
     installedVersion: map['installedVersion'] as String?,
+    runtimeCurrent: map['runtimeCurrent'] as bool?,
     dshVersion: map['dshVersion'] as String?,
     nodeVersion: map['nodeVersion'] as String?,
     baseUrl: map['baseUrl'] as String?,

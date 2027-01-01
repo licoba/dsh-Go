@@ -44,6 +44,9 @@ ENGINE_PATHS = [
     "etc/profile.d/dsh-app.sh", "usr/local/lib/node_modules/pnpm",
 ] + ["usr/local/bin/" + name for name in ("dsh", "node", "npm", "npx", "corepack", *PNPM_BINS)]
 
+# Fork: bump when Android launch or bridge changes require replacing a compatible guest.
+FORK_COMPATIBILITY_EPOCH = 1
+
 
 def upgrade_descriptor(abi, ubuntu_version, base_sha, deb_shas, python_sha):
     # Deliberately excludes DSH, Node, bridges, patches and build timestamps.
@@ -1085,6 +1088,7 @@ DSH_SHIM = (
     "fi\n"
     "exec /opt/node/bin/node /opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js \"$@\"\n"
 )
+DSH_SHIM_SHA256 = hashlib.sha256(DSH_SHIM.encode()).hexdigest()
 
 
 def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridge=False):
@@ -1486,6 +1490,8 @@ def cmd_assemble(args):
     upgrade = upgrade_descriptor(abi, runtime_info["ubuntuVersion"], sources["ubuntu"],
                                  sources["debs"], sources["python"])
     runtime_info["upgrade"] = upgrade
+    runtime_info["forkCompatibilityEpoch"] = FORK_COMPATIBILITY_EPOCH
+    runtime_info["shimSha256"] = DSH_SHIM_SHA256
     report["upgrade"] = upgrade
 
     # 1. Ubuntu Base
@@ -1887,7 +1893,7 @@ def launch_template(with_python=False):
     return {
         "argv": argv,
         "env": env,
-        "shimSha256": hashlib.sha256(DSH_SHIM.encode()).hexdigest(),
+        "shimSha256": DSH_SHIM_SHA256,
         "placeholders": {
             "{NATIVE_LIB_DIR}": "applicationInfo.nativeLibraryDir (libs must be extracted: useLegacyPackaging=true)",
             "{ROOTFS}": "filesDir/runtime/rootfs",
@@ -1944,6 +1950,7 @@ def cmd_manifest(args):
     m = {
         "schema": 2 if layered else 1,
         "runtimeVersion": v["runtimeVersion"],
+        "forkCompatibilityEpoch": FORK_COMPATIBILITY_EPOCH,
         "upgrade": report.get("upgrade"),
         "abi": args.abi,
         **({"layers": report["layers"], "baseCompatibility": report["baseCompatibility"]} if layered else {

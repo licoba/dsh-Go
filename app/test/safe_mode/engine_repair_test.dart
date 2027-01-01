@@ -17,12 +17,14 @@ import 'support.dart';
 RuntimeStatus _launchError({
   bool maintenance = false,
   String? installed = 'r17',
+  bool? runtimeCurrent,
   String? error,
   RuntimePhase phase = RuntimePhase.error,
 }) => RuntimeStatus(
   phase: phase,
   installedVersion: installed,
   bundledVersion: 'r17',
+  runtimeCurrent: runtimeCurrent,
   rootMaintenanceEnabled: maintenance,
   error: error,
   mode: EngineMode.safe,
@@ -158,6 +160,16 @@ void main() {
       expect(_repair, findsNothing);
     }
     expect(bridge.calls, isNot(contains('install:false')));
+  });
+
+  testWidgets('a reused runtime can still be repaired after a failed launch', (tester) async {
+    final bridge = await _mount(tester);
+    bridge.emit(_launchError(installed: 'old', runtimeCurrent: true));
+    await tester.pump();
+    await tester.pump();
+    expect(_repair, findsOneWidget);
+    await _choose(tester);
+    expect(bridge.calls, ['install:false']);
   });
 
   testWidgets('maintenance acquired while confirming the repair prevents installation', (tester) async {

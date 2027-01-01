@@ -211,6 +211,7 @@ DeepSeek 对话导入由 `packages/dsh_client/lib/src/deepseek_import_api.dart` 
    - Android 的 PRoot 在 Linux 3.18、4.4 上使用标准跟踪。其他内核若当前 PRoot 在就绪前向标准错误输出 `handle_tracee_event` 的 `IS_IN_SYSENTER` 断言并异常退出，同一运行时版本、ABI 和内核版本的后续 PRoot 启动也使用标准跟踪。此选择只影响 PRoot 自身，不修改 Android 系统策略，不触发额外重启。
    - 默认自动启动本机引擎时，Android 的 `PerformancePolicy` 先检查远端恢复偏好，`RootGate` 待活动主机恢复后再决定是否启动。用户明确设置的开关优先，切到远程主机不会停止已运行的引擎。若当前进程记录了同版 tawcroot 退出并切回兼容模式，`dsh/runtime` 的 `tawcFallbackExitCode` 提供当时的退出码。
    - Android 的 `RuntimeInstaller` 按字节检查安装空间。空间不足时在原有启动错误中返回 `runtime_storage_insufficient:<所需 MiB>,<可用 MiB>`，前者向上取整，后者向下取整。`engine_status.dart` 按应用语言提示。
+   - Fork Android 用 `dsh/runtime` 状态的 `runtimeCurrent` 表示已装环境可用。`installedVersion` 与 `bundledVersion` 仍分别记录完整构建版本。跨构建复用要求 ABI、Ubuntu/Python/客体 deb 来源标识、DSH 和 Node 的兼容版本线，以及 `forkCompatibilityEpoch` 一致。首次安装和启动错误后的显式修复仍走安装器。
    - Android 的 `PerformancePolicy` 在本机引擎启动时读取 `performance.engine_heap_cap`。手动档只可下调基于设备内存的 V8 老生代预算，保留显式 `NODE_OPTIONS` 与清单内已指定的堆上限。
    - Android 的 `dsh/diagnostics.appProcessMemory` 在诊断页与手动 ZIP 导出时采样。本机引擎运行时，`RuntimeProcessOwnership` 按 UID 和运行时目录确认归属，在同一份进程快照中用启动脚本的 PID 区分主引擎与其他进程，按系统页大小换算可选的 `engineRssKb` 和 `helpersRssKb`。只返回 KiB 数值，自动报告不采集。性能页释放引擎复用本机停止确认。
    - 本机引擎页的代理保存在设备偏好 `engine.network_proxy`。`PerformancePolicy` 仅在 Android 普通启动时为本次引擎进程补入大小写两套 `HTTP_PROXY`、`HTTPS_PROXY`，保留显式传入值和 `NO_PROXY`。不修改引擎目录中的 `.env` 或远程主机。

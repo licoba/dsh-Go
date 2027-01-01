@@ -258,8 +258,7 @@ abstract final class SafeModeActions {
       status.phase == RuntimePhase.error &&
       status.failure?.kind == FailureKind.launchFailed &&
       !status.rootMaintenanceEnabled &&
-      status.installedVersion != null &&
-      status.installedVersion == status.bundledVersion;
+      status.runtimeCurrent;
 
   static Future<void> reinstallEngine(BuildContext context) async {
     final l10n = context.l10n;

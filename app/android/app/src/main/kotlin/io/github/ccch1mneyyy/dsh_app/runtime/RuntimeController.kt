@@ -209,10 +209,12 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         val direct = directEngine()
         val tawc = tawcEngine()
         val launch = lastLaunch
+        val installedVersion = runCatching { installer.installedVersion() }.getOrNull()
         return mapOf(
             "abi" to (runCatching { manifest.abi }.getOrNull() ?: Build.SUPPORTED_ABIS.firstOrNull()),
             "bundledVersion" to runCatching { manifest.runtimeVersion }.getOrNull(),
-            "installedVersion" to runCatching { installer.installedVersion() }.getOrNull(),
+            "installedVersion" to installedVersion,
+            "runtimeCurrent" to runCatching { installer.isCurrent(installedVersion) }.getOrDefault(false),
             "dshVersion" to runCatching { manifest.dshVersion }.getOrNull(),
             "nodeVersion" to runCatching { manifest.nodeVersion }.getOrNull(),
             "phase" to phase.wire,
@@ -449,7 +451,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         if (safShare.state.runtimeBlocked) return onDone(RootMaintenanceActiveException())
         val version = runCatching { installer.installedVersion() }.getOrElse { return onDone(it) }
         val unpack = runCatching {
-            phase.needsUnpack(version == manifest.runtimeVersion, process != null, resetting)
+            phase.needsUnpack(installer.isCurrent(version), process != null, resetting)
         }.getOrElse { return onDone(it) }
         if (!unpack) {
             if (phase == Phase.NOT_INSTALLED) setPhase(Phase.INSTALLED)
@@ -854,6 +856,10 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 } else null
                 siwcStore = launchStore
                 if (launchStore != null) env[SiwcStoreBridge.ENV] = launchStore.endpoint
+                // A reused guest can have an older bundled shim.
+                val installedShimSha256 = runCatching {
+                    readRuntimeInfo(installer.rootfs).optString("shimSha256").ifEmpty { null }
+                }.getOrNull() ?: manifest.shimSha256
                 else if (authOverlay) log("[dsh-app] OpenAI SIWC secure storage not mounted", "system")
                 // startProcess advances runGen under this same monitor. Publish only while
                 // this queued launch still owns that generation; once published, its non-null
@@ -884,6 +890,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                         },
                         startupTimeoutMinutes = startupTimeoutMinutes,
                         knownProotTraceFailure = prefs.getString(K_PROOT_TRACE, null) == prootTraceKey,
+                        installedShimSha256 = installedShimSha256,
                     ).also {
                         launched = it
                         lastLaunch = it.launchDiagnostics

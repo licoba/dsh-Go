@@ -100,7 +100,36 @@ private fun parseBaseCompatibility(raw: JSONObject): BaseCompatibility = try {
     throw RuntimeUpgradeBlocked("manifest")
 }
 
-private fun readRuntimeInfo(tree: File): JSONObject = try {
+// Fork: identical base inputs and compatible engine versions can keep the installed guest.
+// PRoot and its Termux libraries are loaded from the new APK, outside the guest.
+internal fun canReuseRuntime(base: File, installedVersion: String, bundled: RuntimeManifest): Boolean = try {
+    val rootfs = File(base, "rootfs")
+    checkLegacyRootfs(base)
+    val installed = readRuntimeInfo(rootfs)
+    val dsh = engineVersionLine(installed.optString("dshVersion"))
+    val node = engineVersionLine(installed.optString("nodeVersion"))
+    installed.optString("runtimeVersion") == installedVersion &&
+        installed.optString("abi") == bundled.abi &&
+        parseUpgrade(installed).baseId == parseUpgrade(bundled.raw).baseId &&
+        installed.optInt("forkCompatibilityEpoch", 1) == bundled.raw.optInt("forkCompatibilityEpoch", 1) &&
+        dsh != null && dsh == engineVersionLine(bundled.dshVersion) &&
+        node != null && node == engineVersionLine(bundled.nodeVersion) &&
+        listOf("/usr/local/bin/dsh", "/opt/node/bin/node",
+            "/opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js", "/etc/dsh-app/dsh-web.patch.yml").all { path ->
+            GuestFiles.resolve(rootfs, path, PhoneStorage.GUEST_PATH)?.let { it.length() > 0 } == true
+        }
+} catch (_: RuntimeUpgradeBlocked) {
+    false
+}
+
+// A 0.x minor release can change the engine contract.
+private fun engineVersionLine(version: String): String? {
+    val parts = Regex("""(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.[0-9]+(?:[-+][0-9A-Za-z.+-]+)?""")
+        .matchEntire(version)?.groupValues ?: return null
+    return if (parts[1] == "0") "0.${parts[2]}" else parts[1]
+}
+
+internal fun readRuntimeInfo(tree: File): JSONObject = try {
     // An existing image may still hold a tawc backup token before any new launch.
     val file = File(tree, "etc/dsh-app/runtime.json").takeIf { it.isFile }
         ?: GuestFiles.resolve(tree, "/etc/dsh-app/runtime.json", PhoneStorage.GUEST_PATH)

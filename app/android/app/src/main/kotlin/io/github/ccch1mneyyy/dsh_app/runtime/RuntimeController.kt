@@ -856,11 +856,11 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 } else null
                 siwcStore = launchStore
                 if (launchStore != null) env[SiwcStoreBridge.ENV] = launchStore.endpoint
+                else if (authOverlay) log("[dsh-app] OpenAI SIWC secure storage not mounted", "system")
                 // A reused guest can have an older bundled shim.
                 val installedShimSha256 = runCatching {
                     readRuntimeInfo(installer.rootfs).optString("shimSha256").ifEmpty { null }
                 }.getOrNull() ?: manifest.shimSha256
-                else if (authOverlay) log("[dsh-app] OpenAI SIWC secure storage not mounted", "system")
                 // startProcess advances runGen under this same monitor. Publish only while
                 // this queued launch still owns that generation; once published, its non-null
                 // process prevents another start from advancing the generation underneath it.

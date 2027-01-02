@@ -78,7 +78,7 @@ Put away what you won't use: **Companion room**, **Tavern**, **Pet** and **Commu
 
 - **Help**: starts a new chat asking what the app can do so the AI answers from this guide.
 - **Community** ([Open](dshgo://open/community)): user groups and the forum.
-- **Diagnostics** ([Open](dshgo://open/diagnostics)): inspect the environment, export a bundle, **Let the AI read diagnostics**, or turn on **Automatic failure analysis** (off by default); when the keyboard covers the input, **This app's keyboard geometry** exports the last two minutes of keyboard positions without typed text. See [Troubleshooting](11-faq.md).
+- **Diagnostics** ([Open](dshgo://open/diagnostics)): inspect the environment, export a bundle, **Let the AI read diagnostics**, or turn on **Automatic failure analysis** (off by default); when the keyboard covers the input, **Keyboard diagnostics** reads the last two minutes of keyboard positions without typed text. See [Troubleshooting](11-faq.md).
 - **About DSH Go** ([Open](dshgo://open/about)):
   - After starring DSH Go on GitHub, verify your public star on the About page to earn the Stargazer badge.
   - **Version**: current version and build number in parentheses, e.g. `1.8.1 (10251234)`. Shows **Update available** on the Settings hub when a release is ready.

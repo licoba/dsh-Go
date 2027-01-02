@@ -2,14 +2,14 @@
 // the limits, another host's copy of the record, and what goes away with a room.
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
-import { mkdir, mkdtemp, readdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, open, readdir, readFile, rm, stat, symlink, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { AgentHub } from '../agent-host/lib/agents/hub.js';
 import { createAgentCommands } from '../agent-host/lib/agents/commands.js';
 import { Peers } from '../agent-host/lib/agents/peers.js';
-import { FILE_LIMITS, fileName } from '../agent-host/lib/agents/room-files.js';
+import { FILE_LIMITS, fileName, readMade, RoomFiles } from '../agent-host/lib/agents/room-files.js';
 import { Node } from '../agent-host/lib/hive/node.js';
 import { mountDshPeer } from '../bridge/dsh-go-bridge/lib/agents/dsh-peer.js';
 import { idOf, stage, tick } from './fixtures/room-stage.mjs';
@@ -31,6 +31,34 @@ async function room(t, ids = ['a', 'b'], dataRoot) {
 /** The session of one member: keys are numbered over the whole host. */
 const of = (s, agent) => [...s.sessions].find(([key]) => key.startsWith(`${agent}/`))?.[1];
 const sent = s => s.room(s.id).all().filter(record => record.files);
+
+test('a room without a name takes no other room\'s files with it', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'room-names-')), files = new RoomFiles(root);
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  await files.put('r1', { id: 'f1', name: 'a.txt', bytes: 'kept' });
+  for (const id of ['', [], '.', '..']) await files.remove(id);
+  assert.equal(String(await files.read('r1', { id: 'f1', name: 'a.txt' })), 'kept');
+});
+
+test('a page beside the host\'s folder loads nothing from it', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'room-page-')), dataRoot = join(root, 'agents');
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  await mkdir(dataRoot);
+  await writeFile(join(dataRoot, 'host.json'), 'private');
+  await writeFile(join(root, 'page.html'), 'page');
+  await writeFile(join(root, 'own.json'), 'own');
+  const read = asset => readMade(join(root, 'page.html'), { asset, offset: 0, length: 64, dataRoot });
+  await assert.rejects(read('agents/host.json'), { code: 'not-found' });
+  assert.equal(String((await read('own.json')).data), 'own');
+});
+
+test('names of rooms and files that are paths stay in the folder of the rooms', () => {
+  const files = new RoomFiles('/data/rooms');
+  for (const bad of ['', [], '.', '..', '../..', '/etc', 'a/../../..', 'a\\..\\b']) {
+    assert.match(files.dir(bad), /^[/\\]data[/\\]rooms[/\\][^/\\]+[/\\]files$/, bad);
+    assert.match(files.path('r1', { id: bad, name: '../../host.json' }), /^[/\\]data[/\\]rooms[/\\]r1[/\\]files[/\\][^/\\]+$/, bad);
+  }
+});
 
 test('a picture and a file go to everybody: the words say where they are, the picture also comes as an image', async t => {
   const s = await room(t);
@@ -341,4 +369,144 @@ test('a task finished without made has none', async t => {
   const id = await s.rooms.open({ agents: ['a'], cwd: tmpdir(), text: 'go' });
   await s.settle();
   assert.equal([...s.room(id).board().values()][0].made, undefined);
+});
+
+/** A finished task that made `listed`, in a folder with `files`; `read` is `room-made-read` on it. */
+async function finished(t, files, listed) {
+  const base = mkdtempSync(join(tmpdir(), 'room-read-')), work = join(base, 'work');
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  for (const [name, bytes] of Object.entries(files)) {
+    await mkdir(join(work, name, '..'), { recursive: true });
+    await writeFile(join(work, name), bytes);
+  }
+  const s = await stage(t, ['a'], async ({ text, call }) => {
+    if (!/opened a room/.test(text)) return 'PASS';
+    await call('work', { take: idOf(await call('work', { add: [{ title: 'make it' }] }), 'make it') });
+    await call('work', { done: 'made', made: listed });
+    return 'PASS';
+  });
+  const id = await s.rooms.open({ agents: ['a'], cwd: work, text: 'go' });
+  await s.settle();
+  const [task] = s.room(id).board().values(), commands = createAgentCommands({ rooms: s.rooms });
+  const read = (path, more) => commands['room-made-read']({ room: id, task: task.id, path, offset: 0, length: 1024, ...more });
+  return { base, work, task, read, commands, id };
+}
+const bytesOf = window => Buffer.from(window.data, 'base64');
+
+test('room-made-read: a file of any size in windows, each of one version of it', async t => {
+  const big = Buffer.alloc(FILE_LIMITS.maxFileBytes + 700_001, 'the quick brown fox '), step = 1024 * 1024;
+  const { work, task, read, commands, id } = await finished(t, { 'big.pdf': big, 'other.txt': 'not listed' }, ['big.pdf']);
+  const windows = [];
+  for (let offset = 0; offset < big.length; offset += step) windows.push(await read('big.pdf', { offset, length: step }));
+  assert.deepEqual(Buffer.concat(windows.map(bytesOf)), big);
+  assert.equal(new Set(windows.map(each => each.version)).size, 1);
+  const { data, version, ...first } = windows[0], { mtimeMs } = await stat(join(work, 'big.pdf'));
+  assert.deepEqual(first, { name: 'big.pdf', mediaType: 'application/pdf', size: big.length, mtimeMs: Math.trunc(mtimeMs), offset: 0 });
+  assert.equal(bytesOf(windows.at(-1)).length, big.length % step, 'the last one ends with the file');
+  for (const window of [{ offset: big.length }, { offset: big.length + 5 }, { length: 0 }]) {
+    const none = await read('big.pdf', window);
+    assert.deepEqual([none.data, none.size, none.version], ['', big.length, version]);
+  }
+  for (const wrong of [{ offset: -1 }, { offset: 0.5 }, { offset: '0' }, { offset: undefined }, { length: -1 }, { length: step + 1 }, { length: undefined }, { asset: 7 }, { room: undefined }]) {
+    await assert.rejects(read('big.pdf', wrong), { code: 'bad-request' }, JSON.stringify(wrong));
+  }
+  await assert.rejects(read('other.txt'), { code: 'not-found' });
+  await assert.rejects(read('big.pdf', { task: 'nope' }), { code: 'not-found' });
+
+  await writeFile(join(work, 'big.pdf'), big);
+  await utimes(join(work, 'big.pdf'), 1700000000, 1700000000);
+  const next = await read('big.pdf');
+  assert.notEqual(next.version, version, 'same size, another version');
+  assert.deepEqual([next.changed, next.mtimeMs], [true, 1700000000000]);
+  await assert.rejects(commands['room-made']({ room: id, task: task.id, path: 'big.pdf' }), { code: 'not-found' }, 'room-made keeps its limit');
+  const { host } = task.made[0];
+  task.made[0].host = 'elsewhere';
+  await assert.rejects(read('big.pdf'), { code: 'not-found' }, 'the bytes are on another host');
+  task.made[0].host = host;
+  await rm(join(work, 'big.pdf'));
+  await assert.rejects(read('big.pdf'), { code: 'not-found' });
+});
+
+test('the host\'s own files are never read as made, nor as what a page loads', async t => {
+  const dataRoot = mkdtempSync(join(tmpdir(), 'room-data-'));
+  await writeFile(join(dataRoot, 'host.json'), 'private');
+  await writeFile(join(dataRoot, 'page.html'), 'page');
+  const work = mkdtempSync(join(tmpdir(), 'room-work-'));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  await writeFile(join(work, 'page.html'), 'page');
+  await symlink(join(dataRoot, 'host.json'), join(work, 'link.json'));
+  const made = [join(dataRoot, 'host.json'), join(dataRoot, 'page.html'), 'link.json', 'page.html'];
+  const s = await stage(t, ['a'], async ({ text, call }) => {
+    if (!/opened a room/.test(text)) return 'PASS';
+    await call('work', { take: idOf(await call('work', { add: [{ title: 'make it' }] }), 'make it') });
+    await call('work', { done: 'made', made });
+    return 'PASS';
+  }, dataRoot);
+  const id = await s.rooms.open({ agents: ['a'], cwd: work, text: 'go' });
+  await s.settle();
+  const [task] = s.room(id).board().values(), commands = createAgentCommands({ rooms: s.rooms });
+  // Listed before this rule, or by another device: still not read.
+  assert.deepEqual(task.made.map(each => each.path), ['page.html']);
+  for (const path of made.slice(0, 3)) task.made.push({ path, size: 7, host: s.rooms.self });
+  const at = (path, more) => ({ room: id, task: task.id, path, offset: 0, length: 64, ...more });
+  for (const path of made.slice(0, 3)) {
+    await assert.rejects(commands['room-made'](at(path)), { code: 'not-found' }, path);
+    await assert.rejects(commands['room-made-read'](at(path)), { code: 'not-found' }, path);
+  }
+  await assert.rejects(commands['room-made-read'](at(join(dataRoot, 'page.html'), { asset: 'host.json' })), { code: 'not-found' });
+  assert.equal(bytesOf(await commands['room-made-read'](at('page.html'))).toString(), 'page');
+});
+
+test('room-made-read: a window is of the version it is told as, also while the file is written', async t => {
+  const { work, read } = await finished(t, { 'a.txt': 'AAAABBBB' }, ['a.txt']), path = join(work, 'a.txt');
+  const handle = await open(path), proto = Object.getPrototypeOf(handle), plain = proto.read;
+  await handle.close();
+  t.after(() => { proto.read = plain; });
+  let writes = 1, seconds = 1700000000;
+  proto.read = async function (...args) {
+    if (writes-- > 0) { await writeFile(path, 'CCCCDDDD'); await utimes(path, ++seconds, seconds); }
+    return plain.apply(this, args);
+  };
+  const window = await read('a.txt', { offset: 4, length: 4 });
+  assert.equal(bytesOf(window).toString(), 'DDDD');
+  assert.equal(window.version, `8-${seconds * 1000}`);
+  writes = Infinity;
+  await assert.rejects(read('a.txt', { length: 4 }), { code: 'file-changing' });
+});
+
+test('room-made-read: a page loads what a page is made of from its own folder, and nothing else', async t => {
+  const { base, work, read } = await finished(t, {
+    'site/index.html': '<link rel=stylesheet href=css/a.css>', 'site/css/a.css': 'body{}', 'site/img/pic.PNG': PNG, 'site/notes.md': '# site',
+    'site/.env': 'KEY=1', 'site/.git/config.json': '{}', 'site/id_rsa': 'key', 'site/server.py': 'secret', 'site/dir.css/x.css': 'x',
+    'site-evil/a.css': 'evil', 'up.css': 'up',
+  }, ['site/index.html', 'site/notes.md']);
+  const css = await read('site/index.html', { asset: 'css/a.css' });
+  assert.deepEqual([css.name, css.mediaType, css.size, css.changed, bytesOf(css).toString()], ['a.css', 'text/css', 6, undefined, 'body{}']);
+  assert.deepEqual(bytesOf(await read('site/index.html', { asset: 'img/pic.PNG' })), PNG);
+
+  const site = join(work, 'site');
+  await symlink(join(site, 'css', 'a.css'), join(site, 'same.css'));
+  assert.equal(bytesOf(await read('site/index.html', { asset: 'same.css' })).toString(), 'body{}', 'a link that stays inside');
+  await writeFile(join(base, 'outside.css'), 'outside');
+  await symlink(join(base, 'outside.css'), join(site, 'out.css'));
+  await symlink(join(work, 'site-evil'), join(site, 'evil'));
+  await symlink(join(site, '.env'), join(site, 'env.css'));
+  await symlink(join(site, 'server.py'), join(site, 'server.js'));
+  for (const asset of [
+    '', '.', '..', '../up.css', 'css/../css/a.css', './css/a.css', '../site-evil/a.css', 'css//a.css', '/css/a.css', join(site, 'css', 'a.css'), 'css\\a.css', 'css/a.css\0.png',
+    '.env', '.git/config.json', 'id_rsa', 'server.py', 'gone.css', 'css', 'dir.css',
+    'out.css', 'evil/a.css', 'env.css', 'server.js',
+  ]) await assert.rejects(read('site/index.html', { asset }), { code: 'not-found', message: 'this file is not on this host' }, asset);
+  await assert.rejects(read('site/notes.md', { asset: 'css/a.css' }), { code: 'not-found' }, 'only a page has assets');
+
+  // Swapped for a link between the check and the open: the first stat on the open file is after both.
+  const handle = await open(join(site, 'css', 'a.css')), proto = Object.getPrototypeOf(handle), plain = proto.stat;
+  await handle.close();
+  t.after(() => { proto.stat = plain; });
+  const outside = await open(join(base, 'outside.css'));
+  t.after(() => outside.close());
+  await writeFile(join(site, 'swap.css'), 'inside');
+  proto.stat = function (...args) { proto.stat = plain; return plain.apply(outside, args); };
+  await assert.rejects(read('site/index.html', { asset: 'swap.css' }), { code: 'not-found' }, 'open on another file than the one checked');
+  assert.equal(bytesOf(await read('site/index.html', { asset: 'swap.css' })).toString(), 'inside');
 });

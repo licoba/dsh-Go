@@ -231,9 +231,9 @@ void main() {
       }),
     );
     await _pump(tester, runtime, _Secrets());
-    expect(find.textContaining('未能确认 Linux 正常关闭'), findsOneWidget);
+    expect(find.textContaining('Linux 上次没有正常关闭'), findsOneWidget);
     expect(find.textContaining('ERR_OHOS_LINUX_RECOVERY_REQUIRED'), findsOneWidget);
-    expect(find.textContaining('旧的 Linux 数据已不兼容'), findsNothing);
+    expect(find.textContaining('旧的 Linux 数据和新版 App 不兼容'), findsNothing);
     expect(find.byKey(const ValueKey('linux-reopen')), findsNothing);
     expect(runtime.calls, ['getStatus']);
   });
@@ -248,7 +248,7 @@ void main() {
       }),
     );
     await _pump(tester, runtime, _Secrets());
-    expect(find.textContaining('当前安装包缺少可用的 Linux 组件'), findsOneWidget);
+    expect(find.textContaining('这个安装包不含 Linux'), findsOneWidget);
     expect(find.textContaining('ERR_OHOS_LINUX_ASSETS_UNAVAILABLE'), findsOneWidget);
     expect(find.byKey(const ValueKey('linux-reopen')), findsNothing);
     expect(find.byKey(const ValueKey('linux-reinstall')), findsNothing);
@@ -448,8 +448,8 @@ void main() {
       await _pump(tester, runtime, _Secrets());
       await tapRow(tester);
       expect(find.text('重新安装 Linux？'), findsOneWidget);
-      expect(find.textContaining('账号登录态（如 gh）'), findsOneWidget);
-      expect(find.textContaining('对话工作区文件不受影响'), findsOneWidget);
+      expect(find.textContaining('登录状态都会删除'), findsOneWidget);
+      expect(find.textContaining('对话工作区不受影响'), findsOneWidget);
       await tester.tap(find.text('取消'));
       await tester.pumpAndSettle();
       expect(find.text('重新安装 Linux？'), findsNothing);
@@ -468,10 +468,10 @@ void main() {
       });
       await container.read(ohosLinuxProvider.notifier).refresh();
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
       expect(runtime.calls, ['getStatus', 'getStatus']);
-      expect(find.textContaining('当前安装包缺少可用的 Linux 组件'), findsOneWidget);
+      expect(find.textContaining('这个安装包不含 Linux'), findsOneWidget);
     });
 
     testWidgets('an update that left unusable data points to it; confirming deletes, refreshes and leaves Linux off', (
@@ -489,16 +489,16 @@ void main() {
         }),
       );
       await _pump(tester, runtime, _Secrets());
-      expect(find.textContaining('旧的 Linux 数据已不兼容'), findsOneWidget);
+      expect(find.textContaining('旧的 Linux 数据和新版 App 不兼容'), findsOneWidget);
       expect(find.textContaining('ERR_OHOS_LINUX_ASSET_GENERATION'), findsOneWidget);
-      expect(find.textContaining('重新打开 App 才能再次开启'), findsNothing);
+      expect(find.textContaining('重新打开 App 才能再开启'), findsNothing);
 
       await tapRow(tester);
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
 
       expect(runtime.calls, ['getStatus', 'discardRetained', 'getStatus']);
-      expect(find.textContaining('旧的 Linux 数据已不兼容'), findsNothing);
+      expect(find.textContaining('旧的 Linux 数据和新版 App 不兼容'), findsNothing);
       expect(find.text('未开启'), findsOneWidget);
       // The wish stays as it was, and nothing switched Linux on.
       expect((await SharedPreferences.getInstance()).getBool(OhosLinuxController.wantedKey), isTrue);
@@ -508,14 +508,14 @@ void main() {
       final runtime = _Runtime(_snapshot())..discardError = PlatformException(code: 'ERR_OHOS_LINUX_RESTART_REQUIRED');
       await _pump(tester, runtime, _Secrets());
       await tapRow(tester);
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
       expect(runtime.calls, ['getStatus', 'discardRetained']);
-      expect(find.textContaining('请彻底退出并重开 App，再点「重新安装 Linux」'), findsOneWidget);
+      expect(find.textContaining('完全退出 App 再打开，然后重装'), findsOneWidget);
 
       runtime.discardError = PlatformException(code: 'EIO');
       await tapRow(tester);
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
       expect(find.text('没能重新安装：EIO'), findsOneWidget);
     });
@@ -525,7 +525,7 @@ void main() {
         _snapshot({'ownerRetained': true, 'nativeMemoryRelease': 'process-exit', 'guestOpened': true}),
       );
       await _pump(tester, runtime, _Secrets());
-      expect(find.textContaining('请完全退出并重开 App 后再重装'), findsOneWidget);
+      expect(find.textContaining('完全退出 App 再打开，才能重装'), findsOneWidget);
       await tapRow(tester);
       expect(find.text('重新安装 Linux？'), findsNothing);
       expect(runtime.calls, ['getStatus']);

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../state/bots_state.dart';
+import '../common/app_messenger.dart' show NoticeClearance;
 import 'bot_chat_kit.dart';
 
 /// Owns pending-answer state for one Host, boot, Bot Session and card.
@@ -55,6 +56,7 @@ class _BotPendingCardState extends ConsumerState<BotPendingCard> {
   @override
   void initState() {
     super.initState();
+    NoticeClearance.add(context);
     if (!_current()) _retired = true;
     _status = ref.listenManual(dsBotProvider, (_, _) {
       if (!_current()) _retire();
@@ -87,6 +89,7 @@ class _BotPendingCardState extends ConsumerState<BotPendingCard> {
 
   @override
   void dispose() {
+    NoticeClearance.remove(context);
     _status?.close();
     unawaited(_feed?.cancel());
     super.dispose();

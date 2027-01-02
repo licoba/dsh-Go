@@ -5,26 +5,53 @@ import '../../l10n/l10n.dart';
 import '../../state/app_settings_backup.dart';
 import '../../state/artifacts.dart' show savedInChosenPlace, saveWindowDismissed;
 import '../../state/attachments.dart';
+import '../../state/hosts_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_dialog.dart';
+import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
+import '../common/confirm_dialog.dart';
+import '../engine_settings/field_sheets.dart' show FieldSheetFrame, SheetActions, SheetHelper;
 import '../share_code/share_out.dart';
+import '../theme/theme.dart';
+import 'settings_widgets.dart';
 
-enum _BackupAction { save, open }
+enum _BackupAction { save, saveWithSsh, open }
 
 Future<void> showAppSettingsBackup(BuildContext context, WidgetRef ref) async {
   final l = context.l10n;
-  final action = await showAppDialog<_BackupAction>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      scrollable: true,
-      title: Text(l.hubBackupTitle),
-      content: Text(l.hubBackupInfo),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialog), child: Text(l.commonCancel)),
-        TextButton(onPressed: () => Navigator.pop(dialog, _BackupAction.open), child: Text(l.hubBackupOpen)),
-        FilledButton(onPressed: () => Navigator.pop(dialog, _BackupAction.save), child: Text(l.hubBackupSave)),
-      ],
+  var includeSsh = false;
+  final action = await showAppSheet<_BackupAction>(
+    context,
+    isScrollControlled: true,
+    builder: (sheet) => StatefulBuilder(
+      builder: (_, update) => FieldSheetFrame(
+        title: l.hubBackupTitle,
+        actions: SheetActions(
+          secondary: OutlinedButton(
+            onPressed: () => Navigator.pop(sheet, _BackupAction.open),
+            child: Text(l.hubBackupOpen),
+          ),
+          primary: FilledButton(
+            onPressed: () => Navigator.pop(sheet, includeSsh ? _BackupAction.saveWithSsh : _BackupAction.save),
+            child: Text(l.hubBackupSave),
+          ),
+        ),
+        children: [
+          SheetGroup(
+            margin: EdgeInsets.zero,
+            children: [
+              SettingsSwitchTile(
+                title: l.hubBackupSsh,
+                subtitle: l.hubBackupSshHint,
+                value: includeSsh,
+                onChanged: (v) => update(() => includeSsh = v),
+              ),
+            ],
+          ),
+          SheetHelper(helper: l.hubBackupInfo),
+        ],
+      ),
     ),
   );
   if (action == null || !context.mounted) return;
@@ -32,10 +59,18 @@ Future<void> showAppSettingsBackup(BuildContext context, WidgetRef ref) async {
   final messenger = ScaffoldMessenger.of(context);
   final settings = ref.read(settingsProvider.notifier);
   if (action != _BackupAction.open) {
+    final ssh = action == _BackupAction.saveWithSsh;
     try {
-      await settings.ready;
+      await Future.wait([settings.ready, if (ssh) ref.read(hostsProvider.notifier).ready]);
       if (!context.mounted) return;
-      final text = AppSettingsBackup.encode(ref.read(settingsProvider));
+      if (ssh && !ref.read(hostsProvider).loaded) {
+        messenger.showBriefNotice(l.chatReadFailed);
+        return;
+      }
+      final text = AppSettingsBackup.encode(
+        ref.read(settingsProvider),
+        hosts: ssh ? ref.read(hostsProvider).ssh : const [],
+      );
       final where = await ref.read(shareOutProvider).save('dsh-go-settings.json', text, mime: 'application/json');
       if (messenger.mounted) {
         messenger.showBriefNotice(savedInChosenPlace(where) ? l.harmonySaved : l.featuresExportSavedTo(where));
@@ -57,21 +92,33 @@ Future<void> showAppSettingsBackup(BuildContext context, WidgetRef ref) async {
     }
     return;
   }
+  String address(SshHostConfig h) => switch (h.dshMode) {
+    SshDshMode.managed => '${h.address} · ${l.remoteManaged}',
+    SshDshMode.none => '${h.address} · ${l.remoteAgentsOnly}',
+    SshDshMode.attachOnly when h.customDshHost =>
+      '${h.address} → ${Uri(host: h.remoteHost, port: h.remotePort).authority}',
+    SshDshMode.attachOnly => '${h.address} · ${l.remoteDshPort} ${h.remotePort}',
+  };
+
   final confirmed = await showAppDialog<bool>(
     context: context,
-    builder: (dialog) => AlertDialog(
-      scrollable: true,
-      title: Text(l.hubBackupRestore),
-      content: Text(l.hubBackupConfirm),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialog), child: Text(l.commonCancel)),
-        FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l.hubBackupRestore)),
-      ],
+    builder: (dialog) => ConfirmDialog(
+      title: l.hubBackupRestoreTitle,
+      body: [l.hubBackupConfirm, if (backup.hosts.isNotEmpty) l.hubBackupHosts].join('\n'),
+      content: backup.hosts.isEmpty
+          ? null
+          : Text(
+              backup.hosts.map(address).toSet().join('\n'),
+              textAlign: TextAlign.center,
+              style: Theme.of(dialog).textTheme.bodySmall?.copyWith(color: DshColors.of(dialog).textTertiary),
+            ),
+      action: l.hubBackupRestore,
     ),
   );
   if (confirmed != true || !context.mounted) return;
+  final hosts = backup.hosts.isEmpty ? null : ref.read(hostsProvider.notifier);
   try {
-    final ok = await backup.apply(settings);
+    final ok = await backup.apply(settings) && (await hosts?.addSshAddresses(backup.hosts) ?? true);
     if (messenger.mounted) messenger.showBriefNotice(ok ? l.hubBackupSaved : l.hubBackupFailed);
   } catch (_) {
     if (messenger.mounted) messenger.showBriefNotice(l.hubBackupFailed);

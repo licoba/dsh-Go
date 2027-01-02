@@ -37,7 +37,8 @@ import '../../../state/root_state.dart';
 import '../../../state/sessions_state.dart';
 import '../../../state/workspace_state.dart' show workspaceSourceProvider;
 import '../../../ui_config/ui_config_model.dart';
-import '../../common/app_dialog.dart';
+import '../../features/all_features_page.dart' show dshWebOpenerProvider;
+import '../../common/confirm_dialog.dart';
 import '../../features/feature_catalog.dart';
 import '../../files/files_page.dart' show WorkspaceFilesPage;
 import '../../root/root_settings_sheet.dart';
@@ -1375,23 +1376,18 @@ Future<void> openNativePage(
     await navigator.push(MaterialPageRoute<void>(builder: (_) => builder(effectiveSession)));
   } else if (item.action case final action?) {
     await Future.sync(() => action(context, ref, effectiveSession));
+  } else if (item.webFor(effectiveSession) case final target?) {
+    ref.read(dshWebOpenerProvider)(context, ref, target);
   }
 }
 
 Future<bool> confirmBrowserLink(BuildContext context, Uri url) async {
   if (url.scheme != 'https') return false;
-  final l10n = context.l10n;
-  final ok = await showAppDialog<bool>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      title: Text(l10n.pluginsOpenBrowserHost(url.host)),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
-        FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.commonOpen)),
-      ],
-    ),
+  return showConfirm(
+    context,
+    title: context.l10n.pluginsOpenBrowserHost(url.host),
+    action: context.l10n.commonOpen,
   );
-  return ok == true;
 }
 
 /// An https page in the browser, after a confirmation that names its host.
@@ -1401,7 +1397,7 @@ Future<void> openConfirmedLink(BuildContext context, Uri url, {bool Function()? 
   }
 }
 
-Future<bool> _askWants(BuildContext context, String title, Set<String> wants) async {
+Future<bool> _askWants(BuildContext context, String title, Set<String> wants) {
   final l10n = context.l10n;
   final heading = wants.contains('diff')
       ? l10n.plugslotsWantsDiff(title)
@@ -1412,18 +1408,7 @@ Future<bool> _askWants(BuildContext context, String title, Set<String> wants) as
       : wants.contains('draft')
       ? l10n.plugslotsWantsDraft(title)
       : l10n.plugslotsWantsClipboard(title);
-  final ok = await showAppDialog<bool>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      title: Text(heading),
-      content: Text(l10n.plugslotsWantsWhen),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
-        FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.plugslotsAllow)),
-      ],
-    ),
-  );
-  return ok == true;
+  return showConfirm(context, title: heading, body: l10n.plugslotsWantsWhen, action: l10n.plugslotsAllow);
 }
 
 void _toast(BuildContext context, String text) {

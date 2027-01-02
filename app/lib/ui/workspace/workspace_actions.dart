@@ -16,7 +16,7 @@ import '../../state/drawer_view_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/sessions_state.dart';
 import '../../state/workspaces_state.dart';
-import '../common/app_dialog.dart';
+import '../common/confirm_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/list_page_row.dart';
 import '../common/sheet_navigator.dart';
@@ -44,9 +44,9 @@ Future<Workspace?> addWorkspace(BuildContext context, {WorkspaceEntry entry = Wo
     final path = await switch (entry) {
       WorkspaceEntry.typePath => askFolderPath(context, confirm: l10n.commonAdd),
       WorkspaceEntry.sidebar when connection?.isThisComputer == true => FilePicker.getDirectoryPath(
-        dialogTitle: l10n.workspaceAdd,
+        dialogTitle: l10n.remoteWorkspaceAdd,
       ),
-      _ => showDirectoryPicker(context, title: l10n.workspaceAdd, confirmLabel: l10n.commonAdd),
+      _ => showDirectoryPicker(context, title: l10n.remoteWorkspaceAdd, confirmLabel: l10n.commonAdd),
     };
     if (path == null || !stillHere()) return null;
     final workspace = await container.read(workspacesProvider.notifier).add(path);
@@ -59,11 +59,11 @@ Future<Workspace?> addWorkspace(BuildContext context, {WorkspaceEntry entry = Wo
     } else {
       await prefs.showProjects(startIn: workspace.workspaceId);
     }
-    messenger?.showBriefNotice(l10n.workspaceAdded(workspaceTitle(workspace)));
+    messenger?.showBriefNotice(l10n.remoteWorkspaceAdded(workspaceTitle(workspace)));
     return workspace;
   } catch (e) {
     if (stillHere()) {
-      messenger?.showSnackBar(SnackBar(content: Text(workspaceErrorText(e, fallback: l10n.workspaceErrAdd))));
+      messenger?.showSnackBar(SnackBar(content: Text(workspaceErrorText(e, fallback: l10n.remoteWorkspaceErrAdd))));
     }
     return null;
   }
@@ -85,7 +85,7 @@ final workspaceCountsProvider = Provider<Map<String?, int>>((ref) {
 });
 
 /// 「N 个对话」, or 「没有对话」.
-String conversationCountLabel(int n) => n == 0 ? appL10n.workspaceNoChats : appL10n.workspaceChatCount(n);
+String conversationCountLabel(int n) => n == 0 ? appL10n.remoteWorkspaceNoChats : appL10n.remoteWorkspaceChatCount(n);
 
 /// The per-workspace sheet. [onNewConversation] starts a conversation there
 /// (the caller decides where the chat is).
@@ -133,7 +133,7 @@ Future<void> _rename(
   try {
     await container.read(workspacesProvider.notifier).rename(id, title);
   } catch (e) {
-    messenger?.showSnackBar(SnackBar(content: Text(workspaceErrorText(e, fallback: l10n.workspaceErrRename))));
+    messenger?.showSnackBar(SnackBar(content: Text(workspaceErrorText(e, fallback: l10n.remoteWorkspaceErrRename))));
   }
 }
 
@@ -151,44 +151,32 @@ Future<void> _remove(
   if (!ok) return;
   try {
     await container.read(workspacesProvider.notifier).remove(id);
-    messenger?.showBriefNotice(l10n.workspaceRemoved(name));
+    messenger?.showBriefNotice(l10n.remoteWorkspaceRemoved(name));
   } catch (e) {
-    messenger?.showSnackBar(SnackBar(content: Text(workspaceErrorText(e, fallback: l10n.workspaceErrRemove))));
+    messenger?.showSnackBar(SnackBar(content: Text(workspaceErrorText(e, fallback: l10n.remoteWorkspaceErrRemove))));
   }
 }
 
 /// 「重命名工作区」: the new title, or null.
 Future<String?> askWorkspaceTitle(BuildContext context, String initial) => showTextPrompt(
   context,
-  title: context.l10n.workspaceRename,
+  title: context.l10n.remoteWorkspaceRename,
   initial: initial,
-  hint: context.l10n.workspaceName,
+  hint: context.l10n.remoteWorkspaceName,
   maxLength: 80,
-  validate: (v) => v.isEmpty ? context.l10n.workspaceNameRequired : null,
+  validate: (v) => v.isEmpty ? context.l10n.remoteWorkspaceNameRequired : null,
 );
 
 /// 「移除「name」？」 — the folder and its conversations stay.
-Future<bool> confirmRemoveWorkspace(BuildContext context, String name) async {
+Future<bool> confirmRemoveWorkspace(BuildContext context, String name) {
   final l10n = context.l10n;
-  final ok = await showAppDialog<bool>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      title: Text(l10n.workspaceRemoveTitle(name)),
-      content: Text(l10n.workspaceRemoveBody),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
-        FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: DshColors.of(dialog).danger,
-            foregroundColor: DshColors.of(dialog).onDanger,
-          ),
-          onPressed: () => Navigator.pop(dialog, true),
-          child: Text(l10n.workspaceRemove),
-        ),
-      ],
-    ),
+  return showConfirm(
+    context,
+    title: l10n.remoteWorkspaceRemoveTitle(name),
+    body: l10n.remoteWorkspaceRemoveBody,
+    action: l10n.remoteWorkspaceRemove,
+    danger: true,
   );
-  return ok == true;
 }
 
 class _WorkspaceActions extends ConsumerWidget {
@@ -217,7 +205,7 @@ class _WorkspaceActions extends ConsumerWidget {
     final colors = DshColors.of(context);
     if (workspace == null || ref.watch(activeHostProvider) != owner) {
       // Removed or switched hosts while the sheet was open.
-      return SafeArea(top: false, child: SheetTitleBar(l10n.workspace));
+      return SafeArea(top: false, child: SheetTitleBar(l10n.remoteWorkspace));
     }
     final pinned = prefs.pinned.contains(workspaceId);
     final group = prefs.groupFor(workspaceId)?.label;
@@ -256,7 +244,7 @@ class _WorkspaceActions extends ConsumerWidget {
                 if (onNewConversation != null)
                   ListPageRow(
                     icon: AppIcons.newChat,
-                    title: l10n.workspaceNewChatHere,
+                    title: l10n.remoteWorkspaceNewChatHere,
                     chevron: false,
                     onTap: onNewConversation,
                   ),
@@ -271,14 +259,14 @@ class _WorkspaceActions extends ConsumerWidget {
                 ListPageRow(icon: AppIcons.rename, title: l10n.commonRename, chevron: false, onTap: onRename),
                 ListPageRow(
                   icon: pinned ? AppIcons.pinActive : AppIcons.pin,
-                  title: pinned ? l10n.workspaceUnpin : l10n.commonPin,
+                  title: pinned ? l10n.remoteWorkspaceUnpin : l10n.commonPin,
                   chevron: false,
                   onTap: () => ref.read(workspacePrefsProvider.notifier).setPinned(workspaceId, !pinned),
                 ),
                 ListPageRow(
                   icon: AppIcons.workspaceGroup,
-                  title: l10n.workspaceGroup,
-                  value: group ?? l10n.workspaceUngrouped,
+                  title: l10n.remoteWorkspaceGroup,
+                  value: group ?? l10n.remoteWorkspaceUngrouped,
                   onTap: () =>
                       SheetNavigator.of(context).push((_) => _GroupPicker(owner: owner, workspaceId: workspaceId)),
                 ),
@@ -289,7 +277,7 @@ class _WorkspaceActions extends ConsumerWidget {
               children: [
                 ListPageRow(
                   icon: AppIcons.remove,
-                  title: l10n.workspaceRemoveAction,
+                  title: l10n.remoteWorkspaceRemoveAction,
                   danger: true,
                   chevron: false,
                   onTap: onRemove,
@@ -343,7 +331,7 @@ class _GroupPicker extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SheetTitleBar(l10n.workspaceGroup),
+            SheetTitleBar(l10n.remoteWorkspaceGroup),
             SheetGroup(
               margin: margin,
               children: [
@@ -353,7 +341,7 @@ class _GroupPicker extends ConsumerWidget {
                   inMutuallyExclusiveGroup: true,
                   child: ListPageRow(
                     icon: AppIcons.workspace,
-                    title: l10n.workspaceUngrouped,
+                    title: l10n.remoteWorkspaceUngrouped,
                     trailing: check(current == null),
                     onTap: () => pick(null),
                   ),
@@ -387,7 +375,7 @@ class _GroupPicker extends ConsumerWidget {
             SheetGroup(
               margin: margin,
               children: [
-                ListPageRow(icon: AppIcons.add, title: l10n.workspaceNewGroup, chevron: false, onTap: create),
+                ListPageRow(icon: AppIcons.add, title: l10n.remoteWorkspaceNewGroup, chevron: false, onTap: create),
               ],
             ),
             const SizedBox(height: 4),
@@ -401,12 +389,12 @@ class _GroupPicker extends ConsumerWidget {
 /// 「新建分组」: the group's name, or null.
 Future<String?> askGroupName(BuildContext context, {WorkspaceGroup? parent}) => showTextPrompt(
   context,
-  title: parent == null ? context.l10n.workspaceNewGroup : context.l10n.remoteWorkspaceNewSubgroup,
+  title: parent == null ? context.l10n.remoteWorkspaceNewGroup : context.l10n.remoteWorkspaceNewSubgroup,
   caption: parent?.label,
-  hint: context.l10n.workspaceGroupName,
+  hint: context.l10n.remoteWorkspaceGroupName,
   confirm: context.l10n.commonCreate,
   maxLength: 24,
-  validate: (v) => v.isEmpty ? context.l10n.workspaceNameRequired : null,
+  validate: (v) => v.isEmpty ? context.l10n.remoteWorkspaceNameRequired : null,
 );
 
 /// Shows [workspaceId] in the drawer and opens a new conversation (created

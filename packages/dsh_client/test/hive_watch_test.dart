@@ -47,6 +47,13 @@ class _Socket extends StreamView<dynamic> implements WebSocket {
     } else {
       host.asked.add(request);
       final reply = host.replies[request['op']];
+      if (reply is DshRemoteException) {
+        return send({
+          'id': request['id'],
+          'ok': false,
+          'error': {'code': reply.code, 'message': reply.message},
+        });
+      }
       if (reply is Future<Object?>) {
         unawaited(reply.then(answer));
       } else {
@@ -799,6 +806,37 @@ void main() {
     expect(host.asked.last['refreshModels'], isTrue);
   });
 
+  test('asks for the choices of an agent behind the Host, whose ids a seat then takes as they are', () async {
+    host.here(false);
+    await watch.start();
+    const model = '["deepseek-official","deepseek-v4-flash"]';
+    host.replies['model-menu'] = {
+      'models': {
+        'options': [
+          {'id': model, 'label': 'Flash'},
+        ],
+      },
+      'modes': {'options': <Object?>[]},
+      'effort': {'levels': <Object?>[]},
+    };
+    final menu = (await watch.discoverModelMenu('acp:dsh@far', refresh: true, lang: 'en'))!;
+    expect(menu.models.single.id, model);
+    expect(host.asked.single..remove('id'), {
+      'op': 'model-menu',
+      'backend': 'acp:dsh@far',
+      'discover': true,
+      'refresh': true,
+      'lang': 'en',
+    });
+    await watch.openRoom(
+      text: 'go',
+      members: [RoomMemberSpec(agent: 'acp:dsh@far', model: menu.models.single.id)],
+    );
+    expect(((host.asked.last['members']! as List).single as Map)['model'], model);
+    await watch.configureSeat('r2', 'dsh', model: menu.models.single.id);
+    expect(host.asked.last['model'], model);
+  });
+
   test('speaks in rooms', () async {
     host.here(false);
     await watch.start();
@@ -915,6 +953,56 @@ void main() {
       await expectLater(watch.roomMade('r1', 't1', 'out/a.md'), throwsA(isA<DshProtocolException>()));
     },
   );
+
+  test('a made file is read in windows; an older Host is told apart from a refusal', () async {
+    host.here(false);
+    await watch.start();
+    host.replies['room-made-read'] = {
+      'name': 'a.css',
+      'mediaType': 'text/css',
+      'size': 9,
+      'mtimeMs': 1700000000000,
+      'version': '9-1',
+      'offset': 4,
+      'data': 'AQID',
+      'changed': true,
+    };
+    final window = (await watch.readMade('r1', 't1', 'out/a.html', asset: 'css/a.css', offset: 4, length: 3))!;
+    expect(window.data, [1, 2, 3]);
+    expect((window.offset, window.size, window.mtimeMs, window.version, window.changed), (
+      4,
+      9,
+      1700000000000,
+      '9-1',
+      true,
+    ));
+    expect(host.asked.last..remove('id'), {
+      'op': 'room-made-read',
+      'room': 'r1',
+      'task': 't1',
+      'path': 'out/a.html',
+      'asset': 'css/a.css',
+      'offset': 4,
+      'length': 3,
+    });
+
+    host.replies['room-made-read'] = {'size': 9, 'version': '9-1', 'offset': 0, 'data': ''};
+    final head = (await watch.readMade('r1', 't1', 'out/a.html', length: 0))!;
+    expect((head.data.length, head.mtimeMs, head.changed), (0, null, false));
+    expect(host.asked.last.containsKey('asset'), isFalse);
+
+    host.replies['room-made-read'] = const DshRemoteException('unknown-op', 'unknown op room-made-read');
+    expect(await watch.readMade('r1', 't1', 'out/a.html', length: 1), isNull);
+    for (final code in ['not-found', 'bad-request']) {
+      host.replies['room-made-read'] = DshRemoteException(code, '');
+      await expectLater(
+        watch.readMade('r1', 't1', 'out/a.html', length: 1),
+        throwsA(isA<DshRemoteException>().having((e) => e.code, 'code', 'agent-backends/$code')),
+      );
+    }
+    host.replies['room-made-read'] = {'size': 9};
+    await expectLater(watch.readMade('r1', 't1', 'out/a.html', length: 1), throwsA(isA<DshProtocolException>()));
+  });
 
   test('an older Host takes no attachments: nothing in its entry says it does', () async {
     host

@@ -7,6 +7,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dsh_app/ui/common/confirm_dialog.dart';
 import 'package:dsh_app/links/app_links.dart';
 import 'package:dsh_app/pets/pet_prefs.dart';
 import 'package:dsh_app/state/agent_backend_state.dart';
@@ -28,6 +29,8 @@ import 'package:dsh_app/ui/common/discard_guard.dart';
 import 'package:dsh_app/ui/common/search_capsule.dart';
 import 'package:dsh_app/ui/phone/phone_skills_page.dart';
 import 'package:dsh_app/ui/shell/system_entry_host.dart';
+import 'package:dsh_app/ui/web/web_home.dart';
+import 'package:dsh_client/dsh_client.dart' show AgentLiveSession, SessionSummary;
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -740,12 +743,12 @@ void main() {
   // The share has reached the dialog, and any read it started has had real
   // time to finish.
   Future<void> untilAsked(WidgetTester tester) async {
-    await _settle(tester, () => find.byType(AlertDialog).evaluate().isNotEmpty);
+    await _settle(tester, () => find.byType(ConfirmDialog).evaluate().isNotEmpty);
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
   }
 
-  Finder dialogButton<T extends Widget>() => find.descendant(of: find.byType(AlertDialog), matching: find.byType(T));
+  final discardKey = find.text('放弃'), keepKey = find.text('继续编辑');
 
   Map<String, Object?> sharing(File file) => {
     'files': [
@@ -753,6 +756,20 @@ void main() {
     ],
     'skipped': [],
   };
+
+  Future<ProviderContainer> pumpWeb(WidgetTester tester, {required String os}) async {
+    natives(tester);
+    await tester.pumpWidget(
+      testApp(
+        const Stack(fit: StackFit.expand, children: [LinkHost(), WebEntryHost(), Scaffold()]),
+        overrides: [...ChatHarness().overrides, operatingSystemProvider.overrideWithValue(os)],
+      ),
+    );
+    await pumpFrames(tester);
+    final container = ProviderScope.containerOf(tester.element(find.byType(WebEntryHost)));
+    await openDirtyPage(tester, find.byType(WebEntryHost));
+    return container;
+  }
 
   group('on HarmonyOS, behind an unanswered 放弃修改: its inbox holds the batch', () {
     testWidgets('a share stays in the cache until the person leaves the page', (tester) async {
@@ -765,7 +782,7 @@ void main() {
       await untilAsked(tester);
       expect(file.existsSync(), isTrue);
 
-      await tester.tap(dialogButton<FilledButton>());
+      await tester.tap(discardKey);
       await _settle(tester, () => _tray(tester).isNotEmpty);
       expect(_tray(tester), ['a.pdf']);
       expect(file.existsSync(), isFalse);
@@ -782,7 +799,7 @@ void main() {
       await untilAsked(tester);
       expect(file.existsSync(), isTrue);
 
-      await tester.tap(dialogButton<TextButton>());
+      await tester.tap(keepKey);
       await _settle(tester, () => !file.existsSync());
       expect(find.byType(DiscardGuard), findsOneWidget);
       // The composer under the page has taken it, ready for when they're back.
@@ -791,6 +808,32 @@ void main() {
       await _unmount(tester);
     });
 
+    testWidgets('the web home reads a share once the person leaves the page', (tester) async {
+      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
+      final container = await pumpWeb(tester, os: 'ohos');
+      await _shares.push(sharing(file));
+      await untilAsked(tester);
+      expect(file.existsSync(), isTrue);
+
+      await tester.tap(discardKey);
+      await _settle(tester, () => container.read(webOpenProvider) != null);
+      expect([for (final a in container.read(webOpenProvider)!.compose!.attachments) a.name], ['a.pdf']);
+      expect(file.existsSync(), isFalse);
+      await _unmount(tester);
+    });
+
+    testWidgets('the web home drops a share unread when the person keeps editing', (tester) async {
+      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
+      final container = await pumpWeb(tester, os: 'ohos');
+      await _shares.push(sharing(file));
+      await untilAsked(tester);
+      expect(file.existsSync(), isTrue);
+
+      await tester.tap(keepKey);
+      await _settle(tester, () => !file.existsSync());
+      expect(container.read(webOpenProvider), isNull);
+      await _unmount(tester);
+    });
   });
 
   group('on Android, behind an unanswered 放弃修改: its native cache can drop what waits', () {
@@ -804,7 +847,7 @@ void main() {
       await untilAsked(tester);
       expect(file.existsSync(), isFalse, reason: 'read, so the next share\'s prune can\'t take it');
 
-      await tester.tap(dialogButton<FilledButton>());
+      await tester.tap(discardKey);
       await _settle(tester, () => _tray(tester).isNotEmpty);
       expect(_tray(tester), ['a.pdf']);
       await _unmount(tester);
@@ -823,11 +866,36 @@ void main() {
       }
       expect(files.where((f) => f.existsSync()), isEmpty);
       // One dialog answers for them all, and they land together.
-      await tester.tap(dialogButton<TextButton>());
+      await tester.tap(keepKey);
       await pumpFrames(tester);
       await _unmount(tester);
     });
 
+    testWidgets('the web home reads first too; keeping on editing drops what it read', (tester) async {
+      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
+      final container = await pumpWeb(tester, os: 'android');
+      await _shares.push(sharing(file));
+      await untilAsked(tester);
+      expect(file.existsSync(), isFalse);
+
+      await tester.tap(keepKey);
+      await pumpFrames(tester);
+      expect(container.read(webOpenProvider), isNull);
+      await _unmount(tester);
+    });
+
+    testWidgets('the web home opens with it once the person leaves', (tester) async {
+      final file = cached('a.pdf', utf8.encode('%PDF-1.7'));
+      final container = await pumpWeb(tester, os: 'android');
+      await _shares.push(sharing(file));
+      await untilAsked(tester);
+      expect(file.existsSync(), isFalse);
+
+      await tester.tap(discardKey);
+      await _settle(tester, () => container.read(webOpenProvider) != null);
+      expect([for (final a in container.read(webOpenProvider)!.compose!.attachments) a.name], ['a.pdf']);
+      await _unmount(tester);
+    });
   });
 
   testWidgets('a share joins what the new chat already holds and says what did not fit', (tester) async {
@@ -978,7 +1046,7 @@ void main() {
       await _entries.push(voice ? {'kind': 'voice'} : {'kind': 'new', 'text': '留到返回聊天时'});
       await untilAsked(tester);
       expect(_voice.calls, isEmpty);
-      await tester.tap(discard ? dialogButton<FilledButton>() : dialogButton<TextButton>());
+      await tester.tap(discard ? discardKey : keepKey);
       await pumpFrames(tester);
       final composer = tester.widget<Composer>(find.byType(Composer, skipOffstage: false));
       final field = tester.widget<TextField>(

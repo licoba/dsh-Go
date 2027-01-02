@@ -91,6 +91,18 @@ ThemeData buildDarkTheme({
   loadedFonts,
 );
 
+final _darkThemes = <AppAccent, ThemeData>{};
+
+/// The theme for what is dark in both modes (a terminal card, a picture on black): the
+/// app's own when it is dark, else the dark one of its palette.
+ThemeData darkThemeOf(BuildContext context) {
+  final ambient = Theme.of(context);
+  if (ambient.brightness == Brightness.dark) return ambient;
+  final accent = DshSurfaces.of(context).accent;
+  if (_darkThemes.length > 4) _darkThemes.clear();
+  return _darkThemes.putIfAbsent(accent, () => buildDarkTheme(accent: accent));
+}
+
 /// 边到边(edge-to-edge)的系统栏样式:状态栏、导航栏全透明,图标随明暗。
 ///
 /// 自绘顶栏的页面(聊天页没有 AppBar)要自己包一层
@@ -374,7 +386,7 @@ ThemeData _build(
       surfaceTintColor: Colors.transparent,
       barrierColor: surfaces.scrim,
       shape: AppShape.outlined(hairline, radius: rXl, width: borderW),
-      titleTextStyle: textTheme.headlineSmall,
+      titleTextStyle: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
       contentTextStyle: textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
     ),
 
@@ -399,7 +411,8 @@ ThemeData _build(
       behavior: SnackBarBehavior.floating,
       backgroundColor: scheme.inverseSurface,
       contentTextStyle: textTheme.bodyMedium?.copyWith(color: scheme.onInverseSurface),
-      actionTextColor: scheme.inversePrimary,
+      // On [AppMessenger]'s glass, not on [backgroundColor].
+      actionTextColor: scheme.primary,
       insetPadding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       shape: cardBorder,
     ),

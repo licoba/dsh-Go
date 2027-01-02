@@ -18,12 +18,17 @@ import '../../../state/hosts_state.dart';
 import '../../../state/session_search.dart' show folderLabel;
 import '../../../state/workspace_tree.dart' show visibleProjectRows;
 import '../../../state/workspaces_state.dart';
-import '../../common/app_dialog.dart';
+import '../../chat/widgets/clip_words.dart';
+import '../../common/app_sheet.dart';
+import '../../common/confirm_dialog.dart';
 import '../../common/empty_view.dart';
+import '../../common/expand_reveal.dart';
 import '../../common/pressable.dart';
+import '../../common/row_marks.dart' show RowExpandArrow;
 import '../../common/status_dot.dart';
 import '../../features/feature_format.dart' show formatWhen;
 import '../../session/agent_session_rename.dart';
+import '../../settings/settings_widgets.dart' show SettingsTile, settingsTitleStyle;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../sessions_drawer.dart' show sessionSelectionColor;
@@ -565,27 +570,104 @@ class _AgentSessionDrawerListState extends ConsumerState<AgentSessionDrawerList>
                 for (final row in members) tile(row, folder: project == null, depth: depth),
             ],
           if (hidden.isNotEmpty)
-            ExpansionTile(
+            _HiddenSessions(
               key: ValueKey((ref.watch(_hiddenKey), cwd, history)),
-              title: Text(l10n.shellAgentHiddenHere, style: Theme.of(context).textTheme.labelLarge),
-              tilePadding: const EdgeInsets.symmetric(horizontal: 10),
-              shape: const Border(),
-              children: [
+              rows: [
                 for (final row in hidden)
-                  ListTile(
-                    title: Text(
-                      aliases[row.session.id] ?? agentSessionTitle(row.session, empty: l10n.commonNewChat),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    subtitle: Text(agentSessionDetail(row.session, folder: true)),
-                    trailing: TextButton(
-                      onPressed: () => setHidden(row.session.id, false),
-                      child: Text(l10n.shellAgentUnhide),
+                  (
+                    id: row.session.id,
+                    title: aliases[row.session.id] ?? agentSessionTitle(row.session, empty: l10n.commonNewChat),
+                    detail: agentSessionDetail(row.session, folder: true),
+                  ),
+              ],
+              onShow: (id) => setHidden(id, false),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 「本机已隐藏」: folded under the list; each row comes back with 「恢复显示」.
+class _HiddenSessions extends StatefulWidget {
+  const _HiddenSessions({super.key, required this.rows, required this.onShow});
+
+  final List<({String id, String title, String detail})> rows;
+  final ValueChanged<String> onShow;
+
+  @override
+  State<_HiddenSessions> createState() => _HiddenSessionsState();
+}
+
+class _HiddenSessionsState extends State<_HiddenSessions> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final quiet = theme.textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            expanded: _open,
+            child: InkWell(
+              customBorder: Squircle.border(AppShape.md),
+              onTap: feelTap(() => setState(() => _open = !_open)),
+              child: SizedBox(
+                height: 44,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(l10n.shellAgentHiddenHere, style: quiet)),
+                      Text('${widget.rows.length}', style: quiet == null ? null : AppType.tabular(quiet)),
+                      const SizedBox(width: 10),
+                      RowExpandArrow(open: _open),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          ExpandReveal(
+            open: _open,
+            child: Column(
+              children: [
+                for (final row in widget.rows)
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: AgentSessionTile.height),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  row.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: settingsTitleStyle(context),
+                                ),
+                                if (row.detail.isNotEmpty)
+                                  Text(row.detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: quiet),
+                              ],
+                            ),
+                          ),
+                          TextButton(onPressed: () => widget.onShow(row.id), child: Text(l10n.shellAgentUnhide)),
+                        ],
+                      ),
                     ),
                   ),
               ],
             ),
+          ),
         ],
       ),
     );
@@ -660,68 +742,65 @@ class AgentSessionTile extends StatelessWidget {
     final title = alias ?? agentSessionTitle(row.session, empty: l10n.commonNewChat);
     final detail = agentSessionDetail(row.session, folder: folder);
     Future<void> showActions() async {
-      final action = await showAppDialog<_SessionAction>(
-        context: context,
-        builder: (dialog) => AlertDialog(
-          title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
-          scrollable: true,
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SelectableText(row.session.id),
-              if (removalHint case final hint?) ...[const SizedBox(height: 8), Text(hint)],
-            ],
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(dialog), child: Text(l10n.commonCancel)),
-            if (onRename != null)
-              TextButton(onPressed: () => Navigator.pop(dialog, _SessionAction.rename), child: Text(l10n.commonRename)),
-            if (onHide != null)
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, _SessionAction.hide),
-                child: Text(l10n.shellAgentHideHere),
+      final action = await showAppSheet<_SessionAction>(
+        context,
+        isScrollControlled: true,
+        builder: (sheet) {
+          Widget item(_SessionAction action, IconData icon, String title, {String? subtitle}) => SettingsTile(
+            icon: icon,
+            tinted: false,
+            chevron: false,
+            danger: action == _SessionAction.delete,
+            title: title,
+            subtitle: subtitle,
+            onTap: () => Navigator.pop(sheet, action),
+          );
+          return SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SheetHeader(title),
+                  if (removalHint case final hint?)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 10),
+                      child: Text(
+                        hint,
+                        style: theme.textTheme.bodySmall?.copyWith(color: DshColors.of(sheet).textTertiary),
+                      ),
+                    ),
+                  SheetGroup(
+                    children: [
+                      if (onRename != null) item(_SessionAction.rename, AppIcons.rename, l10n.commonRename),
+                      item(_SessionAction.copy, AppIcons.copy, l10n.shellCopySessionId, subtitle: row.session.id),
+                      if (onHide != null) item(_SessionAction.hide, AppIcons.hideSecret, l10n.shellAgentHideHere),
+                      if (onArchive != null) item(_SessionAction.archive, AppIcons.archive, l10n.shellArchive),
+                      if (onDelete != null) item(_SessionAction.delete, AppIcons.delete, l10n.shellDeletePermanently),
+                    ],
+                  ),
+                ],
               ),
-            if (onDelete != null)
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, _SessionAction.delete),
-                child: Text(l10n.shellDeletePermanently, style: TextStyle(color: scheme.error)),
-              ),
-            if (onArchive != null)
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, _SessionAction.archive),
-                child: Text(l10n.shellArchive),
-              ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialog, _SessionAction.copy),
-              child: Text(l10n.shellCopySessionId),
             ),
-          ],
-        ),
+          );
+        },
       );
       if (!context.mounted || action == null) return;
       if (action == _SessionAction.copy) return copySessionId(context, row.session.id);
       if (action == _SessionAction.rename) return onRename!();
       if (action == _SessionAction.hide) return onHide!();
       final delete = action == _SessionAction.delete;
-      final confirmed = await showAppDialog<bool>(
-        context: context,
-        builder: (dialog) => AlertDialog(
-          title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
-          content: Text(delete ? l10n.shellAgentDeleteConfirm : l10n.shellCodexArchiveConfirm),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(dialog), child: Text(l10n.commonCancel)),
-            FilledButton(
-              style: delete
-                  ? FilledButton.styleFrom(backgroundColor: scheme.error, foregroundColor: scheme.onError)
-                  : null,
-              onPressed: () => Navigator.pop(dialog, true),
-              child: Text(delete ? l10n.shellDeletePermanently : l10n.shellArchive),
-            ),
-          ],
-        ),
+      final name = clipWords(title);
+      final confirmed = await showConfirm(
+        context,
+        title: delete ? l10n.shellDeleteChatConfirmation(name) : l10n.shellArchiveChatConfirmation(name),
+        body: delete ? l10n.shellAgentDeleteConfirm : l10n.shellCodexArchiveConfirm,
+        action: delete ? l10n.commonDelete : l10n.shellArchive,
+        danger: delete,
       );
-      if (confirmed == true && context.mounted) await (delete ? onDelete : onArchive)?.call();
+      if (confirmed && context.mounted) await (delete ? onDelete : onArchive)?.call();
     }
 
     final tap = feelTap(onTap);

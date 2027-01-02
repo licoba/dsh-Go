@@ -4,6 +4,7 @@ import { constants } from 'node:fs';
 import { lstat, open, readdir, realpath } from 'node:fs/promises';
 import { isAbsolute, parse, relative, resolve, sep } from 'node:path';
 import { AgentError } from './errors.js';
+import { hostOwned } from './host-owned.js';
 import { inside } from './instruction-files.js';
 
 const denied = () => new AgentError('workspace-file/outside-workspace', 'not a public workspace file');
@@ -13,16 +14,22 @@ const privateFile = /^(?:\.|id_(?:rsa|dsa|ecdsa|ed25519)(?:\.|$)|(?:credentials?
 const visible = name => !privateFile.test(name) && !/[\x00-\x1f\\]/.test(name) && (sep === '/' || !name.includes(':'));
 
 function check(root, target) {
-  if (!inside(root, target) || (target !== root && !relative(root, target).split(sep).every(visible))) throw denied();
+  if (!inside(root, target)) throw denied();
+  if (target === root) return;
+  const names = relative(root, target).split(sep);
+  // What the App itself sent (file-upload.js) can be looked at again, one file at a time.
+  const sent = names.length === 3 && names[0] === '.dsh-go' && names[1] === 'uploads';
+  if (!(sent ? names.slice(2) : names).every(visible)) throw denied();
 }
 
 async function entries(folder) {
   return (await readdir(folder, { withFileTypes: true })).filter(e => visible(e.name) && (e.isFile() || e.isDirectory()));
 }
 
-async function search(root, query) {
+async function search(root, query, dataRoot) {
   const matches = [], folders = [root];
   for (let i = 0; i < folders.length && i < 256; i++) {
+    if (hostOwned(dataRoot, folders[i])) continue;
     for (const item of await entries(folders[i]).catch(() => [])) {
       const file = resolve(folders[i], item.name);
       if (item.isDirectory() && folders.length < 256) folders.push(file);
@@ -34,19 +41,21 @@ async function search(root, query) {
   return matches;
 }
 
-export async function readAgentWorkspace(cwd, { method, path, query, range }) {
+export async function readAgentWorkspace(cwd, { method, path, query, range }, dataRoot) {
   if (!cwd || !isAbsolute(cwd) || cwd === parse(cwd).root) throw denied();
   const root = await realpath(cwd);
+  if (hostOwned(dataRoot, root)) throw denied();
   if (root === parse(root).root || root.split(sep).some(s => /^\.(ssh|gnupg|aws|kube)$/i.test(s))) throw denied();
   if (method === 'search') {
     if (typeof query !== 'string') throw new AgentError('bad-request', 'search query required');
-    return search(root, query.trim().toLowerCase());
+    return search(root, query.trim().toLowerCase(), dataRoot);
   }
   if (typeof path !== 'string' || path.includes('\0') || /^[a-z][a-z+.-]+:|^[/\\]{2}/i.test(path)) throw denied();
   const request = resolve(cwd, path);
   check(cwd, request);
   const file = await realpath(request).catch(() => { throw missing(); });
   check(root, file);
+  if (hostOwned(dataRoot, file)) throw denied();
   const info = await lstat(file, { bigint: true });
   if (method === 'list') {
     if (!info.isDirectory()) throw new AgentError('workspace-file/not-directory', 'not a directory');

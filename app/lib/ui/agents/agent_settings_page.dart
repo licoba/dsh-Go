@@ -38,7 +38,7 @@ import '../chat/agent/agent_mark.dart';
 import '../chat/agent/agent_mode_sheet.dart' show agentModeSubtitle;
 import '../chat/agent/agent_model_sheet.dart' show agentShortModel;
 import '../chat/model_sheet.dart' show effortLabel;
-import '../common/app_dialog.dart';
+import '../common/confirm_dialog.dart';
 import '../common/list_page_row.dart';
 import '../common/page_hero.dart';
 import '../common/risk_notice.dart';
@@ -151,10 +151,10 @@ class _AgentSettingsPageState extends ConsumerState<AgentSettingsPage> {
 
   bool _removing = false;
 
-  ({String title, String message}) _removalText(L10n l10n, AgentBackendInfo backend) => switch (backend.id) {
-    'claude' => (title: l10n.agentRemoveSdk, message: l10n.agentRemoveSdkConfirm),
-    'acp:agy' => (title: l10n.agentRemoveAgy, message: l10n.agentRemoveAgyConfirm),
-    _ => (title: l10n.agentRemoveNpm(backend.label), message: l10n.agentRemoveNpmConfirm),
+  ({String title, String name, String message}) _removalText(L10n l10n, AgentBackendInfo backend) => switch (backend.id) {
+    'claude' => (title: l10n.agentRemoveSdk, name: 'Claude SDK', message: l10n.agentRemoveSdkConfirm),
+    'acp:agy' => (title: l10n.agentRemoveAgy, name: 'Antigravity CLI', message: l10n.agentRemoveAgyConfirm),
+    _ => (title: l10n.agentRemoveNpm(backend.label), name: backend.label, message: l10n.agentRemoveNpmConfirm),
   };
 
   Future<void> _confirmChange(AgentBackendInfo backend, {bool remove = false}) async {
@@ -162,21 +162,14 @@ class _AgentSettingsPageState extends ConsumerState<AgentSettingsPage> {
     if (connection == null) return;
     final l10n = context.l10n;
     final removal = _removalText(l10n, backend);
-    final confirmed = await showAppDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(remove ? removal.title : l10n.agentCodexReinstall),
-        content: Text(remove ? removal.message : l10n.agentCodexReinstallConfirm(backend.installVersion!)),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialog, true),
-            child: Text(remove ? l10n.agentRemoveComponent : l10n.agentCodexReinstall),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirm(
+      context,
+      title: remove ? l10n.agentRemoveTitle(removal.name) : l10n.agentCodexReinstallTitle,
+      body: remove ? removal.message : l10n.agentCodexReinstallConfirm(backend.installVersion!),
+      action: remove ? l10n.agentRemoveComponent : l10n.commonInstall,
+      danger: remove,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     // The Host, target version or chosen CLI may have changed under the dialog.
     if (!identical(connection, ref.read(agentBackendsConnectionProvider)) ||
         !_currentProbe(ref.read(agentBackendsScanProvider), backend) ||

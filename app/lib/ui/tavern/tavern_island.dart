@@ -21,9 +21,11 @@ import '../../tavern/tavern_islands.dart';
 import '../../tavern/tavern_page_perf.dart';
 import '../../tavern/tavern_provider.dart' show tavernPersonaSelectionProvider;
 import '../../tavern/tavern_settings.dart';
-import '../common/web_view_background.dart';
-import '../common/web_view_guard.dart';
-import '../common/web_view_renderer_gone.dart' show RendererGone;
+import '../common/smooth_size.dart';
+import '../theme/motion.dart';
+import '../web/web_view_background.dart';
+import '../web/web_view_guard.dart';
+import '../web/web_view_page.dart' show RendererGone;
 import 'tavern_canvas_view.dart' show tavernLibrariesProvider, tavernWebViewTextZoom;
 import 'tavern_toasts.dart';
 
@@ -654,8 +656,9 @@ class _IslandPageState extends ConsumerState<_IslandPage> {
     }
     final controller = _controller;
     if (_gone || controller == null) return SizedBox(height: _height);
-    return AnimatedSize(
-      duration: const Duration(milliseconds: 160),
+    return SmoothSize(
+      duration: AppMotion.of(context, AppMotion.quick),
+      curve: AppMotion.std,
       alignment: Alignment.topCenter,
       child: SizedBox(
         height: _height,

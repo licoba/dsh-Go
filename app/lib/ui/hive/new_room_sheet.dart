@@ -14,8 +14,8 @@ import '../../state/hive_state.dart';
 import '../../state/hosts_state.dart' show activeHostProvider;
 import '../../state/sessions_state.dart' show sessionsProvider;
 import '../../state/settings_state.dart';
-import '../chat/model_sheet.dart' show effortLabel;
 import '../common/app_sheet.dart';
+import '../common/discard_guard.dart';
 import '../common/expand_reveal.dart';
 import '../common/sheet_title_bar.dart';
 import '../shell/sessions_drawer.dart' show sessionTitle;
@@ -27,6 +27,7 @@ import 'existing_sessions_sheet.dart';
 import 'hive_bits.dart';
 import 'hive_how.dart';
 import 'hive_member_config_sheet.dart';
+import 'hive_member_model.dart';
 import 'hive_mode_badge.dart';
 import 'new_room_who.dart';
 
@@ -78,8 +79,6 @@ class _NewRoomSheetState extends ConsumerState<_NewRoomSheet> {
     if (member.session != null) return _existingTitles[member.id] ?? context.l10n.hiveUseCurrentDsh;
     final parts = <String>[
       if (member.name != null && member.name!.trim().isNotEmpty) hiveAgentName(member.agent.id, member.agent.label),
-      if (member.model != null && member.model!.trim().isNotEmpty) hiveShortModelLabel(member.model),
-      if (member.effort != null && member.effort!.trim().isNotEmpty) effortLabel(member.effort!),
       if (member.cwd != null && member.cwd!.trim().isNotEmpty) hiveFolderTail(member.cwd!),
     ];
     return parts.join(' · ');
@@ -117,6 +116,33 @@ class _NewRoomSheetState extends ConsumerState<_NewRoomSheet> {
       final list = _materialize(current);
       final idx = _indexOf(list, member);
       if (idx >= 0) list[idx] = list[idx].copyWith(mode: chosen);
+      _drafts = list;
+    });
+  }
+
+  Future<void> _pickModel(List<RoomDraftMember> current, RoomDraftMember member) async {
+    final pick = await showHiveModelSheet(
+      context,
+      place: HiveModelPlace(
+        device: member.device,
+        agent: member.agent.id,
+        agentName: hiveAgentName(member.agent.id, member.agent.label),
+      ),
+      name: _displayName(current, member),
+      current: member.model,
+    );
+    if (pick == null || !mounted) return;
+    final effort = hiveEffortAfter(pick, member.effort);
+    setState(() {
+      final list = _materialize(current), at = _indexOf(list, member);
+      if (at >= 0) {
+        list[at] = list[at].copyWith(
+          model: pick.model,
+          clearModel: pick.model == null,
+          effort: effort,
+          clearEffort: effort == null,
+        );
+      }
       _drafts = list;
     });
   }
@@ -417,196 +443,204 @@ class _NewRoomSheetState extends ConsumerState<_NewRoomSheet> {
         .map((member) => _displayName(picked, member))
         .join(l10n.localeName.startsWith('zh') ? '、' : ', ');
 
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: EdgeInsets.only(bottom: 14 + MediaQuery.viewInsetsOf(context).bottom),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SheetTitleBar(l10n.hiveNewRoom),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset),
-                child: HivePane(
-                  child: TextField(
-                    controller: _text,
-                    autofocus: true,
-                    minLines: 3,
-                    maxLines: 8,
-                    onChanged: (_) => setState(() {}),
-                    style: theme.textTheme.bodyLarge,
-                    decoration: InputDecoration(
-                      hintText: l10n.hiveNewRoomHint,
-                      hintStyle: theme.textTheme.bodyLarge?.copyWith(color: dsh.textTertiary),
-                      contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                      filled: false,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
+    return DiscardGuard(
+      listenable: _text,
+      isDirty: () => _text.text.trim().isNotEmpty,
+      child: SafeArea(
+        top: false,
+        // The list runs to the edge of the screen; only its end stays clear of it.
+        bottom: false,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.only(bottom: 14 + MediaQuery.paddingOf(context).bottom),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SheetTitleBar(l10n.hiveNewRoom),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset),
+                  child: HivePane(
+                    child: TextField(
+                      controller: _text,
+                      autofocus: true,
+                      minLines: 3,
+                      maxLines: 8,
+                      onChanged: (_) => setState(() {}),
+                      style: theme.textTheme.bodyLarge,
+                      decoration: InputDecoration(
+                        hintText: l10n.hiveNewRoomHint,
+                        hintStyle: theme.textTheme.bodyLarge?.copyWith(color: dsh.textTertiary),
+                        contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                        filled: false,
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              part(
-                l10n.hiveHow,
-                Row(
-                  spacing: 10,
-                  children: [
-                    for (final each in [false, true])
-                      Expanded(
-                        child: HiveHow(each: each, on: _each == each, onTap: () => setState(() => _each = each)),
-                      ),
-                  ],
-                ),
-              ),
-              // Who could join, and who does: one list, set up where they stand.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 20, SheetTitleBar.inset, 2),
-                child: Text(l10n.hiveNewRoomWho, style: head),
-              ),
-              NewRoomWho(
-                key: const ValueKey('new-room-who'),
-                devices: devices,
-                picked: picked,
-                nameOf: (member) => _displayName(picked, member),
-                aboutOf: _configSummary,
-                modeOf: _modeOf,
-                full: picked.length >= hiveMaxRoomSeats,
-                onAdd: add,
-                onDrop: drop,
-                onMode: (member) => unawaited(_pickMode(picked, member)),
-                onSetUp: (member) => unawaited(_editMember(picked, devices, across, member)),
-                onAnother: (member) => _duplicateMember(picked, member),
-              ),
-              if (devices.isNotEmpty && picked.isNotEmpty)
-                picked.length < hiveMaxRoomSeats
-                    ? _More(
-                        key: const ValueKey('new-room-add-member'),
-                        label: l10n.roomAddMember,
-                        onTap: () => unawaited(_addMemberViaSheet(picked, devices, across)),
-                      )
-                    : Padding(
-                        padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 8, SheetTitleBar.inset, 0),
-                        child: Text(
-                          l10n.hiveRoomSeatLimitReached(hiveMaxRoomSeats),
-                          key: const ValueKey('new-room-seat-limit'),
-                          style: theme.textTheme.labelMedium?.copyWith(color: dsh.textTertiary),
-                        ),
-                      ),
-              if (dshPick != null &&
-                  picked.length < hiveMaxRoomSeats &&
-                  (replaceDefaults || across || picked.every((member) => member.device.host == active)))
-                _More(
-                  key: const ValueKey('new-room-existing-dsh'),
-                  label: l10n.hivePickExistingDsh,
-                  onTap: () => unawaited(_addExisting(dshPick, picked, replaceDefaults)),
-                ),
-              // Who starts on it, when there is somebody to leave out.
-              ExpandReveal(
-                open: !_each && picked.length > 1,
-                child: part(
-                  l10n.hiveNewRoomFirst,
-                  Wrap(
-                    key: const ValueKey('new-room-first'),
-                    spacing: 8,
-                    runSpacing: 8,
+                part(
+                  l10n.hiveHow,
+                  Row(
+                    spacing: 10,
                     children: [
-                      for (final member in picked)
-                        HiveKey(
-                          label: _displayName(picked, member),
-                          leading: Padding(
-                            padding: const EdgeInsetsDirectional.only(start: 4),
-                            child: HiveGlyph(member.agent.id, name: member.agent.label, size: 17),
-                          ),
-                          on: starters.any((each) => each.id == member.id),
-                          height: 36,
-                          onTap: () => setState(() {
-                            final currentIds = {for (final each in starters) each.id};
-                            final on = currentIds.contains(member.id);
-                            // Somebody has to start.
-                            if (on && currentIds.length == 1) return;
-                            if (on) {
-                              currentIds.remove(member.id);
-                            } else {
-                              currentIds.add(member.id);
-                            }
-                            _firstIds = currentIds;
-                          }),
+                      for (final each in [false, true])
+                        Expanded(
+                          child: HiveHow(each: each, on: _each == each, onTap: () => setState(() => _each = each)),
                         ),
                     ],
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 18, SheetTitleBar.inset, 0),
-                child: Row(
-                  spacing: 12,
-                  children: [
-                    Text(l10n.hiveNewRoomWhere, style: head),
-                    Expanded(
-                      child: Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: HiveKey(
-                          label: cwd == null || cwd.isEmpty ? l10n.hiveNewRoomHome : hiveFolderTail(cwd),
-                          leading: Padding(
-                            padding: const EdgeInsetsDirectional.only(start: 4),
-                            child: Icon(AppIcons.folder, size: 16, color: scheme.onSurfaceVariant),
-                          ),
-                          height: 36,
-                          onTap: () => showWorkspaceSheet(
-                            context,
-                            onManage: () =>
-                                Navigator.of(context)
-                                    .push(MaterialPageRoute<void>(builder: (_) => const WorkspacesPage())),
+                // Who could join, and who does: one list, set up where they stand.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 20, SheetTitleBar.inset, 2),
+                  child: Text(l10n.hiveNewRoomWho, style: head),
+                ),
+                NewRoomWho(
+                  key: const ValueKey('new-room-who'),
+                  devices: devices,
+                  picked: picked,
+                  nameOf: (member) => _displayName(picked, member),
+                  aboutOf: _configSummary,
+                  modeOf: _modeOf,
+                  full: picked.length >= hiveMaxRoomSeats,
+                  onAdd: add,
+                  onDrop: drop,
+                  onMode: (member) => unawaited(_pickMode(picked, member)),
+                  onModel: (member) => unawaited(_pickModel(picked, member)),
+                  onSetUp: (member) => unawaited(_editMember(picked, devices, across, member)),
+                  onAnother: (member) => _duplicateMember(picked, member),
+                ),
+                if (devices.isNotEmpty && picked.isNotEmpty)
+                  picked.length < hiveMaxRoomSeats
+                      ? _More(
+                          key: const ValueKey('new-room-add-member'),
+                          label: l10n.roomAddMember,
+                          onTap: () => unawaited(_addMemberViaSheet(picked, devices, across)),
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 8, SheetTitleBar.inset, 0),
+                          child: Text(
+                            l10n.hiveRoomSeatLimitReached(hiveMaxRoomSeats),
+                            key: const ValueKey('new-room-seat-limit'),
+                            style: theme.textTheme.labelMedium?.copyWith(color: dsh.textTertiary),
                           ),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              ExpandReveal(
-                open: spread,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 6, SheetTitleBar.inset, 0),
-                  child: Text(l10n.hiveNewRoomElsewhere, textAlign: TextAlign.end, style: quiet),
-                ),
-              ),
-              const SizedBox(height: 22),
-              if (unavailable != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset),
-                  child: Text(unavailable, style: TextStyle(color: scheme.error)),
-                ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset),
-                child: FilledButton(
-                  onPressed: _text.text.trim().isEmpty || picked.isEmpty || unavailable != null || _opening
-                      ? null
-                      : () => unawaited(_start(picked, starters)),
-                  child: Text(l10n.hiveNewRoomStart),
-                ),
-              ),
-              if (picked.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 10, 24, 0),
-                  child: AnimatedSwitcher(
-                    duration: AppMotion.of(context, AppMotion.quick),
-                    child: Text(
-                      _each
-                          ? l10n.hiveNewRoomEach(first)
-                          : along.isEmpty
-                          ? l10n.hiveNewRoomSplit(first)
-                          : l10n.hiveNewRoomSplitWith(first, along),
-                      key: ValueKey((_each, first, along)),
-                      textAlign: TextAlign.center,
-                      style: quiet,
+                if (dshPick != null &&
+                    picked.length < hiveMaxRoomSeats &&
+                    (replaceDefaults || across || picked.every((member) => member.device.host == active)))
+                  _More(
+                    key: const ValueKey('new-room-existing-dsh'),
+                    label: l10n.hivePickExistingDsh,
+                    onTap: () => unawaited(_addExisting(dshPick, picked, replaceDefaults)),
+                  ),
+                // Who starts on it, when there is somebody to leave out.
+                ExpandReveal(
+                  open: !_each && picked.length > 1,
+                  child: part(
+                    l10n.hiveNewRoomFirst,
+                    Wrap(
+                      key: const ValueKey('new-room-first'),
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final member in picked)
+                          HiveKey(
+                            label: _displayName(picked, member),
+                            leading: Padding(
+                              padding: const EdgeInsetsDirectional.only(start: 4),
+                              child: HiveGlyph(member.agent.id, name: member.agent.label, size: 17),
+                            ),
+                            on: starters.any((each) => each.id == member.id),
+                            height: 36,
+                            onTap: () => setState(() {
+                              final currentIds = {for (final each in starters) each.id};
+                              final on = currentIds.contains(member.id);
+                              // Somebody has to start.
+                              if (on && currentIds.length == 1) return;
+                              if (on) {
+                                currentIds.remove(member.id);
+                              } else {
+                                currentIds.add(member.id);
+                              }
+                              _firstIds = currentIds;
+                            }),
+                          ),
+                      ],
                     ),
                   ),
                 ),
-            ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 18, SheetTitleBar.inset, 0),
+                  child: Row(
+                    spacing: 12,
+                    children: [
+                      Text(l10n.hiveNewRoomWhere, style: head),
+                      Expanded(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: HiveKey(
+                            label: cwd == null || cwd.isEmpty ? l10n.hiveNewRoomHome : hiveFolderTail(cwd),
+                            leading: Padding(
+                              padding: const EdgeInsetsDirectional.only(start: 4),
+                              child: Icon(AppIcons.folder, size: 16, color: scheme.onSurfaceVariant),
+                            ),
+                            height: 36,
+                            onTap: () => showWorkspaceSheet(
+                              context,
+                              onManage: () =>
+                                  Navigator.of(context)
+                                      .push(MaterialPageRoute<void>(builder: (_) => const WorkspacesPage())),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                ExpandReveal(
+                  open: spread,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 6, SheetTitleBar.inset, 0),
+                    child: Text(l10n.hiveNewRoomElsewhere, textAlign: TextAlign.end, style: quiet),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                if (unavailable != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset),
+                    child: Text(unavailable, style: TextStyle(color: scheme.error)),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset),
+                  child: FilledButton(
+                    onPressed: _text.text.trim().isEmpty || picked.isEmpty || unavailable != null || _opening
+                        ? null
+                        : () => unawaited(_start(picked, starters)),
+                    child: Text(l10n.hiveNewRoomStart),
+                  ),
+                ),
+                if (picked.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 10, 24, 0),
+                    child: AnimatedSwitcher(
+                      duration: AppMotion.of(context, AppMotion.quick),
+                      child: Text(
+                        _each
+                            ? l10n.hiveNewRoomEach(first)
+                            : along.isEmpty
+                            ? l10n.hiveNewRoomSplit(first)
+                            : l10n.hiveNewRoomSplitWith(first, along),
+                        key: ValueKey((_each, first, along)),
+                        textAlign: TextAlign.center,
+                        style: quiet,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

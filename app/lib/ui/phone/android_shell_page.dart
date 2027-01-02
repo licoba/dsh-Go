@@ -10,11 +10,12 @@ import '../../phone/adb_port.dart';
 import '../../phone/android_shell_channel.dart';
 import '../../state/phone_state.dart';
 import '../../state/root_state.dart';
-import '../common/app_dialog.dart';
+import '../common/app_sheet.dart';
 import '../common/list_page_row.dart';
 import '../common/risk_notice.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
+import 'phone_form_sheet.dart';
 import 'phone_widgets.dart';
 
 String androidShellErrorText(L10n l10n, String code, {AndroidShellBackend? backend}) => switch (code) {
@@ -186,9 +187,10 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
 
   Future<void> _adbInput({required bool pairing}) async {
     if (_busy || _stopping) return;
-    final input = await showAppDialog<_AdbInput>(
-      context: context,
-      builder: (_) => _AdbInputDialog(pairing: pairing),
+    final input = await showAppSheet<_AdbInput>(
+      context,
+      isScrollControlled: true,
+      builder: (_) => _AdbInputSheet(pairing: pairing),
     );
     if (input == null || !mounted || _status.backend != AndroidShellBackend.adb) return;
     if (pairing) {
@@ -394,15 +396,6 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
           key: const ValueKey('android-shell-details'),
           title: l10n.androidShellDetails,
           children: [
-            PhoneNote(text: l10n.androidShellSubtitle),
-            PhoneNote(text: l10n.androidShellEnableHint),
-            PhoneNote(
-              text: switch (backend) {
-                AndroidShellBackend.shizuku => l10n.androidShellShizukuHint,
-                AndroidShellBackend.adb => l10n.androidShellAdbHint,
-                AndroidShellBackend.root => l10n.androidShellRootHint,
-              },
-            ),
             ListPageCard(
               margin: _margin,
               children: [
@@ -440,9 +433,17 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
                 },
               ],
             ),
-            if (backend != AndroidShellBackend.root)
-              PhoneNote(text: shizuku ? l10n.androidShellAuthorizeHint : l10n.androidShellPairingGuide),
-            PhoneNote(text: l10n.androidShellStopHint),
+            PageFootnote(
+              [
+                switch (backend) {
+                  AndroidShellBackend.shizuku => l10n.androidShellShizukuHint,
+                  AndroidShellBackend.adb => l10n.androidShellAdbHint,
+                  AndroidShellBackend.root => l10n.androidShellRootHint,
+                },
+                if (backend == AndroidShellBackend.adb) l10n.androidShellPairingGuide,
+                l10n.androidShellStopHint,
+              ].join('\n\n'),
+            ),
           ],
         ),
       ],
@@ -464,16 +465,16 @@ class _AdbInput {
 }
 
 /// Pairing and connection use separate short-lived forms and port controllers.
-class _AdbInputDialog extends StatefulWidget {
-  const _AdbInputDialog({required this.pairing});
+class _AdbInputSheet extends StatefulWidget {
+  const _AdbInputSheet({required this.pairing});
 
   final bool pairing;
 
   @override
-  State<_AdbInputDialog> createState() => _AdbInputDialogState();
+  State<_AdbInputSheet> createState() => _AdbInputSheetState();
 }
 
-class _AdbInputDialogState extends State<_AdbInputDialog> {
+class _AdbInputSheetState extends State<_AdbInputSheet> {
   final _code = TextEditingController();
   final _port = TextEditingController();
 
@@ -496,57 +497,49 @@ class _AdbInputDialogState extends State<_AdbInputDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(widget.pairing ? l10n.androidShellPair : l10n.androidShellConnect),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(widget.pairing ? l10n.androidShellPairPortHint : l10n.androidShellConnectPortHint),
-            if (widget.pairing)
-              TextField(
-                key: const ValueKey('android-shell-pair-code'),
-                controller: _code,
-                autofocus: true,
-                keyboardType: TextInputType.number,
-                obscureText: true,
-                autocorrect: false,
-                enableSuggestions: false,
-                enableIMEPersonalizedLearning: false,
-                maxLength: 6,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: InputDecoration(labelText: l10n.androidShellPairCode),
-                onChanged: (_) => setState(() {}),
-              ),
-            TextField(
-              key: ValueKey(widget.pairing ? 'android-shell-pair-port' : 'android-shell-connect-port'),
-              controller: _port,
-              autofocus: !widget.pairing,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: widget.pairing ? l10n.androidShellPairPort : l10n.androidShellConnectPort,
-                hintText: l10n.phoneAdbPortInputHint,
-              ),
-              onChanged: (_) => setState(() {}),
-            ),
-            if (widget.pairing) Text(l10n.phoneAdbMissingCodeHint),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.commonCancel)),
-        FilledButton(
-          key: const ValueKey('android-shell-adb-submit'),
-          onPressed: _readInput() == null
-              ? null
-              : () {
-                  // Input may change after this button was built but before the next frame.
-                  final input = _readInput();
-                  if (input == null) return;
-                  _code.clear();
-                  Navigator.pop(context, input);
-                },
-          child: Text(widget.pairing ? l10n.androidShellPairSubmit : l10n.androidShellConnect),
+    return PhoneFormSheet(
+      title: widget.pairing ? l10n.androidShellPair : l10n.androidShellConnect,
+      hint: widget.pairing ? l10n.phoneAdbMissingCodeHint : null,
+      fields: [if (widget.pairing) _code, _port],
+      action: widget.pairing ? l10n.androidShellPairSubmit : l10n.androidShellConnect,
+      actionKey: const ValueKey('android-shell-adb-submit'),
+      onSubmit: _readInput() == null
+          ? null
+          : () {
+              // Input may change after this button was built but before the next frame.
+              final input = _readInput();
+              if (input == null) return;
+              _code.clear();
+              Navigator.pop(context, input);
+            },
+      children: [
+        if (widget.pairing)
+          TextField(
+            key: const ValueKey('android-shell-pair-code'),
+            controller: _code,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            enableIMEPersonalizedLearning: false,
+            maxLength: 6,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: InputDecoration(labelText: l10n.androidShellPairCode, counterText: ''),
+            onChanged: (_) => setState(() {}),
+          ),
+        TextField(
+          key: ValueKey(widget.pairing ? 'android-shell-pair-port' : 'android-shell-connect-port'),
+          controller: _port,
+          autofocus: !widget.pairing,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: widget.pairing ? l10n.androidShellPairPort : l10n.androidShellConnectPort,
+            helperText: widget.pairing ? l10n.androidShellPairPortHint : l10n.androidShellConnectPortHint,
+            helperMaxLines: 3,
+            hintText: l10n.phoneAdbPortInputHint,
+          ),
+          onChanged: (_) => setState(() {}),
         ),
       ],
     );

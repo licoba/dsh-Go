@@ -3,10 +3,12 @@
 // The bytes stay on the host the person sent them to: the room's records pass on a description,
 // never the bytes. Each file is kept in a folder of the room under the host's data directory,
 // where the agents on this host can open it, and goes away with the room.
-import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { constants } from 'node:fs';
+import { mkdir, open, readdir, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { dirname, extname, isAbsolute, join, relative, sep } from 'node:path';
 import { AgentError } from './errors.js';
 import { dimensions, MEDIA_TYPES } from './image-input.js';
+import { hostOwned } from './host-owned.js';
 
 export const FILE_LIMITS = { maxFiles: 6, maxFileBytes: 2 * 1024 * 1024, maxMessageBytes: 2.5 * 1024 * 1024 };
 const MAX_NAME = 100;
@@ -20,6 +22,53 @@ export function madeType(name) {
   return MADE_TYPES.get(String(name).split('.').pop().toLowerCase()) ?? 'application/octet-stream';
 }
 
+/** The most of a made file one `room-made-read` returns. */
+export const MADE_WINDOW = 1024 * 1024;
+/** What a page may load from its folder. A page runs scripts, so what else lies there (keys, settings, sources) stays unread. */
+const PAGE_ASSETS = new Set('html htm css js mjs json map txt csv xml svg png jpg jpeg gif webp avif ico bmp woff woff2 ttf otf wasm mp3 m4a ogg wav mp4 webm pdf md'.split(' '));
+const extension = name => extname(name).slice(1).toLowerCase();
+const loadable = segments => segments.every(each => each && !each.startsWith('.') && !/[\\\0]/.test(each)) && PAGE_ASSETS.has(extension(segments.at(-1)));
+
+/** Where `asset` of the page at `page` really is; undefined when the page may not load it. */
+async function assetPath(page, asset) {
+  const segments = asset.split('/');
+  if (!['html', 'htm'].includes(extension(page)) || !loadable(segments)) return undefined;
+  const folder = await realpath(dirname(page)), real = await realpath(join(folder, ...segments));
+  // A link counts as what it points at: `style.css` may be `.env`, or a file outside the folder (`..`).
+  const inside = relative(folder, real);
+  return !isAbsolute(inside) && loadable(inside.split(sep)) ? real : undefined;
+}
+
+/** Up to `length` bytes from `offset` of the made file at `path`, or of `asset` in the folder of that page. */
+export async function readMade(path, { asset, offset, length, dataRoot }) {
+  const full = asset === undefined ? path : await assetPath(path, asset).catch(() => undefined);
+  if (asset !== undefined && full && hostOwned(dataRoot, full)) throw notHere();
+  // O_NONBLOCK: opening a named pipe would otherwise wait for a writer.
+  const handle = full && await open(full, constants.O_RDONLY | constants.O_NONBLOCK).catch(() => undefined);
+  if (!handle) throw notHere();
+  try {
+    let info = await handle.stat();
+    if (!info.isFile()) throw notHere();
+    if (asset !== undefined) {
+      // A link may have taken the place of what was checked: what is open must be what the page may load now.
+      const now = await assetPath(path, asset).then(real => real && stat(real)).catch(() => undefined);
+      if (!now || now.ino !== info.ino || now.dev !== info.dev) throw notHere();
+    }
+    for (let tries = 0; ; tries++) {
+      const bytes = Buffer.alloc(Math.min(length, Math.max(0, info.size - offset)));
+      const { bytesRead } = await handle.read(bytes, 0, bytes.length, offset);
+      // Written over meanwhile: these bytes are not of the version they would be told as.
+      const after = await handle.stat();
+      if (after.size === info.size && after.mtimeMs === info.mtimeMs) return { info, data: bytes.subarray(0, bytesRead) };
+      if (tries === 2) throw new AgentError('file-changing', 'this file is being written');
+      info = after;
+    }
+  } finally {
+    await handle.close();
+  }
+}
+
+export const notHere = () => new AgentError('not-found', 'this file is not on this host');
 const bad = message => new AgentError('bad-request', message);
 
 /** A file name, never a path: its last segment, safe on every system, with its extension kept when it is cut short. */
@@ -52,18 +101,25 @@ export function decodeAttachments(raw) {
   });
 }
 
+/** Room ids and file names come in records any device may have written: a path would lead out of the folder, and no name is all of it. */
+const oneName = name => String(name).replace(/[\\/\0]/g, '-').replace(/^(\.\.?)?$/, '-');
+
 /** The files of all rooms on this host, in `<root>/<room>/files/<id>-<name>`. */
 export class RoomFiles {
   constructor(root) {
     this.root = root;
   }
 
+  #room(room) {
+    return join(this.root, oneName(room));
+  }
+
   dir(room) {
-    return join(this.root, room, 'files');
+    return join(this.#room(room), 'files');
   }
 
   path(room, { id, name }) {
-    return join(this.dir(room), `${id}-${name}`);
+    return join(this.dir(room), oneName(`${id}-${name}`));
   }
 
   async put(room, file) {
@@ -78,7 +134,7 @@ export class RoomFiles {
   }
 
   remove(room) {
-    return rm(join(this.root, room), { recursive: true, force: true });
+    return rm(this.#room(room), { recursive: true, force: true });
   }
 
   /** The rooms that are gone take their files with them, also those a restart finds left over. */

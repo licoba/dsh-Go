@@ -10,6 +10,7 @@ import 'package:dsh_app/ui/common/app_sheet.dart';
 import 'package:dsh_app/ui/common/list_page_row.dart';
 import 'package:dsh_app/ui/common/risk_notice.dart';
 import 'package:dsh_app/ui/phone/android_shell_page.dart';
+import 'package:dsh_app/ui/phone/phone_form_sheet.dart';
 import 'package:dsh_app/ui/phone/phone_control_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -112,8 +113,7 @@ void main() {
     tester.view.physicalSize = const Size(390 * 2, 844 * 2);
     await tester.pumpAndSettle();
     expect(find.text(appL10n.androidShellReady), findsOneWidget);
-    expect(find.text(appL10n.androidShellSubtitle), findsNothing);
-    expect(find.text(appL10n.androidShellEnableHint), findsNothing);
+    expect(find.textContaining(appL10n.androidShellStopHint), findsNothing);
     expect(find.text(appL10n.androidShellShizukuHint), findsNothing);
     expect(find.text(appL10n.androidShellAdbHint), findsNothing);
     expect(find.byKey(const ValueKey('android-shell-uid')), findsNothing);
@@ -124,8 +124,8 @@ void main() {
     await openPhoneFold(tester, 'android-shell-details');
     expect(find.text('2000'), findsOneWidget);
     expect(find.text(appL10n.androidShellLimits(30, 65536)), findsOneWidget);
-    expect(find.text(appL10n.androidShellShizukuHint), findsOneWidget);
-    expect(find.text(appL10n.androidShellAdbHint), findsNothing);
+    expect(find.textContaining(appL10n.androidShellShizukuHint), findsOneWidget);
+    expect(find.textContaining(appL10n.androidShellAdbHint), findsNothing);
     expect(native.calls.map((call) => call.method), ['androidShellStatus']);
     expect(tester.takeException(), isNull);
   });
@@ -494,7 +494,7 @@ void main() {
     );
     await _tap(tester, 'android-shell-pair');
     final codeField = find.byKey(const ValueKey('android-shell-pair-code'));
-    expect(find.textContaining('系统未提供配对码'), findsOneWidget);
+    expect(find.textContaining('需要系统给出的 6 位配对码'), findsOneWidget);
     final codeWidget = tester.widget<TextField>(codeField);
     expect(codeWidget.obscureText, isTrue);
     expect(codeWidget.enableSuggestions, isFalse);
@@ -559,7 +559,7 @@ void main() {
     submit(); // No rebuilt button or disabled-state check may replace submit-time validation.
     await tester.pumpAndSettle();
     expect(native.callsOf('androidShellPair'), isEmpty);
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byType(PhoneFormSheet), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('android-shell-pair-port')), '37111');
     await tester.pump();
     await _tap(tester, 'android-shell-adb-submit');
